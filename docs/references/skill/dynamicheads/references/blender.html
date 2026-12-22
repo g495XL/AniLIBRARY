@@ -1,0 +1,54 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>blender · Ani Library</title><link rel="stylesheet" href="../../../reader.css"><main><nav><a href="../../../../index.html">Ani Library</a> / <a href="../../../index.html">References</a></nav><h1 id="blender-construction-and-deformation">Blender construction and deformation</h1>
+<h2 id="start-with-the-neutral-silhouette">Start with the neutral silhouette</h2>
+<p>Keep an untouched head and matching cage as spatial references. Check the intended dimensions, orientation, center seam and attachment placement before moving anything. An imported neutral expression can reveal differences between the mesh at rest and a posed frame zero. Compare both early, particularly the default mouth opening.</p>
+<ul>
+<li>Use an existing sketch or a duplicate as a placement guide. When source art is available, separate features and a complete iris help reveal what must exist behind a lid. Keep the guide out of the delivery mesh. For symmetry, start with a half mesh, put Mirror ahead of operations needing the full surface, and check Merge at the centerline. Inspect the seam under smooth lighting. Check duplicated center vertices, merge distance and split normals before changing the whole surface.</li>
+<li>Snap new surface points to the reference where the head curvature should stay fixed. For blocky heads, a mirrored cutter can establish the sockets. Inspect the result for skinny triangles, folds, long edges across moving areas and shading dents. Redirect loops along the lids and lips. Check the silhouette from below and in profile. Even edge spacing helps the socket bend without turning inside out.</li>
+<li>A closed mouth can use a deforming strip. Give it separate upper, center and lower rows. Assign top and bottom to their respective controls and blend the center between them. Test that the center stays between the lips as they separate. A true opening needs inner surfaces, continuous supporting loops and clearance for any teeth or tongue. Preserve the curvature of the surrounding head. Hold upper teeth with the skull and move lower teeth with the jaw.</li>
+<li>When inspecting supplied UVs, look for cut-off iris areas exposed by gaze, color bleed at narrow lash edges, cramped detail islands and low-resolution readability. Check padding and available texel density. Refer UV edits to the project&#39;s texture workflow. Keep helper planes, reference materials and donor meshes out of export.</li>
+</ul>
+<h2 id="bind-a-custom-face">Bind a custom face</h2>
+<ol>
+<li>Place the eye pivots at the intended centers of rotation and the jaw pivot at its hinge. Position lid, corner, brow, cheek, lip and optional tongue controls against the actual surface from two views. For a thin graphic mouth, upper and lower controls can sit close together at rest. Use only as many joints as the motion needs.</li>
+<li>Name side pairs consistently for Blender mirroring. Keep central controls single. Parent new face controls under the facial hierarchy with their offsets intact. If joining parts on the export copy, keep the intended head active and confirm its name, properties, groups and armature modifier afterward.</li>
+<li>For an unbound mesh, empty vertex groups give explicit control. Select the mesh then the armature for parenting. For an existing rig, inspect the existing groups before adding influences. Isolate one feature at a time, hide unrelated parts, and move a control while checking its weights.</li>
+<li>A rigid iris, separate lash cluster, small decoration or tongue segment can use a single matching deform group at weight 1.0 if it should move as a unit. Check for competing weights. Use graded weights for surfaces that bend. Ensure mirrored groups actually exist and test both sides. On asymmetric geometry, correct each side individually.</li>
+<li>Resolve base influences by rig behavior. Shine and Jezixa support portions of the upper face with the facial root and the lower region with Head. YSeeStars starts with Head as the base. Keep the convention that works for the rig. Avoid double influence on lid edges or lips that muffles travel. Move Head, then the feature control alone. Look for stationary islands, drift, torn seams or unexpected motion on the opposite side.</li>
+</ol>
+<h2 id="shrinking-irises-and-blink-quality">Shrinking irises and blink quality</h2>
+<table>
+<thead>
+<tr>
+<th>Desired effect</th>
+<th>Setup</th>
+<th>Failure to watch for</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Controllable shrinking outline</td>
+<td><a href="https://youtu.be/BrDqGqa3aRU?t=1763">Shine, 29:23</a> and <a href="https://youtu.be/BrDqGqa3aRU?t=1995">33:15</a>. Use a curved disk with an evenly spaced rim. Parent small perimeter bones to the main eye bone. Weight the center to the main bone and sectors to the rim controls. Translate the rim inward.</td>
+<td>An uneven ring pinches, folds or shifts the pupil. Check center stability during gaze.</td>
+</tr>
+<tr>
+<td>Shrink by occlusion</td>
+<td><a href="https://youtu.be/apZsJqsKdw4?t=342">Jezixa, 05:42</a> and <a href="https://youtu.be/apZsJqsKdw4?t=824">13:44</a>. Recess a curved iris and move it backward relative to the eye white. In this example the motion accompanies an upper-lid raise.</td>
+<td>A flat disk can disappear suddenly. Check the pupil and visible edge from oblique angles.</td>
+</tr>
+<tr>
+<td>Gaze that appears to follow the viewer</td>
+<td><a href="https://youtu.be/BrDqGqa3aRU?t=1186">Shine, 19:46</a>. Check the apparent iris position as the view changes, adjusting its resting depth against the socket.</td>
+<td>Inspect the side opening for visible gaps and distinguish this optical effect from controllable gaze.</td>
+</tr>
+</tbody></table>
+<p>Compare candidates at neutral, half and full strength, then with gaze down, a single blink and both lids closed. Prefer translations and rotations over animated bone scale. Preview a slow blink by spacing keys in a duplicate action. Look for halfway creases under studio lighting, broken lash clusters and gaps at the corners. Keep the original FACS frame map intact. After a join, repeat the iris test as in <a href="https://youtu.be/BcSXrFlJryE?t=779">M35A, 12:59</a>.</p>
+<h2 id="transfer-from-an-existing-donor-rig">Transfer from an existing donor rig</h2>
+<p>Use this branch only when a compatible, already weighted donor and pose action exist. The <a href="https://youtu.be/FEjCCsqVcEA?t=388">Instance Enterprises demonstration, 06:28</a> uses dense donor planes whose rows compress into a blink. The transfer saves painting time because those rows already carry the intended influences.</p>
+<ol>
+<li>Inspect the donor in neutral and the target pose. Check its topology, rig, facing, scale and proximity to the target. Work on copies. Preserve the template object&#39;s modifier stack and references when joining the custom feature to it.</li>
+<li>Align the donor to the feature at neutral. In this particular file, moving the eye donor while retaining its scale preserves the rig alignment. The mouth donor can be resized to the lip boundary. Do not apply those scaling rules to unrelated templates.</li>
+<li>Check the active Data Transfer source, vertex group mapping and correspondence. Preview both sides. In the example, apply Data Transfer on an undeformed frame, then Shrinkwrap and Mirror where used. Skip mirroring an intentionally asymmetric mouth. Inspect before and after each operation. Retain the source until verified.</li>
+<li>Test blink, squint, gaze, jaw and pucker. If a lip line crosses another, check nearest-surface matches and the upper and lower weights. If only one eye works, inspect the mirrored groups and the donor alignment. Repair local failures manually rather than rebinding a working rig.</li>
+<li>Join the verified features to the intended head. Check the pose map again. The example uses frames 0–17 and a separate preview near 39. Derive the export range from the actual map. Exclude unmapped demonstration poses.</li>
+<li>For this template&#39;s optional brows, check the leader and follower group assignments across the entire mesh. The demonstration assigns one selection at full weight and the complement to the other group. Confirm both the accessory and underlying face before proceeding to <a href="validation.html">cage and export checks</a>.</li>
+</ol>
+</main></html>

@@ -1,0 +1,118 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>validation · Ani Library</title><link rel="stylesheet" href="../../../reader.css"><main><nav><a href="../../../../index.html">Ani Library</a> / <a href="../../../index.html">References</a></nav><h1 id="facs-fbx-and-validation">FACS, FBX and validation</h1>
+<h2 id="audit-the-pose-library">Audit the pose library</h2>
+<p>Use the <a href="https://create.roblox.com/docs/avatar/dynamic-heads/facs-poses-reference">FACS reference</a> for names and intended movement. Check the <a href="https://create.roblox.com/docs/avatar/dynamic-heads/specifications">current head specifications</a> for the target asset. Record the Blender frame, exact mesh property, observed movement and imported control for each pose under investigation.</p>
+<ul>
+<li>Inspect the actual string properties on the head object after any template script or join. Check that <code>RootFaceJoint</code> matches an exported joint with facial descendants. Preserve valid properties and unrelated metadata. Never assume a script ran merely because its text is visible.</li>
+<li>Give each pose a distinct keyed frame. For example, <a href="https://youtu.be/2uAlj-IZ9Rk?t=439">Shine, 07:19</a> uses <code>Frame0 = Neutral</code>, <code>Frame1 = LeftEyeClosed</code>, <code>Frame2 = RightEyeClosed</code>. Existing valid orders can differ. Check missing keys, duplicate names, spelling, stale mappings, out-of-range frames and mismatches between the action and the active export take.</li>
+<li>Begin a new base pose from the intended neutral transforms. Key the facial root and relevant facial joints, including resets that prevent accidental carryover. Keep unrelated body action separate. For a paired control, copy the completed pose to the partner frame with Paste Flipped when the rig supports it. Disable mirroring and verify the original side is neutral before committing. Return to neutral before building a different action.</li>
+<li>Check jaw opening against upper lip and tongue clearance. Test the corner pulls outward and upward, the frown outward and downward. On a blend defect, first confirm the individual keys and weight gradients. If justified, preserve both base poses and add a named corrective such as <code>Funneler_JawDrop</code> using the documented combination format. Keep Neutral separate.</li>
+</ul>
+<h2 id="five-action-previews">Five action previews</h2>
+<p>Start each row with all controls at zero. Set each named control to 1 except the two cheek raisers shown at 0.85. Inspect the neutral-to-full change and reset between rows. These values come from the <a href="https://create.roblox.com/docs/avatar/dynamic-heads/specifications">action tests</a>. Refresh them when requirements change.</p>
+<table>
+<thead>
+<tr>
+<th>Action</th>
+<th>Nonzero controls</th>
+<th>Inspect</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Left blink</td>
+<td><code>LeftEyeClosed</code>, <code>EyesLookDown</code></td>
+<td>Character&#39;s left lid closes without leaking the iris.</td>
+</tr>
+<tr>
+<td>Right blink</td>
+<td><code>RightEyeClosed</code>, <code>EyesLookDown</code></td>
+<td>Character&#39;s right lid closes independently.</td>
+</tr>
+<tr>
+<td>Open mouth</td>
+<td><code>JawDrop</code></td>
+<td>Clear separation at the central lip landmarks.</td>
+</tr>
+<tr>
+<td>Happy</td>
+<td><code>Pucker</code>, <code>LeftLipCornerPuller</code>, <code>RightLipCornerPuller</code></td>
+<td>Corners travel visibly when combined with pucker.</td>
+</tr>
+<tr>
+<td>Sad</td>
+<td><code>ChinRaiser</code>, <code>ChinRaiserUpperLip</code>, <code>LeftCheekRaiser</code> = 0.85, <code>RightCheekRaiser</code> = 0.85, <code>LeftInnerBrowRaiser</code>, <code>RightInnerBrowRaiser</code>, <code>LeftLipCornerDown</code>, <code>RightLipCornerDown</code>, <code>LeftLowerLipDepressor</code>, <code>RightLowerLipDepressor</code></td>
+<td>Check corners and lower lip in the full blend. Inspect the chin, cheeks and brows for unintended cancellation.</td>
+</tr>
+</tbody></table>
+<p><strong>Resolve pose-count conflicts.</strong> At review, the specifications and FACS reference agreed on these 17 distinct base controls. The <a href="https://create.roblox.com/docs/reference/engine/classes/FaceControls">FaceControls API reference</a> listed a different 17. The eight additional API entries were <code>EyesLookLeft</code>, <code>EyesLookRight</code>, <code>EyesLookUp</code>, <code>LipsTogether</code>, <code>LeftLipStretcher</code>, <code>RightLipStretcher</code>, <code>LeftUpperLipRaiser</code> and <code>RightUpperLipRaiser</code>. Covering both lists gives 25 distinct controls. Treat that as an optional compatibility target. Count Neutral separately. Never derive a joint count from pose counts. Recheck the live pages and the actual validator message before adding or removing a pose.</p>
+<h2 id="fit-the-cage-to-movement">Fit the cage to movement</h2>
+<p>Follow the <a href="https://create.roblox.com/docs/avatar/dynamic-heads/validate">validation stages</a>. Diagnose facial feature detection, projection and meaningful movement separately.</p>
+<ol>
+<li>Preserve a pristine matching outer cage. Compare topology, vertex correspondence, UVs, object names, transforms and parenting with the template. Fit the existing vertices in Edit Mode. Preserve the UV layout and vertex order. Avoid adding or removing points. Check coverage from the side, below and across the brow.</li>
+<li>Position eye landmarks over moving eyelid surfaces. Check what a projected point would hit first. A static eye white, eyelash or floating detail can obscure the desired surface. Fit the mouth landmarks on the <strong>second loop from the mouth opening</strong> over the moving lips and corners. On a V-shaped mouth, matching the visible outline alone can miss the deformation.</li>
+<li>Keep surrounding spacing smooth when adjusting a region. Check neutral and stressed poses for intersections. Check glasses, hair, masks and any compatible layered brows or lashes. Adjust individual attachments only after observing a placement error. Keep working template placements.</li>
+<li>For separate layered brows in the demonstrated template, derive matching inner and outer cages from a copy of the fitted cage. Expand the outer region over the brow mesh. Export the accessory, its two cages and rig separately, then validate it independently. Inspect the fit on a blink and brow raise.</li>
+<li>For cage UV errors, compare with a clean counterpart before rebuilding. Transfer fitted positions only if the vertex correspondence is verified. A change that happened to clear one warning on reimport provides no general repair rule.</li>
+</ol>
+<h2 id="export-and-inspect">Export and inspect</h2>
+<p>Include the intended head, skeleton, mapped action, custom properties and required cage or attachments. Exclude donor planes, reference meshes, unrelated actions and preview frames. Confirm the collection or selection actually includes dependencies. Bake driven joints if necessary. Compare the exported neutral, a unilateral pose and the final mapped frame with the source. Check axes, scale and units against the actual template.</p>
+<p><a href="https://youtu.be/BrDqGqa3aRU?t=3082">Shine&#39;s example at 51:22–51:32</a> is a starting point for a matching setup. Check your Blender version before reusing it.</p>
+<table>
+<thead>
+<tr>
+<th>Panel</th>
+<th>Observed settings</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Include and transform</td>
+<td>Custom Properties on, Scale 1.00, All Local, −Z Forward, Y Up, Apply Unit and Use Space Transform on</td>
+</tr>
+<tr>
+<td>Armature</td>
+<td>Add Leaf Bones off</td>
+</tr>
+<tr>
+<td>Animation</td>
+<td>Animation and Key All Bones on. NLA Strips, All Actions and Force Start/End Keying off. Sampling Rate 0.10 and Simplify 0.10.</td>
+</tr>
+</tbody></table>
+<p>The two 0.10 entries are animation settings. Keep export scale independent. Save a reusable preset only after a successful round trip. For test imports, leave automatic upload off where available. Check <a href="https://create.roblox.com/docs/avatar/dynamic-heads/test">Studio import diagnostics</a>, Output, the head&#39;s imported <code>FaceControls</code>, individual controls and blends. Track validation separately from playback.</p>
+<h2 id="trace-a-failure">Trace a failure</h2>
+<table>
+<thead>
+<tr>
+<th>Symptom</th>
+<th>First discriminating test</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>No FaceControls</td>
+<td>Inspect the exported root hierarchy, Head_Geo properties, Neutral and keyed frames. Adding an empty instance cannot restore pose data.</td>
+</tr>
+<tr>
+<td>Frozen pose or wrong expression</td>
+<td>Compare the source key, baked take and imported name. Check whether the frame map shifted or a driver never reached the export.</td>
+</tr>
+<tr>
+<td>Both sides move on one blink</td>
+<td>Inspect the partner key with mirroring off. If the bones move independently, inspect shared vertex weights.</td>
+</tr>
+<tr>
+<td>Iris disappears after mesh edits</td>
+<td>Check the linked iris group and competing weights. Inspect depth separately from weighting.</td>
+</tr>
+<tr>
+<td>Blink looks correct but fails</td>
+<td>Check the lid landmarks at neutral, then test the blink with EyesLookDown. Confirm that the moving surface is sampled.</td>
+</tr>
+<tr>
+<td>Smile, frown or opening fails</td>
+<td>Check the second mouth loop and intersections first. Inspect the full documented combination. If projection is sound, correct the relevant jaw or corner travel while retaining the intended expression.</td>
+</tr>
+<tr>
+<td>Failure appears only after assembly</td>
+<td>Check the whole character, attachment alignment and separate accessory warnings. Compare the same head in isolation and on the target body.</td>
+</tr>
+</tbody></table>
+<p>In <a href="https://youtu.be/BrDqGqa3aRU?t=3157">Shine&#39;s repair at 52:37</a>, smile and mouth-open checks fail together. The creator adjusts jaw travel, paired lip pulls and cage clipping before retesting. Isolate those changes when practical. Record the exact warning and rerun the same test after each change. Do not attribute success to a single edit when several changed together.</p>
+</main></html>

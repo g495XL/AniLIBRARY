@@ -1,0 +1,53 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>forms · Ani Library</title><link rel="stylesheet" href="../../../reader.css"><main><nav><a href="../../../../index.html">Ani Library</a> / <a href="../../../index.html">References</a></nav><h1 id="hair-anatomy-head-geometry-and-armor">Hair, anatomy, head geometry and armor</h1>
+<p>For editable controls on the 104 hair placements, the independent curve exercise and measured head-turn checks, read <a href="hair04.html">Hair construction · Pass 04</a>. The hidden narrow tracks in earlier files belong to the preliminary study.</p>
+<h2 id="learn-the-path-before-tracing-the-outline">Learn the path before tracing the outline</h2>
+<p>Inspect Downloads/Hair curves.blend on a copy. It contains 20 curve objects, including nine profiled NURBS paths. The profile, tilt, path scale, control radius, evaluation resolution and any modifiers jointly determine the result. A path&#39;s object dimensions alone do not tell you the lock width.</p>
+<table>
+<thead>
+<tr>
+<th>Source</th>
+<th>Structure observed</th>
+<th>Use</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>NurbsPath.278 and Circle.123</td>
+<td>Four order-4 endpoint controls, closed triangular profile, 27 evaluated vertices and 24 polygons</td>
+<td>A solid-looking ridged lock where both faces are visible</td>
+</tr>
+<tr>
+<td>NurbsPath.310 and Circle.127</td>
+<td>Same four radii, open three-point profile, 27 vertices and 16 polygons</td>
+<td>A sheet under another layer when the back stays hidden</td>
+</tr>
+<tr>
+<td>NurbsPath.282 and Circle.124</td>
+<td>Closed four-point section</td>
+<td>A deeper lock with a broader second plane</td>
+</tr>
+<tr>
+<td>NurbsPath and Circle</td>
+<td>Five controls and the tiny radius at the opposite end</td>
+<td>Confirm path direction before tapering</td>
+</tr>
+</tbody></table>
+<p>For .278 the local Z controls are −0.87626, −0.70047, −0.27841, 0.41320. The radii run 0, 0.7677, 1.055, 1.055 from tip to root and tilt is approximately π. Radius zero collapses the endpoint. Duplicate the path with independent curve data and retain its linked profile. Edit controls, tilt and radii in Curve Edit Mode. Do not add another circular bevel or sculpt the evaluated path. The template&#39;s zero numeric bevel depth still produces faces through its existing profile object. Evaluate a copy before estimating cost. Check that the opening of a sheet faces inward.</p>
+<h3 id="hair-from-a-drawing">Hair from a drawing</h3>
+<ol>
+<li>Fit the bare head. Mark crown, part, temple line, ear opening, lowest fringe tip and rear break against head width. Inspect hair thickness above the scalp from the side. For a cropped image infer depth from the visible overlaps and record it.</li>
+<li>Construct the underlying cap through crown, temple and nape. Keep the ear and eye gaps open. Anchor the main sweep at the part. Use one guide per major directional change, then add smaller locks at silhouette breaks. A complete circle of identical spikes makes the front, side and back read alike.</li>
+<li>For meshpart293 the counts at cuts 5, 17, 25, 33 and 45 are 1, 2, 4, 9 and 5. A connected upper sweep divides into lower points. Make the top continuous before splitting the fringe. The web loft loses the diagonal crown and several rear tips. Use a separate lifted crown lock and staggered lower tiers. A contour track may cut across several locks. Do not treat each detected track as a finished strand.</li>
+<li>Compare meshpart160 for two tied side masses, meshpart167 for a narrow trailing tail and meshpart315 for ornaments attached to a layered crown. On a braid establish the center curve first, alternate crossing order, and reduce the last arc radius. For head_hair preserve the rear curtain and deep facial opening as distinct contours.</li>
+<li>Check in profile and from above before approving the front. Look for zero-width edge-on sheets, exposed scalp, tangents across the eye, a hollow nape and twisted profile normals. Rotate tilt continuously where the section flips. If the shape misses, fix the path and reevaluate.</li>
+</ol>
+<p>In AniModel_R6_Practice.blend, the left figure is an original curve exercise with 36 editable paths, two source profiles and a separate underlayer. Compare the fringe to the side. The 3,034 hidden guides in the catalog loft files are automatic hypotheses from narrow section tracks. Inspect individually before reuse. They are excluded from mesh accuracy scores.</p>
+<h2 id="anatomy-and-head-surfaces">Anatomy and head surfaces</h2>
+<p>Keep the head and torso silhouette consistent with the selected rig. Start by blocking the rib cage, pelvis, shoulder and knee masses. On handle_16 the front segmentation is stronger than the side silhouette. Preserve the broad forward plane first. On meshpart110 distinguish the knee landmark from painted outlines using the section and side views. Never inflate every drawn muscle line. If sculpting, mask the joint clearance zone, work at the lowest useful density and check compression on the opposite side.</p>
+<p>Meshpart575 is a single large smooth region with 846 triangles and almost the same outer dimensions as the fixed R6 head. Keep the rounded corners and profile. A face category label does not mean that lashes, pupils or lips are sculpted. On meshpart149 examine the separate eye-cover contour before raising a strap. Painting an expression is outside this skill.</p>
+<h2 id="armor-and-rigid-accessories">Armor and rigid accessories</h2>
+<p>For handle10 begin with the neck aperture and a wide shoulder mantle. The descending waist plates have independent lower edges. Overlap plates only where the next plate disappears behind a rim. For handle11 compare the triangular chest ridge with the almost rectangular top opening. A ridge can be a shared edge displaced forward. It need not be a separate solid. Trace the neckline and inner wall before adding thickness.</p>
+<p><strong>P0281 practice.</strong> The local 544 × 672 image is an isolated torso design. There is no reliable body behind it. Shoulder tops sit near image y=245, the belt center near 500 and the lower edge near 600. The belt lies about 72% down that span. In the fitted example its center is 0.51 below the torso origin, about 75.5% down the body. Shoulder extensions go to the two arms. Keep the breastplate, descending ribs, stepped belt and center spear on the torso. The paired raised horns have a broad root, a lateral bend and an inward-pointing tip. Their depth, the rear and hidden surfaces are inferred. The four floating blades above the torso were left out of this fitting exercise. The practice is a geometry interpretation, with no measured accuracy claim or animated clearance guarantee.</p>
+<p>For round accessories cut perpendicular to the primary axis. The curved head_hat brim nearly disappears in horizontal slices. Rebuilding it as a plan-view triangulated patch and fitting it to the comparison surface raised the 1% score from 34.54% on the revised loft to 94.50% guided. For head_goggles, make two rim paths and an independent bridge and strap, then inspect the holes. This was the lowest guided result at 68.21%. Do not reuse its loft as a finished model.</p>
+<h2 id="decide-how-much-to-automate">Decide how much to automate</h2>
+<p>Use scriptable curves for symmetric horns, repeated trims, cuff bands and path spacing. Break symmetry at visible fastening and wear locations. Use direct mesh edits for apertures, sharp inside corners, crossing control and deliberate termination of a crease. Use sculpting for broad organic transitions which remain wrong in more than one view. Retain the cage. Compare the result before committing additional density. A balanced workflow follows the form, with no fixed proportion of manual and scripted work.</p>
+</main></html>

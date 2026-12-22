@@ -1,0 +1,95 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>hair styles · Ani Library</title><link rel="stylesheet" href="../../../reader.css"><main><nav><a href="../../../../index.html">Ani Library</a> / <a href="../../../index.html">References</a></nav><h1 id="painting-hair-from-a-drawing-photo-or-model">Painting hair from a drawing, photo or model</h1>
+<p>Start with the requested boundary. For hair alone omit heads, faces, accessories on protected skin and any baked fringe shadow on the face. Preserve the supplied silhouette. If a missing gap, braid or curl needs geometry, record its location separately for AniModel. Keep a painted change distinct from a mesh change.</p>
+<h2 id="read-a-hairstyle-before-choosing-colors">Read a hairstyle before choosing colors</h2>
+<ol>
+<li>Mark the crown, part, temples, ear line, nape, maximum width and the three most important gaps. Group the silhouette into a cap, a fringe, side masses and rear lengths. Add tied sections, bands or ornaments separately.</li>
+<li>Trace the flow <strong>by eye</strong> from each root through its broadest bend to the tip. Draw an arrow on a blank planning layer for each major group. Mark which lock overlaps the next at every crossing. A crossing can reverse halfway down a curl.</li>
+<li>Squint at the reference. Name the darkest shared pocket, main local color, face of a lock that catches light, highlight family and isolated accent. Look for a hue shift along the length. Do not assume all pale tips are reflected light.</li>
+<li>Assign a reason to each important band using the table below. Predict its direction on an adjacent lock. Check that prediction on a visible side. Keep guessed areas broad, consistent and labeled as inferred.</li>
+<li>Translate the anchors to the receiving head. A low part sits relative to the forehead and crown. A tied lock starts at the tie. Extend a long return around the actual ear instead of preserving a screen-space pixel length. A photo can supply a part and value pattern even if the target has only six broad clumps.</li>
+</ol>
+<table>
+<thead>
+<tr>
+<th>Cue</th>
+<th>Likely reason</th>
+<th>How to construct it</th>
+<th>Test</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Broad dark root</td>
+<td>Locks cluster in a recess</td>
+<td>Start a muted pool at the part, pull tapered fingers with the growth direction</td>
+<td>If the dark starts again at each overlap, add a separate contact mask</td>
+</tr>
+<tr>
+<td>Hard short dark return</td>
+<td>One lock occludes another</td>
+<td>Start under the crossing, narrow toward the free edge on the receiving lock</td>
+<td>Hide the foreground lock. Check which surface owns the shade</td>
+</tr>
+<tr>
+<td>Soft plane change</td>
+<td>A rounded lock turns away</td>
+<td>Grade across the width and keep the crest away from both margins</td>
+<td>Hide fine marks. The roll should survive</td>
+</tr>
+<tr>
+<td>Broken light across several locks</td>
+<td>A shared reflection on the outer mass</td>
+<td>Plan one curved band across the cap, then shift, cut and taper each piece at the local bend</td>
+<td>At a distance it should connect without becoming a horizontal stripe</td>
+</tr>
+<tr>
+<td>Fine bright line along a lock</td>
+<td>Edge catching light or an intentionally drawn fiber</td>
+<td>Offset a thin tapered return from the ridge and stop before a shadow crossing</td>
+<td>Check the line falls away as the plane turns</td>
+</tr>
+<tr>
+<td>Color progressing toward every tip</td>
+<td>Dye or an intentional length gradient</td>
+<td>Use distance from root to tip, independent of world height</td>
+<td>On a curl that rises again, the tip color should stay at the tip</td>
+</tr>
+<tr>
+<td>Dark open notch</td>
+<td>Background gap, deep fold or negative space</td>
+<td>Check the silhouette first. For a true groove add a short inner shadow and let the opposite edge lift</td>
+<td>Turn the model. A painted wedge cannot reveal background</td>
+</tr>
+<tr>
+<td>Bright clip or ribbon</td>
+<td>Separate material or accent</td>
+<td>Reserve a swatch and mask. Turn the accent across the lock and seat it with a contact shadow</td>
+<td>Check its color and the narrowest opening after export</td>
+</tr>
+</tbody></table>
+<h2 id="choose-a-construction-family">Choose a construction family</h2>
+<p><strong>Matte masses.</strong> Use a quiet base with a few broad graphite or cool returns. Let external points and the part carry the rhythm. When a dark style has no interior contrast, keep that restraint. An empty edge comparison gives no evidence of detail skill.</p>
+<p><strong>Broken ribbon sheen.</strong> Paint a shared midtone roll before choosing highlight shapes. Mark where the seam of light crosses the axis of each lock. Use unequal widths, leave a gap in the recess and add one short echo only on a clear turn. A smooth blob loses the flow. Identical white ticks look mechanical.</p>
+<p><strong>Faceted spikes.</strong> Decide which plane faces the light. Draw the dark return from the root almost to the tip and expose a narrower light bevel on the opposite edge. Keep the trough wider at overlaps. The tip can stay clean. Check white or lavender spikes in grayscale so neighboring ridges stay distinct.</p>
+<p><strong>Fine locks, braids and curls.</strong> Build the supporting mass first. On a coil, alternate the front lobe, buried underside and a short return. Preserve the center hole. On a braid, reverse the overlap at every crossing. Reserve the highest contrast for a few separation lines. A field of equally dark stripes can make a white fringe look gray at normal size.</p>
+<p><strong>Two-tone and gradient.</strong> Paint pigment and lighting on independent masks. Carry the pigment through shadowed sections. For a warm crown with cool ends, inspect an upturned curl to confirm the hue follows length. A narrow red streak needs its own mask even if it occupies almost no area.</p>
+<p><strong>Soft shaded relief.</strong> Use a broad value turn, then add a tapered dark contact at the overlap, a lighter plane beside it and at most a small rim on the lit side. Keep the deepest dark local. Rotate the light separately if the delivery includes a lit shader. Avoid doubling a strong painted shadow with heavy ambient occlusion.</p>
+<h2 id="applying-the-design-in-painter">Applying the design in Painter</h2>
+<ul>
+<li>Use independent UVs for blind work. Place seams under overlaps. Orient long islands with flow where possible. Check texel density at tips, ties and thin splits. The number on a texture set describes the whole square. A small island can still starve a thin stroke.</li>
+<li>Estimate the narrowest physical stroke as a fraction of local island width. A stripe 1/50 of a lock on an island 100 texels wide is only two texels at base level and one on the first mip. Enlarge that island, redistribute the map or change the authored width before increasing the whole set. Inspect the actual filtered export.</li>
+<li>Start with a Base Color ground, add length color, plane turns, contact shadows, edge returns, crest and isolated accessories. Use independent masks for shapes that may move or change hue. Inspect before committing to a large batch.</li>
+<li>On a thin ribbon constrain both surface side and connected lock. A nearby inner cap may have the same normal as the exterior. A normal test alone will miss it. Isolate by geometry or island ID and check the underside. On separate symmetric pieces share the broad recipe, then decide which details really mirror. Light from one side often requires different crest widths.</li>
+<li>For programmable curves, see the <a href="expressions.html#reusable-mask-drawing-tool">stroke mask recipe</a>. Use <strong>--part hair</strong> on a hair-only job. Draw the lock silhouette or target region first, clip a smaller plane to it and clip the highlights to the plane. Use one mask for each direction change that needs independent control. For a textured cap that crosses a seam, draw the joining section in Painter on the isolated surface.</li>
+<li>When a script misses a taper, lock other layers, add a paint effect to a copy of the mask and use a short pressure stroke or path between the two known landmarks. Inspect its reverse side and first reduced view. Keep it only if the new line restores a form or negative space. A narrow manual correction often costs less than another dense fit.</li>
+<li>For registered, permitted model views, see <a href="directional.html">directional painting</a> and <a href="facing.html">thin surfaces</a>. For an unregistered illustration or a different head, work from arrows, planes and anchors. Do not fit raw screen coordinates across shapes.</li>
+</ul>
+<h2 id="combining-hair-with-a-requested-expression">Combining hair with a requested expression</h2>
+<p>Place an expressly requested face on a separate set. Check eyes and brows with the fringe hidden, then restore it. Breaks in a brow line from occlusion need no scar or extra mark. Put a true fringe shadow on the receiving skin only if that skin is in scope. When the hair can be swapped, keep the shadow removable. Check whether glasses pass behind or in front of the fringe. Preserve a clear opening around the characteristic eye or mark. Never score a completely covered expression.</p>
+<h2 id="a-fast-decision-loop">A fast decision loop</h2>
+<ul>
+<li><strong>First check</strong> the front and a high oblique in flat color. Compare negative spaces and the size of the brightest mass. A silhouette failure needs a geometry note. A missing curve with a correct silhouette needs a mask.</li>
+<li><strong>Then check</strong> a reverse view and a reduced front. If the root reads through the cap, restrict coverage. If a white fringe darkens, inspect line spacing and actual bright area. Count the distinct light peaks and dark intervals across one short section before adding ink.</li>
+<li><strong>Finally check</strong> a held oblique, the exported map and the native layers. Record overlap, color, exact and tolerant contours separately. Dense parallel edges can earn high tolerant scores despite a value reversal. Preserve examples of both losses and successes after the freeze.</li>
+<li><strong>For a large collection</strong> prepare small labeled sheets and a compact table. Inspect all silhouettes and concentrate full-size checks on fine strands, pale gradients, tied accessories, occlusion changes and low scores. Keep one editable recipe per construction family. Do not load the previous catalog into a blind session.</li>
+</ul>
+</main></html>

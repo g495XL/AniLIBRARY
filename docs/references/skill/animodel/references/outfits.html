@@ -1,0 +1,63 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>outfits · Ani Library</title><link rel="stylesheet" href="../../../reader.css"><main><nav><a href="../../../../index.html">Ani Library</a> / <a href="../../../index.html">References</a></nav><h1 id="translate-an-outfit-onto-r6">Translate an outfit onto R6</h1>
+<p>Use this for photos, concept art, anime sheets, Roblox images and revisions. Separate observations, inferences and measurements. Treat the subject sheet as the identity source. The atlas supplies construction alternatives. Keep the latest approved choices.</p>
+<h2 id="measure-before-building">Measure before building</h2>
+<ol>
+<li>Mark the body centerline, inner shoulder corners, neck base, lower rib line, waist, pelvis, wrist, knee and ankle. Mark visible cloth anchors separately. Correct obvious roll and perspective before using pixel distances. Do not use a foreshortened sleeve to infer a short arm.</li>
+<li>Build a small landmark table. For each region mark top, bottom, width, thickness evidence, important gap, owning body part and any hidden side. Map heights within the region by t = (image y − region top) / (region bottom − region top). Set the Blender height to top Z − t × region height. Map horizontal offsets using the local half width. For skirts crossing the hip, change the scale at the waist. Map wrist and elbow landmarks along the arm centerline independently.</li>
+<li>Open a working copy of Documents/r6 blender rigs FIXED.blend. Choose the requested body. Both versions have 1 × 1 × 2 limbs and about 1.198 × 1.198 × 1.202 heads. The male torso has 24 vertices, the female torso 52 and both occupy roughly 2 × 1 × 2. Their waist sections differ. Read world cross-sections of the chosen mesh. The file has twelve body meshes and no armature. Never promise control-based pose tests from this file alone.</li>
+<li>Hold a recognizable feature at its measured height, preserve its negative spaces and adapt its depth around the body. A chest-to-waist distance of 300 pixels with a fastener 105 pixels below the upper anchor places it 35% down that interval. If the corresponding rig span is 1.4 units, the fastener goes 0.49 below the upper anchor. This is an illustrative calculation.</li>
+<li>With a single front image, make two quick side silhouettes for an ambiguous volume. Choose the shallower one that clears the body and allows the visible overlaps. State assumptions about unseen vents, tails, underlayers and fasteners. Never invent decoration to fill a blank back.</li>
+</ol>
+<h2 id="build-in-dependency-order">Build in dependency order</h2>
+<ul>
+<li>Start from local body sections. Offset along outward normals to make an editable garment cage. Make the opening and large side planes before adding rims. Keep the neck, armholes, waist and leg split real. A round garment around a block needs corner clearance. Sample corners and face centers at each support ring.</li>
+<li>Establish the broad torso before sleeves. In meshpart655 a single central section at mid-height becomes many contours near the belt. Keep the main shell continuous. Make the collar, closure and projecting belt hardware separate only where they lift off the shell. Inspect group g01 with meshpart657.</li>
+<li>For meshpart658, inspect the profile of the raised shoulder rails and the long back pieces. Its 2.363 × 2.174 × 3.431 Blender XYZ box includes hanging layers. Fitting that entire box to a two-unit torso compresses the garment. Fit the rib area first, then suspend the long pieces from their anchors. For school uniforms distinguish a yoke from a collar by following it round the rear shoulder.</li>
+<li>For crossed robes follow the top edge to its side seam and establish which panel overlaps. Carry the hidden panel only as far as needed for the opening. Fit the sash around both panels. Fan skirt pleats from the waist and alternate valley and ridge depth. Preserve a gap between pleat layers in side view. Compare meshpart118 and meshpart363 before picking a wrap.</li>
+<li>For a coat, trace the front opening, waist constraint, rear vent and hem as separate longitudinal edges. In set1, torso_coat spans 5.161 vertically while torso_belt spans 0.346. A belt should compress a local band, not the whole coat. Test thigh clearance with copies rotated around actual leg pivots. For a moving tail agree on ownership without adding new controls.</li>
+<li>For a shaped non-blocky reference compare meshpart107, meshpart199 and meshpart597. Preserve the tie projecting over the bib on 107, the side opening and stacked cravat on 199, or the asymmetric opening on 597. Reduce anatomical indentation until the real block corners clear. Preserve the line of the garment through the profile and rear.</li>
+<li>For footwear locate sole contact, heel, toe break and ankle first. Separate the two feet before flaring the toes. Check toe depth and outsole thickness in profile, then underside and leg separation. For gloves or wrist wraps identify whether a terminal ring ends the sleeve or surrounds a visible inner layer.</li>
+</ul>
+<h2 id="choose-geometry-deliberately">Choose geometry deliberately</h2>
+<p>Check the side, top, occlusion edge and section change before raising a painted line. On meshpart366 the apparent curving folds sit on a much simpler sleeve with 268 source triangles. Build the silhouette and projecting border before considering any crease. Pinch only where cloth is constrained. Give pressure folds a broad compression plane, a shorter return plane and ends that fade into the cloth. A repeated dark zigzag alone supplies no depth measurement.</p>
+<p>Use scriptable rings and mirrored curves for predictable parts. For a contour that still misses, isolate that region on an editable duplicate. Use Grab for silhouette, Clay Strips for compressed mass, Crease sparingly for the anchoring valley and Smooth across the transition. Compare the same views before and after. Retopologize the approved shape onto the cage. Skip sculpting when loops or curve controls already explain the shape. Keep the method honest.</p>
+<h2 id="cuffs-and-assemblies">Cuffs and assemblies</h2>
+<p>Use lookup.py with a precise ID, then inspect its assembly. There are 18 armwear_cuffs and 13 Cuffs and trims records. A wide box often measures two arms plus empty space. Never size one cuff by halving the entire box.</p>
+<table>
+<thead>
+<tr>
+<th>Study</th>
+<th>Construction decision</th>
+<th>Check</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>g01 · 657 + 655</td>
+<td>Two sleeve centers about ±1.83 at mid-height. Separate the lower chain from the box sleeve and terminal rim.</td>
+<td>A 5.916 overall span includes the chain. Preserve the gap to the torso.</td>
+</tr>
+<tr>
+<td>g20 · 387 + 385</td>
+<td>Build the pointed upper fold as a drifting crest. At mid-height the pair sits near ±1.60. Flare the bottom band locally.</td>
+<td>Check the pointed peak in profile and four contours near the lower edge.</td>
+</tr>
+<tr>
+<td>g06 · 505 + 503</td>
+<td>The left and right center offsets and widths differ. Mirror the cage, then adjust the two wrap ends separately.</td>
+<td>Check the front overlap and the uncovered wrist.</td>
+</tr>
+<tr>
+<td>g29 · 208 + 206</td>
+<td>Separate large guard, inset and projecting bands. The middle cut contains six contours.</td>
+<td>Avoid bridging across the open slot between plates.</td>
+</tr>
+<tr>
+<td>set4 · rig.004</td>
+<td>Preserve the stacked rim above the wrist, then recover the shoulder line with rig.005. Check circle.003 separately.</td>
+<td>A highly accurate torso can hide a missing small ornament in an assembly average.</td>
+</tr>
+</tbody></table>
+<p>Keep set membership and object origin separate. Read each center and subtract the first member center before applying any identical translation to the whole group. The study stores centers as X, height, depth. Convert to Blender as X, −depth, height. Never position each member at its own zero. The web groups are proposed relationships. Test them visually. A nearby vertex is not a binding instruction.</p>
+<h2 id="exit-checks">Exit checks</h2>
+<p>Check front, rear, profile, top and three-quarter in neutral solid view, then wireframe. Compare the cropped garment as well as the entire character. Check each underside and the inside arm seam. Test both left and right rigid rotations on temporary copies, check clearance from torso, neighbor and hand, and restore the resting pose. Preserve the original body and verify the saved version after reopening. Report a blocked test as unverified.</p>
+</main></html>

@@ -1,0 +1,109 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>face workflow · Ani Library</title><link rel="stylesheet" href="../../../reader.css"><main><nav><a href="../../../../index.html">Ani Library</a> / <a href="../../../index.html">References</a></nav><h1 id="from-a-new-reference-to-a-painted-head">From a new reference to a painted head</h1>
+<p>Use only for the face the user has asked to paint. For a blind attempt, follow <a href="blind.html">blind evaluation</a> first. Skip historical examples and numerical comparison until the result is frozen. For an illustration, work from the supplied art and the receiving head. Never treat a previous character&#39;s proportions, palette or expression as defaults.</p>
+<h2 id="1-choose-the-drawing-and-lock-the-view">1. Choose the drawing and lock the view</h2>
+<ul>
+<li>Pick the frame that owns the expression. Other views can clarify structure. Keep alternate expressions separate. Identify the intended head, material, UV space, forward axis and display size. For a standalone R6 exercise use a clean duplicate of the blank head from the project. Preserve the source file.</li>
+<li>Record one short line each for <strong>pose</strong>, <strong>expression</strong>, <strong>ink</strong>, <strong>light</strong> and <strong>unknowns</strong>. Name the visible cues that distinguish this artist. Include an absent mark when it matters, such as an open lower rim. Mark the viewer&#39;s left and right explicitly.</li>
+<li>Mark inner and outer corners, pupil centers, brow peaks, nose base and mouth ends. Use eye spacing as a unit when visible. Apply one scale, translation and roll correction to the drawing. Map perspective to the receiving head separately. Never bake a head turn into a neutral face by shrinking one eye. If a front view must be inferred, label it.</li>
+<li>For comparison, fix the camera, color management, proof frame, visible regions and occlusions before revising the drawing. Keep any withheld view out of fitting. A single illustration supports a working comparison only.</li>
+</ul>
+<h2 id="2-draw-the-first-pass">2. Draw the first pass</h2>
+<p>Work in a new folder. Preserve editable paths, masks or Painter layers. Reuse tooling with fresh inputs. Start with a quick preview of the expression and check it on the actual surface before spending time on small details.</p>
+<table>
+<thead>
+<tr>
+<th>Order</th>
+<th>Draw</th>
+<th>Check before continuing</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Base</td>
+<td>One skin swatch per character, optional soft turning planes</td>
+<td>With the lighting off, front and rear agree.</td>
+</tr>
+<tr>
+<td>Expression</td>
+<td>Brows, eye corners, thickest lid segments, nose plane and mouth silhouette</td>
+<td>At thumbnail size, the attitude and direction of gaze survive without glints.</td>
+</tr>
+<tr>
+<td>Eyes</td>
+<td>Independent upper and lower curves, whites, clipped iris, pupil and reflections</td>
+<td>Compare the visible iris fraction, pupil base and gaps on each side. A masking boundary need not have a visible outline.</td>
+</tr>
+<tr>
+<td>Light</td>
+<td>Separate cast shadows, occlusion, blush and reflected light</td>
+<td>Hide hair or accessories and toggle the associated shadow. Redraw alternate lighting under the same ink to avoid pale halos.</td>
+</tr>
+<tr>
+<td>Details</td>
+<td>Tapered lashes, hatching, small marks and highlights actually present in this frame</td>
+<td>Check full size for waviness and thumbnail size for lost gaps. Keep occluding hair, hands and props off a standalone skin map.</td>
+</tr>
+</tbody></table>
+<p>Use <a href="expressions.html">expression construction</a> for non-blind drawing details and <a href="painter.html">Painter workflow</a> for layer setup. For a scripted mask recipe use the face-only part of <a href="../../../../Ani-Skills.zip">stroke_masks.py</a>. Render only changed layers or faces while iterating. Use a local brush or path edit for a one-off corner. Preserve a full-resolution draft before any guided fitting.</p>
+<h2 id="3-diagnose-on-the-mesh">3. Diagnose on the mesh</h2>
+<p>Compare the same face alone and assembled. Inspect the front, both turns, a tilt, the rear and the intended camera. Check at about 192 pixels per head and in a close-up. Use a numbered grid to separate UV distortion from drawing errors. On a rounded R6 head keep the expression on the frontal surface and check that the rear seam cannot sample through it. Choose resolution from the smallest stroke and UV coverage. A 2048-square map is a useful starting point for a dedicated close-up face.</p>
+<table>
+<thead>
+<tr>
+<th>Symptom</th>
+<th>First correction</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Tall or startled eyes</td>
+<td>Check corner span, lid peak and exposed white. Adjust the opening before compressing the iris.</td>
+</tr>
+<tr>
+<td>Wandering gaze</td>
+<td>Compare each pupil to its own corners and the lid cut. Correct the pupil separately from the outer ring.</td>
+</tr>
+<tr>
+<td>Generic expression</td>
+<td>Hide highlights. Restore the artist&#39;s brow angle, line endings, mouth asymmetry and omitted details.</td>
+</tr>
+<tr>
+<td>Dark patch or halo</td>
+<td>Disable the cast. Restore clean skin, then shape the shadow from the occluder and soften only the observed edges.</td>
+</tr>
+<tr>
+<td>Good flat drawing, poor turn</td>
+<td>Check UV compression and actual occlusion. Keep the drawing if the defect is in the mapping.</td>
+</tr>
+<tr>
+<td>Higher score, rougher line</td>
+<td>Restore the clean curve and reduce local adjustments. Reject strokes that imitate hair or fingers inside the comparison region.</td>
+</tr>
+</tbody></table>
+<p>Change one cause at a time. Preserve approved areas. Recheck both eyes, mouth and shading after every significant revision. Stop when the remaining difference is hidden, ambiguous or caused by the fixed geometry. Record that limitation.</p>
+<h2 id="4-compare-when-the-views-support-it">4. Compare when the views support it</h2>
+<p>Use <a href="../../../../Ani-Skills.zip">face_review.py</a> with Python, NumPy and OpenCV. It reads the artwork and proofs and prints a Markdown table. It does not paint or fit the face. For blind work run it only after freezing and only against permitted rendered views. For guided work label any numerical fitting on the same reference explicitly.</p>
+<p>Create a new JSON file beside the proofs. This example illustrates the format only. Replace all landmarks and polygons from the new drawing. Use opaque proofs with identical framing. Use a square front render for a curved or packed UV layout. A front artwork map is suitable only if its coordinates correspond to the proof frame. Record which one was measured.</p>
+<pre><code class="language-json">{
+  &quot;reference&quot;: &quot;source.png&quot;,
+  &quot;proofs&quot;: {&quot;Draft&quot;: &quot;draft.png&quot;, &quot;Final&quot;: &quot;final.png&quot;},
+  &quot;source&quot;: [500, 450],
+  &quot;target&quot;: [256, 230.4],
+  &quot;scale&quot;: 0.512,
+  &quot;degrees&quot;: 0,
+  &quot;regions&quot;: {
+    &quot;viewer left&quot;: [[180,340],[415,340],[415,530],[180,530]],
+    &quot;viewer right&quot;: [[585,340],[820,340],[820,530],[585,530]],
+    &quot;mouth&quot;: [[365,665],[635,665],[635,785],[365,785]],
+    &quot;shade&quot;: [[450,535],[550,535],[550,640],[450,640]]
+  },
+  &quot;exclude&quot;: []
+}
+</code></pre>
+<ul>
+<li>Source anchor, region polygons and excluded polygons use original reference pixels. The target anchor uses the 512-square proof. Scale is proof pixels per source pixel. Positive degrees rotate the reference counterclockwise. Use independent landmarks for registration and hold them fixed across versions.</li>
+<li>Omit hidden features. List occluder polygons in <code>exclude</code>. Use <code>shade</code> for a visible patch of skin. Other named polygons measure edges. Empty regions or missing contours return N/A. Inspect those cases manually and flag missing paint.</li>
+<li>Run <code>python scripts/face_review.py path/to/review.json</code> from the skill folder. The script uses grayscale, a 5 × 5 Gaussian filter with sigma 1 and Canny thresholds 32 and 79. It reports symmetric contour F1 at zero, two and four pixels. Use two pixels for continuity with the earlier study. Report shade error separately. For the earlier shading percentage use 100 × (1 − MAE / 255).</li>
+<li>Report draft → final per visible feature, including declines. Do not present a tolerance score as overall likeness. If references cannot be aligned fairly, give a visual comparison and explain why.</li>
+</ul>
+<h2 id="5-deliver-and-retain">5. Deliver and retain</h2>
+<p>Save a versioned Blender file with packed maps, the editable source and a front preview. Reopen it, verify materials and packed image contents, and inspect turns and rear for bleed. Include a comparison table when requested and meaningful. Identify any inferred features, remaining misses and the actual tools used. Add only transferable observations to the workflow. Keep subject measurements in separate study notes and test the lesson on fresh art.</p>
+</main></html>

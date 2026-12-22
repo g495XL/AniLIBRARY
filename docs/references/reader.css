@@ -1,0 +1,9 @@
+
+:root{color-scheme:light dark;font:16px/1.6 system-ui,sans-serif}
+body{margin:0;background:Canvas;color:CanvasText}
+main{width:min(850px,calc(100% - 36px));margin:2rem auto 5rem;overflow-wrap:anywhere}
+nav{margin-bottom:2rem} a{text-underline-offset:.18em} h1,h2,h3{line-height:1.2}
+h1{font-size:clamp(2rem,6vw,3rem)} h2{margin-top:2rem}
+pre{padding:1rem;overflow:auto;background:color-mix(in srgb,CanvasText 7%,Canvas)}
+table{border-collapse:collapse;display:block;overflow:auto}
+td,th{padding:.4rem .6rem;border:1px solid GrayText}img{max-width:100%;height:auto}

@@ -1,0 +1,96 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>repair04 · Ani Library</title><link rel="stylesheet" href="../../../reader.css"><main><nav><a href="../../../../index.html">Ani Library</a> / <a href="../../../index.html">References</a></nav><h1 id="animodel-surface-repair-and-inspection">AniModel · Surface repair and inspection</h1>
+<p><a href="../../../../Ani-Skills.zip">Open the geometry review</a> · <a href="../../../../Ani-Skills.zip">Per-entry measurements</a> · <a href="hair04.html">Hair construction</a></p>
+<h2 id="choose-an-approach">Choose an approach</h2>
+<p>For an existing mesh, isolate the smallest broken region and look through the object from both sides. Separate an intended sheet edge from a torn surface. Look at the old version, repaired mesh and target at a shared center and scale. For a new character based on a drawing, use the visual construction notes and build from the subject&#39;s own landmarks. This repair procedure depends on known 3D surfaces. It cannot supply hidden depth from a single drawing. All Pass04 files and comparisons are excluded from restricted builds.</p>
+<table>
+<thead>
+<tr>
+<th>Problem</th>
+<th>Action</th>
+<th>Check</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Crown has a slit or a flat shelf</td>
+<td>Trace the large crown across the opening before forming lower points. Preserve the true face aperture.</td>
+<td>In 293 the previous component count passed even though one view lost 26.16% of the reference pixels. Check the top and the side before approving the bangs.</td>
+</tr>
+<tr>
+<td>Small part vanished on a mostly correct garment</td>
+<td>Identify its attachment plane, then build the part as a separate shell. Keep its true position relative to the base.</td>
+<td>505 in g06 lost part of the projecting trim. Select the affected group and compare in side and underside views.</td>
+</tr>
+<tr>
+<td>Thin ledge or plate disappears</td>
+<td>Work in the dominant plane. Reconstruct the outer rim and opening first, then add profile height.</td>
+<td>On handle_31 the worst missing fraction reached 35.4% in the fitted version. Keep horizontal returns on the torso and arms.</td>
+</tr>
+<tr>
+<td>Extra flap connects two sheets</td>
+<td>Compare local edge fans. Split an accidental crossing along the correct seam. Preserve adjacent surfaces when their normals and intended contour continue across a join.</td>
+<td>Inspect the new rim for a second slit. In 352 the more heavily constrained variant introduced crossings. The first mesh passed the follow-up proximity test.</td>
+</tr>
+<tr>
+<td>Duplicate or doubled surface</td>
+<td>Remove coincident faces only after checking the function of the reverse side. Protect deliberate inner thickness.</td>
+<td>A two-sided sheet can become invisible with backface culling. Inspect normal direction and back surfaces before export.</td>
+</tr>
+<tr>
+<td>Many separate parts in one assembly</td>
+<td>Restore the original relative offsets on linked pieces. Inspect each part apart from the assembly.</td>
+<td>Some groups are spatial proposals. A gap in set2 is also present in the reference. Do not snap a hat to a head simply because the group contains both.</td>
+</tr>
+</tbody></table>
+<h2 id="scope-and-evidence">Scope and evidence</h2>
+<p>The core run rebuilt 203 placements previously flagged by the component screen and all 104 hair placements. Thirty were in both, giving 277 unique targets. Fifty neighboring placements across both runs were rebuilt to keep assembly context. A separate extension selected 76 additional pieces that had a fitted silhouette IoU below 80% in a Pass 03 view, plus 13 other cuff or trim placements. The complete review contains 416 distinct placements and 61 linked assemblies. All 31 cuff and trim entries are available in the filter.</p>
+<table>
+<thead>
+<tr>
+<th>Set</th>
+<th align="right">Placements</th>
+<th align="right">Previous component warnings</th>
+<th align="right">New warnings</th>
+<th align="right">Old mean outline IoU</th>
+<th align="right">New mean outline IoU</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Previously flagged</td>
+<td align="right">203</td>
+<td align="right">473</td>
+<td align="right">0</td>
+<td align="right">89.84%</td>
+<td align="right">99.98%</td>
+</tr>
+<tr>
+<td>Hair</td>
+<td align="right">104</td>
+<td align="right">48</td>
+<td align="right">0</td>
+<td align="right">90.40%</td>
+<td align="right">99.97%</td>
+</tr>
+<tr>
+<td>Core union</td>
+<td align="right">277</td>
+<td align="right">473</td>
+<td align="right">0</td>
+<td align="right">90.15%</td>
+<td align="right">99.97%</td>
+</tr>
+</tbody></table>
+<p>These are source-guided retopology results. The new workflow uses reference coordinates, triangles and crease locations after Pass 03 verification. The high overlap reflects access to these surfaces. The original stylized pieces often have sheet openings, small disconnected ornaments and intersecting layers. There is no basis for claiming independent modeling accuracy from these numbers.</p>
+<p>A warning counts a component with at least 1% of the original surface area where more than 25% of its area has triangle centers over 1% of the original diagonal from the comparison mesh. The core run evaluated 7,085 shared-edge components. The extra 89 brought this to 8,018. Neighboring pieces have topology and silhouette checks, without a separate component screen. Assembly warning totals aggregate measured members only.</p>
+<p>The outline test compares front, side, top, three-quarter, low oblique and rear oblique masks at 152 pixels. Each version uses the same orthographic camera. The missing fraction is the count of original pixels absent from the model divided by original pixels. IoU also penalizes extra pixels. Use both. In the previous fitted hairstyles 96 of 104 lost more than 5% in at least one view. Zero rebuilt hairstyles crossed that threshold. Holes behind another face, bad normals and thin details can evade this test.</p>
+<h2 id="construction-and-checks">Construction and checks</h2>
+<ol>
+<li>Use the reference after the independent save and comparison. Reject duplicate and collapsed faces. Group identical corners through compatible shared edges, reconstruct local face fans, and split ambiguous junctions. Reorient connected faces while retaining the majority direction on open surfaces.</li>
+<li>Pair compatible neighboring triangles into convex patches. Place a new quadrilateral around each corner using shared edge midpoints and a patch center. Pin openings, sharp turns and contact regions. Redistribute interior points along local tangent planes and reject foldovers. The result is dense and uses source connectivity. Original-generation topology and modifier history remain unknown.</li>
+<li>Inspect transverse edge crossings before and after relaxing a region. Prefer the version with fewer unexplained contacts. Retest protected and unprotected variants. For the main set the first candidate screen fell from 47,133 to 11,195 sample locations. After reopening, 11,274 samples were away from the original sampled crossing traces. Of these, 1,025 were near-parallel and 10,249 lay near original facets with different normals. These samples remain review points. The rule uses a distance of 0.6% of the diagonal from a trace and a 0.025% local facet check. It does not prove a collision-free mesh.</li>
+<li>Reopen each Blender file and inspect evaluated topology. Across all 416 mesh objects checks detected no edges with more than two incident faces, no bow-tie vertices, no inconsistent winding across manifold edges, no concave quads and no collapsed edges or zero-area faces at the tested tolerances. Boundaries remain by design. Their raw counts increase when an edge is split. Do not close an opening based on its count alone. Motion and R6 clearance were tested only in the separate 293 curve exercise.</li>
+<li>Inspect front and oblique contact sheets, then open problem areas at higher zoom with wire and open edges. Review masks and original components separately. The viewer quantizes positions for display, may split a quad differently and shows unmerged seams in the original. Check the Blender object itself for exact geometry.</li>
+</ol>
+<h2 id="cost-and-reuse">Cost and reuse</h2>
+<p>The main set has 2,345,097 quads. These are editable, dense practice surfaces. Use a reduced duplicate for a specific budget and check that the openings and sharp folds survive. A high surface score alone is insufficient. For a new image use the cheaper curve-and-cap workflow where it explains the form. The fast lookup returns the ID, strongest visible lesson, Blender file and viewer link. Keep the full component arrays on disk. The first mesh pass took about 23 seconds on this PC, the iterative contact work about 143 seconds for the 302 core and adjacent placements. Run the slower checks only on changed surfaces and neighboring layers during iteration. No token usage was measured.</p>
+<p>The archived scripts are evidence of this run. Work in a new version folder for future revisions. Keep mesh, unmodified controls and before/after views together. Do not overwrite the verified files.</p>
+</main></html>

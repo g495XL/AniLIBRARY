@@ -1,0 +1,77 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>directional · Ani Library</title><link rel="stylesheet" href="../../../reader.css"><main><nav><a href="../../../../index.html">Ani Library</a> / <a href="../../../index.html">References</a></nav><h1 id="directional-painting-from-model-views">Directional painting from model views</h1>
+<p>Use this workflow for independent procedural painting when a target can be registered to <strong>permitted visible model renders</strong>. Ask whether numerical fitting is allowed if the user requests a strictly visual, unaided or brush-only exercise. For an unregistered photograph or a substantially different body, use the landmark workflow in <a href="translation.html">translation.md</a>. Never treat an unseen side as known.</p>
+<h2 id="decide-the-mark-before-choosing-a-tool">Decide the mark before choosing a tool</h2>
+<table>
+<thead>
+<tr>
+<th>Surface</th>
+<th>What to look for</th>
+<th>How to make the mark</th>
+<th>Check</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Facing or piping</td>
+<td>A constant inset and a change in direction at a corner</td>
+<td>Start with a continuous path or chisel marks. Put the dark seat under the bright border. Narrow the return at the bend.</td>
+<td>Follow it from front to rear. Check both profiles and the first small mip.</td>
+</tr>
+<tr>
+<td>Soft folds</td>
+<td>A contact, a broad change of plane and a pinched end</td>
+<td>Lay a broad oval for the roll. Add a tapered wedge toward the anchor. Break the crest on the shadow side.</td>
+<td>Hide the narrow wedge. The underlying cloth should still turn.</td>
+</tr>
+<tr>
+<td>Pleats</td>
+<td>Repeated returns touching a waistband</td>
+<td>Use a wide lit plane, a slimmer return and a restrained contact line. Shift the spacing over foreshortened folds.</td>
+<td>Check the hem silhouette and count returns at both ends.</td>
+</tr>
+<tr>
+<td>Buckle, pin or knot</td>
+<td>Opening, silhouette, rim thickness, overlaps and light direction</td>
+<td>Start with the negative space. Add the colored body, inner undercut and the smallest light last.</td>
+<td>Remove the highlight. The shape should remain identifiable at display size.</td>
+</tr>
+<tr>
+<td>Hair</td>
+<td>Where one ribbon disappears and the next rises</td>
+<td>Use a broad turning mass, a tapered dark notch at contact and interrupted narrow sheen on the crest. Turn the mark in the tangent plane of the lock.</td>
+<td>Look at the crown, nape and underside. Watch for false spokes, stepped color and lost pale edges.</td>
+</tr>
+</tbody></table>
+<h2 id="keep-model-observation-and-drawing-separate">Keep model observation and drawing separate</h2>
+<ol>
+<li>Record the working and withheld angles, the role of the current geometry and face exclusions before beginning. Use the same sRGB transform across the working views. With one permitted model view, infer the remainder separately. Do not project an image, trace its contours into masks, sample the original surface or load original textures or UVs.</li>
+<li>Draw a new finite set of object-space primitives on the receiving geometry. This particular implementation uses ellipsoids, flat chisel marks, tapered wedges and elliptical dabs. Trial centers and frames come from visible target geometry. Ink options come from an unordered palette of 16 observed colors. The optimizer compares total color error for complete candidate marks in working renders. It changes their widths, angle, length, center and tip. It retains a change only when the total loss decreases by enough to justify that mark. The paint plan holds geometric coefficients and ink indices. It contains no source view or sampled source texture.</li>
+<li>This is automated image fitting. It can follow the reference closely. Explain that it uses numerical comparisons on permitted working views. A test of visual interpretation alone should use hand-specified forms and landmarks without that feedback. Even a strong fit on a familiar subject cannot establish independent design skill.</li>
+<li>Save the plan after broad forms and again after narrow work. Stages one to four range from broad grounds to small shapes. Stages five and six sweep multiple tangential directions for narrow marks before refining an angle. Compare the stage-four and stage-six renders under identical sampling. Compare the native Painter export separately because edge smoothing, dilation, UV density and compositing can change it.</li>
+<li>Group by ink for economical Painter edits. With a dedicated mask for each role instead, an artist can move a buckle without recoloring a similarly colored hem. Separate those masks for production handoff when requested. Keep the stroke plan because the raster masks cannot adjust the angle of a single wedge by themselves.</li>
+<li>With normal source-over blending, blur the occupancy of each ink and divide it by cumulative occupancy up to that layer. This lets two neighboring colors share coverage without leaking a third color from the ground. Avoid a uniform blur on the entire atlas. Test the effect of mixing similar colors on a small area. Weak strand lines can have as little contrast as an unwanted band.</li>
+<li>Use a short brush correction, vector path or manually designed mask if the pinstripes disconnect, a buckle has a dent, an eyelet fills in or the design needs exact lettering. Never add brushwork solely to satisfy a count. Keep changes made after seeing evaluation results in a new revision.</li>
+</ol>
+<h2 id="reuse-the-implementation">Reuse the implementation</h2>
+<p>The Windows helper comprises <a href="../../../../Ani-Skills.zip">directional.py</a> and <a href="../../../../Ani-Skills.zip">directional.c</a>. Build the C source from the skill into a dedicated job directory using an available Zig compiler. The receiving geometry needs its own non-overlapping UVs. Review the buffers before passing them to native code.</p>
+<pre><code class="language-powershell">zig build-lib anitexture/scripts/directional.c -dynamic -O ReleaseFast &#39;-femit-bin=Work/directional.dll&#39;
+</code></pre>
+<p>Use NumPy and OpenCV in the job interpreter. For each permitted 320-square view, rasterize the <strong>receiving geometry</strong> and prepare a tuple of the observed BGRA image, receiving XYZ array, receiving unit normal array and a boolean valid mask. Keep XYZ and normals in a common object frame across views. One whole image width corresponds to 320 object-space units. Exclude background, every facial region and unregistered areas on both sides. Use geometric face normals or stable unit normals consistently. Review the caller in Stroke04/jobs/replay.py for an example.</p>
+<pre><code class="language-python">from directional import Pens, masks
+import numpy as np
+
+pen = Pens(&quot;Work/directional.dll&quot;)
+plan = pen.fit(working_views, seed=11231, hair=True)
+np.savez(&quot;Work/marks.npz&quot;, **plan)
+for stage in (4, 6):
+    ids = pen.draw(receiving_positions, plan, stage=stage)
+    # Provide the target UV padding and the occupied-texel mask from the job.
+    padded = pad_in_receiving_uv_space(ids)
+    for index, alpha in masks(padded, plan[&quot;base&quot;], occupied=occupied):
+        rgb = plan[&quot;pal&quot;][index, ::-1]
+        # Create a solid Base Color fill for rgb. Use alpha as its mask if present.
+</code></pre>
+<p>The padding function and Painter importer in this example belong to the job. Use the actual target UV chart and gutter policy. For maps with more than 4,194,304 occupied texels, draw in chunks before reassembling the label map. Validate the source colors in the exported PNG. Reopen the saved SPP and check its resolution, mask resources and fill count. </p>
+<h2 id="what-to-measure">What to measure</h2>
+<p>Report color similarity, silhouette overlap, overall match and interior edges separately. Choose the narrow regions to inspect <strong>before</strong> painting. For each region record missing and extra contours, and annotate empty edge sets. Read a weak test case at native viewing size before enlarging the palette or increasing work. The two-pixel tolerance is specific to a 320-square view. Do not widen it to reach a requested percentage.</p>
+<p>An uncalibrated reconstruction can put the correct mark on the wrong material. Stop fitting if a visible form lacks a matching receiving surface. Mark the area uncertain and fix the registration, make a separate geometry request, or author the design manually. For a photograph, preserve only demonstrable structural relationships and allow the light to change. Avoid painting shadows caused solely by the camera setup.</p>
+</main></html>

@@ -1,0 +1,57 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>shading · Ani Library</title><link rel="stylesheet" href="../../../reader.css"><main><nav><a href="../../../../index.html">Ani Library</a> / <a href="../../../index.html">References</a></nav><h1 id="reading-depth-and-style">Reading depth and style</h1>
+<p>Treat each mark as a hypothesis. Predict which marks move when the light changes and which move with the surface. Compare the base-color channel with a lit view when possible. One image rarely proves the cause. Keep the candidate layers separable.</p>
+<table>
+<thead>
+<tr>
+<th>Evidence</th>
+<th>Likely cause</th>
+<th>Useful construction and test</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Narrow dark line under a raised lip, widest where pieces meet</td>
+<td>Contact occlusion</td>
+<td>Place on the receiver. Taper it as the gap grows. Hide the upper piece and check for an implausible permanent dark stamp.</td>
+</tr>
+<tr>
+<td>Offset shadow continuing across multiple materials</td>
+<td>Cast shadow</td>
+<td>Trace it back to an occluder along one direction. Put it on a separate lighting layer if the light will change.</td>
+</tr>
+<tr>
+<td>Large soft value change around an uninterrupted cylinder</td>
+<td>Turning form</td>
+<td>Use a broad ramp around the actual axis. Rotate the view and check continuity. Avoid a dark vertical stripe on the UV seam.</td>
+</tr>
+<tr>
+<td>Narrow bright crest with a wider dark return</td>
+<td>Fold or bevel</td>
+<td>Establish which side rises. Draw the trough, then put a short accent on the exposed crest. Reverse their order and the ridge appears cut inward.</td>
+</tr>
+<tr>
+<td>Stripe stays equally wide across light and shadow</td>
+<td>Dyed trim or printed motif</td>
+<td>Place it under form modulation and check width along the surface. A raised border also needs a contact line on one side.</td>
+</tr>
+<tr>
+<td>Repeated shine band broken into different-sized wedges</td>
+<td>Designed hair sheen</td>
+<td>Establish one band around the volume. Break it in lock space, leave gaps and vary the taper. Avoid outlining every strand.</td>
+</tr>
+</tbody></table>
+<h2 id="material-decisions">Material decisions</h2>
+<p><strong>Hair.</strong> Establish crown, middle and lower mass in grayscale. Treat each lock as a turning ribbon. A dark root wedge belongs beneath an overlapping lock, a narrow warm tick belongs on a facing ridge. Place wedge tips in the direction of growth. Shade the underside of a lifted lock separately from the end of a flat lock. A broad anime band can cross locks, with intermittent interruptions at changes of direction. For pale hair, reserve white for the uppermost narrow marks and shift recessed planes cooler or more muted. Check the nape, part, rear tip fan and crossing order in silhouette and flat color.</p>
+<p><strong>Cloth.</strong> Pinch points are the ends of a tension line. Folds radiate away from buttons and belt contacts, compress in stacks inside elbows and collect above cuffs. A knife pleat has a consistent return plane while a soft gather alternates different widths. Draw two dominant folds first. A cotton fold can have a diffuse roll and a crisp contact edge. Satin can carry a long broken light strip crossing smaller folds. Stretch cloth transmits broad body forms more readily than a stiff jacket. Continue pinstripes over curved panels and interrupt them at a cut seam. If the stripes tell the form, reduce the number of dark folds.</p>
+<p><strong>Body and anatomy.</strong> Locate sternum, rib arch, pelvis, shoulder cap and limb axes before marking individual muscles. The deltoid wraps onto the upper arm. Its lower boundary fades instead of forming a bracelet. Use a broad chest plane above a narrower lower edge. Stagger abdominal divisions slightly around the central groove, narrow toward the waist and let obliques connect flank to pelvis. A bent joint has compression inside and stretch outside. Align shading with the pose and the subject&#39;s actual build. Preserve soft tissue and asymmetry. Separation lines on every muscle make a soft body look armored. Compare grayscale at small size and check back and side continuity. Keep facial regions excluded.</p>
+<p><strong>Metals and armor.</strong> Read plate overlap before placing reflections. A rim can have a bright top, a dark underside and a small shadow on the plate below. Break the highlight when the plane turns. Gold reads through dark russet, ochre, pale yellow and a small near-white hit. A smooth helmet can carry a long reflection while a scratched buckle carries short broken marks. Restrict wear to contact, flex or impact zones. For physically lit work let the environment create the broad reflection. Use metallic for exposed metal, dielectric behavior for opaque painted coatings, and roughness for variation. Do not infer a reliable roughness map by inverting the painted color.</p>
+<p><strong>Leather, glass, fur and props.</strong> Deepen leather bends, burnish exposed edges and align stitch spacing along the actual path. A convex gem can have a small high catch and a larger displaced colored return. Check whether glass should be transparent in the destination. Use clumped direction changes and layered shadows for fur, with few fine hairs at the silhouette. For a tool track grip polish, protected recesses and the difference between a machined bevel and worn paint. Keep labels legible.</p>
+<h2 id="match-the-rendering-language">Match the rendering language</h2>
+<ul>
+<li>Graphic cel work uses a few connected shadow masses. Edit the boundary as a silhouette. Remove generator noise that breaks a clean shape.</li>
+<li>Ink-heavy illustration varies line weight with overlap. Save thick occlusion for deep intersections and allow lit contours to disappear. Avoid equally black outlines across the whole garment.</li>
+<li>Soft painted work begins with broad transitions. Keep focal seams sharp, soften secondary plane changes and retain hue shifts in shadows.</li>
+<li>Painterly work groups visible strokes along the turning form. Repeat a small family of brush sizes. Do not add random grain merely to create detail.</li>
+<li>PBR and stylized PBR require checking both flat and relit materials. In a hybrid retain deliberate graphic forms in color and let small highlights respond to lighting. Compare rough and smooth under the same moving light. Avoid baking environmental highlights twice.</li>
+</ul>
+<p>The quickest diagnosis is to toggle one family at a time. If the garment loses depth only when a thin black contour disappears, strengthen the large plane change. If it loses identity when the highlights disappear, reconsider the underlying shapes and palette.</p>
+</main></html>

@@ -1,0 +1,54 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>outer cage · Ani Library</title><link rel="stylesheet" href="../../../reader.css"><main><nav><a href="../../../../index.html">Ani Library</a> / <a href="../../../index.html">References</a></nav><h1 id="outer-cage-fitting-and-studio-validation">Outer cage fitting and Studio validation</h1>
+<h2 id="start-with-the-correct-asset">Start with the correct asset</h2>
+<p>Keep the artist&#39;s file and an untouched cage. Identify the intended skeleton, scale, head orientation, facial poses and base body. For KingOfC the source was the official <a href="https://create.roblox.com/docs/avatar/dynamic-heads/test">Blocky Character Model linked on the Studio testing page</a>. Verify reference file integrity. A Git LFS pointer can look like an FBX download. Check that the binary actually imports.</p>
+<p>The donor Head_OuterCage had 335 vertices, 324 polygons, map1 UVs and colorSet1. Those values identify this donor. Other templates can differ. Preserve vertex order, edges, faces, UV seams and color attributes. Move vertices in Edit Mode or change positions by index. Keep the cage as a separate object. Avoid merging coincident vertices at the lip slit, retopologizing, remeshing or re-unwrapping it.</p>
+<h2 id="fit-the-shape-and-landmarks">Fit the shape and landmarks</h2>
+<ol>
+<li>Convert both meshes to the same coordinates, accounting for object transforms, axes, scale and origin. Align crown, base, front and centerline. Use wireframe over the textured neutral head. Inspect the rear, side, underside and three-quarter views. The raised mask extends beyond the skin.</li>
+<li>For this rounded head, redistribute front angles around the illustrated eyes and adjust heights for the chin and lips. Project outward against the combined head and mask envelope. Add local clearance at sparse crown, side and rear faces. A convex envelope is only a starting point because it bridges concavities. Do not bridge or fill the intended eye, mouth and neck apertures.</li>
+<li>Check face orientation against the original cage and sample the mesh vertices, edge midpoints and triangle centers. Initially the crown clipped the mask and two triangles reversed. Increase clearance on the affected faces and relax the neighboring rows. For a roughly star-shaped head compare signed triangle orientation around the same interior center. Separate rays through intentional openings from samples under a cage face. Zero sampled protrusions cannot prove full containment or correct landmark motion.</li>
+<li>Place the mouth landmarks on the <strong>second loop from the opening</strong> over moving lip surfaces. Test JawDrop and both smile and frown blends. Keep nearly coincident upper and lower lip vertices distinct at full precision.</li>
+<li>Fit eye landmarks to moving lid bands. Check what the projection hits first. On a raised mask it can hit a ridge, ink, a static eyeball or the skin underneath. Test neutral, half and full blink and combine with EyesLookDown. Use character-relative left and right. On this face the viewer&#39;s left carries the character&#39;s right-eye controls.</li>
+</ol>
+<p>See <a href="https://create.roblox.com/docs/avatar/dynamic-heads/caging-best-practices">Roblox caging guidance</a> and <a href="https://create.roblox.com/docs/avatar/dynamic-heads/validate">landmark validation</a>.</p>
+<h2 id="kingofc-repair-record">KingOfC repair record</h2>
+<table>
+<thead>
+<tr>
+<th>Observation</th>
+<th>Change and verification</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>The standalone FBX imported with Head_Geo. The head validator expected Head, then reported missing AvatarPartScaleType and NeckRigAttachment.</td>
+<td>Preserve Head_Geo in Blender. Clone the Studio model. Name the test MeshPart Head, set a StringValue named AvatarPartScaleType to Classic for this body and fit the neck and accessory attachments.</td>
+</tr>
+<tr>
+<td>Both mask eyes visibly closed with RightEyeClosed. Studio still reported insufficient closure on screen left.</td>
+<td>Keep the blink animation. Map the single mask-side cage opening to the moving <strong>upper mask eye</strong>. The second eye remains part of the same RightEyeClosed pose. Do not add extra openings or custom FACS names.</td>
+</tr>
+<tr>
+<td>Direct landmark shifts folded neighboring quads.</td>
+<td>Sample eight points along the moving upper and lower bands. Spread displacement smoothly into nearby rows, constrain local triangle orientation and recheck clearance. The study used Gaussian radial basis interpolation and constrained vertical adjustments.</td>
+</tr>
+<tr>
+<td>A Studio revision reported a zero-area triangle near the lips.</td>
+<td>Rewriting untouched near-coincident points at rounded precision lost separation. Retain the original lower region unchanged while applying the eye correction. The next check passed. Avoid rounding or welding untouched positions.</td>
+</tr>
+<tr>
+<td>The edited Studio cage exposed 1,235 position records for a 335-vertex Blender donor.</td>
+<td>Account for split records, local axis conversion, recentering and CageOrigin. Verify correspondence within tolerance. Do not blindly copy array indices across tools or use nearest position alone at coincident seams.</td>
+</tr>
+</tbody></table>
+<p>For exact reproduction only, the Blender donor opening used indices 174, 179, 300, 178, 176, 205, 299 and 224 in that order. The lightweight upper mask eye had 14 columns per lid. Sample the second point inward at upper columns 10, 9, 7, 5 and lower columns 4, 5, 7, 9, zero-based. The initial forward clearance was 0.007 Blender units. These indices depend on this mesh and ordering. Derive new landmarks for other models.</p>
+<p>The Studio test used provisional local offsets in studs. NeckRigAttachment was (0.058, −0.595, 0.023), HatAttachment (0.058, 0.590, 0.023), HairAttachment (0.058, 0.580, 0.023), FaceFrontAttachment (0.058, 0.020, −0.610) and FaceCenterAttachment (0.058, 0.020, 0). Fit these to the intended body and accessories before relying on them. Preserve valid existing attachments. The test did not establish that every optional attachment was required.</p>
+<h2 id="reproduce-the-tests">Reproduce the tests</h2>
+<ol>
+<li>In the fitted Blender export select Head_Geo, Joints and Head_OuterCage. Use the pose action on frames 0–25, include custom properties and embed the texture. Reopen the FBX in clean Blender and compare the cage point positions and UVs as well as the rig. The final study retained all 335 cage positions within 0.000001 Blender units, one cage UV layer, 56 bones, 25 moving poses plus Neutral and the 2048-square PNG.</li>
+<li>In Studio use File → Import with Uses Cages and Add to Workspace enabled. Disable Upload to Roblox for iteration. Inspect Output, skinning, scale, generated FaceControls and WrapTarget. A missing WrapTarget calls for checking export selection, naming and importer cage detection. An empty hand-created instance cannot restore the underlying data.</li>
+<li>Work in Edit mode. The passing session copy was Workspace → KingOfC-Fitted → Head. The comparison model KingOfC-Caged contains Head_Geo. A fresh FBX import can have the same model name as the passing copy. Check the child name and avoid duplicate paths. Use a separate R15 test copy. The project setup helper names that copy KingOfC-R15-Test.</li>
+<li>Select Head and press F to frame it. Select FaceControls and use Properties. Start with other controls at zero. Sweep LeftEyeClosed, RightEyeClosed and JawDrop individually from 0 through 0.5 to 1 and back. Expect the uncovered pair, the two mask eyes and the mouth respectively. Combine both blinks, then restore neutral. Run the <a href="validation.html">five action previews</a> for broader testing. The independent MaskUpper and MaskLower sliders belong to the Blender master.</li>
+<li>For a repeatable head check, review <a href="../../../../Ani-Skills.zip">the Studio script</a>, set modelName to the intended model and run it in the Studio Command Bar in Edit mode. Read Output. The script clones the Head MeshPart, calls AvatarCreationService.ValidateUGCBodyPartAsync for Enum.BodyPart.Head and disposes of the detached clone. Follow the current Studio validation skill if that interface changes. Distinguish failed calls, returned failure messages and a true pass. Keep the first diagnostic, the change and the retest result.</li>
+<li>The revised in-memory model passed the Head check again on a detached clone. The final exported FBX was verified separately in Blender. A fresh Studio import, attachment fit, full-body validation, runtime gameplay and Marketplace acceptance remain separate checks. Report the state of each accurately. Do not publish as part of testing.</li>
+</ol>
+</main></html>

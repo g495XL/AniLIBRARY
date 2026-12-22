@@ -1,0 +1,96 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>ink02 · Ani Library</title><link rel="stylesheet" href="../../../reader.css"><main><nav><a href="../../../../index.html">Ani Library</a> / <a href="../../../index.html">References</a></nav><h1 id="second-blind-face-and-hair-study">Second blind face and hair study</h1>
+<p>Only open this record after a blind attempt is frozen. For current painting use the <a href="pressure.html">general technique</a>.</p>
+<p>The Ink02 folder in the local modeling and sculpting only project contains the new work. Start at Index.html, toggle the first pass, and use Detail.png to examine cheeks and pale strands. Check Report.md for the protocol and Change.csv for every difference. This was a repeat on familiar subjects with fresh visible evidence, numerical fitting and no guided retouching.</p>
+<table>
+<thead>
+<tr>
+<th>Measure</th>
+<th align="right">First</th>
+<th align="right">Second</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>LiteB hair contours</td>
+<td align="right">91.90%</td>
+<td align="right">94.76%</td>
+</tr>
+<tr>
+<td>LiteC hair contours, 31 visible pairs</td>
+<td align="right">91.68%</td>
+<td align="right">96.18%</td>
+</tr>
+<tr>
+<td>FaceStudy front features</td>
+<td align="right">98.85%</td>
+<td align="right">99.62%</td>
+</tr>
+<tr>
+<td>LiteB hair match</td>
+<td align="right">95.96%</td>
+<td align="right">97.57%</td>
+</tr>
+<tr>
+<td>LiteC combined</td>
+<td align="right">97.07%</td>
+<td align="right">98.20%</td>
+</tr>
+</tbody></table>
+<h2 id="reading-the-92-target">Reading the 92% target</h2>
+<p>Both collection means passed at 320 × 320 with a two-pixel tolerance. The individual results and stricter tests show where the apparent agreement depends on scale.</p>
+<table>
+<thead>
+<tr>
+<th>Check</th>
+<th align="right">LiteB</th>
+<th align="right">LiteC visible pairs</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Subjects reaching 92% on hair contours</td>
+<td align="right">104/127</td>
+<td align="right">28/31</td>
+</tr>
+<tr>
+<td>Texture alone, two pixels</td>
+<td align="right">94.49%</td>
+<td align="right">96.18%</td>
+</tr>
+<tr>
+<td>Earlier framing held fixed, two pixels</td>
+<td align="right">94.51%</td>
+<td align="right">95.92%</td>
+</tr>
+<tr>
+<td>Nonempty views</td>
+<td align="right">377/381</td>
+<td align="right">88/93</td>
+</tr>
+<tr>
+<td>Exact contours on nonempty views</td>
+<td align="right">73.06%</td>
+<td align="right">73.26%</td>
+</tr>
+<tr>
+<td>Within one pixel on nonempty views</td>
+<td align="right">91.91%</td>
+<td align="right">93.36%</td>
+</tr>
+<tr>
+<td>Within two pixels on nonempty views</td>
+<td align="right">94.70%</td>
+<td align="right">95.96%</td>
+</tr>
+</tbody></table>
+<p>The original score counts a pair of empty edge maps as agreement. The last three rows omit those pairs and retain one-sided misses. C001 has no visible expression. Including it in the hair-only result gives 96.26% across all 32 LiteC heads. These are rendered comparisons on familiar subjects. Transfer to a new drawing requires a separate test.</p>
+<h2 id="detail-checks-and-lessons">Detail checks and lessons</h2>
+<p>Across 12 faces, mean absolute channel error in smooth cheek regions fell from 3.59 to 0.84 on a 0–255 scale, a 76.6% reduction. Across 18 hairstyles and 54 withheld views, mean absolute brightness error at pale pixels beside dark separators fell from 11.20 to 7.78, a 30.6% reduction. Bright-pixel retention rose from 87.11% to 90.96%. The sample includes some ornament edges. Use Blush.csv and White.csv for the breakdown.</p>
+<ul>
+<li>On F067 the blush no longer forms a stack of tinted bands. Vary coverage and pigment in the wash and protect the hatching as the drawing reduces. On the 12 selected cheeks the mean absolute smooth-region channel error fell from 3.59 to 0.84 byte levels. Some tiny marks still softened.</li>
+<li>On B109 the dark cap showing through the tips required a separate reverse color. The inner fringe now reads more cleanly. The hair match was still only 90.37% while the tolerant edge score reached 99.63%. Local value and the fraction of bright area are essential on parallel strands. C017 retained more pale planes but has a stray tint under the jaw. The white-strand sample improved overall with exceptions on B014, B036 and B118.</li>
+<li>B124 had false dark lines in a gold inner patch. C023 lost small iris accents because almost the entire hair set was flat. Examine materials with tiny contrasting regions before collapsing a layer. Separate inserts and cap lining with a material or island mask, then recheck from below. Avoid uniform-fill shortcuts based on pixel count alone.</li>
+<li>The brush was useful on soft regions. A smaller set of clean controlled marks can work better on a geometric, nearly black design. A full 2K square per set still leaves less usable area for tight strips. On LiteB the fine plan had 96.97% front contour agreement and the export 95.82%. Inspect the filtered output before increasing stroke count.</li>
+<li>All main collection means met or improved upon the earlier pass. Hair contour agreement was below 92% on 23 LiteB and three paired LiteC subjects. Standalone F012 and F071 lost a small amount of feature agreement. Keep these exceptions in comparisons.</li>
+</ul>
+<h2 id="recovering-editable-projects">Recovering editable projects</h2>
+<p>Painter built 36 projects. Eight native projects were kept after export and B_02 was rebuilt to verify the compact records. Under Ink02, look in Books for the originals and Rebuilt for regenerated copies. For a missing project, find its book ID in Results.csv and run a command such as <code>./Rebuild.ps1 -Book F_02</code> from Ink02 in PowerShell. The script checks the mesh, RGB source, masks and manifest before starting Painter. It requires a closed Painter session and a free output path. Preserve existing user work.</p>
+</main></html>

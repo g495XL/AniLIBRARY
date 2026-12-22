@@ -1,0 +1,49 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>pass05 · Ani Library</title><link rel="stylesheet" href="../../../reader.css"><main><nav><a href="../../../../index.html">Ani Library</a> / <a href="../../../index.html">References</a></nav><h1 id="pass-05-study-of-the-fixed-detail-panel">Pass 05 · Study of the fixed detail panel</h1>
+<p>Read only after a blind attempt is sealed. Use <a href="facing.html">the general guide</a> for future work. In this workspace open Stroke05/Index.html, Report.md and Compare.png. The project keeps all projects, plans, masks, exports and a packed Blender collection. The scope was 36 familiar pieces spanning 41 fixed front checks. Seventeen pieces used an experimental recipe and 19 were freshly painted controls. No guided version entered the comparison.</p>
+<table>
+<thead>
+<tr>
+<th>Front check</th>
+<th align="right">Pass 04</th>
+<th align="right">Pass 05</th>
+<th align="right">Individual checks reaching 92%</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Linework</td>
+<td align="right">91.12%</td>
+<td align="right">96.31%</td>
+<td align="right">7 of 8</td>
+</tr>
+<tr>
+<td>Folds</td>
+<td align="right">90.21%</td>
+<td align="right">96.19%</td>
+<td align="right">9 of 10</td>
+</tr>
+<tr>
+<td>Ornaments</td>
+<td align="right">97.03%</td>
+<td align="right">97.08%</td>
+<td align="right">11 of 11</td>
+</tr>
+<tr>
+<td>Hair</td>
+<td align="right">94.22%</td>
+<td align="right">94.22%</td>
+<td align="right">9 of 12</td>
+</tr>
+</tbody></table>
+<p>This is numerical fitting of geometric marks to ten working renders. The front diagnostic uses a working angle. The original two-pixel tolerance was fixed at 320 square. A later one-pixel test returned 93.84% for lines and 94.01% for folds. Five withheld angles across the same 36 pieces raised match from 97.07% to 97.29%, color from 97.55% to 97.77% and edges from 92.54% to 93.90%. Four comparison cameras were reused. One additional view at +52° yaw and −17° elevation was rendered after sealing.</p>
+<h2 id="what-transferred">What transferred</h2>
+<ul>
+<li>The burgundy coat&#39;s lining lost its false horizontal stripes. Its front check rose from 72.53% to 99.12%. The wrapped blue sleeve also improved, from 85.81% to 95.52%. The facing gate rejects a receiving point when its normal opposes the tip. Keep that decision identical during fitting and drawing. Search effort, shadow weights and edge width also changed, so the gain cannot be assigned to one cause.</li>
+<li>The dark sleeve gained from 58.36% to 81.94% but missed 84 contour pixels and added zero. It needs better separation of the narrow contact from the roll. The red jacket reached 90.18% with 604 extra pixels and 69 missed. Investigate component ownership before sharpening. These two errors require different treatments despite both missing the threshold.</li>
+<li>The trousers scored 100% with only 131 reference edge pixels. The low-contrast gradient remains visibly quantized. The crossed collar lost 1.43 points of five-angle edge agreement even as color increased. A gold pendant read red. Reserve small hues and inspect smooth transitions separately from the contour score. Three ornament crops also dipped while their group mean improved.</li>
+<li>Seventeen subjects used the facing pen. Replaying saved stages across their withheld cameras increased edges from 93.07% at stage four to 94.82% at six and 95.17% at seven. Four individual subjects lost edges on the final step. The exported maps scored 94.99% on this subset. Use the extra stage for compressed tips and intersections after testing the actual export.</li>
+</ul>
+<h2 id="reproduction-and-cost">Reproduction and cost</h2>
+<p>The general helper is in scripts/facing.py and scripts/facing.c. The example caller lives in Stroke05/jobs/verify_masks.py. Replaying both pen types matched all 539 grayscale masks, and the portable facing helper reproduced two fitted plans. The 17 experimental subjects selected the shorter tip in every case. Thirteen selected σ 0.62, two 0.96, one 1.23 and one 1.49 at 2K. Those choices used eight whole working views and a color guard. Treat them as examples. The 19 controls retained the six-stage recipe with σ 1.49.</p>
+<p>During the experimental search, after stage three, scalar losses were weighted four times for observed colors whose maximum channel was below 82. Short tips began at 1.38 to 2.74 units in half-length, with 320 units across a frame. These numbers depend on view size, encoding and material. Trial widths were judged on color, outlier share, gradient error and contour agreement. The working estimate uses blended palette colors. Check the actual Painter masks separately.</p>
+<p>For recurring studies, focus on the complete declared diagnostic set, publish the denominator and compare paired cameras. Keep the rest of the catalog unchanged. Six 2K projects used about 307 MB of SPP storage. The plans retained 292,356 geometric marks, grouped into 575 fills. Use saved stages for analysis without repainting. The compact comparison and two diagnostic sheets suffice for most reviews. No token savings were measured.</p>
+</main></html>

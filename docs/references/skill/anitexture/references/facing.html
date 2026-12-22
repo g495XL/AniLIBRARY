@@ -1,0 +1,42 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>facing · Ani Library</title><link rel="stylesheet" href="../../../reader.css"><main><nav><a href="../../../../index.html">Ani Library</a> / <a href="../../../index.html">References</a></nav><h1 id="thin-surfaces-and-low-contrast-folds">Thin surfaces and low-contrast folds</h1>
+<p>Use these construction tests before consulting the results of any earlier attempt. Keep judgments about a particular design separate from the reusable technique.</p>
+<h2 id="choose-a-surface-for-each-mark">Choose a surface for each mark</h2>
+<p>First name the wearer-facing lining, outer fabric, folded return, piping and overlap. A narrow trim should turn with the garment. A shadow may change width as the gap opens. If a stripe on the outside appears faintly on the inside, hide the outer sheet in the target and look from the back. Determine whether it is a real repeated design, a brush crossing a shell or UV overlap.</p>
+<ul>
+<li>In Painter, use separate masks for lining and outside. Start a black mask on the trim fill and select the intended target polygon group or island with Polygon Fill. Verify the other side in Base Color. Keep the edge return independently selectable so a continuous border can turn around a hem.</li>
+<li>For object-space dabs, store the surface normal at the stroke center. Accept a candidate point only when the dot product with its own receiving normal is positive. Apply that test in the trial, replay and atlas paths. Keep every normal in the same coordinate frame. A camera-facing test would change the design as the camera turns.</li>
+<li>If normals are reversed or two neighboring layers face the same direction, restrict by receiving component, island or material. A dot product alone cannot identify the correct component. On a sharp corner draw a second connected stroke on the adjoining panel. Compare the inlet and outlet widths at the bend.</li>
+</ul>
+<h2 id="make-a-fold-read-before-decorating-it">Make a fold read before decorating it</h2>
+<p>Locate the pulling force and the compressed side. A belt pulls the upper end of a trouser fold. A rolled sleeve bunches against a cuff. Locate the anchor on the new body using the belt height or elbow axis, then redirect the crease to suit the pose. Guessing the unseen back is a separate design decision.</p>
+<ol>
+<li><strong>Roll.</strong> Put in one broad, low-contrast change of plane. Follow the cross section around the limb. Hide the fine work and check that the material still turns.</li>
+<li><strong>Return.</strong> Pinch the shadow into a wedge near compression. Allow it to fade as the fold opens. Place the contact shadow on the receiving plane. Keep the lit ridge beside it, with a break where the upper plane turns away.</li>
+<li><strong>Finish.</strong> Add the shortest marks at a real junction, tucked end or thread crossing. Leave some uninterrupted cloth. Compare a dark sleeve in grayscale and in color. Increasing contrast indiscriminately can turn a soft fold into piping.</li>
+<li><strong>Check the export.</strong> Compare the broad stage, narrow strokes and final texture at the same size. If contact is missing and there are few extra contours, reduce smoothing on the contact mask first. If there are many extra lines, isolate the material or soften the broad transition before adding marks. A sparse edge check can agree perfectly while the gradient is stepped.</li>
+</ol>
+<p>For brush work, give the roll a soft fill mask and the contact a separate path or short tapered stroke. For scripts, increase the sensitivity to dark differences after large shapes are established. Keep marks individually recoverable in the stroke plan. Grouping all marks by ink is economical for studies. For a production garment keep the emblem, facing, highlights and transitions independently editable.</p>
+<h2 id="control-smoothing-without-losing-color">Control smoothing without losing color</h2>
+<p>At native 2K, try a small range of mask standard deviations in texels. Compare a narrow edge near 0.6, an intermediate edge near 1.0 and a broader transition near 1.5. Adapt to the actual UV scale. A short contact and a broad roll may need different widths. Scale the trial radius when texel density changes. Apply conditional alpha after smoothing each ink&#39;s occupancy. Verify the export because a palette preview mixes colors differently from Painter.</p>
+<p>A registered numerical study can choose among complete candidate plans before the freeze using whole working frames. Include frontal, rear, side and oblique evidence. Reject a result if color drift or the share of visibly wrong pixels grows beyond the declared allowance. Keep final score regions and withheld cameras outside that process. Name the metric used to choose the draft and reserve the final judgement for sealed exports.</p>
+<p>Count very small design colors separately. A gold pin, white stitch or tinted jewel can be lost from a clustered palette without noticeably affecting mean color. Inspect the opening, inset and highlight at display size. Reserve an ink when the visible design requires it and set this rule before painting.</p>
+<h2 id="reuse-the-facing-aware-pen">Reuse the facing-aware pen</h2>
+<p>The optional <a href="../../../../Ani-Skills.zip">Python wrapper</a> uses the matching <a href="../../../../Ani-Skills.zip">C source</a>. Follow the input requirements in <a href="directional.html">directional painting</a>. Use a trusted local 64-bit Windows build. Do not mix libraries or replay a facing-restricted plan with zero normals.</p>
+<pre><code class="language-powershell">zig build-lib anitexture/scripts/facing.c -dynamic -O ReleaseFast &#39;-femit-bin=Work/facing.dll&#39;
+</code></pre>
+<pre><code class="language-python">from facing import FacingPens, masks
+import numpy as np
+
+pen = FacingPens(&quot;Work/facing.dll&quot;)
+plan = pen.fit(working_views, seed=11231)
+np.savez(&quot;Work/marks.npz&quot;, **plan)
+for stage in (4, 6, 7):
+    ids = pen.draw(receiving_xyz, receiving_normals, plan, stage=stage)
+    padded = pad_in_receiving_uv_space(ids)
+    for ink, alpha in masks(padded, plan[&quot;base&quot;], sigma=0.96, occupied=occupied):
+        rgb = plan[&quot;pal&quot;][ink, ::-1]
+        # Add the solid RGB fill, then its optional grayscale mask.
+</code></pre>
+<p>The caller supplies the working frames, occupied receiving texels, padding and Painter import. Use matching object-space XYZ and unit normals for each receiving point. Give this code no source map or original mesh data. For larger targets chunk replay into at most 4,194,304 positions per call. Reassemble labels before dilation. The wrapper fits seven stages. Stage four finishes the main shapes, six finishes the directional fine work and seven adds short points. Omit the seventh when it creates stipple or closes an opening. This variant costs more than the standard pen. Compare a representative cloth and a second shape before scaling up.</p>
+<p>For one illustration or an unregistered body, use the manual construction above and <a href="translation.html">reference translation</a>. The numerical fitter requires registered visible views and cannot supply unseen evidence.</p>
+</main></html>

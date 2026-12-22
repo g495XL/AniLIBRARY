@@ -1,0 +1,117 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>construction03 · Ani Library</title><link rel="stylesheet" href="../../../reader.css"><main><nav><a href="../../../../index.html">Ani Library</a> / <a href="../../../index.html">References</a></nav><h1 id="animodel-component-construction-and-transfer">AniModel · Component construction and transfer</h1>
+<p>Use the two V2 web indexes for the model catalog and proposed groups. In a restricted reconstruction keep this evidence, the comparison viewer, and all original-derived data out of the build. See <a href="method.html">method</a>. All measurements here concern geometry.</p>
+<h2 id="finding-a-useful-example">Finding a useful example</h2>
+<p>For ordinary work use <code>python animodel/scripts/lookup.py 387 --limit 1</code> from the project root. Start with one isolated piece and one assembly. Open <a href="../../../../Ani-Skills.zip">the synchronized viewer</a> and enter a number, role, or assembly. Rotate all four views together. Compare the web reconstruction to the original first. Use the fitted version to see how far moving vertices can go. The source cage is a topology study. Select a shell by area in Object Data or vertex groups in <a href="../../../../Ani-Skills.zip">SourceCages.blend</a>. A shell may be a fragment, several joined details, or a single layer. Its area rank is a search aid.</p>
+<p>Read <a href="../../../../Ani-Skills.zip">all scores</a> only for batch analysis. For one object read its row, largest missed component and weakest view. Check the corresponding web detail page. Keep the reference restriction in force across every file, lookup and script.</p>
+<h2 id="choose-construction-by-feature">Choose construction by feature</h2>
+<table>
+<thead>
+<tr>
+<th>Visible feature</th>
+<th>First geometry to make</th>
+<th>Evidence and failure check</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Pointed sleeve</td>
+<td>Start with a section around one arm. Flare the lower ring locally, return it inward, then build the compression fold and an off-center peak. Mirror after the first side reads clearly.</td>
+<td>387 in g20 consists of two nearly equal areas. Each sleeve spans about 1.297 × 1.343 × 1.8395 with centers near ±1.619. The 4.535 pair span includes air. Check the notch under the peak in profile.</td>
+</tr>
+<tr>
+<td>Small piled trims</td>
+<td>Separate main sleeve, trim and any chain. Retain the exposed wrist gap.</td>
+<td>505 has two main shells of about 41.5% each. A 4.33% shell still missed 35.77% of its area by the fitted centroid check. Compare g06 and g01. Use g29 for inset guards and set4 for stacked rims.</td>
+</tr>
+<tr>
+<td>Cloth panel</td>
+<td>Trace the outside edge and the inner opening before creases. Locate the pressure source, shape a broad plane and a shorter return.</td>
+<td>366 has a small 5.78% shell with 46.83% fitted centroid miss. A detailed painted line is poor evidence of physical depth.</td>
+</tr>
+<tr>
+<td>Layered armor</td>
+<td>Fit the mantle and neck aperture, then build independent plate rims. Inspect from below before placing center motifs.</td>
+<td>On handle10 the second shell occupies 31.61% of area and misses 46.64% even after fitting. On handle_31 the two largest areas have dominant Z normals. Use plan views for horizontal ledges.</td>
+</tr>
+<tr>
+<td>Brim or planar flange</td>
+<td>Trace outer contour and opening in plan, join with radial strips, then bend in profile. Preserve local dips and the crown offset.</td>
+<td>head_hat fell to 30.36% web F1. The guided sweep reached 100% at 1% tolerance and 94.79% at 0.25%. The strict loss is visible in the brim curvature. See <a href="../../../../Ani-Skills.zip">profiles.py</a>.</td>
+</tr>
+<tr>
+<td>Goggles</td>
+<td>Make two tilted rim stacks, lens profiles, bridge and a strap with a rectangular profile along the head. Inspect from above.</td>
+<td>head_goggles went from 67.91% to 87.15% fitted. Strap thickness and corners still differ. A single connected original can require multiple construction operations.</td>
+</tr>
+<tr>
+<td>Hair</td>
+<td>Start with scalp coverage, one crown sweep and a nape mass. Stagger narrower locks and add ornaments last.</td>
+<td>293 has one shell covering 99.91% of area yet the loft splits the crown. 160 has 27 edge components, 167 has 16 and 315 has 186. Use these to inspect direction changes and tails, never as a strand count.</td>
+</tr>
+<tr>
+<td>Head and anatomy</td>
+<td>Block head planes and main limb volumes on the fixed proportions. Verify brow, jaw and knee depth in profile before adding small planes.</td>
+<td>575 is one face surface. On 149 one shell carries 99.91% of area. Review small shapes separately. Compare 110 with handle_16 for limb versus torso plane changes.</td>
+</tr>
+</tbody></table>
+<h2 id="efficient-cuff-exercise">Efficient cuff exercise</h2>
+<p><a href="../../../../Ani-Skills.zip">See the three views</a> and <a href="../../../../Ani-Skills.zip">open the two cages</a>. This is a guided exercise after inspecting the reference. The upper object is a designed control mesh, the lower one fitted. Each side uses 24 points per section and 21 sections. The wrist remains open. The pointed end converges to a fan. The section uses a rounded square with exponent six. The inner side draws inward before the peak and the outer side bulges. A common height ring would lose the angle. For a new sleeve, first move the section centers and the relief under the point, then tune widths. Keep the lip direction visible in the underside view.</p>
+<table>
+<thead>
+<tr>
+<th>Version</th>
+<th align="right">Evaluated triangles, both sides</th>
+<th align="right">F1 at 1%</th>
+<th align="right">F1 at 0.25%</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>First profile draft</td>
+<td align="right">1968</td>
+<td align="right">91.15</td>
+<td align="right">57.21</td>
+</tr>
+<tr>
+<td>Nearest surface adjustment</td>
+<td align="right">1968</td>
+<td align="right">91.95</td>
+<td align="right">70.91</td>
+</tr>
+<tr>
+<td>Bidirectional fit</td>
+<td align="right">1968</td>
+<td align="right">95.14</td>
+<td align="right">79.46</td>
+</tr>
+<tr>
+<td>Revised inner contour, 32 samples</td>
+<td align="right">2624</td>
+<td align="right">95.51</td>
+<td align="right">82.72</td>
+</tr>
+<tr>
+<td>Revised inner contour, 24 samples</td>
+<td align="right">1968</td>
+<td align="right">95.28</td>
+<td align="right">80.94</td>
+</tr>
+<tr>
+<td>Automated fitted strips</td>
+<td align="right">1831</td>
+<td align="right">97.40</td>
+<td align="right">88.56</td>
+</tr>
+</tbody></table>
+<p>The last two control cages differ only in section density. Prefer 24 for iteration. For a hero close-up inspect the vertical return under the crest, front band and pinching before allocating detail. The 24-point result has 48 boundary edges, no edges shared by more than two faces and no detected triangle crossings excluding shared vertices. The automated fit has 355 boundary edges and 24 multiface edges. Its higher score hides the broken top. The fitted control mesh still softens the tucked fold and shows waviness along the rim. Neither is verified on a moving character. Fit to a new arm using its actual local cross-section.</p>
+<h2 id="translating-an-unfamiliar-image">Translating an unfamiliar image</h2>
+<ol>
+<li>Preserve the supplied image as the identity source. Mark crown, chin, shoulders, neck opening, wrist, waist, hip break, and bottom hem. Record visible, hidden, or inferred per landmark. For each garment, record anchors, open spaces, layered order and intended owner. Keep a cropped front and the most informative depth view.</li>
+<li>Load a working copy of the fixed body. Its two torso meshes have different waist planes. The head starts about 0.10 below the torso top and the arm touches the shoulder side. Measure the available space at each height. A circular collar through the torso top can look correct from the front while clipping the sides. Shape its height around the shoulders. Use open sides under tight arms or split sleeves by ownership.</li>
+<li>Map widths relative to each local body span. Map vertical fractions between the same pair of landmarks on the image and target. Preserve purposeful negative spaces. For ambiguous depth compare shallow and deeper blocks in profile against the fitted corners. A single image cannot certify the hidden depth.</li>
+<li>For a shaped vest like 107 fit the bib and projecting tie independently. Its third largest component had a 38.15% fitted centroid miss. For 199 retain side openings and the stacked cravat. For 597 keep the asymmetric opening and front hardware. Check the back and underside before refining graphics into geometry. The library examples are study analogies. Their scores measure reconstruction in original proportions, never transfer accuracy.</li>
+<li>Use the existing Hair curves profiles on copies. Inspect the control direction, nonuniform radius and tilt. The closed triangular .278 profile creates a ridge, the open .310 profile suits a concealed sheet, and .282 gives deeper volume. Set the widest point before lowering the tip radius. Rotate the profile to follow the scalp. Check the root connection, eye gap, rear break and crown from above. The hidden tracks in Web.blend are hypotheses only. Use the <a href="forms.html">form guide</a> for the measured templates.</li>
+<li>Use a repeatable script for rings, spacing, offsets, mirroring, and verification. Edit controls directly for the first asymmetric fold, corner or slot. If the silhouette still needs broad volume changes in two views, sculpt an isolated duplicate at coarse resolution, protect the contact edge, then transfer the approved form onto the editable cage. Avoid sculpting predictable bevels. The current study used procedural meshes and curve controls, with no manual sculpt.</li>
+<li>Check solid front, profile, rear, three-quarter, top and underside, then wire. Inspect the smallest distinctive details separately. Run temporary rigid rotations around both shoulders and hips where relevant and restore the rest pose. The fixed file has no armature. A neutral pose alone says little about clearance. Reopen the version and record visible differences, scale and untested areas.</li>
+</ol>
+<h2 id="time-and-context">Time and context</h2>
+<p>Blender 5.0 reported 32.75 seconds for the web build loop through save, about 108 seconds through guided save and reopen, and 24.5 seconds for source cage construction and verification on this PC. These exclude parts of startup, ingestion, scoring and review. A single script for all categories is fast for diagnosis, poor for hero assets. Reuse linked pieces and rerun only affected joins. The web strip change helped 88 of 104 hair placements but only 11 of 31 cuffs. Favor component cages for cuffs. A token count was unavailable. Keep logs and full arrays on disk. Query one ID, compare one assembly, and bring in a second example only for an unresolved construction choice.</p>
+</main></html>
