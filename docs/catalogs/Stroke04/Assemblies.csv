@@ -1,0 +1,81 @@
+Assembly,Members painted,Excluded faces,Mean component score,Earlier components,New view
+g01,meshpart657 meshpart655,,98.97,76.62,99.19
+g02,meshpart592 meshpart590,,96.88,91.51,97.08
+g03,meshpart549 meshpart547,,96.28,84.58,97.55
+g04,meshpart542 meshpart108,,98.19,66.3,98.12
+g05,meshpart509 meshpart508,,98.31,84.16,98.78
+g06,meshpart505 meshpart503,,98.88,85.89,99.07
+g07,meshpart501 meshpart499,,98.68,80.62,98.48
+g08,meshpart498 meshpart495,,98.32,74.15,98.25
+g09,meshpart483 meshpart482,,97.41,90.85,97.31
+g10,meshpart478 meshpart476,,97.78,82.14,97.67
+g11,meshpart469 meshpart468,,99.13,81.47,99.04
+g12,meshpart462 meshpart460,,98.6,75.66,98.64
+g13,meshpart457 meshpart453,,99.06,92.96,99.07
+g14,meshpart449 meshpart448,,97.67,84.03,97.75
+g15,meshpart446 meshpart444,,98.18,81.17,97.99
+g16,meshpart443 meshpart442,,93.18,76.83,92.5
+g17,meshpart402 meshpart400,,98.28,89.87,98.24
+g18,meshpart399 meshpart393,,98.16,81.95,98.61
+g19,meshpart396 meshpart395,,92.16,69.25,92.54
+g20,meshpart387 meshpart385,,97.64,80.25,97.94
+g21,meshpart384 meshpart382,,99.34,88.78,99.35
+g22,meshpart378 meshpart376,,99.14,86.55,99.19
+g23,meshpart368 meshpart367,,99.07,89.55,99.02
+g24,meshpart390 meshpart388,,98.72,93.46,98.74
+g25,meshpart360 meshpart358,,99.12,92.19,99.16
+g26,meshpart357 meshpart355,,98.97,88.53,98.88
+g27,w1 meshpart354,,97.72,85.02,97.98
+g28,handle6_2 handle4,,98.07,90.13,98.07
+g29,meshpart208 meshpart206,,95.58,75.15,95.61
+g30,meshpart651 meshpart647,,98.81,89.03,98.69
+g31,meshpart646 meshpart644,,96.05,81.93,95.77
+g32,meshpart643 meshpart641,,98.47,89.24,98.43
+g33,meshpart640 meshpart638,,97.23,79.83,97.23
+g34,meshpart350 meshpart348,,97.97,69.21,97.88
+g35,handle32 handle30,,95.61,76.21,96.34
+g36,handle26 handle24,,98.05,85.68,98.47
+g37,handle23 handle21,,98.0,72.71,98.03
+g38,handle19 handle17,,96.04,85.87,96.28
+g39,handle16 handle14,,97.57,85.62,97.53
+g40,handle13 handle10,,98.53,82.59,98.5
+g41,meshpart171 meshpart169,,98.4,83.95,98.13
+g42,meshpart139 meshpart77,,97.13,77.39,96.97
+g43,meshpart71 meshpart67,,97.99,79.78,97.8
+g44,torso_belt torso_coat,,98.44,93.62,98.39
+g45,torso_belt torso_belt_2,,98.92,93.42,98.88
+g46,torso_belt torso,,99.06,86.74,99.0
+g47,torso_belt armright,,98.71,93.84,98.64
+g48,head_goggles head_hat,,96.7,85.86,96.7
+g49,head_goggles,head,98.52,78.58,98.3
+g50,head_hat,head,94.89,93.14,95.1
+g51,torso_coat torso,,98.38,85.56,98.27
+g52,torso_coat armright,,98.03,92.67,97.91
+g53,torso_belt_2 legright,,98.94,93.93,98.84
+g54,torso armright,,98.65,85.8,98.52
+g55,r6_male.003 r6_male.005,,91.59,79.72,91.39
+g56,r6_male_009.001 r6_male.002,,97.61,85.04,97.53
+g57,r6_male_009.001 r6_male_006,,94.56,79.26,94.31
+g58,r6_male_009.001 nurbspath_001,,97.19,85.62,97.09
+g59,r6_male_009.001 r6_male_001,,95.47,76.91,95.43
+g60,r6_male.002 r6_male_006,,96.55,83.18,96.4
+g61,r6_male.002 nurbspath_001,,99.18,89.54,99.18
+g62,r6_male.002 r6_male_001,,97.47,80.82,97.51
+g63,cube.003,r6_male.001,93.88,88.18,94.55
+g64,cube.003 nurbspath_001,,96.32,89.15,96.64
+g65,r6_male_006 r6_male_001,,94.41,75.05,94.29
+g66,rig.001 rig.004,,97.96,85.94,97.73
+g67,rig.001 rig.005,,97.59,85.86,97.34
+g68,rig.004 rig.005,,97.15,80.03,97.06
+set1,torso_belt torso_coat torso armright torso_belt_2 legright torso_tie,,98.59,91.29,98.54
+set2,head_hat head_goggles,head,96.7,85.86,96.7
+set3,r6_male_009.001 r6_male.002 r6_male_006 r6_male_001 nurbspath_001 nurbspath_001.002,,96.8,83.85,96.7
+set4,rig.001 rig.004 rig.005 rig.002 circle.003,,97.65,85.42,97.47
+w0,meshpart352 meshpart351,,98.89,89.12,98.87
+w1,handle3 handle1_2,,96.94,91.27,96.98
+w2,meshpart287 meshpart285,,93.27,75.71,93.27
+w4,torso_tie torso_coat,,97.93,92.39,97.95
+w6,torso_tie torso,,98.55,85.52,98.56
+w9,nurbspath_001.002 nurbspath_001,,98.37,91.46,98.28
+w12,circle.003 rig.004,,97.37,86.25,97.31
+w13,rig.001 rig.002,,98.36,87.34,98.04

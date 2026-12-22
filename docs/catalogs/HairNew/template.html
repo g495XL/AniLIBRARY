@@ -1,0 +1,61 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>AniModel · Hair study</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#101419;color:#f0ede5;font:15px/1.5 "Segoe UI",Arial,sans-serif;font-variant-numeric:tabular-nums}main{margin:auto;padding:22px 3%;max-width:1710px}h1,h2,p{margin:0}h1{font-size:30px;font-weight:600;letter-spacing:-1px}h2{font-size:22px}small,label,.quiet,summary{color:#abb7c6}header,nav,.bar{display:flex;align-items:center;flex-wrap:wrap;gap:12px;margin:0 0 18px}header{justify-content:space-between}header b,.accent,a{color:#97ddc5}header b{letter-spacing:2px;font-size:11px}a{text-decoration:none;margin-right:12px}a:hover{text-decoration:underline}button,input,select{font:inherit;background:#202733;padding:9px 12px;color:#f2f5f6;border:1px solid #3a4351;border-radius:6px}button{cursor:pointer}button:hover{background:#314453}button.on{background:#b9edd7;color:#132820;border-color:transparent}input{width:180px}.grid{display:grid;grid-template-columns:222px minmax(0,1fr);gap:18px}aside{max-height:84vh;overflow:auto;background:#171c22;border-radius:10px;scrollbar-color:#445364 #171c22}aside button{display:grid;grid-template-columns:1fr 1fr;row-gap:3px;width:100%;text-align:left;border-radius:0;border:0;border-bottom:1px solid #303943;background:none;padding:11px 14px}aside small{color:inherit;opacity:.8}aside span{text-align:right}article{min-width:0}.bar{justify-content:space-between}.stats{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin-bottom:14px}.stats div{background:#1c232c;border:1px solid #2b3440;padding:10px 14px;border-radius:6px}.stats b{display:block;font-size:22px;font-weight:600}.stats small{display:block}.board{background:#1c2028;border-radius:8px;overflow:auto}.labels,.strip{display:grid;grid-template-columns:88px repeat(6,1fr);align-items:center;min-width:690px}.labels{background:#29333f;color:#c5d2e1;font-size:12px;padding:6px 0;text-align:center}.strip{border-top:1px solid #333e4a}.strip strong{text-align:center;font-weight:500;font-size:12px;color:#b8e7d8}.strip canvas{width:100%;grid-column:span 6;cursor:zoom-in}table{border-collapse:collapse;width:100%;font-size:14px;text-align:right}th{font-weight:500;color:#b5c1cc}td,th{padding:6px;border-bottom:1px solid #2b3541}td:first-child,th:first-child{text-align:left}.notes{padding:12px 0;color:#bcc7d5;font-size:14px}details{padding:8px 0}summary{cursor:pointer}.full{color:#b5c3d4;margin:8px 0 20px}dialog{background:#141b22;border:1px solid #445364;max-width:97vw;color:white}dialog::backdrop{background:#020407dd}dialog img{display:block;max-width:92vw}dialog button{float:right} @media(max-width:900px){.grid{display:flex;flex-direction:column}aside{max-height:140px}.stats{grid-template-columns:repeat(3,1fr)}main{padding:12px}.stats div{padding:6px}table{font-size:12px}.stats b{font-size:17px}}
+</style><main>
+<header><div><b>ANIMODEL &nbsp; / &nbsp; GEOMETRY STUDIES</b><h1>Hair on the R6 head</h1></div><div><a href="README.md">Method & findings</a><a href="Scores.csv">All scores ↗</a></div></header>
+<nav><button data-row="">All 218</button><button data-row="A">A · Regular 59</button><button data-row="B">B · Mixed 127</button><button data-row="C">C · With head 32</button><input id="search" aria-label="Find code or MeshPart" placeholder="Code or MeshPart"><select id="sort" aria-label="Sort"><option value="code">Original order</option><option value="F1">Lowest surface F1</option><option value="fit">Lowest fit</option><option value="sil">Lowest silhouette</option><option value="best">Highest surface F1</option></select></nav>
+<div class="grid"><aside id="list"></aside><article><section class="bar"><div><h2 id="title"></h2><small id="where"></small></div><div id="files"></div><div><button id="prev" aria-label="Previous">←</button> <button id="next" aria-label="Next">→</button></div></section>
+<section class="stats" id="stats"></section>
+<div class="board"><div class="labels"><span>Stage</span><span>Front</span><span>Three-quarter</span><span>Profile</span><span>Back</span><span>Top</span><span>Underside</span></div>
+<div class="strip"><strong>Original</strong><canvas width="1536" height="256"></canvas></div><div class="strip"><strong>Blind</strong><canvas width="1536" height="256"></canvas></div><div class="strip"><strong>Fitted</strong><canvas width="1536" height="256"></canvas></div></div>
+<p class="notes" id="notes"></p><table><thead><tr><th>Hair group</th><th>Vertices</th><th>Triangles</th><th>Islands¹</th><th>Border edges</th><th>Surface F1</th><th>Fit</th></tr></thead><tbody id="mesh"></tbody></table>
+<div id="trial" class="notes"></div><div id="desc" class="notes"></div>
+<details><summary>Reading the percentages and topology</summary><p class="full">The main figures compare the frozen blind sculpt with the original. Surface F1 tests both directions at 1% of the original bounding-box diagonal. Fit is the fraction of near-head samples with a gap difference of at most 0.05 units. The test region includes points within 0.15 units of either hair. Silhouette is mean overlap of hair masks over six views with the head excluded. The fixed head is blue-gray for visual context. Click the views to enlarge.</p><p class="full">¹ Islands use coincident positions rounded to five decimals. Original counts exclude the detected head shell for C. Other ornaments and small features may remain. The fitted copy is the simplified, locally repaired blind mesh. It has no source surface transfer. Open borders include trimmed inner edges. The CSV gives both stages and the reference counts.</p></details></article></div></main>
+<dialog id="zoom"><button id="close">Close</button><p>Original · Blind · Fitted &nbsp; / &nbsp; top to bottom</p><img id="large" alt="Six angles of the original, reconstruction and fitted copy"></dialog>
+<script>
+const data=__DATA__,el=id=>document.getElementById(id),pct=v=>v.toFixed(2)+'%',int=v=>v.toLocaleString('en-US')
+let row='',k=location.hash.slice(1)||'A020',subset=[]
+function filter(){
+ document.querySelectorAll('[data-row]').forEach(b=>b.classList.toggle('on',b.dataset.row==row))
+ const s=el('search').value.trim().toUpperCase().replace('MESHPART',''),by=el('sort').value
+ subset=data.filter(d=>d.code.startsWith(row)&&(!s||d.code.includes(s)||String(d.id).includes(s))).sort((a,b)=>by=='code'?a.code.localeCompare(b.code):by=='best'?b.F1-a.F1:a[by]-b[by])
+ el('list').innerHTML=subset.map(d=>'<button id="'+d.code+'" onclick="show(\''+d.code+'\')"><b>'+d.code+'</b><span>'+pct(d.F1)+'</span><small>Part '+d.id+'</small><small style="text-align:right">Fit '+pct(d.fit)+'</small></button>').join('')||'<p>No matches</p>'
+ if(subset.length) show(subset.some(d=>d.code==k)?k:subset[0].code)
+}
+function show(id){
+ k=id;let d=data.find(v=>v.code==k),r=k[0],c=r=='C',path='plates_final/'+k+'.webp'
+ document.querySelectorAll('aside button').forEach(b=>b.classList.toggle('on',b.id==k))
+ el(k)?.scrollIntoView({block:'nearest'});el('title').textContent=k+'   /   MeshPart '+d.id
+ el('where').textContent=c?'Paired reference · original head anchor estimated from its shell':'Standalone reference · same inferred seat for both versions'
+ el('files').innerHTML='<a href="Blind'+r+'.blend">Master '+r+'</a><a href="Fitted'+r+'.blend">Fitted '+r+'</a><a href="'+path+'">Image</a>'
+ el('stats').innerHTML=[['Surface F1',pct(d.F1)],['Head fit',pct(d.fit)],['Silhouette',pct(d.sil)],['Fitted + head · verts',int(d.vertices)],['Fitted + head · tris',int(d.triangles)]].map(x=>'<div><small>'+x[0]+'</small><b>'+x[1]+'</b></div>').join('')
+ let im=new Image();im.onload=()=>{if(id!=k)return;document.querySelectorAll('canvas').forEach((a,i)=>a.getContext('2d').drawImage(im,0,i*256,1536,256,0,0,1536,256))};im.src=path;el('large').src=path
+ el('notes').textContent='Weakest outline · '+d.worst+' ('+pct(d.minimum)+').  Surface precision '+pct(d.precision)+' · coverage '+pct(d.coverage)+'.  '+(c?'Estimated head-center error '+d.headShift.toFixed(3)+' units.':'Fit scale ×'+d.fitScale.toFixed(2)+'.')
+ el('mesh').innerHTML=[['Original',int(d.refVerts),int(d.refTris),d.islands,d.openEdges,'—','—'],['Blind',int(d.v),int(d.t),'—','—',pct(d.F1),pct(d.fit)],['Fitted',int(d.finalV),int(d.finalT),d.liteIslands,d.border,pct(d.finalF1),pct(d.finalFit)]].map(a=>'<tr>'+a.map(v=>'<td>'+v+'</td>').join('')+'</tr>').join('')
+ el('trial').innerHTML=c?'<strong>Guided C trial</strong> · '+pct(d.guidedF1)+' surface F1 · '+pct(d.guidedFit)+' fit &nbsp; <a href="plates_final/'+k+'-guided.webp">Original / blind / guided ↗</a><a href="RefitC.blend">Guided file ↗</a>':''
+ el('desc').textContent='Original size on rig (W × D × H)   '+[d.width,d.depth,d.height].map(x=>x.toFixed(2)).join(' × ')+' units.  '+int(d.weldVerts)+' distinct positions.  '+pct(d.retained)+' silhouette overlap between master and fitted copy. '+(d.border?'Inspect open edges before reuse. ':'')+(d.refCross?'Original intersects the comparison head. ':'')+(d.fit<45?'Check the seat and inner lining. ':'')
+}
+function step(n){if(subset.length)show(subset[(subset.findIndex(d=>d.code==k)+n+subset.length)%subset.length].code)}
+el('prev').onclick=()=>step(-1);el('next').onclick=()=>step(1)
+document.querySelectorAll('[data-row]').forEach(b=>b.onclick=()=>{row=b.dataset.row;el('search').value='';k='';filter()})
+el('search').oninput=filter;el('sort').onchange=()=>{k='';filter()}
+document.querySelectorAll('canvas').forEach(c=>c.onclick=()=>el('zoom').showModal());el('close').onclick=()=>el('zoom').close()
+document.onkeydown=e=>{if(e.target.tagName!='INPUT'&&['ArrowLeft','ArrowRight'].includes(e.key))step(e.key=='ArrowLeft'?-1:1)}
+filter()
+</script></html>
+<p style="padding:.75rem;margin:0"><a href="../../index.html#browse-studies">Ani Library · Browse studies</a></p>
+<script>
+document.addEventListener("click", async event => {
+  const link = event.target.closest("a[href]");
+  if (!link || event.defaultPrevented || !/\.(blend\d*|spp|fbx|obj|zip|mp4|mov)$/i.test(link.pathname)) return;
+  if (link.origin !== location.origin) return;
+  event.preventDefault();
+  const home = new URL("../", location.href);
+  const key = "library/project/" + decodeURIComponent(link.pathname.slice(home.pathname.length));
+  try {
+    const response = await fetch(new URL("../../preview-downloads.json", location.href));
+    const packages = await response.json();
+    location.href = packages[key] || new URL("../../index.html#study-packages", location.href);
+  } catch { location.href = new URL("../../index.html#study-packages", location.href); }
+});
+</script>

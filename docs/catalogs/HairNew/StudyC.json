@@ -1,0 +1,230 @@
+{
+ "file": "StudyC.blend",
+ "sha256": "28cb810f223cb5618937d2c717c45d5fea0b22df1669c10c8f5ad61facb01c24",
+ "verified": {
+  "C001": {
+   "vertices": 6704,
+   "triangles": 13400,
+   "overShared": 0,
+   "border": 0,
+   "intersects": 0
+  },
+  "C002": {
+   "vertices": 6706,
+   "triangles": 13404,
+   "overShared": 0,
+   "border": 0,
+   "intersects": 0
+  },
+  "C003": {
+   "vertices": 6703,
+   "triangles": 13398,
+   "overShared": 0,
+   "border": 0,
+   "intersects": 0
+  },
+  "C004": {
+   "vertices": 6705,
+   "triangles": 13406,
+   "overShared": 0,
+   "border": 0,
+   "intersects": 0
+  },
+  "C005": {
+   "vertices": 6702,
+   "triangles": 13392,
+   "overShared": 0,
+   "border": 0,
+   "intersects": 0
+  },
+  "C006": {
+   "vertices": 6702,
+   "triangles": 13388,
+   "overShared": 0,
+   "border": 0,
+   "intersects": 0
+  },
+  "C007": {
+   "vertices": 6701,
+   "triangles": 13394,
+   "overShared": 0,
+   "border": 0,
+   "intersects": 0
+  },
+  "C008": {
+   "vertices": 6695,
+   "triangles": 13382,
+   "overShared": 0,
+   "border": 0,
+   "intersects": 0
+  },
+  "C009": {
+   "vertices": 6705,
+   "triangles": 13398,
+   "overShared": 0,
+   "border": 0,
+   "intersects": 0
+  },
+  "C010": {
+   "vertices": 6689,
+   "triangles": 13378,
+   "overShared": 0,
+   "border": 0,
+   "intersects": 0
+  },
+  "C011": {
+   "vertices": 6699,
+   "triangles": 13389,
+   "overShared": 0,
+   "border": 3,
+   "intersects": 0
+  },
+  "C012": {
+   "vertices": 6703,
+   "triangles": 13394,
+   "overShared": 0,
+   "border": 0,
+   "intersects": 0
+  },
+  "C013": {
+   "vertices": 6701,
+   "triangles": 13390,
+   "overShared": 0,
+   "border": 0,
+   "intersects": 0
+  },
+  "C014": {
+   "vertices": 6699,
+   "triangles": 13394,
+   "overShared": 0,
+   "border": 0,
+   "intersects": 0
+  },
+  "C015": {
+   "vertices": 6703,
+   "triangles": 13398,
+   "overShared": 0,
+   "border": 0,
+   "intersects": 0
+  },
+  "C016": {
+   "vertices": 6701,
+   "triangles": 13394,
+   "overShared": 0,
+   "border": 0,
+   "intersects": 0
+  },
+  "C017": {
+   "vertices": 6697,
+   "triangles": 13386,
+   "overShared": 0,
+   "border": 0,
+   "intersects": 0
+  },
+  "C018": {
+   "vertices": 6704,
+   "triangles": 13400,
+   "overShared": 0,
+   "border": 0,
+   "intersects": 0
+  },
+  "C019": {
+   "vertices": 6703,
+   "triangles": 13398,
+   "overShared": 0,
+   "border": 0,
+   "intersects": 0
+  },
+  "C020": {
+   "vertices": 6661,
+   "triangles": 13322,
+   "overShared": 0,
+   "border": 0,
+   "intersects": 0
+  },
+  "C021": {
+   "vertices": 6702,
+   "triangles": 13392,
+   "overShared": 0,
+   "border": 0,
+   "intersects": 0
+  },
+  "C022": {
+   "vertices": 6706,
+   "triangles": 13396,
+   "overShared": 0,
+   "border": 0,
+   "intersects": 0
+  },
+  "C023": {
+   "vertices": 6701,
+   "triangles": 13394,
+   "overShared": 0,
+   "border": 0,
+   "intersects": 0
+  },
+  "C024": {
+   "vertices": 6690,
+   "triangles": 13364,
+   "overShared": 0,
+   "border": 0,
+   "intersects": 0
+  },
+  "C025": {
+   "vertices": 6697,
+   "triangles": 13386,
+   "overShared": 0,
+   "border": 0,
+   "intersects": 0
+  },
+  "C026": {
+   "vertices": 6695,
+   "triangles": 13378,
+   "overShared": 0,
+   "border": 0,
+   "intersects": 0
+  },
+  "C027": {
+   "vertices": 6701,
+   "triangles": 13394,
+   "overShared": 0,
+   "border": 0,
+   "intersects": 0
+  },
+  "C028": {
+   "vertices": 6697,
+   "triangles": 13386,
+   "overShared": 0,
+   "border": 0,
+   "intersects": 0
+  },
+  "C029": {
+   "vertices": 6704,
+   "triangles": 13400,
+   "overShared": 0,
+   "border": 0,
+   "intersects": 0
+  },
+  "C030": {
+   "vertices": 6703,
+   "triangles": 13398,
+   "overShared": 0,
+   "border": 0,
+   "intersects": 0
+  },
+  "C031": {
+   "vertices": 6692,
+   "triangles": 13384,
+   "overShared": 0,
+   "border": 0,
+   "intersects": 0
+  },
+  "C032": {
+   "vertices": 6701,
+   "triangles": 13394,
+   "overShared": 0,
+   "border": 0,
+   "intersects": 0
+  }
+ }
+}

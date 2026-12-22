@@ -1,0 +1,7 @@
+id,key,region,beforeEdge,afterEdge,beforeColor,afterColor,repeat,repeatColor,repeatEdges
+meshpart590,Fix300,Linework,72.526,97.114,93.176,98.303,96.919,96.919,95.03
+meshpart618,Fix314,Linework,89.833,90.637,95.701,96.011,86.301,91.774,78.337
+rig.004,Fix346,Linework,85.809,89.475,97.319,97.629,97.581,97.596,91.654
+meshpart469,Fix264,Folds,58.355,88.272,99.277,99.495,99.225,99.414,94.34
+meshpart635,Fix324,Folds,74.425,100.0,99.235,99.371,99.01,99.017,92.832
+meshpart546,Fix291,Folds,91.012,90.654,98.647,98.725,98.631,98.651,92.403

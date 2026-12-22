@@ -1,0 +1,86 @@
+{
+ "size": 2048,
+ "materials": {
+  "Jacket": [
+   {
+    "name": "Tailored ink 10",
+    "color": "972b2c"
+   },
+   {
+    "name": "Tailored ink 11",
+    "color": "a43233",
+    "mask": "Jacket_11.png"
+   },
+   {
+    "name": "Tailored ink 9",
+    "color": "852525",
+    "mask": "Jacket_09.png"
+   },
+   {
+    "name": "Tailored ink 6",
+    "color": "591b1b",
+    "mask": "Jacket_06.png"
+   },
+   {
+    "name": "Tailored ink 8",
+    "color": "40444a",
+    "mask": "Jacket_08.png"
+   },
+   {
+    "name": "Tailored ink 7",
+    "color": "38383d",
+    "mask": "Jacket_07.png"
+   },
+   {
+    "name": "Tailored ink 5",
+    "color": "2e2c32",
+    "mask": "Jacket_05.png"
+   },
+   {
+    "name": "Tailored ink 12",
+    "color": "af3739",
+    "mask": "Jacket_12.png"
+   },
+   {
+    "name": "Tailored ink 15",
+    "color": "fafafa",
+    "mask": "Jacket_15.png"
+   },
+   {
+    "name": "Tailored ink 4",
+    "color": "232228",
+    "mask": "Jacket_04.png"
+   },
+   {
+    "name": "Tailored ink 3",
+    "color": "3e1111",
+    "mask": "Jacket_03.png"
+   },
+   {
+    "name": "Tailored ink 2",
+    "color": "18171c",
+    "mask": "Jacket_02.png"
+   },
+   {
+    "name": "Tailored ink 14",
+    "color": "bdc1d4",
+    "mask": "Jacket_14.png"
+   },
+   {
+    "name": "Tailored ink 1",
+    "color": "200808",
+    "mask": "Jacket_01.png"
+   },
+   {
+    "name": "Tailored ink 0",
+    "color": "080607",
+    "mask": "Jacket_00.png"
+   },
+   {
+    "name": "Tailored ink 13",
+    "color": "807a80",
+    "mask": "Jacket_13.png"
+   }
+  ]
+ }
+}

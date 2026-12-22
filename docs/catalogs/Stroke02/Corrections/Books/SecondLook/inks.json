@@ -1,0 +1,180 @@
+{
+ "size": 2048,
+ "materials": {
+  "Edit036": [
+   {
+    "name": "Ground",
+    "color": "F2CDA7"
+   },
+   {
+    "name": "Shadow",
+    "color": "D59E79",
+    "mask": "Edit036_ink01.png"
+   },
+   {
+    "name": "Deep",
+    "color": "AC795E",
+    "mask": "Edit036_ink02.png"
+   },
+   {
+    "name": "Rise",
+    "color": "FCE7C2",
+    "mask": "Edit036_ink03.png"
+   },
+   {
+    "name": "Contrasting material",
+    "color": "26252C",
+    "mask": "Edit036_ink04.png"
+   },
+   {
+    "name": "Inset",
+    "color": "15141A",
+    "mask": "Edit036_ink05.png"
+   },
+   {
+    "name": "Ridge",
+    "color": "37373F",
+    "mask": "Edit036_ink06.png"
+   }
+  ],
+  "Edit264": [
+   {
+    "name": "Ground",
+    "color": "232329"
+   },
+   {
+    "name": "Shadow",
+    "color": "1B1B21",
+    "mask": "Edit264_ink01.png"
+   },
+   {
+    "name": "Deep",
+    "color": "101013",
+    "mask": "Edit264_ink02.png"
+   },
+   {
+    "name": "Contrasting material",
+    "color": "EDEEF6",
+    "mask": "Edit264_ink04.png"
+   },
+   {
+    "name": "Inset",
+    "color": "C7C6D8",
+    "mask": "Edit264_ink05.png"
+   },
+   {
+    "name": "Ridge",
+    "color": "F9F9FB",
+    "mask": "Edit264_ink06.png"
+   }
+  ],
+  "Edit047": [
+   {
+    "name": "Ground",
+    "color": "EAB892"
+   },
+   {
+    "name": "Shadow",
+    "color": "CB9574",
+    "mask": "Edit047_ink01.png"
+   },
+   {
+    "name": "Rise",
+    "color": "F9D9B4",
+    "mask": "Edit047_ink03.png"
+   },
+   {
+    "name": "Contrasting material",
+    "color": "201F22",
+    "mask": "Edit047_ink04.png"
+   },
+   {
+    "name": "Inset",
+    "color": "080708",
+    "mask": "Edit047_ink05.png"
+   },
+   {
+    "name": "Ridge",
+    "color": "4E4D52",
+    "mask": "Edit047_ink06.png"
+   }
+  ],
+  "Edit049": [
+   {
+    "name": "Ground",
+    "color": "C6CBD2"
+   },
+   {
+    "name": "Shadow",
+    "color": "656C78",
+    "mask": "Edit049_ink01.png"
+   },
+   {
+    "name": "Deep",
+    "color": "0E0F16",
+    "mask": "Edit049_ink02.png"
+   },
+   {
+    "name": "Rise",
+    "color": "F2F6FA",
+    "mask": "Edit049_ink03.png"
+   },
+   {
+    "name": "Contrasting material",
+    "color": "494E59",
+    "mask": "Edit049_ink04.png"
+   },
+   {
+    "name": "Inset",
+    "color": "07080B",
+    "mask": "Edit049_ink05.png"
+   },
+   {
+    "name": "Ridge",
+    "color": "B3C3D6",
+    "mask": "Edit049_ink06.png"
+   },
+   {
+    "name": "Spark",
+    "color": "FFFFFF",
+    "mask": "Edit049_ink07.png"
+   }
+  ],
+  "Edit291": [
+   {
+    "name": "Ground",
+    "color": "E2DFDF"
+   },
+   {
+    "name": "Shadow",
+    "color": "C8C5C5",
+    "mask": "Edit291_ink01.png"
+   },
+   {
+    "name": "Deep",
+    "color": "28282C",
+    "mask": "Edit291_ink02.png"
+   },
+   {
+    "name": "Rise",
+    "color": "F2F0F0",
+    "mask": "Edit291_ink03.png"
+   },
+   {
+    "name": "Contrasting material",
+    "color": "38373B",
+    "mask": "Edit291_ink04.png"
+   },
+   {
+    "name": "Inset",
+    "color": "18171C",
+    "mask": "Edit291_ink05.png"
+   },
+   {
+    "name": "Ridge",
+    "color": "9FA2A6",
+    "mask": "Edit291_ink06.png"
+   }
+  ]
+ }
+}

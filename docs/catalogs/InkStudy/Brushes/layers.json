@@ -1,0 +1,92 @@
+[
+  {
+    "name": "paper",
+    "color": "#ffead5",
+    "mask": "00_paper.png"
+  },
+  {
+    "name": "flush",
+    "color": "#eca088",
+    "mask": "01_flush.png"
+  },
+  {
+    "name": "brow",
+    "color": "#45253e",
+    "mask": "02_brow.png"
+  },
+  {
+    "name": "socket",
+    "color": "#db9381",
+    "mask": "03_socket.png"
+  },
+  {
+    "name": "white",
+    "color": "#fffdf2",
+    "mask": "04_white.png"
+  },
+  {
+    "name": "iris",
+    "color": "#202946",
+    "mask": "05_iris.png"
+  },
+  {
+    "name": "teal",
+    "color": "#318795",
+    "mask": "06_teal.png"
+  },
+  {
+    "name": "return_light",
+    "color": "#89e4c5",
+    "mask": "07_return_light.png"
+  },
+  {
+    "name": "pupil",
+    "color": "#182842",
+    "mask": "08_pupil.png"
+  },
+  {
+    "name": "lid_shadow",
+    "color": "#433653",
+    "mask": "09_lid_shadow.png"
+  },
+  {
+    "name": "lash",
+    "color": "#28182c",
+    "mask": "10_lash.png"
+  },
+  {
+    "name": "glint",
+    "color": "#fffdf8",
+    "mask": "11_glint.png"
+  },
+  {
+    "name": "fold",
+    "color": "#944e53",
+    "mask": "12_fold.png"
+  },
+  {
+    "name": "lock",
+    "color": "#34213f",
+    "mask": "13_lock.png"
+  },
+  {
+    "name": "plane",
+    "color": "#734172",
+    "mask": "14_plane.png"
+  },
+  {
+    "name": "crest",
+    "color": "#b36b9a",
+    "mask": "15_crest.png"
+  },
+  {
+    "name": "ribbon",
+    "color": "#fed7cb",
+    "mask": "16_ribbon.png"
+  },
+  {
+    "name": "fibers",
+    "color": "#ebabc0",
+    "mask": "17_fibers.png"
+  }
+]

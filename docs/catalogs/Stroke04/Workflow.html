@@ -1,0 +1,49 @@
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width, initial-scale=1"><title>AniTexture · Stroke studies</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;padding:24px 5%;max-width:1210px;background:#14181c;color:#efece5;font:16px/1.5 "Segoe UI",sans-serif}header,nav,.line{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px}nav{justify-content:start}h1{font-weight:600;letter-spacing:-.8px;font-size:clamp(24px,3.5vw,36px);margin:12px 0}a,b{color:#98e3c5;text-underline-offset:4px}button,select{border:1px solid #465054;color:inherit;background:#242a31;border-radius:6px;padding:8px 14px;font:inherit}button{cursor:pointer}small,p{color:#bec7ca}main{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:22px 0 16px}figure{margin:0}figcaption{padding:8px 14px;background:#30383e}img{object-fit:contain;width:100%;height:clamp(170px,37vw,436px);background:#262a31;display:block;padding:12px}input{width:100%;accent-color:#96dcc7}#palette{height:25px;display:flex;border-radius:4px;overflow:hidden;margin:10px 0}i{flex:1}section{padding:16px 20px;border-radius:8px;background:#1e252a}#desc{margin:10px 0 1px}strong{font-weight:600}button:disabled{opacity:.38}a:hover,button:hover{color:#fff}label{font-size:14px;color:#bcc4cb}
+</style>
+<header><b>AniTexture &nbsp; / &nbsp; 04</b><a href="Index.html">All 491 pieces</a></header>
+<h1>How the marks build up</h1>
+<nav><select id="piece" aria-label="Subject"></select>
+<select id="view" aria-label="View"><option value="0">Front</option><option value="1">Rear</option><option value="6">Oblique</option></select>
+<a id="link" href="Index.html">Open comparison</a></nav>
+<main><figure><figcaption>Original model</figcaption><img id="orig" alt="Original model"></figure><figure><figcaption id="caption"></figcaption><img id="paint" alt="Paint at chosen stage"></figure></main>
+<section><div class=line><button id="back" aria-label="Previous stage">←</button><strong id="count"></strong><button id="next" aria-label="Next stage">→</button></div>
+<input aria-label="Painting stage" id="stage" type=range min=1 max=7 value=7 step=1>
+<div class=line><label>Broad forms</label><label id="end">Painter export</label></div><p id="desc"></p></section>
+<div id="palette"></div><small>The strokes use up to sixteen swatches. Hover over a color to see its hex value. These working views are enlarged for inspection. Stages 1–6 replay object-space marks directly. Stage 7 shows the 2K mask stack exported from Painter. The optional eighth stage uses the same marks with softer transitions.</small>
+<script>
+const cases=[{"key": "Ink226", "name": "meshpart367", "title": "Uniform & clasp", "steps": [64, 262, 898, 1654, 2444, 3184], "soft": true, "palette": ["#050305", "#160f16", "#251f2f", "#2e273a", "#412831", "#671f1c", "#362f45", "#5b3a46", "#912e2a", "#74686c", "#c79646", "#e7d060", "#bab7b8", "#fbf77e", "#e9e4e6", "#f3eef0"]}, {"key": "Ink263", "name": "meshpart468", "title": "Pinstripe inset", "steps": [66, 300, 981, 1649, 2257, 3003], "soft": true, "palette": ["#0a0709", "#0e0d0f", "#141315", "#191a1c", "#1c1d20", "#212225", "#25262a", "#4d4d54", "#6f6f78", "#9595a0", "#a7a7c1", "#b8b8cd", "#c7c7d9", "#d4d4e0", "#e4e4ea", "#f4f4f4"]}, {"key": "Ink208", "name": "meshpart219", "title": "Compression folds", "steps": [53, 315, 1417, 2650, 2935, 3268], "soft": true, "palette": ["#1e2f16", "#203219", "#25381d", "#293e21", "#2d4325", "#324a2a", "#38502e", "#556148", "#7e7332", "#7a8477", "#c7b85c", "#a1a79e", "#c7c8bd", "#d4d6d3", "#e3e4e3", "#f1f1f1"]}, {"key": "Ink241", "name": "meshpart403", "title": "Crossed sash", "steps": [68, 420, 1917, 4281, 7342, 10227], "soft": true, "palette": ["#040404", "#0c0d1b", "#1d1f09", "#15172a", "#21233f", "#563611", "#304c30", "#895f26", "#565f69", "#b68329", "#a47d57", "#737a98", "#91ad96", "#d5be77", "#eee498", "#dfe0e4"]}, {"key": "Ink177", "name": "meshpart141", "title": "Braided rope", "steps": [78, 418, 1808, 4385, 8007, 11232], "soft": true, "palette": ["#020203", "#0e0d13", "#1d1b27", "#2e2944", "#4c415d", "#66567e", "#8167a3", "#ad8580", "#8e8f95", "#c7a19c", "#a9a7b7", "#bdbfca", "#e4c4be", "#d3d5db", "#e7e9ee", "#fbfbfc"]}, {"key": "Ink081", "name": "handle14", "title": "Armor inlay", "steps": [50, 280, 1468, 3287, 4791, 6216], "soft": false, "palette": ["#010101", "#11100c", "#1b1b17", "#20201c", "#262520", "#332e23", "#433925", "#584a2c", "#726138", "#877645", "#9f8e57", "#b5a35e", "#a69e72", "#c3b575", "#d1c78a", "#efe59f"]}, {"key": "Ink480", "name": "meshpart534", "title": "Tail & bag", "steps": [37, 199, 828, 1784, 2952, 4024], "soft": true, "palette": ["#471108", "#47201d", "#572c28", "#693a35", "#9b1929", "#e02b42", "#f63744", "#a77b60", "#d77c62", "#9583b0", "#cfa880", "#ab9bc3", "#ebcd93", "#c6c5d9", "#eddda6", "#fbf7fe"]}, {"key": "Ink356", "name": "meshpart164", "title": "Copper sheen", "steps": [45, 259, 1114, 2034, 2919, 3840], "soft": true, "palette": ["#6a2923", "#5a314b", "#6f3638", "#6e3956", "#81463b", "#915547", "#94594a", "#a36351", "#b57259", "#c48262", "#cc9269", "#d98e6c", "#d8a070", "#e2ae8c", "#eec39f", "#fbd9b3"]}, {"key": "Ink389", "name": "meshpart310", "title": "Silver locks", "steps": [52, 310, 1327, 2826, 4005, 4905], "soft": true, "palette": ["#5e5e72", "#797b8d", "#7d8090", "#84879b", "#888ba2", "#8f92af", "#979db6", "#a3a7bf", "#adb2c6", "#b9becf", "#c2c7d6", "#cbcfdc", "#d4d7e1", "#dcdfe6", "#e4e6ec", "#ebedf1"]}, {"key": "Ink398", "name": "meshpart321", "title": "Crown & hair", "steps": [56, 295, 1294, 2808, 4652, 6076], "soft": true, "palette": ["#36383a", "#673426", "#264765", "#315777", "#804a37", "#696c6e", "#937b59", "#818f99", "#b0976f", "#7da4bf", "#c8b286", "#98b4c5", "#b9c4cc", "#a4cee0", "#bbdae3", "#d0e4e8"]}, {"key": "Ink373", "name": "meshpart293", "title": "Dark tips", "steps": [32, 221, 971, 1843, 2367, 2825], "soft": true, "palette": ["#411c1d", "#492221", "#4f2626", "#562d29", "#5d3430", "#6f4539", "#774c3e", "#7d5141", "#835642", "#865a44", "#865948", "#8b5d4a", "#996b52", "#a6775a", "#b08164", "#ba8b6f"]}, {"key": "Ink370", "name": "meshpart291", "title": "Pale strands", "steps": [46, 317, 1261, 2612, 3940, 4836], "soft": true, "palette": ["#8d8281", "#958a89", "#a09492", "#aca09e", "#b8aaa8", "#c2b5b2", "#c5b7b5", "#cabcb9", "#d0c4c0", "#d7cbc7", "#ded2cd", "#e5dad4", "#eae0da", "#f1eae6", "#f8f5f3", "#fefefe"]}],get=id=>document.getElementById(id);
+let titles=['','Broad shapes','Secondary masses','Tapered turns','Small details','Long pen marks','Short pen marks','Painter export','Soft tones test'];
+let notes=['','Check the main ground and large changes in value.','Follow the cut of the fabric or the direction of the largest locks.','Look at how wedges meet the shadows and form the recesses.','Check the spacing of small shapes before adding the finest marks.','Long narrow marks search several directions on the surface. Look for connected borders.','Short marks finish turns and highlights. Watch for broken edges or excess texture.','The receiving UV masks are padded and softened. Each swatch has an editable fill.','The blend favors nearby colors. Watch pale lines and compare the broad rolls with stage 7.'];
+for(let [i,r] of cases.entries())get('piece').add(new Option(r.title,i))
+function update(){
+ let r=cases[+get('piece').value],step=get('stage');
+ step.max=r.soft?8:7;let n=Math.min(+step.value,+step.max);step.value=n;
+ let p='Steps/'+r.key+'/'+get('view').value+'-';
+ get('orig').src=p+'0.png';get('paint').src=p+n+'.png';
+ get('caption').textContent=n+' / '+titles[n];get('desc').textContent=notes[n];
+ get('count').textContent=r.name+'  ·  '+r.steps[Math.min(6,n)-1].toLocaleString('en-US')+' marks';
+ get('end').textContent=r.soft?'Soft tones test':'Painter export';
+ get('palette').innerHTML=r.palette.map(c=>'<i title="'+c+'" style="background:'+c+'"></i>').join('');
+ get('link').href='Index.html#'+r.name;get('back').disabled=n===1;get('next').disabled=n===+step.max;
+}
+get('back').onclick=()=>{get('stage').stepDown();update()};get('next').onclick=()=>{get('stage').stepUp();update()};
+for(let id of ['stage','piece','view'])get(id).oninput=update;update();
+</script></html>
+<p style="padding:.75rem;margin:0"><a href="../../index.html#browse-studies">Ani Library · Browse studies</a></p>
+<script>
+document.addEventListener("click", async event => {
+  const link = event.target.closest("a[href]");
+  if (!link || event.defaultPrevented || !/\.(blend\d*|spp|fbx|obj|zip|mp4|mov)$/i.test(link.pathname)) return;
+  if (link.origin !== location.origin) return;
+  event.preventDefault();
+  const home = new URL("../", location.href);
+  const key = "library/project/" + decodeURIComponent(link.pathname.slice(home.pathname.length));
+  try {
+    const response = await fetch(new URL("../../preview-downloads.json", location.href));
+    const packages = await response.json();
+    location.href = packages[key] || new URL("../../index.html#study-packages", location.href);
+  } catch { location.href = new URL("../../index.html#study-packages", location.href); }
+});
+</script>

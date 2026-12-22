@@ -1,0 +1,9112 @@
+{
+ "armright": {
+  "role": "armwear",
+  "category": "clothing",
+  "centre": [
+   138.51151,
+   6.26735,
+   -62.7079
+  ],
+  "dims": [
+   5.237,
+   2.204,
+   1.415
+  ],
+  "sets": [
+   "g47",
+   "g52",
+   "g54",
+   "set1"
+  ]
+ },
+ "circle.002": {
+  "role": "accessory",
+  "category": "accessory",
+  "centre": [
+   142.3355,
+   5.21914,
+   -60.8785
+  ],
+  "dims": [
+   0.313,
+   1.162,
+   4.885
+  ],
+  "sets": []
+ },
+ "circle.003": {
+  "role": "accessory_flowers",
+  "category": "accessory",
+  "centre": [
+   143.9165,
+   5.98675,
+   -61.84405
+  ],
+  "dims": [
+   2.779,
+   2.685,
+   0.551
+  ],
+  "sets": [
+   "set4",
+   "w12"
+  ]
+ },
+ "cube.003": {
+  "role": "accessory_hat",
+  "category": "accessory",
+  "centre": [
+   131.532,
+   7.7446,
+   -63.2998
+  ],
+  "dims": [
+   1.884,
+   1.901,
+   1.544
+  ],
+  "sets": [
+   "g63",
+   "g64"
+  ]
+ },
+ "handle": {
+  "role": "Dressed anatomy",
+  "category": "anatomy",
+  "centre": [
+   370.883,
+   6.59646,
+   -99.85325
+  ],
+  "dims": [
+   4.336,
+   4.228,
+   1.836
+  ],
+  "sets": []
+ },
+ "handle1": {
+  "role": "Dressed anatomy",
+  "category": "anatomy",
+  "centre": [
+   313.0535,
+   5.87973,
+   -100.6615
+  ],
+  "dims": [
+   2.165,
+   2.272,
+   1.231
+  ],
+  "sets": []
+ },
+ "handle10": {
+  "role": "Layered armor",
+  "category": "armor",
+  "centre": [
+   72.57325,
+   3.68306,
+   -125.99
+  ],
+  "dims": [
+   2.185,
+   2.288,
+   1.636
+  ],
+  "sets": [
+   "g40"
+  ]
+ },
+ "handle11": {
+  "role": "Plate and helmet",
+  "category": "armor",
+  "centre": [
+   68.4992,
+   3.51944,
+   -126.041
+  ],
+  "dims": [
+   2.177,
+   1.945,
+   1.278
+  ],
+  "sets": []
+ },
+ "handle13": {
+  "role": "Cuffs and trims",
+  "category": "armor",
+  "centre": [
+   72.5338,
+   3.94671,
+   -125.977
+  ],
+  "dims": [
+   4.496,
+   1.527,
+   1.534
+  ],
+  "sets": [
+   "g40"
+  ]
+ },
+ "handle14": {
+  "role": "Plate and helmet",
+  "category": "armor",
+  "centre": [
+   64.81105,
+   3.58067,
+   -126.042
+  ],
+  "dims": [
+   2.089,
+   2.073,
+   1.272
+  ],
+  "sets": [
+   "g39"
+  ]
+ },
+ "handle16": {
+  "role": "Cuffs and trims",
+  "category": "armor",
+  "centre": [
+   64.87835,
+   4.00872,
+   -126.0945
+  ],
+  "dims": [
+   3.639,
+   1.213,
+   1.327
+  ],
+  "sets": [
+   "g39"
+  ]
+ },
+ "handle17": {
+  "role": "Layered armor",
+  "category": "armor",
+  "centre": [
+   58.8045,
+   3.06597,
+   -126.224
+  ],
+  "dims": [
+   9.413,
+   4.156,
+   2.672
+  ],
+  "sets": [
+   "g38"
+  ]
+ },
+ "handle19": {
+  "role": "Cuffs and trims",
+  "category": "armor",
+  "centre": [
+   58.7731,
+   3.93891,
+   -126.2235
+  ],
+  "dims": [
+   4.448,
+   2.208,
+   1.473
+  ],
+  "sets": [
+   "g38"
+  ]
+ },
+ "handle1_2": {
+  "role": "Layered armor",
+  "category": "armor",
+  "centre": [
+   97.17285,
+   4.69333,
+   -125.803
+  ],
+  "dims": [
+   4.449,
+   4.446,
+   3.272
+  ],
+  "sets": [
+   "w1"
+  ]
+ },
+ "handle1_3": {
+  "role": "combatCoat",
+  "category": "clothing",
+  "centre": [
+   -128.245,
+   4.45156,
+   -65.0974
+  ],
+  "dims": [
+   4.46,
+   4.395,
+   2.338
+  ],
+  "sets": []
+ },
+ "handle2": {
+  "role": "Dressed anatomy",
+  "category": "anatomy",
+  "centre": [
+   316.603,
+   6.26928,
+   -100.72785
+  ],
+  "dims": [
+   4.688,
+   4.272,
+   1.802
+  ],
+  "sets": []
+ },
+ "handle20": {
+  "role": "Layered armor",
+  "category": "armor",
+  "centre": [
+   51.3724,
+   3.73219,
+   -126.0225
+  ],
+  "dims": [
+   5.049,
+   4.461,
+   1.407
+  ],
+  "sets": []
+ },
+ "handle21": {
+  "role": "Layered armor",
+  "category": "armor",
+  "centre": [
+   44.69955,
+   3.71208,
+   -126.011
+  ],
+  "dims": [
+   2.521,
+   2.948,
+   1.486
+  ],
+  "sets": [
+   "g37"
+  ]
+ },
+ "handle23": {
+  "role": "Cuffs and trims",
+  "category": "armor",
+  "centre": [
+   44.6559,
+   4.00722,
+   -126.092
+  ],
+  "dims": [
+   4.453,
+   2.238,
+   1.268
+  ],
+  "sets": [
+   "g37"
+  ]
+ },
+ "handle24": {
+  "role": "Layered armor",
+  "category": "armor",
+  "centre": [
+   39.04985,
+   4.0314,
+   -125.9405
+  ],
+  "dims": [
+   3.292,
+   3.618,
+   1.981
+  ],
+  "sets": [
+   "g36"
+  ]
+ },
+ "handle26": {
+  "role": "Cuffs and trims",
+  "category": "armor",
+  "centre": [
+   39.0283,
+   4.56433,
+   -126.056
+  ],
+  "dims": [
+   4.608,
+   2.183,
+   1.434
+  ],
+  "sets": [
+   "g36"
+  ]
+ },
+ "handle27": {
+  "role": "Layered armor",
+  "category": "armor",
+  "centre": [
+   178.016,
+   3.82279,
+   -125.403
+  ],
+  "dims": [
+   3.124,
+   3.589,
+   2.078
+  ],
+  "sets": []
+ },
+ "handle28": {
+  "role": "Layered armor",
+  "category": "armor",
+  "centre": [
+   33.8722,
+   4.00805,
+   -126.495
+  ],
+  "dims": [
+   3.96,
+   3.548,
+   2.668
+  ],
+  "sets": []
+ },
+ "handle29": {
+  "role": "Plate and helmet",
+  "category": "armor",
+  "centre": [
+   27.56635,
+   4.16505,
+   -127.0965
+  ],
+  "dims": [
+   3.069,
+   3.715,
+   1.957
+  ],
+  "sets": []
+ },
+ "handle3": {
+  "role": "Cuffs and trims",
+  "category": "armor",
+  "centre": [
+   97.1949,
+   4.44852,
+   -126.271
+  ],
+  "dims": [
+   7.718,
+   2.342,
+   2.484
+  ],
+  "sets": [
+   "w1"
+  ]
+ },
+ "handle30": {
+  "role": "Plate and helmet",
+  "category": "armor",
+  "centre": [
+   20.4444,
+   3.84594,
+   -127.0745
+  ],
+  "dims": [
+   3.508,
+   3.045,
+   2.113
+  ],
+  "sets": [
+   "g35"
+  ]
+ },
+ "handle32": {
+  "role": "Cuffs and trims",
+  "category": "armor",
+  "centre": [
+   20.2441,
+   4.06054,
+   -127.376
+  ],
+  "dims": [
+   6.188,
+   2.301,
+   1.58
+  ],
+  "sets": [
+   "g35"
+  ]
+ },
+ "handle3_2": {
+  "role": "kimono",
+  "category": "clothing",
+  "centre": [
+   -123.3175,
+   4.95256,
+   -64.4055
+  ],
+  "dims": [
+   4.557,
+   4.488,
+   2.396
+  ],
+  "sets": []
+ },
+ "handle4": {
+  "role": "Layered armor",
+  "category": "armor",
+  "centre": [
+   86.9931,
+   4.22906,
+   -126.234
+  ],
+  "dims": [
+   3.145,
+   3.327,
+   2.15
+  ],
+  "sets": [
+   "g28"
+  ]
+ },
+ "handle4_2": {
+  "role": "jumpsuit",
+  "category": "clothing",
+  "centre": [
+   -118.156,
+   4.72841,
+   -64.29665
+  ],
+  "dims": [
+   4.382,
+   4.04,
+   1.455
+  ],
+  "sets": []
+ },
+ "handle5": {
+  "role": "Dressed anatomy",
+  "category": "anatomy",
+  "centre": [
+   320.68001,
+   6.28357,
+   -100.6299
+  ],
+  "dims": [
+   2.718,
+   3.08,
+   1.56
+  ],
+  "sets": []
+ },
+ "handle6": {
+  "role": "Dressed anatomy",
+  "category": "anatomy",
+  "centre": [
+   324.3345,
+   5.94827,
+   -101.00385
+  ],
+  "dims": [
+   4.667,
+   4.115,
+   4.792
+  ],
+  "sets": []
+ },
+ "handle6_2": {
+  "role": "Cuffs and trims",
+  "category": "armor",
+  "centre": [
+   86.91465,
+   3.89076,
+   -126.3475
+  ],
+  "dims": [
+   6.317,
+   2.17,
+   1.653
+  ],
+  "sets": [
+   "g28"
+  ]
+ },
+ "handle9": {
+  "role": "Layered armor",
+  "category": "armor",
+  "centre": [
+   80.1309,
+   3.62184,
+   -126.5555
+  ],
+  "dims": [
+   6.471,
+   4.29,
+   2.321
+  ],
+  "sets": []
+ },
+ "handle_10": {
+  "role": "Layered armor",
+  "category": "armor",
+  "centre": [
+   103.9025,
+   5.04196,
+   -125.5405
+  ],
+  "dims": [
+   6.631,
+   6.385,
+   3.955
+  ],
+  "sets": []
+ },
+ "handle_11": {
+  "role": "Dressed anatomy",
+  "category": "anatomy",
+  "centre": [
+   217.9565,
+   7.5073,
+   -99.6364
+  ],
+  "dims": [
+   4.139,
+   4.428,
+   2.153
+  ],
+  "sets": []
+ },
+ "handle_12": {
+  "role": "Layered armor",
+  "category": "armor",
+  "centre": [
+   109.2955,
+   5.20518,
+   -125.039
+  ],
+  "dims": [
+   4.883,
+   4.494,
+   2.804
+  ],
+  "sets": []
+ },
+ "handle_13": {
+  "role": "Layered armor",
+  "category": "armor",
+  "centre": [
+   114.741,
+   5.60989,
+   -124.5735
+  ],
+  "dims": [
+   4.52,
+   5.569,
+   2.215
+  ],
+  "sets": []
+ },
+ "handle_14": {
+  "role": "Layered armor",
+  "category": "armor",
+  "centre": [
+   118.8055,
+   5.77236,
+   -124.333
+  ],
+  "dims": [
+   4.591,
+   5.575,
+   2.244
+  ],
+  "sets": []
+ },
+ "handle_15": {
+  "role": "Plate and helmet",
+  "category": "armor",
+  "centre": [
+   -65.3306,
+   3.8925,
+   -127.156
+  ],
+  "dims": [
+   5.136,
+   4.607,
+   2.374
+  ],
+  "sets": []
+ },
+ "handle_16": {
+  "role": "Torso planes",
+  "category": "anatomy",
+  "centre": [
+   138.44051,
+   6.50399,
+   -99.8762
+  ],
+  "dims": [
+   6.297,
+   4.44,
+   1.644
+  ],
+  "sets": []
+ },
+ "handle_17": {
+  "role": "Layered armor",
+  "category": "armor",
+  "centre": [
+   -60.0885,
+   2.61108,
+   -126.6655
+  ],
+  "dims": [
+   2.191,
+   2.267,
+   1.357
+  ],
+  "sets": []
+ },
+ "handle_18": {
+  "role": "Layered armor",
+  "category": "armor",
+  "centre": [
+   -60.0853,
+   4.79641,
+   -126.858
+  ],
+  "dims": [
+   4.685,
+   2.959,
+   1.57
+  ],
+  "sets": []
+ },
+ "handle_19": {
+  "role": "Layered armor",
+  "category": "armor",
+  "centre": [
+   -53.22225,
+   2.71376,
+   -126.8735
+  ],
+  "dims": [
+   2.429,
+   2.25,
+   1.417
+  ],
+  "sets": []
+ },
+ "handle_20": {
+  "role": "Layered armor",
+  "category": "armor",
+  "centre": [
+   -53.22615,
+   4.60207,
+   -126.8445
+  ],
+  "dims": [
+   5.029,
+   3.309,
+   1.721
+  ],
+  "sets": []
+ },
+ "handle_21": {
+  "role": "Layered armor",
+  "category": "armor",
+  "centre": [
+   -47.6951,
+   3.99423,
+   -127.05
+  ],
+  "dims": [
+   4.33,
+   3.749,
+   1.666
+  ],
+  "sets": []
+ },
+ "handle_22": {
+  "role": "Layered armor",
+  "category": "armor",
+  "centre": [
+   -43.17215,
+   4.342,
+   -126.796
+  ],
+  "dims": [
+   4.369,
+   2.904,
+   1.702
+  ],
+  "sets": []
+ },
+ "handle_23": {
+  "role": "Layered armor",
+  "category": "armor",
+  "centre": [
+   -38.2824,
+   4.706,
+   -126.739
+  ],
+  "dims": [
+   4.406,
+   2.162,
+   1.572
+  ],
+  "sets": []
+ },
+ "handle_24": {
+  "role": "Layered armor",
+  "category": "armor",
+  "centre": [
+   -33.06025,
+   4.22964,
+   -126.919
+  ],
+  "dims": [
+   4.369,
+   2.533,
+   1.798
+  ],
+  "sets": []
+ },
+ "handle_25": {
+  "role": "Layered armor",
+  "category": "armor",
+  "centre": [
+   -27.49905,
+   3.8997,
+   -126.922
+  ],
+  "dims": [
+   4.632,
+   4.249,
+   2.05
+  ],
+  "sets": []
+ },
+ "handle_26": {
+  "role": "Layered armor",
+  "category": "armor",
+  "centre": [
+   -22.2435,
+   2.22386,
+   -126.644
+  ],
+  "dims": [
+   2.218,
+   2.248,
+   1.578
+  ],
+  "sets": []
+ },
+ "handle_27": {
+  "role": "Layered armor",
+  "category": "armor",
+  "centre": [
+   -22.2392,
+   4.79943,
+   -126.92
+  ],
+  "dims": [
+   4.458,
+   3.705,
+   1.714
+  ],
+  "sets": []
+ },
+ "handle_28": {
+  "role": "Layered armor",
+  "category": "armor",
+  "centre": [
+   -5.50149,
+   2.38704,
+   -126.5895
+  ],
+  "dims": [
+   2.308,
+   1.82,
+   1.643
+  ],
+  "sets": []
+ },
+ "handle_29": {
+  "role": "Plate and helmet",
+  "category": "armor",
+  "centre": [
+   -16.18925,
+   4.54828,
+   -127.0335
+  ],
+  "dims": [
+   4.749,
+   4.081,
+   2.011
+  ],
+  "sets": []
+ },
+ "handle_3": {
+  "role": "Dressed anatomy",
+  "category": "anatomy",
+  "centre": [
+   309.44701,
+   6.61256,
+   -100.71895
+  ],
+  "dims": [
+   3.886,
+   5.248,
+   1.726
+  ],
+  "sets": []
+ },
+ "handle_30": {
+  "role": "Layered armor",
+  "category": "armor",
+  "centre": [
+   -11.24021,
+   4.71477,
+   -127.03
+  ],
+  "dims": [
+   4.512,
+   4.425,
+   1.876
+  ],
+  "sets": []
+ },
+ "handle_31": {
+  "role": "Layered armor",
+  "category": "armor",
+  "centre": [
+   -5.50417,
+   4.59949,
+   -126.865
+  ],
+  "dims": [
+   4.512,
+   2.585,
+   1.636
+  ],
+  "sets": []
+ },
+ "handle_32": {
+  "role": "Layered armor",
+  "category": "armor",
+  "centre": [
+   0.70474,
+   4.88108,
+   -126.828
+  ],
+  "dims": [
+   4.685,
+   2.959,
+   1.57
+  ],
+  "sets": []
+ },
+ "handle_33": {
+  "role": "Layered armor",
+  "category": "armor",
+  "centre": [
+   0.70043,
+   2.26804,
+   -126.818
+  ],
+  "dims": [
+   2.191,
+   2.267,
+   1.356
+  ],
+  "sets": []
+ },
+ "handle_34": {
+  "role": "Layered armor",
+  "category": "armor",
+  "centre": [
+   13.36135,
+   3.13327,
+   -127.275
+  ],
+  "dims": [
+   5.451,
+   4.388,
+   1.668
+  ],
+  "sets": []
+ },
+ "handle_35": {
+  "role": "bodysuit",
+  "category": "nonblocky",
+  "centre": [
+   140.391,
+   33.392,
+   -103.018
+  ],
+  "dims": [
+   3.272,
+   6.652,
+   3.782
+  ],
+  "sets": []
+ },
+ "handle_36": {
+  "role": "ninja",
+  "category": "clothing",
+  "centre": [
+   -87.5345,
+   5.16908,
+   -63.8059
+  ],
+  "dims": [
+   4.32,
+   4.57,
+   1.866
+  ],
+  "sets": []
+ },
+ "handle_37": {
+  "role": "kimono",
+  "category": "clothing",
+  "centre": [
+   -65.36175,
+   5.10147,
+   -63.46545
+  ],
+  "dims": [
+   5.439,
+   4.302,
+   2.218
+  ],
+  "sets": []
+ },
+ "handle_38": {
+  "role": "streetwear",
+  "category": "clothing",
+  "centre": [
+   -43.8697,
+   5.09439,
+   -63.11785
+  ],
+  "dims": [
+   4.374,
+   4.618,
+   1.985
+  ],
+  "sets": []
+ },
+ "handle_39": {
+  "role": "streetwear",
+  "category": "clothing",
+  "centre": [
+   -39.8579,
+   4.85732,
+   -63.2042
+  ],
+  "dims": [
+   4.389,
+   4.463,
+   1.596
+  ],
+  "sets": []
+ },
+ "handle_4": {
+  "role": "Dressed anatomy",
+  "category": "anatomy",
+  "centre": [
+   273.71201,
+   6.86062,
+   -100.5632
+  ],
+  "dims": [
+   4.352,
+   4.261,
+   1.528
+  ],
+  "sets": []
+ },
+ "handle_40": {
+  "role": "workwear",
+  "category": "clothing",
+  "centre": [
+   -35.6199,
+   4.7321,
+   -63.2085
+  ],
+  "dims": [
+   4.357,
+   4.173,
+   2.213
+  ],
+  "sets": []
+ },
+ "handle_41": {
+  "role": "Dressed anatomy",
+  "category": "anatomy",
+  "centre": [
+   208.598,
+   6.99145,
+   -99.61305
+  ],
+  "dims": [
+   4.974,
+   4.134,
+   1.816
+  ],
+  "sets": []
+ },
+ "handle_42": {
+  "role": "Dressed anatomy",
+  "category": "anatomy",
+  "centre": [
+   202.907,
+   7.01,
+   -100.00245
+  ],
+  "dims": [
+   4.74,
+   4.541,
+   2.281
+  ],
+  "sets": []
+ },
+ "handle_43": {
+  "role": "streetwear",
+  "category": "clothing",
+  "centre": [
+   -30.8664,
+   4.841,
+   -63.4043
+  ],
+  "dims": [
+   4.721,
+   4.457,
+   2.702
+  ],
+  "sets": []
+ },
+ "handle_44": {
+  "role": "priestRobe",
+  "category": "clothing",
+  "centre": [
+   -24.8647,
+   4.84102,
+   -63.2503
+  ],
+  "dims": [
+   4.838,
+   4.298,
+   2.905
+  ],
+  "sets": []
+ },
+ "handle_45": {
+  "role": "tribal",
+  "category": "clothing",
+  "centre": [
+   104.864,
+   14.4966,
+   -63.19775
+  ],
+  "dims": [
+   2.734,
+   4.141,
+   1.938
+  ],
+  "sets": []
+ },
+ "handle_46": {
+  "role": "streetwear",
+  "category": "clothing",
+  "centre": [
+   -294.79651,
+   6.3604,
+   -64.53455
+  ],
+  "dims": [
+   4.253,
+   4.335,
+   1.676
+  ],
+  "sets": []
+ },
+ "handle_47": {
+  "role": "winterCoat",
+  "category": "clothing",
+  "centre": [
+   -224.561,
+   6.51223,
+   -65.13155
+  ],
+  "dims": [
+   4.5,
+   4.38,
+   1.965
+  ],
+  "sets": []
+ },
+ "handle_48": {
+  "role": "uniformCoat",
+  "category": "clothing",
+  "centre": [
+   -218.509,
+   6.62466,
+   -64.92645
+  ],
+  "dims": [
+   4.178,
+   4.468,
+   1.656
+  ],
+  "sets": []
+ },
+ "handle_49": {
+  "role": "gothic",
+  "category": "clothing",
+  "centre": [
+   -212.409,
+   6.52085,
+   -64.75015
+  ],
+  "dims": [
+   4.238,
+   4.16,
+   1.406
+  ],
+  "sets": []
+ },
+ "handle_5": {
+  "role": "Dressed anatomy",
+  "category": "anatomy",
+  "centre": [
+   279.34401,
+   7.53388,
+   -100.19865
+  ],
+  "dims": [
+   4.384,
+   5.242,
+   3.281
+  ],
+  "sets": []
+ },
+ "handle_50": {
+  "role": "fantasyRobe",
+  "category": "clothing",
+  "centre": [
+   -205.5795,
+   6.6187,
+   -64.4895
+  ],
+  "dims": [
+   4.257,
+   4.167,
+   1.586
+  ],
+  "sets": []
+ },
+ "handle_51": {
+  "role": "suit",
+  "category": "clothing",
+  "centre": [
+   -183.7385,
+   5.80398,
+   -64.94835
+  ],
+  "dims": [
+   4.501,
+   4.203,
+   2.331
+  ],
+  "sets": []
+ },
+ "handle_52": {
+  "role": "hunter",
+  "category": "clothing",
+  "centre": [
+   -176.7845,
+   6.03963,
+   -65.4223
+  ],
+  "dims": [
+   4.991,
+   4.863,
+   3.708
+  ],
+  "sets": []
+ },
+ "handle_53": {
+  "role": "noble",
+  "category": "clothing",
+  "centre": [
+   -169.635,
+   6.02355,
+   -63.6824
+  ],
+  "dims": [
+   6.79,
+   4.416,
+   2.32
+  ],
+  "sets": []
+ },
+ "handle_54": {
+  "role": "adventurer",
+  "category": "clothing",
+  "centre": [
+   -163.286,
+   5.47515,
+   -63.42305
+  ],
+  "dims": [
+   4.274,
+   4.573,
+   3.016
+  ],
+  "sets": []
+ },
+ "handle_55": {
+  "role": "streetwear",
+  "category": "clothing",
+  "centre": [
+   -157.259,
+   5.09757,
+   -63.3677
+  ],
+  "dims": [
+   5.616,
+   3.981,
+   1.687
+  ],
+  "sets": []
+ },
+ "handle_56": {
+  "role": "samurai",
+  "category": "clothing",
+  "centre": [
+   -150.81001,
+   4.91263,
+   -63.36765
+  ],
+  "dims": [
+   4.364,
+   4.249,
+   1.734
+  ],
+  "sets": []
+ },
+ "handle_57": {
+  "role": "schoolUniform",
+  "category": "clothing",
+  "centre": [
+   -145.837,
+   4.71832,
+   -63.4407
+  ],
+  "dims": [
+   4.796,
+   4.335,
+   1.909
+  ],
+  "sets": []
+ },
+ "handle_6": {
+  "role": "Dressed anatomy",
+  "category": "anatomy",
+  "centre": [
+   256.25249,
+   6.85934,
+   -99.44005
+  ],
+  "dims": [
+   4.459,
+   4.155,
+   1.776
+  ],
+  "sets": []
+ },
+ "handle_7": {
+  "role": "Dressed anatomy",
+  "category": "anatomy",
+  "centre": [
+   236.722,
+   7.09958,
+   -99.49945
+  ],
+  "dims": [
+   5.254,
+   4.521,
+   1.621
+  ],
+  "sets": []
+ },
+ "handle_8": {
+  "role": "Dressed anatomy",
+  "category": "anatomy",
+  "centre": [
+   227.3315,
+   7.232,
+   -100.2132
+  ],
+  "dims": [
+   4.151,
+   4.19,
+   1.48
+  ],
+  "sets": []
+ },
+ "handle_9": {
+  "role": "Dressed anatomy",
+  "category": "anatomy",
+  "centre": [
+   223.26601,
+   7.25248,
+   -101.2618
+  ],
+  "dims": [
+   5.698,
+   4.294,
+   3.654
+  ],
+  "sets": []
+ },
+ "head": {
+  "role": "Face surface",
+  "category": "face",
+  "centre": [
+   138.509,
+   7.91729,
+   -62.70565
+  ],
+  "dims": [
+   1.318,
+   1.324,
+   1.319
+  ],
+  "sets": [
+   "g49",
+   "g50",
+   "set2"
+  ]
+ },
+ "head_goggles": {
+  "role": "accessory_goggles",
+  "category": "accessory",
+  "centre": [
+   138.5085,
+   8.40856,
+   -62.709
+  ],
+  "dims": [
+   1.577,
+   0.392,
+   1.606
+  ],
+  "sets": [
+   "g48",
+   "g49",
+   "set2"
+  ]
+ },
+ "head_hair": {
+  "role": "Long fall",
+  "category": "hair",
+  "centre": [
+   138.5105,
+   7.32711,
+   -62.76105
+  ],
+  "dims": [
+   1.941,
+   1.869,
+   1.821
+  ],
+  "sets": []
+ },
+ "head_hat": {
+  "role": "accessory_hat",
+  "category": "accessory",
+  "centre": [
+   138.355,
+   8.27132,
+   -62.70535
+  ],
+  "dims": [
+   4.95,
+   1.134,
+   4.34
+  ],
+  "sets": [
+   "g48",
+   "g50",
+   "set2"
+  ]
+ },
+ "legright": {
+  "role": "pants",
+  "category": "clothing",
+  "centre": [
+   138.5135,
+   4.10602,
+   -62.668
+  ],
+  "dims": [
+   2.297,
+   2.195,
+   1.324
+  ],
+  "sets": [
+   "g53",
+   "set1"
+  ]
+ },
+ "meshpart100": {
+  "role": "Torso planes",
+  "category": "anatomy",
+  "centre": [
+   329.0685,
+   6.47862,
+   -100.17365
+  ],
+  "dims": [
+   2.247,
+   2.406,
+   1.339
+  ],
+  "sets": []
+ },
+ "meshpart101": {
+  "role": "Torso planes",
+  "category": "anatomy",
+  "centre": [
+   155.341,
+   7.32216,
+   -100.01045
+  ],
+  "dims": [
+   2.224,
+   2.2,
+   1.611
+  ],
+  "sets": []
+ },
+ "meshpart102": {
+  "role": "Torso planes",
+  "category": "anatomy",
+  "centre": [
+   150.521,
+   7.32216,
+   -100.01005
+  ],
+  "dims": [
+   2.58,
+   2.223,
+   1.522
+  ],
+  "sets": []
+ },
+ "meshpart103": {
+  "role": "Torso planes",
+  "category": "anatomy",
+  "centre": [
+   147.8,
+   7.32217,
+   -100.0103
+  ],
+  "dims": [
+   2.592,
+   2.454,
+   1.645
+  ],
+  "sets": []
+ },
+ "meshpart104": {
+  "role": "Torso planes",
+  "category": "anatomy",
+  "centre": [
+   144.185,
+   7.32216,
+   -100.0101
+  ],
+  "dims": [
+   4.512,
+   2.097,
+   1.444
+  ],
+  "sets": []
+ },
+ "meshpart106": {
+  "role": "gothic",
+  "category": "nonblocky",
+  "centre": [
+   169.567,
+   29.1231,
+   -60.6728
+  ],
+  "dims": [
+   3.732,
+   4.177,
+   3.509
+  ],
+  "sets": []
+ },
+ "meshpart107": {
+  "role": "fantasyVest",
+  "category": "nonblocky",
+  "centre": [
+   174.34,
+   29.10955,
+   -60.67275
+  ],
+  "dims": [
+   3.022,
+   3.287,
+   2.877
+  ],
+  "sets": []
+ },
+ "meshpart108": {
+  "role": "fantasyVest",
+  "category": "clothing",
+  "centre": [
+   401.336,
+   6.42484,
+   -60.6728
+  ],
+  "dims": [
+   2.586,
+   3.707,
+   1.762
+  ],
+  "sets": [
+   "g04"
+  ]
+ },
+ "meshpart109": {
+  "role": "fantasyDress",
+  "category": "nonblocky",
+  "centre": [
+   178.925,
+   29.3935,
+   -60.67275
+  ],
+  "dims": [
+   3.306,
+   3.478,
+   2.919
+  ],
+  "sets": []
+ },
+ "meshpart110": {
+  "role": "Limb detail",
+  "category": "anatomy",
+  "centre": [
+   160.832,
+   9.93177,
+   -100.0103
+  ],
+  "dims": [
+   1.168,
+   2.116,
+   1.161
+  ],
+  "sets": []
+ },
+ "meshpart111": {
+  "role": "Limb detail",
+  "category": "anatomy",
+  "centre": [
+   157.7525,
+   9.93174,
+   -100.0101
+  ],
+  "dims": [
+   1.393,
+   2.168,
+   1.456
+  ],
+  "sets": []
+ },
+ "meshpart112": {
+  "role": "Limb detail",
+  "category": "anatomy",
+  "centre": [
+   155.3025,
+   9.93175,
+   -100.01045
+  ],
+  "dims": [
+   1.195,
+   2.098,
+   1.253
+  ],
+  "sets": []
+ },
+ "meshpart113": {
+  "role": "Limb detail",
+  "category": "anatomy",
+  "centre": [
+   152.901,
+   9.93178,
+   -100.01005
+  ],
+  "dims": [
+   1.242,
+   2.17,
+   1.294
+  ],
+  "sets": []
+ },
+ "meshpart115": {
+  "role": "Limb detail",
+  "category": "anatomy",
+  "centre": [
+   149.1445,
+   9.93176,
+   -100.01025
+  ],
+  "dims": [
+   3.871,
+   2.246,
+   1.276
+  ],
+  "sets": []
+ },
+ "meshpart116": {
+  "role": "Plate and helmet",
+  "category": "armor",
+  "centre": [
+   156.065,
+   10.58522,
+   -122.832
+  ],
+  "dims": [
+   1.74,
+   2.534,
+   2.328
+  ],
+  "sets": []
+ },
+ "meshpart117": {
+  "role": "maid",
+  "category": "clothing",
+  "centre": [
+   124.086,
+   5.24769,
+   -63.2073
+  ],
+  "dims": [
+   5.012,
+   4.573,
+   2.107
+  ],
+  "sets": []
+ },
+ "meshpart118": {
+  "role": "kimono",
+  "category": "clothing",
+  "centre": [
+   118.386,
+   5.24769,
+   -63.20735
+  ],
+  "dims": [
+   4.888,
+   4.277,
+   2.021
+  ],
+  "sets": []
+ },
+ "meshpart119": {
+  "role": "Face surface",
+  "category": "face",
+  "centre": [
+   162.237,
+   7.32216,
+   -90.08395
+  ],
+  "dims": [
+   1.206,
+   1.21,
+   1.206
+  ],
+  "sets": []
+ },
+ "meshpart120": {
+  "role": "Face surface",
+  "category": "face",
+  "centre": [
+   163.571,
+   7.32216,
+   -90.08395
+  ],
+  "dims": [
+   1.216,
+   1.212,
+   1.207
+  ],
+  "sets": []
+ },
+ "meshpart121": {
+  "role": "Face surface",
+  "category": "face",
+  "centre": [
+   165.021,
+   7.32216,
+   -90.08395
+  ],
+  "dims": [
+   1.204,
+   1.209,
+   1.204
+  ],
+  "sets": []
+ },
+ "meshpart122": {
+  "role": "Face surface",
+  "category": "face",
+  "centre": [
+   166.535,
+   7.32216,
+   -90.08395
+  ],
+  "dims": [
+   1.198,
+   1.202,
+   1.198
+  ],
+  "sets": []
+ },
+ "meshpart123": {
+  "role": "Face surface",
+  "category": "face",
+  "centre": [
+   167.9205,
+   7.32216,
+   -90.08395
+  ],
+  "dims": [
+   1.203,
+   1.208,
+   1.204
+  ],
+  "sets": []
+ },
+ "meshpart139": {
+  "role": "streetwear",
+  "category": "clothing",
+  "centre": [
+   180.0695,
+   6.17597,
+   -60.42865
+  ],
+  "dims": [
+   2.177,
+   2.589,
+   1.559
+  ],
+  "sets": [
+   "g42"
+  ]
+ },
+ "meshpart140": {
+  "role": "Plate and helmet",
+  "category": "armor",
+  "centre": [
+   160.7745,
+   6.17597,
+   -122.832
+  ],
+  "dims": [
+   4.893,
+   6.129,
+   2.686
+  ],
+  "sets": []
+ },
+ "meshpart141": {
+  "role": "ninja",
+  "category": "clothing",
+  "centre": [
+   150.247,
+   6.92187,
+   -63.14925
+  ],
+  "dims": [
+   4.34,
+   4.684,
+   2.763
+  ],
+  "sets": []
+ },
+ "meshpart142": {
+  "role": "Plate and helmet",
+  "category": "armor",
+  "centre": [
+   166.0815,
+   6.17598,
+   -122.832
+  ],
+  "dims": [
+   7.593,
+   6.918,
+   4.252
+  ],
+  "sets": []
+ },
+ "meshpart143": {
+  "role": "Plate and helmet",
+  "category": "armor",
+  "centre": [
+   156.065,
+   6.17597,
+   -122.8325
+  ],
+  "dims": [
+   4.892,
+   6.129,
+   3.153
+  ],
+  "sets": []
+ },
+ "meshpart144": {
+  "role": "Plate and helmet",
+  "category": "armor",
+  "centre": [
+   161.1885,
+   11.14839,
+   -122.832
+  ],
+  "dims": [
+   2.409,
+   3.249,
+   2.276
+  ],
+  "sets": []
+ },
+ "meshpart145": {
+  "role": "Plate and helmet",
+  "category": "armor",
+  "centre": [
+   166.097,
+   11.1484,
+   -122.832
+  ],
+  "dims": [
+   1.502,
+   2.199,
+   1.422
+  ],
+  "sets": []
+ },
+ "meshpart147": {
+  "role": "Face surface",
+  "category": "face",
+  "centre": [
+   138.617,
+   7.23353,
+   -90.08395
+  ],
+  "dims": [
+   1.198,
+   1.202,
+   1.198
+  ],
+  "sets": []
+ },
+ "meshpart148": {
+  "role": "Face surface",
+  "category": "face",
+  "centre": [
+   137.022,
+   7.23353,
+   -90.08395
+  ],
+  "dims": [
+   1.202,
+   1.206,
+   1.202
+  ],
+  "sets": []
+ },
+ "meshpart149": {
+  "role": "Head with extras",
+  "category": "face",
+  "centre": [
+   133.5665,
+   7.23353,
+   -90.08395
+  ],
+  "dims": [
+   1.219,
+   1.219,
+   1.219
+  ],
+  "sets": []
+ },
+ "meshpart150": {
+  "role": "Face surface",
+  "category": "face",
+  "centre": [
+   135.162,
+   7.23353,
+   -90.08395
+  ],
+  "dims": [
+   1.204,
+   1.209,
+   1.204
+  ],
+  "sets": []
+ },
+ "meshpart151": {
+  "role": "Face surface",
+  "category": "face",
+  "centre": [
+   131.7215,
+   7.23353,
+   -90.084
+  ],
+  "dims": [
+   1.201,
+   1.206,
+   1.201
+  ],
+  "sets": []
+ },
+ "meshpart152": {
+  "role": "Face surface",
+  "category": "face",
+  "centre": [
+   129.987,
+   7.23353,
+   -90.08395
+  ],
+  "dims": [
+   1.204,
+   1.208,
+   1.203
+  ],
+  "sets": []
+ },
+ "meshpart153": {
+  "role": "Face surface",
+  "category": "face",
+  "centre": [
+   128.298,
+   7.23353,
+   -90.084
+  ],
+  "dims": [
+   1.214,
+   1.209,
+   1.215
+  ],
+  "sets": []
+ },
+ "meshpart154": {
+  "role": "Head with extras",
+  "category": "face",
+  "centre": [
+   126.7725,
+   7.23353,
+   -90.08395
+  ],
+  "dims": [
+   1.263,
+   1.219,
+   1.277
+  ],
+  "sets": []
+ },
+ "meshpart155": {
+  "role": "Face surface",
+  "category": "face",
+  "centre": [
+   125.375,
+   7.23353,
+   -90.08395
+  ],
+  "dims": [
+   1.206,
+   1.21,
+   1.206
+  ],
+  "sets": []
+ },
+ "meshpart156": {
+  "role": "Face surface",
+  "category": "face",
+  "centre": [
+   123.9165,
+   7.23353,
+   -90.084
+  ],
+  "dims": [
+   1.201,
+   1.206,
+   1.201
+  ],
+  "sets": []
+ },
+ "meshpart157": {
+  "role": "adventurer",
+  "category": "clothing",
+  "centre": [
+   113.3165,
+   5.24769,
+   -63.20735
+  ],
+  "dims": [
+   4.575,
+   4.08,
+   1.322
+  ],
+  "sets": []
+ },
+ "meshpart158": {
+  "role": "casual",
+  "category": "clothing",
+  "centre": [
+   108.0395,
+   5.24769,
+   -63.20735
+  ],
+  "dims": [
+   4.653,
+   4.206,
+   1.381
+  ],
+  "sets": []
+ },
+ "meshpart159": {
+  "role": "martialArts",
+  "category": "clothing",
+  "centre": [
+   108.142,
+   13.76425,
+   -63.20735
+  ],
+  "dims": [
+   2.552,
+   2.386,
+   1.657
+  ],
+  "sets": []
+ },
+ "meshpart160": {
+  "role": "Short layers",
+  "category": "hair",
+  "centre": [
+   149.136,
+   7.49514,
+   -69.65025
+  ],
+  "dims": [
+   2.93,
+   1.723,
+   1.616
+  ],
+  "sets": []
+ },
+ "meshpart161": {
+  "role": "Long fall",
+  "category": "hair",
+  "centre": [
+   146.2075,
+   7.49514,
+   -69.65025
+  ],
+  "dims": [
+   2.049,
+   2.585,
+   1.956
+  ],
+  "sets": []
+ },
+ "meshpart162": {
+  "role": "Long fall",
+  "category": "hair",
+  "centre": [
+   143.991,
+   7.69266,
+   -69.65025
+  ],
+  "dims": [
+   2.16,
+   3.031,
+   2.765
+  ],
+  "sets": []
+ },
+ "meshpart163": {
+  "role": "Short layers",
+  "category": "hair",
+  "centre": [
+   140.811,
+   7.69265,
+   -69.65025
+  ],
+  "dims": [
+   1.708,
+   1.672,
+   1.717
+  ],
+  "sets": []
+ },
+ "meshpart164": {
+  "role": "Short layers",
+  "category": "hair",
+  "centre": [
+   138.7315,
+   7.69266,
+   -69.65025
+  ],
+  "dims": [
+   1.889,
+   1.831,
+   1.556
+  ],
+  "sets": []
+ },
+ "meshpart165": {
+  "role": "Long fall",
+  "category": "hair",
+  "centre": [
+   136.6045,
+   7.69266,
+   -69.65025
+  ],
+  "dims": [
+   1.879,
+   1.879,
+   1.767
+  ],
+  "sets": []
+ },
+ "meshpart167": {
+  "role": "Ties and braids",
+  "category": "hair",
+  "centre": [
+   132.352,
+   7.94265,
+   -69.65025
+  ],
+  "dims": [
+   1.912,
+   3.209,
+   1.65
+  ],
+  "sets": []
+ },
+ "meshpart168": {
+  "role": "Long fall",
+  "category": "hair",
+  "centre": [
+   130.57401,
+   7.94265,
+   -69.65025
+  ],
+  "dims": [
+   2.75,
+   3.328,
+   2.453
+  ],
+  "sets": []
+ },
+ "meshpart169": {
+  "role": "hunter",
+  "category": "clothing",
+  "centre": [
+   184.503,
+   6.17597,
+   -60.42865
+  ],
+  "dims": [
+   2.766,
+   2.824,
+   1.8
+  ],
+  "sets": [
+   "g41"
+  ]
+ },
+ "meshpart171": {
+  "role": "armwear_wraps",
+  "category": "clothing",
+  "centre": [
+   184.5,
+   6.40516,
+   -60.42865
+  ],
+  "dims": [
+   4.406,
+   2.094,
+   1.259
+  ],
+  "sets": [
+   "g41"
+  ]
+ },
+ "meshpart173": {
+  "role": "kimono",
+  "category": "clothing",
+  "centre": [
+   114.9065,
+   13.76425,
+   -63.20735
+  ],
+  "dims": [
+   2.439,
+   2.337,
+   1.364
+  ],
+  "sets": []
+ },
+ "meshpart174": {
+  "role": "Head with extras",
+  "category": "face",
+  "centre": [
+   264.45349,
+   7.77939,
+   -90.19805
+  ],
+  "dims": [
+   1.865,
+   2.27,
+   2.122
+  ],
+  "sets": []
+ },
+ "meshpart175": {
+  "role": "Dressed anatomy",
+  "category": "anatomy",
+  "centre": [
+   164.1835,
+   6.8251,
+   -100.01005
+  ],
+  "dims": [
+   4.255,
+   4.251,
+   1.748
+  ],
+  "sets": []
+ },
+ "meshpart176": {
+  "role": "Dressed anatomy",
+  "category": "anatomy",
+  "centre": [
+   168.992,
+   6.8251,
+   -100.01025
+  ],
+  "dims": [
+   4.22,
+   4.142,
+   1.664
+  ],
+  "sets": []
+ },
+ "meshpart177": {
+  "role": "battleArmor",
+  "category": "clothing",
+  "centre": [
+   103.4485,
+   5.24769,
+   -63.20735
+  ],
+  "dims": [
+   2.755,
+   4.208,
+   1.48
+  ],
+  "sets": []
+ },
+ "meshpart178": {
+  "role": "martialArts",
+  "category": "clothing",
+  "centre": [
+   99.03745,
+   5.24769,
+   -63.20735
+  ],
+  "dims": [
+   6.221,
+   4.225,
+   1.47
+  ],
+  "sets": []
+ },
+ "meshpart179": {
+  "role": "battleArmor",
+  "category": "clothing",
+  "centre": [
+   93.8858,
+   5.24769,
+   -63.20735
+  ],
+  "dims": [
+   4.95,
+   4.235,
+   1.757
+  ],
+  "sets": []
+ },
+ "meshpart180": {
+  "role": "martialArts",
+  "category": "clothing",
+  "centre": [
+   88.5443,
+   5.24769,
+   -63.20735
+  ],
+  "dims": [
+   6.44,
+   4.299,
+   2.086
+  ],
+  "sets": []
+ },
+ "meshpart181": {
+  "role": "fantasyRobe",
+  "category": "clothing",
+  "centre": [
+   81.154,
+   5.24769,
+   -63.2073
+  ],
+  "dims": [
+   4.687,
+   4.314,
+   2.369
+  ],
+  "sets": []
+ },
+ "meshpart182": {
+  "role": "uniformCoat",
+  "category": "clothing",
+  "centre": [
+   188.642,
+   6.17597,
+   -60.42865
+  ],
+  "dims": [
+   2.284,
+   2.908,
+   1.893
+  ],
+  "sets": []
+ },
+ "meshpart184": {
+  "role": "darkCoat",
+  "category": "clothing",
+  "centre": [
+   71.36745,
+   5.24769,
+   -63.20735
+  ],
+  "dims": [
+   5.412,
+   5.119,
+   4.003
+  ],
+  "sets": []
+ },
+ "meshpart185": {
+  "role": "royal",
+  "category": "clothing",
+  "centre": [
+   66.86755,
+   5.24768,
+   -63.20735
+  ],
+  "dims": [
+   4.473,
+   4.532,
+   1.968
+  ],
+  "sets": []
+ },
+ "meshpart186": {
+  "role": "streetwear",
+  "category": "clothing",
+  "centre": [
+   62.1022,
+   5.24769,
+   -63.20735
+  ],
+  "dims": [
+   4.194,
+   5.885,
+   2.195
+  ],
+  "sets": []
+ },
+ "meshpart187": {
+  "role": "adventurer",
+  "category": "clothing",
+  "centre": [
+   57.383,
+   5.24769,
+   -63.20735
+  ],
+  "dims": [
+   4.224,
+   5.602,
+   2.188
+  ],
+  "sets": []
+ },
+ "meshpart188": {
+  "role": "adventurer",
+  "category": "clothing",
+  "centre": [
+   53.02655,
+   5.24769,
+   -63.20735
+  ],
+  "dims": [
+   4.224,
+   5.602,
+   2.188
+  ],
+  "sets": []
+ },
+ "meshpart189": {
+  "role": "fantasyDress",
+  "category": "clothing",
+  "centre": [
+   49.101,
+   4.80329,
+   -63.20735
+  ],
+  "dims": [
+   4.498,
+   4.144,
+   2.014
+  ],
+  "sets": []
+ },
+ "meshpart190": {
+  "role": "cowboy",
+  "category": "clothing",
+  "centre": [
+   44.81945,
+   5.12292,
+   -63.20735
+  ],
+  "dims": [
+   4.549,
+   5.26,
+   3.988
+  ],
+  "sets": []
+ },
+ "meshpart191": {
+  "role": "casual",
+  "category": "clothing",
+  "centre": [
+   39.6269,
+   5.12291,
+   -63.20735
+  ],
+  "dims": [
+   4.343,
+   4.295,
+   1.76
+  ],
+  "sets": []
+ },
+ "meshpart192": {
+  "role": "heroCostume",
+  "category": "clothing",
+  "centre": [
+   34.44175,
+   5.54564,
+   -63.20735
+  ],
+  "dims": [
+   4.456,
+   4.837,
+   1.449
+  ],
+  "sets": []
+ },
+ "meshpart193": {
+  "role": "military",
+  "category": "clothing",
+  "centre": [
+   25.0307,
+   5.19023,
+   -63.20735
+  ],
+  "dims": [
+   5.168,
+   4.977,
+   3.673
+  ],
+  "sets": []
+ },
+ "meshpart194": {
+  "role": "Dressed anatomy",
+  "category": "anatomy",
+  "centre": [
+   173.41949,
+   7.732,
+   -100.0104
+  ],
+  "dims": [
+   4.289,
+   6.145,
+   2.113
+  ],
+  "sets": []
+ },
+ "meshpart195": {
+  "role": "fantasyRobe",
+  "category": "clothing",
+  "centre": [
+   29.92165,
+   5.19022,
+   -63.20735
+  ],
+  "dims": [
+   4.414,
+   4.292,
+   4.516
+  ],
+  "sets": []
+ },
+ "meshpart196": {
+  "role": "darkFantasy",
+  "category": "clothing",
+  "centre": [
+   12.67173,
+   6.2857,
+   -63.20735
+  ],
+  "dims": [
+   7.865,
+   6.711,
+   4.309
+  ],
+  "sets": []
+ },
+ "meshpart198": {
+  "role": "Plate and helmet",
+  "category": "armor",
+  "centre": [
+   172.14899,
+   6.17598,
+   -122.8325
+  ],
+  "dims": [
+   5.002,
+   4.545,
+   1.335
+  ],
+  "sets": []
+ },
+ "meshpart199": {
+  "role": "officerDress",
+  "category": "nonblocky",
+  "centre": [
+   164.896,
+   29.12315,
+   -60.6728
+  ],
+  "dims": [
+   2.948,
+   4.172,
+   3.028
+  ],
+  "sets": []
+ },
+ "meshpart200": {
+  "role": "Dressed anatomy",
+  "category": "anatomy",
+  "centre": [
+   178.34451,
+   7.21679,
+   -99.6399
+  ],
+  "dims": [
+   5.183,
+   4.296,
+   2.928
+  ],
+  "sets": []
+ },
+ "meshpart201": {
+  "role": "Dressed anatomy",
+  "category": "anatomy",
+  "centre": [
+   183.539,
+   7.21679,
+   -99.63975
+  ],
+  "dims": [
+   4.474,
+   4.153,
+   2.243
+  ],
+  "sets": []
+ },
+ "meshpart202": {
+  "role": "Plate and helmet",
+  "category": "armor",
+  "centre": [
+   145.2565,
+   5.33091,
+   -122.832
+  ],
+  "dims": [
+   4.939,
+   4.628,
+   2.096
+  ],
+  "sets": []
+ },
+ "meshpart203": {
+  "role": "military",
+  "category": "clothing",
+  "centre": [
+   5.52333,
+   5.0985,
+   -63.20735
+  ],
+  "dims": [
+   4.793,
+   4.414,
+   1.802
+  ],
+  "sets": []
+ },
+ "meshpart204": {
+  "role": "Plate and helmet",
+  "category": "armor",
+  "centre": [
+   139.556,
+   5.5824,
+   -124.1455
+  ],
+  "dims": [
+   5.248,
+   5.754,
+   2.951
+  ],
+  "sets": []
+ },
+ "meshpart205": {
+  "role": "Plate and helmet",
+  "category": "armor",
+  "centre": [
+   133.408,
+   5.10579,
+   -124.1455
+  ],
+  "dims": [
+   4.582,
+   4.296,
+   2.147
+  ],
+  "sets": []
+ },
+ "meshpart206": {
+  "role": "Plate and helmet",
+  "category": "armor",
+  "centre": [
+   128.742,
+   5.10579,
+   -124.1455
+  ],
+  "dims": [
+   2.974,
+   4.044,
+   1.783
+  ],
+  "sets": [
+   "g29"
+  ]
+ },
+ "meshpart208": {
+  "role": "Cuffs and trims",
+  "category": "armor",
+  "centre": [
+   128.7685,
+   5.84426,
+   -124.1455
+  ],
+  "dims": [
+   4.593,
+   2.525,
+   1.441
+  ],
+  "sets": [
+   "g29"
+  ]
+ },
+ "meshpart209": {
+  "role": "Layered armor",
+  "category": "armor",
+  "centre": [
+   123.338,
+   5.10579,
+   -124.1455
+  ],
+  "dims": [
+   4.912,
+   4.407,
+   1.763
+  ],
+  "sets": []
+ },
+ "meshpart210": {
+  "role": "Dressed anatomy",
+  "category": "anatomy",
+  "centre": [
+   188.30901,
+   8.04779,
+   -99.63985
+  ],
+  "dims": [
+   4.616,
+   5.759,
+   1.932
+  ],
+  "sets": []
+ },
+ "meshpart211": {
+  "role": "longCoat",
+  "category": "clothing",
+  "centre": [
+   -0.66805,
+   5.09849,
+   -63.20735
+  ],
+  "dims": [
+   4.355,
+   5.161,
+   2.531
+  ],
+  "sets": []
+ },
+ "meshpart212": {
+  "role": "adventurer",
+  "category": "clothing",
+  "centre": [
+   -5.70167,
+   5.0985,
+   -63.2447
+  ],
+  "dims": [
+   4.288,
+   4.753,
+   1.783
+  ],
+  "sets": []
+ },
+ "meshpart213": {
+  "role": "Dressed anatomy",
+  "category": "anatomy",
+  "centre": [
+   192.878,
+   7.60198,
+   -99.63965
+  ],
+  "dims": [
+   4.55,
+   4.289,
+   1.515
+  ],
+  "sets": []
+ },
+ "meshpart214": {
+  "role": "fantasyPeasant",
+  "category": "clothing",
+  "centre": [
+   -10.72784,
+   5.0985,
+   -63.20735
+  ],
+  "dims": [
+   4.401,
+   4.866,
+   1.923
+  ],
+  "sets": []
+ },
+ "meshpart215": {
+  "role": "suit",
+  "category": "clothing",
+  "centre": [
+   -18.3423,
+   5.0985,
+   -63.43905
+  ],
+  "dims": [
+   4.342,
+   5.781,
+   2.352
+  ],
+  "sets": []
+ },
+ "meshpart217": {
+  "role": "Dressed anatomy",
+  "category": "anatomy",
+  "centre": [
+   213.34399,
+   7.01724,
+   -99.6397
+  ],
+  "dims": [
+   4.228,
+   4.183,
+   1.605
+  ],
+  "sets": []
+ },
+ "meshpart218": {
+  "role": "noble",
+  "category": "clothing",
+  "centre": [
+   -54.28545,
+   5.0985,
+   -63.439
+  ],
+  "dims": [
+   4.394,
+   4.511,
+   1.839
+  ],
+  "sets": []
+ },
+ "meshpart219": {
+  "role": "military",
+  "category": "clothing",
+  "centre": [
+   -48.9787,
+   5.0985,
+   -63.43905
+  ],
+  "dims": [
+   4.092,
+   4.184,
+   1.762
+  ],
+  "sets": []
+ },
+ "meshpart220": {
+  "role": "Face surface",
+  "category": "face",
+  "centre": [
+   169.452,
+   7.32216,
+   -90.08395
+  ],
+  "dims": [
+   1.208,
+   1.213,
+   1.209
+  ],
+  "sets": []
+ },
+ "meshpart221": {
+  "role": "Head with extras",
+  "category": "face",
+  "centre": [
+   171.2685,
+   7.32217,
+   -90.08395
+  ],
+  "dims": [
+   2.145,
+   4.166,
+   2.104
+  ],
+  "sets": []
+ },
+ "meshpart222": {
+  "role": "Head with extras",
+  "category": "face",
+  "centre": [
+   173.502,
+   7.32216,
+   -90.08395
+  ],
+  "dims": [
+   1.822,
+   1.715,
+   1.629
+  ],
+  "sets": []
+ },
+ "meshpart223": {
+  "role": "Head with extras",
+  "category": "face",
+  "centre": [
+   175.209,
+   7.32216,
+   -90.08395
+  ],
+  "dims": [
+   1.442,
+   1.695,
+   1.666
+  ],
+  "sets": []
+ },
+ "meshpart224": {
+  "role": "Head with extras",
+  "category": "face",
+  "centre": [
+   176.789,
+   7.32216,
+   -90.0839
+  ],
+  "dims": [
+   2.064,
+   1.865,
+   1.752
+  ],
+  "sets": []
+ },
+ "meshpart225": {
+  "role": "Head with extras",
+  "category": "face",
+  "centre": [
+   178.5195,
+   6.91309,
+   -90.2806
+  ],
+  "dims": [
+   2.367,
+   3.518,
+   2.617
+  ],
+  "sets": []
+ },
+ "meshpart226": {
+  "role": "Head with extras",
+  "category": "face",
+  "centre": [
+   180.73701,
+   6.91308,
+   -90.2806
+  ],
+  "dims": [
+   2.36,
+   3.865,
+   2.194
+  ],
+  "sets": []
+ },
+ "meshpart227": {
+  "role": "Head with extras",
+  "category": "face",
+  "centre": [
+   182.895,
+   6.91308,
+   -90.28055
+  ],
+  "dims": [
+   1.654,
+   1.542,
+   1.736
+  ],
+  "sets": []
+ },
+ "meshpart228": {
+  "role": "Face surface",
+  "category": "face",
+  "centre": [
+   184.515,
+   6.91308,
+   -90.28055
+  ],
+  "dims": [
+   1.206,
+   1.21,
+   1.206
+  ],
+  "sets": []
+ },
+ "meshpart229": {
+  "role": "Face surface",
+  "category": "face",
+  "centre": [
+   185.8405,
+   6.91308,
+   -90.28055
+  ],
+  "dims": [
+   1.205,
+   1.21,
+   1.206
+  ],
+  "sets": []
+ },
+ "meshpart230": {
+  "role": "Face surface",
+  "category": "face",
+  "centre": [
+   187.519,
+   6.91308,
+   -90.28055
+  ],
+  "dims": [
+   1.206,
+   1.21,
+   1.206
+  ],
+  "sets": []
+ },
+ "meshpart231": {
+  "role": "Face surface",
+  "category": "face",
+  "centre": [
+   189.099,
+   6.91308,
+   -90.28055
+  ],
+  "dims": [
+   1.206,
+   1.21,
+   1.206
+  ],
+  "sets": []
+ },
+ "meshpart232": {
+  "role": "Face surface",
+  "category": "face",
+  "centre": [
+   190.57349,
+   6.91308,
+   -90.28055
+  ],
+  "dims": [
+   1.205,
+   1.21,
+   1.206
+  ],
+  "sets": []
+ },
+ "meshpart233": {
+  "role": "Face surface",
+  "category": "face",
+  "centre": [
+   193.784,
+   6.91308,
+   -90.2806
+  ],
+  "dims": [
+   1.206,
+   1.21,
+   1.206
+  ],
+  "sets": []
+ },
+ "meshpart234": {
+  "role": "Face surface",
+  "category": "face",
+  "centre": [
+   192.087,
+   6.91308,
+   -90.2806
+  ],
+  "dims": [
+   1.206,
+   1.21,
+   1.206
+  ],
+  "sets": []
+ },
+ "meshpart241": {
+  "role": "sciFi",
+  "category": "clothing",
+  "centre": [
+   198.564,
+   6.17597,
+   -60.6728
+  ],
+  "dims": [
+   2.372,
+   2.202,
+   1.968
+  ],
+  "sets": []
+ },
+ "meshpart245": {
+  "role": "Long fall",
+  "category": "hair",
+  "centre": [
+   182.7575,
+   7.45438,
+   -69.65025
+  ],
+  "dims": [
+   2.535,
+   3.311,
+   2.424
+  ],
+  "sets": []
+ },
+ "meshpart249": {
+  "role": "Short layers",
+  "category": "hair",
+  "centre": [
+   127.69699,
+   7.94266,
+   -69.65025
+  ],
+  "dims": [
+   2.104,
+   2.572,
+   2.169
+  ],
+  "sets": []
+ },
+ "meshpart250": {
+  "role": "Long fall",
+  "category": "hair",
+  "centre": [
+   124.9355,
+   7.94265,
+   -69.65025
+  ],
+  "dims": [
+   1.907,
+   1.797,
+   2.353
+  ],
+  "sets": []
+ },
+ "meshpart251": {
+  "role": "Long fall",
+  "category": "hair",
+  "centre": [
+   123.089,
+   8.08018,
+   -69.65025
+  ],
+  "dims": [
+   1.628,
+   1.97,
+   1.879
+  ],
+  "sets": []
+ },
+ "meshpart252": {
+  "role": "Long fall",
+  "category": "hair",
+  "centre": [
+   120.7995,
+   8.08019,
+   -69.65025
+  ],
+  "dims": [
+   2.967,
+   2.533,
+   2.038
+  ],
+  "sets": []
+ },
+ "meshpart253": {
+  "role": "Head with extras",
+  "category": "face",
+  "centre": [
+   195.785,
+   6.91308,
+   -90.28055
+  ],
+  "dims": [
+   1.69,
+   2.107,
+   1.726
+  ],
+  "sets": []
+ },
+ "meshpart254": {
+  "role": "Short layers",
+  "category": "hair",
+  "centre": [
+   118.1515,
+   8.2043,
+   -69.65025
+  ],
+  "dims": [
+   2.155,
+   1.862,
+   2.016
+  ],
+  "sets": []
+ },
+ "meshpart255": {
+  "role": "Short layers",
+  "category": "hair",
+  "centre": [
+   116.085,
+   8.2043,
+   -69.65025
+  ],
+  "dims": [
+   1.684,
+   1.758,
+   1.655
+  ],
+  "sets": []
+ },
+ "meshpart285": {
+  "role": "gothic",
+  "category": "clothing",
+  "centre": [
+   203.228,
+   6.17598,
+   -60.67275
+  ],
+  "dims": [
+   4.512,
+   4.592,
+   3.047
+  ],
+  "sets": [
+   "w2"
+  ]
+ },
+ "meshpart287": {
+  "role": "armwear_wraps",
+  "category": "clothing",
+  "centre": [
+   203.1975,
+   7.28315,
+   -60.203
+  ],
+  "dims": [
+   4.141,
+   2.074,
+   1.262
+  ],
+  "sets": [
+   "w2"
+  ]
+ },
+ "meshpart288": {
+  "role": "Short layers",
+  "category": "hair",
+  "centre": [
+   187.881,
+   7.45438,
+   -69.65025
+  ],
+  "dims": [
+   2.09,
+   1.794,
+   1.798
+  ],
+  "sets": []
+ },
+ "meshpart289": {
+  "role": "Short layers",
+  "category": "hair",
+  "centre": [
+   185.001,
+   7.45438,
+   -69.65025
+  ],
+  "dims": [
+   2.128,
+   1.593,
+   1.795
+  ],
+  "sets": []
+ },
+ "meshpart290": {
+  "role": "Short layers",
+  "category": "hair",
+  "centre": [
+   190.8735,
+   7.45438,
+   -69.6503
+  ],
+  "dims": [
+   2.403,
+   3.807,
+   2.677
+  ],
+  "sets": []
+ },
+ "meshpart291-2": {
+  "role": "Short layers",
+  "category": "hair",
+  "centre": [
+   193.786,
+   7.45437,
+   -69.65025
+  ],
+  "dims": [
+   1.648,
+   2.019,
+   1.476
+  ],
+  "sets": []
+ },
+ "meshpart291": {
+  "role": "Short layers",
+  "category": "hair",
+  "centre": [
+   134.222,
+   7.94265,
+   -69.65025
+  ],
+  "dims": [
+   1.648,
+   2.019,
+   1.476
+  ],
+  "sets": []
+ },
+ "meshpart292": {
+  "role": "Short layers",
+  "category": "hair",
+  "centre": [
+   196.511,
+   7.45438,
+   -69.65025
+  ],
+  "dims": [
+   1.908,
+   2.078,
+   1.756
+  ],
+  "sets": []
+ },
+ "meshpart293": {
+  "role": "Short layers",
+  "category": "hair",
+  "centre": [
+   199.4775,
+   7.45438,
+   -69.65025
+  ],
+  "dims": [
+   2.107,
+   1.949,
+   1.971
+  ],
+  "sets": []
+ },
+ "meshpart294": {
+  "role": "Ties and braids",
+  "category": "hair",
+  "centre": [
+   202.33,
+   7.45438,
+   -69.6503
+  ],
+  "dims": [
+   1.91,
+   3.67,
+   1.918
+  ],
+  "sets": []
+ },
+ "meshpart295": {
+  "role": "Ties and braids",
+  "category": "hair",
+  "centre": [
+   204.7495,
+   7.45438,
+   -69.65025
+  ],
+  "dims": [
+   2.363,
+   3.543,
+   1.869
+  ],
+  "sets": []
+ },
+ "meshpart296": {
+  "role": "Long fall",
+  "category": "hair",
+  "centre": [
+   207.7835,
+   7.8963,
+   -69.65025
+  ],
+  "dims": [
+   1.603,
+   2.072,
+   2.027
+  ],
+  "sets": []
+ },
+ "meshpart297": {
+  "role": "Long fall",
+  "category": "hair",
+  "centre": [
+   210.299,
+   7.8963,
+   -69.65025
+  ],
+  "dims": [
+   2.806,
+   3.654,
+   2.326
+  ],
+  "sets": []
+ },
+ "meshpart298": {
+  "role": "Short layers",
+  "category": "hair",
+  "centre": [
+   212.7355,
+   8.46528,
+   -69.65025
+  ],
+  "dims": [
+   1.445,
+   1.562,
+   1.509
+  ],
+  "sets": []
+ },
+ "meshpart299": {
+  "role": "Short layers",
+  "category": "hair",
+  "centre": [
+   215.024,
+   8.46528,
+   -69.65025
+  ],
+  "dims": [
+   2.068,
+   1.989,
+   2.165
+  ],
+  "sets": []
+ },
+ "meshpart300": {
+  "role": "Long fall",
+  "category": "hair",
+  "centre": [
+   217.6385,
+   8.46529,
+   -69.6503
+  ],
+  "dims": [
+   2.973,
+   3.434,
+   2.696
+  ],
+  "sets": []
+ },
+ "meshpart301": {
+  "role": "Ties and braids",
+  "category": "hair",
+  "centre": [
+   220.768,
+   8.46526,
+   -69.65025
+  ],
+  "dims": [
+   2.872,
+   3.978,
+   2.6
+  ],
+  "sets": []
+ },
+ "meshpart302": {
+  "role": "Short layers",
+  "category": "hair",
+  "centre": [
+   222.89,
+   9.34373,
+   -69.65025
+  ],
+  "dims": [
+   1.57,
+   1.647,
+   1.554
+  ],
+  "sets": []
+ },
+ "meshpart303": {
+  "role": "Short layers",
+  "category": "hair",
+  "centre": [
+   225.37849,
+   9.34374,
+   -69.65025
+  ],
+  "dims": [
+   2.129,
+   2.124,
+   1.992
+  ],
+  "sets": []
+ },
+ "meshpart305": {
+  "role": "Short layers",
+  "category": "hair",
+  "centre": [
+   230.557,
+   9.34374,
+   -69.65025
+  ],
+  "dims": [
+   2.094,
+   2.261,
+   2.11
+  ],
+  "sets": []
+ },
+ "meshpart306": {
+  "role": "Short layers",
+  "category": "hair",
+  "centre": [
+   232.867,
+   9.34376,
+   -69.65025
+  ],
+  "dims": [
+   1.908,
+   2.121,
+   2.046
+  ],
+  "sets": []
+ },
+ "meshpart307": {
+  "role": "Short layers",
+  "category": "hair",
+  "centre": [
+   234.9255,
+   9.34376,
+   -69.65025
+  ],
+  "dims": [
+   1.997,
+   1.896,
+   1.91
+  ],
+  "sets": []
+ },
+ "meshpart308": {
+  "role": "Ties and braids",
+  "category": "hair",
+  "centre": [
+   236.8635,
+   8.7388,
+   -69.65025
+  ],
+  "dims": [
+   2.333,
+   3.213,
+   2.743
+  ],
+  "sets": []
+ },
+ "meshpart309": {
+  "role": "Ties and braids",
+  "category": "hair",
+  "centre": [
+   238.86349,
+   9.50397,
+   -69.65025
+  ],
+  "dims": [
+   2.509,
+   2.634,
+   1.989
+  ],
+  "sets": []
+ },
+ "meshpart310": {
+  "role": "Short layers",
+  "category": "hair",
+  "centre": [
+   240.854,
+   9.50396,
+   -69.65025
+  ],
+  "dims": [
+   2.076,
+   2.088,
+   2.014
+  ],
+  "sets": []
+ },
+ "meshpart311": {
+  "role": "Short layers",
+  "category": "hair",
+  "centre": [
+   243.0535,
+   9.50399,
+   -69.65025
+  ],
+  "dims": [
+   2.035,
+   1.84,
+   1.832
+  ],
+  "sets": []
+ },
+ "meshpart315": {
+  "role": "Ornamented hair",
+  "category": "hair",
+  "centre": [
+   252.7425,
+   8.89029,
+   -69.65025
+  ],
+  "dims": [
+   2.357,
+   3.624,
+   2.648
+  ],
+  "sets": []
+ },
+ "meshpart316": {
+  "role": "Ties and braids",
+  "category": "hair",
+  "centre": [
+   255.27351,
+   8.98241,
+   -69.65025
+  ],
+  "dims": [
+   2.733,
+   3.487,
+   2.504
+  ],
+  "sets": []
+ },
+ "meshpart317": {
+  "role": "Long fall",
+  "category": "hair",
+  "centre": [
+   258.2235,
+   8.98237,
+   -69.65025
+  ],
+  "dims": [
+   2.973,
+   3.292,
+   2.567
+  ],
+  "sets": []
+ },
+ "meshpart318": {
+  "role": "Ornamented hair",
+  "category": "hair",
+  "centre": [
+   261.3165,
+   9.57478,
+   -69.65025
+  ],
+  "dims": [
+   2.607,
+   2.685,
+   2.093
+  ],
+  "sets": []
+ },
+ "meshpart319-2": {
+  "role": "Ornamented hair",
+  "category": "hair",
+  "centre": [
+   264.0625,
+   9.57479,
+   -69.65025
+  ],
+  "dims": [
+   2.952,
+   2.782,
+   2.178
+  ],
+  "sets": []
+ },
+ "meshpart319": {
+  "role": "Ornamented hair",
+  "category": "hair",
+  "centre": [
+   227.81,
+   9.34376,
+   -69.65025
+  ],
+  "dims": [
+   2.952,
+   2.782,
+   2.178
+  ],
+  "sets": []
+ },
+ "meshpart320": {
+  "role": "Ties and braids",
+  "category": "hair",
+  "centre": [
+   266.65849,
+   9.26095,
+   -69.65025
+  ],
+  "dims": [
+   2.121,
+   3.386,
+   2.764
+  ],
+  "sets": []
+ },
+ "meshpart321": {
+  "role": "Ties and braids",
+  "category": "hair",
+  "centre": [
+   268.82249,
+   9.66631,
+   -69.6503
+  ],
+  "dims": [
+   2.163,
+   2.529,
+   1.902
+  ],
+  "sets": []
+ },
+ "meshpart322": {
+  "role": "Short layers",
+  "category": "hair",
+  "centre": [
+   271.14499,
+   9.83835,
+   -69.65025
+  ],
+  "dims": [
+   2.008,
+   2.327,
+   1.93
+  ],
+  "sets": []
+ },
+ "meshpart323": {
+  "role": "Long fall",
+  "category": "hair",
+  "centre": [
+   273.6825,
+   9.83833,
+   -69.65025
+  ],
+  "dims": [
+   2.841,
+   3.972,
+   2.714
+  ],
+  "sets": []
+ },
+ "meshpart324": {
+  "role": "Long fall",
+  "category": "hair",
+  "centre": [
+   276.974,
+   9.83834,
+   -69.65025
+  ],
+  "dims": [
+   3.012,
+   3.691,
+   2.732
+  ],
+  "sets": []
+ },
+ "meshpart325": {
+  "role": "Short layers",
+  "category": "hair",
+  "centre": [
+   279.2905,
+   9.83833,
+   -69.65025
+  ],
+  "dims": [
+   2.183,
+   2.102,
+   1.904
+  ],
+  "sets": []
+ },
+ "meshpart326": {
+  "role": "Long fall",
+  "category": "hair",
+  "centre": [
+   281.8255,
+   9.83836,
+   -69.6503
+  ],
+  "dims": [
+   2.283,
+   3.361,
+   2.541
+  ],
+  "sets": []
+ },
+ "meshpart327": {
+  "role": "Ties and braids",
+  "category": "hair",
+  "centre": [
+   284.5025,
+   10.79817,
+   -69.65025
+  ],
+  "dims": [
+   2.093,
+   3.547,
+   1.813
+  ],
+  "sets": []
+ },
+ "meshpart328": {
+  "role": "Ornamented hair",
+  "category": "hair",
+  "centre": [
+   286.7765,
+   10.7982,
+   -69.65025
+  ],
+  "dims": [
+   1.957,
+   1.956,
+   1.849
+  ],
+  "sets": []
+ },
+ "meshpart329": {
+  "role": "Ornamented hair",
+  "category": "hair",
+  "centre": [
+   289.72249,
+   10.79819,
+   -69.65025
+  ],
+  "dims": [
+   2.483,
+   3.773,
+   2.392
+  ],
+  "sets": []
+ },
+ "meshpart330": {
+  "role": "Ties and braids",
+  "category": "hair",
+  "centre": [
+   292.18399,
+   10.79819,
+   -69.65025
+  ],
+  "dims": [
+   1.958,
+   3.66,
+   2.839
+  ],
+  "sets": []
+ },
+ "meshpart331-2": {
+  "role": "Ornamented hair",
+  "category": "hair",
+  "centre": [
+   297.964,
+   10.79816,
+   -69.65025
+  ],
+  "dims": [
+   1.881,
+   2.743,
+   1.995
+  ],
+  "sets": []
+ },
+ "meshpart331": {
+  "role": "Ornamented hair",
+  "category": "hair",
+  "centre": [
+   245.3755,
+   9.50396,
+   -69.65025
+  ],
+  "dims": [
+   1.881,
+   2.743,
+   1.995
+  ],
+  "sets": []
+ },
+ "meshpart332": {
+  "role": "Ties and braids",
+  "category": "hair",
+  "centre": [
+   295.11301,
+   10.79818,
+   -69.6503
+  ],
+  "dims": [
+   2.482,
+   3.503,
+   2.168
+  ],
+  "sets": []
+ },
+ "meshpart333-2": {
+  "role": "Ornamented hair",
+  "category": "hair",
+  "centre": [
+   300.271,
+   10.79816,
+   -69.6503
+  ],
+  "dims": [
+   2.698,
+   2.181,
+   1.923
+  ],
+  "sets": []
+ },
+ "meshpart333": {
+  "role": "Ornamented hair",
+  "category": "hair",
+  "centre": [
+   247.429,
+   9.50396,
+   -69.65025
+  ],
+  "dims": [
+   2.698,
+   2.181,
+   1.923
+  ],
+  "sets": []
+ },
+ "meshpart334-2": {
+  "role": "Ties and braids",
+  "category": "hair",
+  "centre": [
+   303.06451,
+   10.79819,
+   -69.6503
+  ],
+  "dims": [
+   2.96,
+   3.779,
+   2.875
+  ],
+  "sets": []
+ },
+ "meshpart334": {
+  "role": "Ties and braids",
+  "category": "hair",
+  "centre": [
+   249.82,
+   8.8903,
+   -69.6503
+  ],
+  "dims": [
+   2.96,
+   3.779,
+   2.875
+  ],
+  "sets": []
+ },
+ "meshpart335": {
+  "role": "Short layers",
+  "category": "hair",
+  "centre": [
+   306.0045,
+   10.79817,
+   -69.6503
+  ],
+  "dims": [
+   2.971,
+   3.314,
+   2.804
+  ],
+  "sets": []
+ },
+ "meshpart336": {
+  "role": "Short layers",
+  "category": "hair",
+  "centre": [
+   308.46451,
+   11.04483,
+   -69.65025
+  ],
+  "dims": [
+   2.503,
+   2.614,
+   2.586
+  ],
+  "sets": []
+ },
+ "meshpart337": {
+  "role": "Ties and braids",
+  "category": "hair",
+  "centre": [
+   310.33501,
+   11.23485,
+   -69.6503
+  ],
+  "dims": [
+   2.012,
+   2.602,
+   1.978
+  ],
+  "sets": []
+ },
+ "meshpart338": {
+  "role": "Long fall",
+  "category": "hair",
+  "centre": [
+   312.83699,
+   11.23483,
+   -69.6503
+  ],
+  "dims": [
+   2.824,
+   3.122,
+   2.105
+  ],
+  "sets": []
+ },
+ "meshpart339": {
+  "role": "Ornamented hair",
+  "category": "hair",
+  "centre": [
+   315.2155,
+   11.2348,
+   -69.6503
+  ],
+  "dims": [
+   1.767,
+   2.266,
+   1.23
+  ],
+  "sets": []
+ },
+ "meshpart340": {
+  "role": "Ties and braids",
+  "category": "hair",
+  "centre": [
+   317.52251,
+   11.23481,
+   -69.6503
+  ],
+  "dims": [
+   1.801,
+   2.486,
+   1.61
+  ],
+  "sets": []
+ },
+ "meshpart341": {
+  "role": "Ornamented hair",
+  "category": "hair",
+  "centre": [
+   319.90649,
+   11.23483,
+   -69.65025
+  ],
+  "dims": [
+   2.375,
+   3.896,
+   1.754
+  ],
+  "sets": []
+ },
+ "meshpart342": {
+  "role": "Long fall",
+  "category": "hair",
+  "centre": [
+   322.1785,
+   11.23482,
+   -69.65025
+  ],
+  "dims": [
+   2.555,
+   3.436,
+   2.165
+  ],
+  "sets": []
+ },
+ "meshpart343": {
+  "role": "Ties and braids",
+  "category": "hair",
+  "centre": [
+   324.627,
+   11.23482,
+   -69.65025
+  ],
+  "dims": [
+   2.34,
+   3.365,
+   2.314
+  ],
+  "sets": []
+ },
+ "meshpart344": {
+  "role": "Ties and braids",
+  "category": "hair",
+  "centre": [
+   327.8185,
+   12.0658,
+   -69.6503
+  ],
+  "dims": [
+   2.563,
+   2.156,
+   1.77
+  ],
+  "sets": []
+ },
+ "meshpart345": {
+  "role": "Long fall",
+  "category": "hair",
+  "centre": [
+   330.55299,
+   10.95459,
+   -69.6503
+  ],
+  "dims": [
+   2.168,
+   3.277,
+   2.053
+  ],
+  "sets": []
+ },
+ "meshpart346-2": {
+  "role": "Ties and braids",
+  "category": "hair",
+  "centre": [
+   333.06851,
+   10.95458,
+   -69.6503
+  ],
+  "dims": [
+   2.107,
+   2.951,
+   2.326
+  ],
+  "sets": []
+ },
+ "meshpart346": {
+  "role": "Ties and braids",
+  "category": "hair",
+  "centre": [
+   180.0695,
+   7.45437,
+   -69.65025
+  ],
+  "dims": [
+   2.107,
+   2.951,
+   2.326
+  ],
+  "sets": []
+ },
+ "meshpart347": {
+  "role": "Long fall",
+  "category": "hair",
+  "centre": [
+   335.94051,
+   10.95456,
+   -69.65025
+  ],
+  "dims": [
+   2.665,
+   3.457,
+   2.235
+  ],
+  "sets": []
+ },
+ "meshpart348": {
+  "role": "noble",
+  "category": "clothing",
+  "centre": [
+   209.36301,
+   6.17597,
+   -60.6728
+  ],
+  "dims": [
+   3.026,
+   4.112,
+   2.255
+  ],
+  "sets": [
+   "g34"
+  ]
+ },
+ "meshpart350": {
+  "role": "armwear_cuffs",
+  "category": "clothing",
+  "centre": [
+   209.25,
+   7.11354,
+   -60.67275
+  ],
+  "dims": [
+   4.944,
+   2.168,
+   1.741
+  ],
+  "sets": [
+   "g34"
+  ]
+ },
+ "meshpart351": {
+  "role": "maid",
+  "category": "clothing",
+  "centre": [
+   214.1405,
+   6.17597,
+   -60.67275
+  ],
+  "dims": [
+   3.293,
+   3.7,
+   3.538
+  ],
+  "sets": [
+   "w0"
+  ]
+ },
+ "meshpart352": {
+  "role": "armwear_cuffs",
+  "category": "clothing",
+  "centre": [
+   214.06,
+   6.87428,
+   -60.2634
+  ],
+  "dims": [
+   4.284,
+   1.972,
+   1.385
+  ],
+  "sets": [
+   "w0"
+  ]
+ },
+ "meshpart354": {
+  "role": "gothic",
+  "category": "clothing",
+  "centre": [
+   219.971,
+   6.50418,
+   -60.67275
+  ],
+  "dims": [
+   2.688,
+   2.821,
+   1.887
+  ],
+  "sets": [
+   "g27"
+  ]
+ },
+ "meshpart355": {
+  "role": "casual",
+  "category": "clothing",
+  "centre": [
+   225.9815,
+   6.50418,
+   -60.6728
+  ],
+  "dims": [
+   2.301,
+   3.011,
+   1.416
+  ],
+  "sets": [
+   "g26"
+  ]
+ },
+ "meshpart357": {
+  "role": "armwear_sleeves",
+  "category": "clothing",
+  "centre": [
+   225.904,
+   7.1281,
+   -60.67275
+  ],
+  "dims": [
+   4.038,
+   1.709,
+   1.2
+  ],
+  "sets": [
+   "g26"
+  ]
+ },
+ "meshpart358": {
+  "role": "idol",
+  "category": "clothing",
+  "centre": [
+   230.3315,
+   6.50418,
+   -60.67275
+  ],
+  "dims": [
+   3.263,
+   2.962,
+   1.852
+  ],
+  "sets": [
+   "g25"
+  ]
+ },
+ "meshpart360": {
+  "role": "armwear_sleeves",
+  "category": "clothing",
+  "centre": [
+   230.3155,
+   6.76945,
+   -60.56875
+  ],
+  "dims": [
+   4.209,
+   2.058,
+   1.48
+  ],
+  "sets": [
+   "g25"
+  ]
+ },
+ "meshpart363": {
+  "role": "kimono",
+  "category": "clothing",
+  "centre": [
+   234.82,
+   6.50418,
+   -60.67275
+  ],
+  "dims": [
+   4.406,
+   4.017,
+   1.739
+  ],
+  "sets": []
+ },
+ "meshpart364-2": {
+  "role": "Fitted panel",
+  "category": "clothing",
+  "centre": [
+   239.441,
+   6.50418,
+   -60.6728
+  ],
+  "dims": [
+   2.63,
+   3.087,
+   1.6
+  ],
+  "sets": []
+ },
+ "meshpart364": {
+  "role": "Fitted panel",
+  "category": "clothing",
+  "centre": [
+   192.02,
+   6.17597,
+   -60.6728
+  ],
+  "dims": [
+   2.63,
+   3.087,
+   1.6
+  ],
+  "sets": []
+ },
+ "meshpart365": {
+  "role": "armwear_sleeves",
+  "category": "clothing",
+  "centre": [
+   237.758,
+   6.9329,
+   -60.6728
+  ],
+  "dims": [
+   1.244,
+   1.924,
+   1.189
+  ],
+  "sets": []
+ },
+ "meshpart366": {
+  "role": "armwear_sleeves",
+  "category": "clothing",
+  "centre": [
+   241.0895,
+   6.9329,
+   -60.6728
+  ],
+  "dims": [
+   1.185,
+   1.965,
+   1.188
+  ],
+  "sets": []
+ },
+ "meshpart367": {
+  "role": "militaryDress",
+  "category": "clothing",
+  "centre": [
+   244.12051,
+   6.50419,
+   -60.6728
+  ],
+  "dims": [
+   2.739,
+   2.96,
+   1.751
+  ],
+  "sets": [
+   "g23"
+  ]
+ },
+ "meshpart368": {
+  "role": "armwear_cuffs",
+  "category": "clothing",
+  "centre": [
+   244.0815,
+   6.808,
+   -60.67275
+  ],
+  "dims": [
+   4.375,
+   2.159,
+   1.212
+  ],
+  "sets": [
+   "g23"
+  ]
+ },
+ "meshpart372": {
+  "role": "sailorUniform",
+  "category": "clothing",
+  "centre": [
+   248.82301,
+   6.50418,
+   -60.6728
+  ],
+  "dims": [
+   4.468,
+   2.953,
+   1.615
+  ],
+  "sets": []
+ },
+ "meshpart373": {
+  "role": "darkCoat",
+  "category": "clothing",
+  "centre": [
+   252.429,
+   6.50418,
+   -60.6728
+  ],
+  "dims": [
+   2.014,
+   2.179,
+   1.341
+  ],
+  "sets": []
+ },
+ "meshpart375": {
+  "role": "adventurer",
+  "category": "clothing",
+  "centre": [
+   256.2485,
+   6.50418,
+   -60.67275
+  ],
+  "dims": [
+   3.619,
+   2.901,
+   1.779
+  ],
+  "sets": []
+ },
+ "meshpart376": {
+  "role": "casual",
+  "category": "clothing",
+  "centre": [
+   261.02299,
+   6.50418,
+   -60.67275
+  ],
+  "dims": [
+   2.314,
+   2.624,
+   1.543
+  ],
+  "sets": [
+   "g22"
+  ]
+ },
+ "meshpart378": {
+  "role": "armwear_cuffs",
+  "category": "clothing",
+  "centre": [
+   261.037,
+   6.57982,
+   -60.67275
+  ],
+  "dims": [
+   4.484,
+   2.073,
+   1.134
+  ],
+  "sets": [
+   "g22"
+  ]
+ },
+ "meshpart381": {
+  "role": "darkFantasy",
+  "category": "clothing",
+  "centre": [
+   265.4315,
+   6.50418,
+   -60.67275
+  ],
+  "dims": [
+   3.999,
+   2.939,
+   1.732
+  ],
+  "sets": []
+ },
+ "meshpart382": {
+  "role": "darkFantasy",
+  "category": "clothing",
+  "centre": [
+   270.082,
+   6.50418,
+   -60.6728
+  ],
+  "dims": [
+   1.99,
+   2.301,
+   1.291
+  ],
+  "sets": [
+   "g21"
+  ]
+ },
+ "meshpart384": {
+  "role": "armwear_darkFantasy",
+  "category": "clothing",
+  "centre": [
+   270.09399,
+   6.50418,
+   -60.67275
+  ],
+  "dims": [
+   3.974,
+   1.821,
+   1.246
+  ],
+  "sets": [
+   "g21"
+  ]
+ },
+ "meshpart385": {
+  "role": "fantasyDress",
+  "category": "clothing",
+  "centre": [
+   275.89351,
+   6.50418,
+   -60.6728
+  ],
+  "dims": [
+   2.751,
+   3.663,
+   1.614
+  ],
+  "sets": [
+   "g20"
+  ]
+ },
+ "meshpart387": {
+  "role": "armwear_cuffs",
+  "category": "clothing",
+  "centre": [
+   275.77849,
+   7.38264,
+   -60.6728
+  ],
+  "dims": [
+   4.535,
+   1.839,
+   1.343
+  ],
+  "sets": [
+   "g20"
+  ]
+ },
+ "meshpart388": {
+  "role": "Torso planes",
+  "category": "anatomy",
+  "centre": [
+   231.928,
+   7.88149,
+   -99.63965
+  ],
+  "dims": [
+   2.712,
+   2.966,
+   1.851
+  ],
+  "sets": [
+   "g24"
+  ]
+ },
+ "meshpart390": {
+  "role": "Limb detail",
+  "category": "anatomy",
+  "centre": [
+   231.887,
+   8.05996,
+   -100.01025
+  ],
+  "dims": [
+   4.742,
+   2.082,
+   1.239
+  ],
+  "sets": [
+   "g24"
+  ]
+ },
+ "meshpart391": {
+  "role": "Face surface",
+  "category": "face",
+  "centre": [
+   198.088,
+   6.91308,
+   -90.2806
+  ],
+  "dims": [
+   1.21,
+   1.216,
+   1.212
+  ],
+  "sets": []
+ },
+ "meshpart392": {
+  "role": "princessDress",
+  "category": "clothing",
+  "centre": [
+   384.3575,
+   6.66056,
+   -60.67275
+  ],
+  "dims": [
+   2.439,
+   2.042,
+   1.787
+  ],
+  "sets": []
+ },
+ "meshpart393": {
+  "role": "officerDress",
+  "category": "clothing",
+  "centre": [
+   283.77251,
+   6.50418,
+   -60.67275
+  ],
+  "dims": [
+   2.637,
+   2.644,
+   1.613
+  ],
+  "sets": [
+   "g18"
+  ]
+ },
+ "meshpart395": {
+  "role": "Torso planes",
+  "category": "anatomy",
+  "centre": [
+   242.374,
+   8.01274,
+   -99.6399
+  ],
+  "dims": [
+   2.416,
+   2.393,
+   1.53
+  ],
+  "sets": [
+   "g19"
+  ]
+ },
+ "meshpart396": {
+  "role": "Limb detail",
+  "category": "anatomy",
+  "centre": [
+   242.3305,
+   7.8815,
+   -99.63995
+  ],
+  "dims": [
+   5.025,
+   2.357,
+   1.156
+  ],
+  "sets": [
+   "g19"
+  ]
+ },
+ "meshpart397": {
+  "role": "Dressed anatomy",
+  "category": "anatomy",
+  "centre": [
+   247.2095,
+   8.01275,
+   -99.6401
+  ],
+  "dims": [
+   4.549,
+   5.941,
+   2.358
+  ],
+  "sets": []
+ },
+ "meshpart399": {
+  "role": "armwear_cuffs",
+  "category": "clothing",
+  "centre": [
+   283.828,
+   6.86975,
+   -60.67275
+  ],
+  "dims": [
+   5.018,
+   1.966,
+   1.208
+  ],
+  "sets": [
+   "g18"
+  ]
+ },
+ "meshpart400": {
+  "role": "Torso planes",
+  "category": "anatomy",
+  "centre": [
+   251.7635,
+   8.01274,
+   -99.63995
+  ],
+  "dims": [
+   2.393,
+   2.414,
+   1.546
+  ],
+  "sets": [
+   "g17"
+  ]
+ },
+ "meshpart402": {
+  "role": "Limb detail",
+  "category": "anatomy",
+  "centre": [
+   251.66399,
+   8.01274,
+   -99.63995
+  ],
+  "dims": [
+   4.584,
+   2.264,
+   1.666
+  ],
+  "sets": [
+   "g17"
+  ]
+ },
+ "meshpart403": {
+  "role": "kimono",
+  "category": "clothing",
+  "centre": [
+   288.99149,
+   6.50418,
+   -60.67275
+  ],
+  "dims": [
+   2.763,
+   3.769,
+   1.978
+  ],
+  "sets": []
+ },
+ "meshpart404": {
+  "role": "robe",
+  "category": "clothing",
+  "centre": [
+   287.3725,
+   7.13846,
+   -60.67275
+  ],
+  "dims": [
+   1.507,
+   2.244,
+   1.575
+  ],
+  "sets": []
+ },
+ "meshpart405": {
+  "role": "robe",
+  "category": "clothing",
+  "centre": [
+   290.649,
+   7.13846,
+   -60.67275
+  ],
+  "dims": [
+   1.508,
+   2.244,
+   1.575
+  ],
+  "sets": []
+ },
+ "meshpart406": {
+  "role": "gothic",
+  "category": "clothing",
+  "centre": [
+   -59.95855,
+   5.0985,
+   -63.43905
+  ],
+  "dims": [
+   4.5,
+   4.243,
+   1.517
+  ],
+  "sets": []
+ },
+ "meshpart407": {
+  "role": "Face surface",
+  "category": "face",
+  "centre": [
+   205.184,
+   7.05122,
+   -90.28055
+  ],
+  "dims": [
+   1.206,
+   1.21,
+   1.206
+  ],
+  "sets": []
+ },
+ "meshpart408": {
+  "role": "Face surface",
+  "category": "face",
+  "centre": [
+   206.753,
+   7.05122,
+   -90.28055
+  ],
+  "dims": [
+   1.202,
+   1.206,
+   1.201
+  ],
+  "sets": []
+ },
+ "meshpart409": {
+  "role": "Face surface",
+  "category": "face",
+  "centre": [
+   208.4705,
+   7.05122,
+   -90.28055
+  ],
+  "dims": [
+   1.201,
+   1.21,
+   1.215
+  ],
+  "sets": []
+ },
+ "meshpart410": {
+  "role": "Face surface",
+  "category": "face",
+  "centre": [
+   210.4895,
+   7.05122,
+   -90.28055
+  ],
+  "dims": [
+   1.201,
+   1.21,
+   1.215
+  ],
+  "sets": []
+ },
+ "meshpart411": {
+  "role": "Face surface",
+  "category": "face",
+  "centre": [
+   212.308,
+   7.05122,
+   -90.28055
+  ],
+  "dims": [
+   1.22,
+   1.227,
+   1.265
+  ],
+  "sets": []
+ },
+ "meshpart412": {
+  "role": "Face surface",
+  "category": "face",
+  "centre": [
+   214.062,
+   7.05123,
+   -90.28055
+  ],
+  "dims": [
+   1.214,
+   1.219,
+   1.214
+  ],
+  "sets": []
+ },
+ "meshpart413": {
+  "role": "Face surface",
+  "category": "face",
+  "centre": [
+   215.81599,
+   7.05122,
+   -90.28055
+  ],
+  "dims": [
+   1.22,
+   1.215,
+   1.214
+  ],
+  "sets": []
+ },
+ "meshpart414": {
+  "role": "Face surface",
+  "category": "face",
+  "centre": [
+   217.296,
+   7.05122,
+   -90.28055
+  ],
+  "dims": [
+   1.2,
+   1.205,
+   1.2
+  ],
+  "sets": []
+ },
+ "meshpart415": {
+  "role": "Face surface",
+  "category": "face",
+  "centre": [
+   218.717,
+   7.05122,
+   -90.28055
+  ],
+  "dims": [
+   1.206,
+   1.21,
+   1.206
+  ],
+  "sets": []
+ },
+ "meshpart416": {
+  "role": "Face surface",
+  "category": "face",
+  "centre": [
+   220.4015,
+   7.05122,
+   -90.28055
+  ],
+  "dims": [
+   1.219,
+   1.219,
+   1.219
+  ],
+  "sets": []
+ },
+ "meshpart418": {
+  "role": "Face surface",
+  "category": "face",
+  "centre": [
+   222.05,
+   7.05122,
+   -90.28055
+  ],
+  "dims": [
+   1.206,
+   1.21,
+   1.206
+  ],
+  "sets": []
+ },
+ "meshpart419": {
+  "role": "Head with extras",
+  "category": "face",
+  "centre": [
+   223.7945,
+   7.05122,
+   -90.28055
+  ],
+  "dims": [
+   1.687,
+   1.653,
+   1.627
+  ],
+  "sets": []
+ },
+ "meshpart420": {
+  "role": "Head with extras",
+  "category": "face",
+  "centre": [
+   225.7205,
+   7.05122,
+   -90.28055
+  ],
+  "dims": [
+   2.263,
+   2.039,
+   2.395
+  ],
+  "sets": []
+ },
+ "meshpart421": {
+  "role": "Head with extras",
+  "category": "face",
+  "centre": [
+   227.878,
+   7.05122,
+   -90.28055
+  ],
+  "dims": [
+   1.936,
+   1.567,
+   1.708
+  ],
+  "sets": []
+ },
+ "meshpart422": {
+  "role": "Head with extras",
+  "category": "face",
+  "centre": [
+   230.016,
+   7.05122,
+   -90.28055
+  ],
+  "dims": [
+   1.566,
+   1.798,
+   1.542
+  ],
+  "sets": []
+ },
+ "meshpart423": {
+  "role": "Head with extras",
+  "category": "face",
+  "centre": [
+   231.9585,
+   7.05122,
+   -90.28055
+  ],
+  "dims": [
+   1.651,
+   1.687,
+   1.667
+  ],
+  "sets": []
+ },
+ "meshpart424": {
+  "role": "Head with extras",
+  "category": "face",
+  "centre": [
+   234.204,
+   7.05122,
+   -90.28055
+  ],
+  "dims": [
+   1.632,
+   1.6,
+   1.673
+  ],
+  "sets": []
+ },
+ "meshpart425": {
+  "role": "Head with extras",
+  "category": "face",
+  "centre": [
+   236.374,
+   7.05122,
+   -90.2805
+  ],
+  "dims": [
+   2.316,
+   2.007,
+   2.244
+  ],
+  "sets": []
+ },
+ "meshpart426": {
+  "role": "Head with extras",
+  "category": "face",
+  "centre": [
+   238.5175,
+   7.05122,
+   -90.28055
+  ],
+  "dims": [
+   2.137,
+   1.763,
+   1.813
+  ],
+  "sets": []
+ },
+ "meshpart427": {
+  "role": "Head with extras",
+  "category": "face",
+  "centre": [
+   240.5505,
+   7.05122,
+   -90.28055
+  ],
+  "dims": [
+   2.137,
+   1.763,
+   1.813
+  ],
+  "sets": []
+ },
+ "meshpart428": {
+  "role": "Head with extras",
+  "category": "face",
+  "centre": [
+   242.9425,
+   7.05122,
+   -90.28055
+  ],
+  "dims": [
+   2.117,
+   1.975,
+   2.085
+  ],
+  "sets": []
+ },
+ "meshpart429": {
+  "role": "Head with extras",
+  "category": "face",
+  "centre": [
+   245.4385,
+   7.47771,
+   -90.28055
+  ],
+  "dims": [
+   2.821,
+   2.401,
+   2.477
+  ],
+  "sets": []
+ },
+ "meshpart430": {
+  "role": "Torso planes",
+  "category": "anatomy",
+  "centre": [
+   259.76901,
+   7.88149,
+   -99.63995
+  ],
+  "dims": [
+   2.112,
+   2.178,
+   1.258
+  ],
+  "sets": []
+ },
+ "meshpart431": {
+  "role": "Dressed anatomy",
+  "category": "anatomy",
+  "centre": [
+   263.37051,
+   6.94606,
+   -99.63975
+  ],
+  "dims": [
+   4.651,
+   4.12,
+   1.494
+  ],
+  "sets": []
+ },
+ "meshpart432": {
+  "role": "Dressed anatomy",
+  "category": "anatomy",
+  "centre": [
+   268.11349,
+   7.67967,
+   -100.5618
+  ],
+  "dims": [
+   4.763,
+   5.913,
+   3.568
+  ],
+  "sets": []
+ },
+ "meshpart433": {
+  "role": "schoolUniform",
+  "category": "clothing",
+  "centre": [
+   -70.48585,
+   5.0985,
+   -63.439
+  ],
+  "dims": [
+   4.228,
+   4.075,
+   1.297
+  ],
+  "sets": []
+ },
+ "meshpart434": {
+  "role": "schoolUniform",
+  "category": "clothing",
+  "centre": [
+   -75.67895,
+   5.0985,
+   -63.439
+  ],
+  "dims": [
+   4.228,
+   4.138,
+   1.533
+  ],
+  "sets": []
+ },
+ "meshpart435": {
+  "role": "schoolUniform",
+  "category": "clothing",
+  "centre": [
+   -81.4158,
+   5.0985,
+   -63.43905
+  ],
+  "dims": [
+   4.515,
+   4.202,
+   1.691
+  ],
+  "sets": []
+ },
+ "meshpart436": {
+  "role": "streetwear",
+  "category": "clothing",
+  "centre": [
+   -92.6572,
+   5.0985,
+   -63.439
+  ],
+  "dims": [
+   4.558,
+   4.167,
+   1.336
+  ],
+  "sets": []
+ },
+ "meshpart437": {
+  "role": "basicPlain",
+  "category": "clothing",
+  "centre": [
+   -98.66105,
+   5.0985,
+   -63.439
+  ],
+  "dims": [
+   4.224,
+   4.333,
+   1.466
+  ],
+  "sets": []
+ },
+ "meshpart438": {
+  "role": "martialArts",
+  "category": "clothing",
+  "centre": [
+   -104.4435,
+   5.0985,
+   -63.43905
+  ],
+  "dims": [
+   6.263,
+   4.225,
+   1.451
+  ],
+  "sets": []
+ },
+ "meshpart439": {
+  "role": "Dressed anatomy",
+  "category": "anatomy",
+  "centre": [
+   284.34801,
+   7.1032,
+   -100.56165
+  ],
+  "dims": [
+   4.504,
+   4.273,
+   2.583
+  ],
+  "sets": []
+ },
+ "meshpart440": {
+  "role": "Dressed anatomy",
+  "category": "anatomy",
+  "centre": [
+   289.6385,
+   7.10321,
+   -100.5619
+  ],
+  "dims": [
+   4.489,
+   4.36,
+   1.562
+  ],
+  "sets": []
+ },
+ "meshpart442": {
+  "role": "Torso planes",
+  "category": "anatomy",
+  "centre": [
+   294.27649,
+   6.66935,
+   -100.56185
+  ],
+  "dims": [
+   2.565,
+   2.272,
+   1.754
+  ],
+  "sets": [
+   "g16"
+  ]
+ },
+ "meshpart443": {
+  "role": "Limb detail",
+  "category": "anatomy",
+  "centre": [
+   294.3045,
+   7.10321,
+   -100.56195
+  ],
+  "dims": [
+   4.081,
+   1.258,
+   1.188
+  ],
+  "sets": [
+   "g16"
+  ]
+ },
+ "meshpart444": {
+  "role": "Torso planes",
+  "category": "anatomy",
+  "centre": [
+   299.07449,
+   6.66935,
+   -100.56195
+  ],
+  "dims": [
+   2.839,
+   1.993,
+   1.556
+  ],
+  "sets": [
+   "g15"
+  ]
+ },
+ "meshpart446": {
+  "role": "Limb detail",
+  "category": "anatomy",
+  "centre": [
+   299.069,
+   6.34534,
+   -100.56205
+  ],
+  "dims": [
+   5.172,
+   2.259,
+   1.4
+  ],
+  "sets": [
+   "g15"
+  ]
+ },
+ "meshpart448": {
+  "role": "Dressed anatomy",
+  "category": "anatomy",
+  "centre": [
+   304.763,
+   6.66935,
+   -100.56195
+  ],
+  "dims": [
+   2.948,
+   1.889,
+   1.772
+  ],
+  "sets": [
+   "g14"
+  ]
+ },
+ "meshpart449": {
+  "role": "Limb detail",
+  "category": "anatomy",
+  "centre": [
+   304.871,
+   6.92282,
+   -100.56165
+  ],
+  "dims": [
+   4.868,
+   1.405,
+   1.341
+  ],
+  "sets": [
+   "g14"
+  ]
+ },
+ "meshpart450": {
+  "role": "Head with extras",
+  "category": "face",
+  "centre": [
+   248.007,
+   6.95089,
+   -90.19805
+  ],
+  "dims": [
+   1.446,
+   2.607,
+   1.582
+  ],
+  "sets": []
+ },
+ "meshpart451": {
+  "role": "Head with extras",
+  "category": "face",
+  "centre": [
+   249.97,
+   7.43072,
+   -90.198
+  ],
+  "dims": [
+   1.206,
+   1.21,
+   1.206
+  ],
+  "sets": []
+ },
+ "meshpart452": {
+  "role": "bodysuit",
+  "category": "clothing",
+  "centre": [
+   -111.9345,
+   5.0985,
+   -63.439
+  ],
+  "dims": [
+   4.333,
+   4.366,
+   1.483
+  ],
+  "sets": []
+ },
+ "meshpart453": {
+  "role": "darkCoat",
+  "category": "clothing",
+  "centre": [
+   296.58051,
+   6.1184,
+   -60.67275
+  ],
+  "dims": [
+   2.153,
+   2.227,
+   1.426
+  ],
+  "sets": [
+   "g13"
+  ]
+ },
+ "meshpart454": {
+  "role": "gothic",
+  "category": "clothing",
+  "centre": [
+   292.817,
+   6.11839,
+   -60.67275
+  ],
+  "dims": [
+   2.204,
+   2.449,
+   1.614
+  ],
+  "sets": []
+ },
+ "meshpart455": {
+  "role": "noble",
+  "category": "clothing",
+  "centre": [
+   300.8925,
+   6.11839,
+   -60.67275
+  ],
+  "dims": [
+   2.325,
+   2.644,
+   1.582
+  ],
+  "sets": []
+ },
+ "meshpart457": {
+  "role": "armwear_cuffs",
+  "category": "clothing",
+  "centre": [
+   296.67401,
+   6.1184,
+   -60.67275
+  ],
+  "dims": [
+   4.75,
+   1.807,
+   1.132
+  ],
+  "sets": [
+   "g13"
+  ]
+ },
+ "meshpart458": {
+  "role": "qipao",
+  "category": "clothing",
+  "centre": [
+   304.54199,
+   6.1184,
+   -60.67275
+  ],
+  "dims": [
+   2.128,
+   3.905,
+   1.354
+  ],
+  "sets": []
+ },
+ "meshpart459": {
+  "role": "basicPlain",
+  "category": "clothing",
+  "centre": [
+   310.13499,
+   6.1184,
+   -60.67275
+  ],
+  "dims": [
+   2.7,
+   3.326,
+   1.662
+  ],
+  "sets": []
+ },
+ "meshpart460": {
+  "role": "shrineMaiden",
+  "category": "clothing",
+  "centre": [
+   314.6185,
+   6.1184,
+   -60.67275
+  ],
+  "dims": [
+   2.143,
+   2.096,
+   1.334
+  ],
+  "sets": [
+   "g12"
+  ]
+ },
+ "meshpart462": {
+  "role": "armwear_cuffs",
+  "category": "clothing",
+  "centre": [
+   314.70801,
+   6.11839,
+   -60.67275
+  ],
+  "dims": [
+   4.68,
+   1.807,
+   1.4
+  ],
+  "sets": [
+   "g12"
+  ]
+ },
+ "meshpart463": {
+  "role": "skirt",
+  "category": "clothing",
+  "centre": [
+   306.0155,
+   7.62034,
+   -60.67275
+  ],
+  "dims": [
+   1.111,
+   0.686,
+   1.111
+  ],
+  "sets": []
+ },
+ "meshpart464": {
+  "role": "skirt",
+  "category": "clothing",
+  "centre": [
+   303.02301,
+   7.62034,
+   -60.67275
+  ],
+  "dims": [
+   1.112,
+   0.686,
+   1.111
+  ],
+  "sets": []
+ },
+ "meshpart466": {
+  "role": "Plate and helmet",
+  "category": "armor",
+  "centre": [
+   152.569,
+   10.58522,
+   -122.8325
+  ],
+  "dims": [
+   2.01,
+   2.764,
+   2.569
+  ],
+  "sets": []
+ },
+ "meshpart467": {
+  "role": "fantasyDress",
+  "category": "clothing",
+  "centre": [
+   319.62201,
+   6.11839,
+   -60.6728
+  ],
+  "dims": [
+   3.0,
+   3.545,
+   2.012
+  ],
+  "sets": []
+ },
+ "meshpart468": {
+  "role": "maid",
+  "category": "clothing",
+  "centre": [
+   323.8535,
+   6.11839,
+   -60.67275
+  ],
+  "dims": [
+   2.471,
+   2.504,
+   1.443
+  ],
+  "sets": [
+   "g11"
+  ]
+ },
+ "meshpart469": {
+  "role": "armwear_sleeves",
+  "category": "clothing",
+  "centre": [
+   323.854,
+   6.32446,
+   -60.67275
+  ],
+  "dims": [
+   4.206,
+   1.948,
+   1.085
+  ],
+  "sets": [
+   "g11"
+  ]
+ },
+ "meshpart471": {
+  "role": "Long fall",
+  "category": "hair",
+  "centre": [
+   339.50949,
+   10.95459,
+   -69.6503
+  ],
+  "dims": [
+   2.703,
+   3.603,
+   2.679
+  ],
+  "sets": []
+ },
+ "meshpart472": {
+  "role": "Short layers",
+  "category": "hair",
+  "centre": [
+   344.94,
+   11.3152,
+   -69.65025
+  ],
+  "dims": [
+   2.352,
+   2.1,
+   2.227
+  ],
+  "sets": []
+ },
+ "meshpart473": {
+  "role": "Ties and braids",
+  "category": "hair",
+  "centre": [
+   342.2785,
+   10.95456,
+   -69.65025
+  ],
+  "dims": [
+   2.325,
+   4.031,
+   2.73
+  ],
+  "sets": []
+ },
+ "meshpart474": {
+  "role": "Short layers",
+  "category": "hair",
+  "centre": [
+   347.22301,
+   11.31515,
+   -69.65025
+  ],
+  "dims": [
+   2.08,
+   2.055,
+   1.831
+  ],
+  "sets": []
+ },
+ "meshpart475": {
+  "role": "Face surface",
+  "category": "face",
+  "centre": [
+   251.541,
+   7.43072,
+   -90.19805
+  ],
+  "dims": [
+   1.206,
+   1.21,
+   1.206
+  ],
+  "sets": []
+ },
+ "meshpart476": {
+  "role": "combatVest",
+  "category": "clothing",
+  "centre": [
+   329.5065,
+   6.1184,
+   -60.67275
+  ],
+  "dims": [
+   2.407,
+   2.146,
+   1.745
+  ],
+  "sets": [
+   "g10"
+  ]
+ },
+ "meshpart478": {
+  "role": "armwear_cuffs",
+  "category": "clothing",
+  "centre": [
+   329.48399,
+   6.39112,
+   -60.67275
+  ],
+  "dims": [
+   4.694,
+   1.155,
+   1.266
+  ],
+  "sets": [
+   "g10"
+  ]
+ },
+ "meshpart479": {
+  "role": "Head with extras",
+  "category": "face",
+  "centre": [
+   257.38699,
+   7.43072,
+   -90.198
+  ],
+  "dims": [
+   1.768,
+   2.099,
+   2.177
+  ],
+  "sets": []
+ },
+ "meshpart480": {
+  "role": "Head with extras",
+  "category": "face",
+  "centre": [
+   253.8415,
+   7.43072,
+   -90.19805
+  ],
+  "dims": [
+   2.123,
+   2.136,
+   1.872
+  ],
+  "sets": []
+ },
+ "meshpart482": {
+  "role": "kimono",
+  "category": "clothing",
+  "centre": [
+   335.83801,
+   6.1184,
+   -60.67275
+  ],
+  "dims": [
+   2.198,
+   1.593,
+   1.627
+  ],
+  "sets": [
+   "g09"
+  ]
+ },
+ "meshpart483": {
+  "role": "armwear_cuffs",
+  "category": "clothing",
+  "centre": [
+   335.7715,
+   6.1184,
+   -60.6728
+  ],
+  "dims": [
+   5.603,
+   1.861,
+   1.393
+  ],
+  "sets": [
+   "g09"
+  ]
+ },
+ "meshpart484": {
+  "role": "shrineMaiden",
+  "category": "clothing",
+  "centre": [
+   340.4855,
+   6.11839,
+   -60.6728
+  ],
+  "dims": [
+   4.281,
+   4.249,
+   2.708
+  ],
+  "sets": []
+ },
+ "meshpart487": {
+  "role": "armwear_sleeves",
+  "category": "clothing",
+  "centre": [
+   344.7585,
+   6.38842,
+   -60.6728
+  ],
+  "dims": [
+   4.341,
+   1.21,
+   1.253
+  ],
+  "sets": []
+ },
+ "meshpart488": {
+  "role": "armwear_wraps",
+  "category": "clothing",
+  "centre": [
+   347.375,
+   6.11839,
+   -60.67275
+  ],
+  "dims": [
+   7.314,
+   2.671,
+   1.351
+  ],
+  "sets": []
+ },
+ "meshpart489": {
+  "role": "armwear_sleeves",
+  "category": "clothing",
+  "centre": [
+   349.806,
+   6.23053,
+   -60.9386
+  ],
+  "dims": [
+   4.232,
+   2.07,
+   1.134
+  ],
+  "sets": []
+ },
+ "meshpart491": {
+  "role": "idol",
+  "category": "clothing",
+  "centre": [
+   -133.3535,
+   5.0985,
+   -63.439
+  ],
+  "dims": [
+   4.601,
+   4.352,
+   1.793
+  ],
+  "sets": []
+ },
+ "meshpart492": {
+  "role": "Fitted garment",
+  "category": "nonblocky",
+  "centre": [
+   94.4895,
+   28.6079,
+   -63.20735
+  ],
+  "dims": [
+   3.472,
+   2.974,
+   2.896
+  ],
+  "sets": []
+ },
+ "meshpart494": {
+  "role": "Fitted garment",
+  "category": "nonblocky",
+  "centre": [
+   103.047,
+   29.53515,
+   -63.20735
+  ],
+  "dims": [
+   3.992,
+   3.1,
+   2.899
+  ],
+  "sets": []
+ },
+ "meshpart495": {
+  "role": "techwear",
+  "category": "clothing",
+  "centre": [
+   354.8765,
+   6.27287,
+   -60.67275
+  ],
+  "dims": [
+   2.537,
+   2.54,
+   1.775
+  ],
+  "sets": [
+   "g08"
+  ]
+ },
+ "meshpart497": {
+  "role": "Fitted garment",
+  "category": "nonblocky",
+  "centre": [
+   183.059,
+   29.4961,
+   -60.67275
+  ],
+  "dims": [
+   3.406,
+   3.713,
+   3.258
+  ],
+  "sets": []
+ },
+ "meshpart498": {
+  "role": "armwear_cuffs",
+  "category": "clothing",
+  "centre": [
+   354.83499,
+   6.4899,
+   -60.67275
+  ],
+  "dims": [
+   4.786,
+   1.848,
+   1.301
+  ],
+  "sets": [
+   "g08"
+  ]
+ },
+ "meshpart499": {
+  "role": "techwear",
+  "category": "clothing",
+  "centre": [
+   359.99049,
+   6.27287,
+   -60.6728
+  ],
+  "dims": [
+   2.045,
+   1.87,
+   1.388
+  ],
+  "sets": [
+   "g07"
+  ]
+ },
+ "meshpart501": {
+  "role": "armwear_cuffs",
+  "category": "clothing",
+  "centre": [
+   360.0285,
+   6.27287,
+   -60.6728
+  ],
+  "dims": [
+   5.237,
+   1.293,
+   1.442
+  ],
+  "sets": [
+   "g07"
+  ]
+ },
+ "meshpart502": {
+  "role": "qipao",
+  "category": "clothing",
+  "centre": [
+   364.15201,
+   6.27287,
+   -60.67275
+  ],
+  "dims": [
+   1.826,
+   2.825,
+   1.308
+  ],
+  "sets": []
+ },
+ "meshpart503": {
+  "role": "militaryDress",
+  "category": "clothing",
+  "centre": [
+   368.54199,
+   6.27287,
+   -60.67275
+  ],
+  "dims": [
+   2.2,
+   2.038,
+   1.52
+  ],
+  "sets": [
+   "g06"
+  ]
+ },
+ "meshpart505": {
+  "role": "armwear_cuffs",
+  "category": "clothing",
+  "centre": [
+   368.562,
+   6.1377,
+   -60.6728
+  ],
+  "dims": [
+   4.204,
+   1.946,
+   1.185
+  ],
+  "sets": [
+   "g06"
+  ]
+ },
+ "meshpart506": {
+  "role": "adventurer",
+  "category": "clothing",
+  "centre": [
+   372.78699,
+   6.27287,
+   -60.67275
+  ],
+  "dims": [
+   2.146,
+   1.752,
+   1.298
+  ],
+  "sets": []
+ },
+ "meshpart508": {
+  "role": "armwear_cuffs",
+  "category": "clothing",
+  "centre": [
+   377.411,
+   6.27287,
+   -60.67275
+  ],
+  "dims": [
+   4.9,
+   1.493,
+   1.71
+  ],
+  "sets": [
+   "g05"
+  ]
+ },
+ "meshpart509": {
+  "role": "bodysuit",
+  "category": "clothing",
+  "centre": [
+   377.4825,
+   6.27287,
+   -60.67275
+  ],
+  "dims": [
+   1.887,
+   1.306,
+   1.421
+  ],
+  "sets": [
+   "g05"
+  ]
+ },
+ "meshpart510": {
+  "role": "Fitted garment",
+  "category": "nonblocky",
+  "centre": [
+   188.535,
+   29.61075,
+   -59.85655
+  ],
+  "dims": [
+   3.356,
+   3.529,
+   3.161
+  ],
+  "sets": []
+ },
+ "meshpart511": {
+  "role": "Fitted garment",
+  "category": "nonblocky",
+  "centre": [
+   107.5345,
+   29.53515,
+   -63.20735
+  ],
+  "dims": [
+   4.049,
+   2.341,
+   3.28
+  ],
+  "sets": []
+ },
+ "meshpart512": {
+  "role": "Fitted garment",
+  "category": "nonblocky",
+  "centre": [
+   193.103,
+   29.59355,
+   -59.85655
+  ],
+  "dims": [
+   3.174,
+   3.981,
+   2.793
+  ],
+  "sets": []
+ },
+ "meshpart513": {
+  "role": "Fitted garment",
+  "category": "nonblocky",
+  "centre": [
+   32.67785,
+   30.51855,
+   -59.85655
+  ],
+  "dims": [
+   3.82,
+   5.148,
+   3.44
+  ],
+  "sets": []
+ },
+ "meshpart514": {
+  "role": "Long fall",
+  "category": "hair",
+  "centre": [
+   350.131,
+   11.31519,
+   -69.65025
+  ],
+  "dims": [
+   2.878,
+   3.089,
+   2.369
+  ],
+  "sets": []
+ },
+ "meshpart515": {
+  "role": "Short layers",
+  "category": "hair",
+  "centre": [
+   353.6835,
+   11.3152,
+   -69.65025
+  ],
+  "dims": [
+   2.561,
+   2.28,
+   2.173
+  ],
+  "sets": []
+ },
+ "meshpart516": {
+  "role": "Fitted garment",
+  "category": "nonblocky",
+  "centre": [
+   112.953,
+   29.33255,
+   -63.20735
+  ],
+  "dims": [
+   3.886,
+   3.561,
+   2.654
+  ],
+  "sets": []
+ },
+ "meshpart517": {
+  "role": "Fitted garment",
+  "category": "nonblocky",
+  "centre": [
+   118.1065,
+   29.3326,
+   -63.20735
+  ],
+  "dims": [
+   4.167,
+   2.256,
+   3.207
+  ],
+  "sets": []
+ },
+ "meshpart518": {
+  "role": "Fitted garment",
+  "category": "nonblocky",
+  "centre": [
+   198.156,
+   29.7163,
+   -59.8566
+  ],
+  "dims": [
+   3.184,
+   3.762,
+   3.16
+  ],
+  "sets": []
+ },
+ "meshpart519": {
+  "role": "Fitted garment",
+  "category": "nonblocky",
+  "centre": [
+   202.208,
+   30.2263,
+   -59.85655
+  ],
+  "dims": [
+   2.932,
+   3.759,
+   2.59
+  ],
+  "sets": []
+ },
+ "meshpart520": {
+  "role": "Short layers",
+  "category": "hair",
+  "centre": [
+   356.58701,
+   11.31515,
+   -69.65025
+  ],
+  "dims": [
+   1.872,
+   1.83,
+   1.762
+  ],
+  "sets": []
+ },
+ "meshpart521": {
+  "role": "Short layers",
+  "category": "hair",
+  "centre": [
+   359.6485,
+   11.3152,
+   -69.65025
+  ],
+  "dims": [
+   1.693,
+   2.198,
+   1.703
+  ],
+  "sets": []
+ },
+ "meshpart522": {
+  "role": "Fitted garment",
+  "category": "nonblocky",
+  "centre": [
+   206.217,
+   29.7182,
+   -59.85655
+  ],
+  "dims": [
+   4.06,
+   3.988,
+   3.219
+  ],
+  "sets": []
+ },
+ "meshpart523": {
+  "role": "Fitted garment",
+  "category": "nonblocky",
+  "centre": [
+   210.373,
+   29.8854,
+   -59.85655
+  ],
+  "dims": [
+   2.95,
+   4.499,
+   2.665
+  ],
+  "sets": []
+ },
+ "meshpart524": {
+  "role": "Fitted garment",
+  "category": "nonblocky",
+  "centre": [
+   161.10049,
+   29.1717,
+   -60.6728
+  ],
+  "dims": [
+   3.009,
+   3.687,
+   2.629
+  ],
+  "sets": []
+ },
+ "meshpart525": {
+  "role": "Long fall",
+  "category": "hair",
+  "centre": [
+   362.565,
+   11.31519,
+   -69.6503
+  ],
+  "dims": [
+   2.13,
+   3.25,
+   2.029
+  ],
+  "sets": []
+ },
+ "meshpart526": {
+  "role": "Fitted garment",
+  "category": "nonblocky",
+  "centre": [
+   123.8815,
+   29.52795,
+   -63.20735
+  ],
+  "dims": [
+   3.777,
+   2.512,
+   2.852
+  ],
+  "sets": []
+ },
+ "meshpart527": {
+  "role": "Fitted garment",
+  "category": "nonblocky",
+  "centre": [
+   27.2743,
+   30.51855,
+   -59.85655
+  ],
+  "dims": [
+   3.782,
+   5.688,
+   3.333
+  ],
+  "sets": []
+ },
+ "meshpart528": {
+  "role": "Fitted garment",
+  "category": "nonblocky",
+  "centre": [
+   22.858,
+   30.88065,
+   -59.85655
+  ],
+  "dims": [
+   3.109,
+   4.451,
+   2.592
+  ],
+  "sets": []
+ },
+ "meshpart529": {
+  "role": "pants",
+  "category": "clothing",
+  "centre": [
+   382.39751,
+   7.12542,
+   -60.67275
+  ],
+  "dims": [
+   1.295,
+   0.61,
+   1.259
+  ],
+  "sets": []
+ },
+ "meshpart530": {
+  "role": "casual",
+  "category": "clothing",
+  "centre": [
+   386.491,
+   7.12542,
+   -60.67275
+  ],
+  "dims": [
+   1.382,
+   0.727,
+   1.298
+  ],
+  "sets": []
+ },
+ "meshpart531": {
+  "role": "fantasyDress",
+  "category": "clothing",
+  "centre": [
+   389.9005,
+   6.42483,
+   -60.67275
+  ],
+  "dims": [
+   3.525,
+   3.688,
+   2.296
+  ],
+  "sets": []
+ },
+ "meshpart532-2": {
+  "role": "Fitted garment",
+  "category": "nonblocky",
+  "centre": [
+   128.7005,
+   29.44395,
+   -63.20735
+  ],
+  "dims": [
+   3.6083099386187794,
+   3.129179595498747,
+   3.071647997075328
+  ],
+  "sets": []
+ },
+ "meshpart532": {
+  "role": "Fitted garment",
+  "category": "nonblocky",
+  "centre": [
+   98.50915,
+   28.6966,
+   -63.2073
+  ],
+  "dims": [
+   4.014,
+   3.481,
+   3.417
+  ],
+  "sets": []
+ },
+ "meshpart533": {
+  "role": "Fitted garment",
+  "category": "nonblocky",
+  "centre": [
+   132.94199,
+   29.99225,
+   -63.20735
+  ],
+  "dims": [
+   3.614,
+   2.479,
+   3.726
+  ],
+  "sets": []
+ },
+ "meshpart534": {
+  "role": "Fitted garment",
+  "category": "nonblocky",
+  "centre": [
+   214.867,
+   29.4643,
+   -59.85655
+  ],
+  "dims": [
+   2.956,
+   4.477,
+   2.833
+  ],
+  "sets": []
+ },
+ "meshpart535": {
+  "role": "fantasyDress",
+  "category": "nonblocky",
+  "centre": [
+   17.41075,
+   30.60715,
+   -59.85655
+  ],
+  "dims": [
+   3.851,
+   6.251,
+   3.792
+  ],
+  "sets": []
+ },
+ "meshpart536": {
+  "role": "skirt",
+  "category": "nonblocky",
+  "centre": [
+   89.86305,
+   28.8148,
+   -63.20735
+  ],
+  "dims": [
+   3.698,
+   2.088,
+   2.651
+  ],
+  "sets": []
+ },
+ "meshpart537": {
+  "role": "Fitted garment",
+  "category": "nonblocky",
+  "centre": [
+   84.5239,
+   29.35115,
+   -63.20735
+  ],
+  "dims": [
+   3.379,
+   2.258,
+   2.421
+  ],
+  "sets": []
+ },
+ "meshpart538": {
+  "role": "skirt",
+  "category": "nonblocky",
+  "centre": [
+   80.3267,
+   28.02165,
+   -64.86315
+  ],
+  "dims": [
+   3.307,
+   4.628,
+   6.474
+  ],
+  "sets": []
+ },
+ "meshpart539": {
+  "role": "Fitted garment",
+  "category": "nonblocky",
+  "centre": [
+   75.69515,
+   28.0336,
+   -64.8631
+  ],
+  "dims": [
+   4.413,
+   4.759,
+   3.434
+  ],
+  "sets": []
+ },
+ "meshpart540": {
+  "role": "Tail",
+  "category": "clothing",
+  "centre": [
+   395.56551,
+   6.42483,
+   -60.67275
+  ],
+  "dims": [
+   5.069,
+   4.06,
+   3.682
+  ],
+  "sets": []
+ },
+ "meshpart542": {
+  "role": "armwear_wraps",
+  "category": "clothing",
+  "centre": [
+   401.3365,
+   7.11299,
+   -60.6728
+  ],
+  "dims": [
+   5.251,
+   2.14,
+   1.245
+  ],
+  "sets": [
+   "g04"
+  ]
+ },
+ "meshpart543": {
+  "role": "casual",
+  "category": "clothing",
+  "centre": [
+   406.58249,
+   6.42483,
+   -61.2094
+  ],
+  "dims": [
+   2.331,
+   3.009,
+   1.57
+  ],
+  "sets": []
+ },
+ "meshpart545": {
+  "role": "pirate",
+  "category": "clothing",
+  "centre": [
+   411.66299,
+   6.50061,
+   -61.18315
+  ],
+  "dims": [
+   5.828,
+   4.378,
+   2.422
+  ],
+  "sets": []
+ },
+ "meshpart546": {
+  "role": "adventurer",
+  "category": "clothing",
+  "centre": [
+   -139.513,
+   5.61765,
+   -63.43905
+  ],
+  "dims": [
+   4.228,
+   5.283,
+   2.144
+  ],
+  "sets": []
+ },
+ "meshpart547": {
+  "role": "streetwear",
+  "category": "clothing",
+  "centre": [
+   418.43251,
+   6.42483,
+   -60.67275
+  ],
+  "dims": [
+   2.447,
+   3.07,
+   1.675
+  ],
+  "sets": [
+   "g03"
+  ]
+ },
+ "meshpart549": {
+  "role": "armwear_cuffs",
+  "category": "clothing",
+  "centre": [
+   418.4855,
+   6.81023,
+   -60.6728
+  ],
+  "dims": [
+   4.947,
+   1.8,
+   1.139
+  ],
+  "sets": [
+   "g03"
+  ]
+ },
+ "meshpart550": {
+  "role": "Ties and braids",
+  "category": "hair",
+  "centre": [
+   365.382,
+   11.31517,
+   -69.6503
+  ],
+  "dims": [
+   2.032,
+   3.516,
+   2.019
+  ],
+  "sets": []
+ },
+ "meshpart551": {
+  "role": "Short layers",
+  "category": "hair",
+  "centre": [
+   368.47301,
+   12.0506,
+   -69.6503
+  ],
+  "dims": [
+   2.168,
+   2.056,
+   1.745
+  ],
+  "sets": []
+ },
+ "meshpart552": {
+  "role": "Long fall",
+  "category": "hair",
+  "centre": [
+   371.72501,
+   11.17337,
+   -69.6503
+  ],
+  "dims": [
+   2.438,
+   3.245,
+   1.783
+  ],
+  "sets": []
+ },
+ "meshpart555": {
+  "role": "Face surface",
+  "category": "face",
+  "centre": [
+   122.2885,
+   7.23353,
+   -90.084
+  ],
+  "dims": [
+   1.201,
+   1.206,
+   1.201
+  ],
+  "sets": []
+ },
+ "meshpart556": {
+  "role": "Face surface",
+  "category": "face",
+  "centre": [
+   120.672,
+   7.23353,
+   -90.08395
+  ],
+  "dims": [
+   1.206,
+   1.21,
+   1.206
+  ],
+  "sets": []
+ },
+ "meshpart557": {
+  "role": "Face surface",
+  "category": "face",
+  "centre": [
+   118.8575,
+   7.23353,
+   -90.08395
+  ],
+  "dims": [
+   1.219,
+   1.219,
+   1.219
+  ],
+  "sets": []
+ },
+ "meshpart558": {
+  "role": "Face surface",
+  "category": "face",
+  "centre": [
+   115.175,
+   7.23353,
+   -90.08395
+  ],
+  "dims": [
+   1.22,
+   1.219,
+   1.219
+  ],
+  "sets": []
+ },
+ "meshpart559": {
+  "role": "Face surface",
+  "category": "face",
+  "centre": [
+   117.022,
+   7.23352,
+   -90.08395
+  ],
+  "dims": [
+   1.206,
+   1.21,
+   1.206
+  ],
+  "sets": []
+ },
+ "meshpart561": {
+  "role": "Face surface",
+  "category": "face",
+  "centre": [
+   111.754,
+   7.23353,
+   -90.084
+  ],
+  "dims": [
+   1.206,
+   1.21,
+   1.206
+  ],
+  "sets": []
+ },
+ "meshpart562": {
+  "role": "Face surface",
+  "category": "face",
+  "centre": [
+   110.0965,
+   7.23353,
+   -90.084
+  ],
+  "dims": [
+   1.219,
+   1.219,
+   1.219
+  ],
+  "sets": []
+ },
+ "meshpart563": {
+  "role": "Face surface",
+  "category": "face",
+  "centre": [
+   108.4065,
+   7.23353,
+   -90.084
+  ],
+  "dims": [
+   1.201,
+   1.206,
+   1.201
+  ],
+  "sets": []
+ },
+ "meshpart564": {
+  "role": "Face surface",
+  "category": "face",
+  "centre": [
+   106.779,
+   7.23353,
+   -90.08395
+  ],
+  "dims": [
+   1.218,
+   1.223,
+   1.218
+  ],
+  "sets": []
+ },
+ "meshpart565": {
+  "role": "Face surface",
+  "category": "face",
+  "centre": [
+   105.24,
+   7.23353,
+   -90.084
+  ],
+  "dims": [
+   1.206,
+   1.21,
+   1.206
+  ],
+  "sets": []
+ },
+ "meshpart566-2": {
+  "role": "Face surface",
+  "category": "face",
+  "centre": [
+   113.3825,
+   7.23353,
+   -90.084
+  ],
+  "dims": [
+   1.201,
+   1.206,
+   1.201
+  ],
+  "sets": []
+ },
+ "meshpart566": {
+  "role": "Face surface",
+  "category": "face",
+  "centre": [
+   103.7185,
+   7.23353,
+   -90.084
+  ],
+  "dims": [
+   1.201,
+   1.206,
+   1.201
+  ],
+  "sets": []
+ },
+ "meshpart567": {
+  "role": "Face surface",
+  "category": "face",
+  "centre": [
+   102.07,
+   7.23353,
+   -90.084
+  ],
+  "dims": [
+   1.206,
+   1.21,
+   1.206
+  ],
+  "sets": []
+ },
+ "meshpart568": {
+  "role": "schoolUniform",
+  "category": "clothing",
+  "centre": [
+   423.17099,
+   6.42483,
+   -60.67275
+  ],
+  "dims": [
+   2.104,
+   2.345,
+   1.602
+  ],
+  "sets": []
+ },
+ "meshpart569": {
+  "role": "sciFi",
+  "category": "clothing",
+  "centre": [
+   426.46001,
+   6.42484,
+   -60.67275
+  ],
+  "dims": [
+   2.098,
+   2.206,
+   1.226
+  ],
+  "sets": []
+ },
+ "meshpart570": {
+  "role": "suit",
+  "category": "clothing",
+  "centre": [
+   -194.4795,
+   6.02244,
+   -64.6434
+  ],
+  "dims": [
+   4.153,
+   4.261,
+   2.259
+  ],
+  "sets": []
+ },
+ "meshpart571": {
+  "role": "kimono",
+  "category": "clothing",
+  "centre": [
+   -188.7685,
+   6.02243,
+   -64.6434
+  ],
+  "dims": [
+   4.687,
+   4.243,
+   1.96
+  ],
+  "sets": []
+ },
+ "meshpart575": {
+  "role": "Face surface",
+  "category": "face",
+  "centre": [
+   259.8335,
+   7.43072,
+   -90.19805
+  ],
+  "dims": [
+   1.197,
+   1.202,
+   1.198
+  ],
+  "sets": []
+ },
+ "meshpart581": {
+  "role": "Fitted garment",
+  "category": "nonblocky",
+  "centre": [
+   156.8205,
+   29.20545,
+   -60.67275
+  ],
+  "dims": [
+   2.435,
+   3.701,
+   2.174
+  ],
+  "sets": []
+ },
+ "meshpart582": {
+  "role": "Fitted garment",
+  "category": "nonblocky",
+  "centre": [
+   153.3285,
+   29.3779,
+   -60.6728
+  ],
+  "dims": [
+   2.991,
+   3.405,
+   2.519
+  ],
+  "sets": []
+ },
+ "meshpart583": {
+  "role": "fantasyVest",
+  "category": "nonblocky",
+  "centre": [
+   149.504,
+   29.52625,
+   -60.6728
+  ],
+  "dims": [
+   2.328,
+   4.639,
+   2.273
+  ],
+  "sets": []
+ },
+ "meshpart584": {
+  "role": "shorts",
+  "category": "nonblocky",
+  "centre": [
+   70.45305,
+   28.03355,
+   -66.39615
+  ],
+  "dims": [
+   5.548,
+   2.931,
+   4.3
+  ],
+  "sets": []
+ },
+ "meshpart585": {
+  "role": "darkFantasy",
+  "category": "clothing",
+  "centre": [
+   431.368,
+   6.13029,
+   -60.67275
+  ],
+  "dims": [
+   2.512,
+   2.3,
+   1.278
+  ],
+  "sets": []
+ },
+ "meshpart586": {
+  "role": "suit",
+  "category": "clothing",
+  "centre": [
+   -199.193,
+   6.02244,
+   -64.6434
+  ],
+  "dims": [
+   4.13,
+   4.257,
+   1.756
+  ],
+  "sets": []
+ },
+ "meshpart589": {
+  "role": "Face surface",
+  "category": "face",
+  "centre": [
+   99.853,
+   7.23353,
+   -90.084
+  ],
+  "dims": [
+   1.206,
+   1.21,
+   1.206
+  ],
+  "sets": []
+ },
+ "meshpart59": {
+  "role": "Face surface",
+  "category": "face",
+  "centre": [
+   151.978,
+   7.23353,
+   -90.08395
+  ],
+  "dims": [
+   1.206,
+   1.21,
+   1.206
+  ],
+  "sets": []
+ },
+ "meshpart590": {
+  "role": "uniformCoat",
+  "category": "clothing",
+  "centre": [
+   435.54349,
+   6.1303,
+   -60.67275
+  ],
+  "dims": [
+   2.771,
+   3.584,
+   1.462
+  ],
+  "sets": [
+   "g02"
+  ]
+ },
+ "meshpart592": {
+  "role": "armwear_sleeves",
+  "category": "clothing",
+  "centre": [
+   435.55551,
+   6.92242,
+   -60.6728
+  ],
+  "dims": [
+   4.193,
+   1.758,
+   1.088
+  ],
+  "sets": [
+   "g02"
+  ]
+ },
+ "meshpart593": {
+  "role": "gothic",
+  "category": "clothing",
+  "centre": [
+   440.54399,
+   6.13029,
+   -60.67275
+  ],
+  "dims": [
+   3.1,
+   4.059,
+   2.102
+  ],
+  "sets": []
+ },
+ "meshpart594": {
+  "role": "fantasyPeasant",
+  "category": "clothing",
+  "centre": [
+   442.14799,
+   7.06524,
+   -60.67275
+  ],
+  "dims": [
+   1.296,
+   2.023,
+   1.331
+  ],
+  "sets": []
+ },
+ "meshpart595": {
+  "role": "fantasyPeasant",
+  "category": "clothing",
+  "centre": [
+   438.91299,
+   7.48103,
+   -60.67275
+  ],
+  "dims": [
+   1.2,
+   0.908,
+   1.262
+  ],
+  "sets": []
+ },
+ "meshpart596": {
+  "role": "qipao",
+  "category": "clothing",
+  "centre": [
+   444.511,
+   6.1303,
+   -60.67275
+  ],
+  "dims": [
+   2.494,
+   3.935,
+   1.493
+  ],
+  "sets": []
+ },
+ "meshpart597": {
+  "role": "longCoat",
+  "category": "nonblocky",
+  "centre": [
+   64.5406,
+   28.03355,
+   -66.3961
+  ],
+  "dims": [
+   2.364,
+   3.131,
+   2.0
+  ],
+  "sets": []
+ },
+ "meshpart598": {
+  "role": "Dressed anatomy",
+  "category": "anatomy",
+  "centre": [
+   132.4875,
+   7.32216,
+   -100.01025
+  ],
+  "dims": [
+   4.365,
+   4.466,
+   1.444
+  ],
+  "sets": []
+ },
+ "meshpart599": {
+  "role": "Layered armor",
+  "category": "armor",
+  "centre": [
+   6.72077,
+   4.48879,
+   -127.3735
+  ],
+  "dims": [
+   5.954,
+   6.632,
+   3.275
+  ],
+  "sets": []
+ },
+ "meshpart60": {
+  "role": "Head with extras",
+  "category": "face",
+  "centre": [
+   153.4555,
+   7.43264,
+   -90.08395
+  ],
+  "dims": [
+   1.843,
+   1.87,
+   1.791
+  ],
+  "sets": []
+ },
+ "meshpart600": {
+  "role": "longCoat",
+  "category": "clothing",
+  "centre": [
+   -229.44749,
+   6.26885,
+   -64.64335
+  ],
+  "dims": [
+   4.203,
+   4.313,
+   1.656
+  ],
+  "sets": []
+ },
+ "meshpart601": {
+  "role": "uniformCoat",
+  "category": "clothing",
+  "centre": [
+   -234.782,
+   6.26886,
+   -64.6434
+  ],
+  "dims": [
+   4.09,
+   4.419,
+   1.481
+  ],
+  "sets": []
+ },
+ "meshpart602": {
+  "role": "sciFi",
+  "category": "clothing",
+  "centre": [
+   -240.112,
+   6.26886,
+   -64.64335
+  ],
+  "dims": [
+   4.254,
+   4.376,
+   1.369
+  ],
+  "sets": []
+ },
+ "meshpart603": {
+  "role": "darkFantasy",
+  "category": "clothing",
+  "centre": [
+   -245.29601,
+   6.26885,
+   -64.6434
+  ],
+  "dims": [
+   4.698,
+   4.305,
+   1.326
+  ],
+  "sets": []
+ },
+ "meshpart604": {
+  "role": "Dressed anatomy",
+  "category": "anatomy",
+  "centre": [
+   127.35801,
+   7.32216,
+   -100.00995
+  ],
+  "dims": [
+   4.174,
+   4.22,
+   1.334
+  ],
+  "sets": []
+ },
+ "meshpart605": {
+  "role": "Dressed anatomy",
+  "category": "anatomy",
+  "centre": [
+   122.321,
+   7.32216,
+   -100.0103
+  ],
+  "dims": [
+   4.444,
+   4.154,
+   1.685
+  ],
+  "sets": []
+ },
+ "meshpart606": {
+  "role": "Dressed anatomy",
+  "category": "anatomy",
+  "centre": [
+   116.8865,
+   7.32217,
+   -100.0104
+  ],
+  "dims": [
+   3.987,
+   4.132,
+   1.661
+  ],
+  "sets": []
+ },
+ "meshpart607": {
+  "role": "Plate and helmet",
+  "category": "armor",
+  "centre": [
+   -70.72715,
+   3.81182,
+   -127.425
+  ],
+  "dims": [
+   4.221,
+   4.65,
+   2.276
+  ],
+  "sets": []
+ },
+ "meshpart608": {
+  "role": "Dressed anatomy",
+  "category": "anatomy",
+  "centre": [
+   111.889,
+   7.32217,
+   -100.01045
+  ],
+  "dims": [
+   5.504,
+   4.182,
+   2.881
+  ],
+  "sets": []
+ },
+ "meshpart609": {
+  "role": "streetwear",
+  "category": "clothing",
+  "centre": [
+   -250.377,
+   6.26885,
+   -64.6434
+  ],
+  "dims": [
+   4.732,
+   4.658,
+   1.658
+  ],
+  "sets": []
+ },
+ "meshpart61": {
+  "role": "Head with extras",
+  "category": "face",
+  "centre": [
+   154.944,
+   7.43264,
+   -90.084
+  ],
+  "dims": [
+   1.792,
+   1.885,
+   1.774
+  ],
+  "sets": []
+ },
+ "meshpart610": {
+  "role": "streetwear",
+  "category": "clothing",
+  "centre": [
+   -257.1655,
+   6.26886,
+   -64.6434
+  ],
+  "dims": [
+   4.273,
+   4.324,
+   1.569
+  ],
+  "sets": []
+ },
+ "meshpart611": {
+  "role": "Long fall",
+  "category": "hair",
+  "centre": [
+   374.84749,
+   11.5926,
+   -69.6503
+  ],
+  "dims": [
+   2.853,
+   2.647,
+   2.132
+  ],
+  "sets": []
+ },
+ "meshpart612": {
+  "role": "Long fall",
+  "category": "hair",
+  "centre": [
+   378.129,
+   11.59262,
+   -69.6503
+  ],
+  "dims": [
+   2.96,
+   3.437,
+   2.746
+  ],
+  "sets": []
+ },
+ "meshpart613": {
+  "role": "Face surface",
+  "category": "face",
+  "centre": [
+   262.44551,
+   7.43072,
+   -90.198
+  ],
+  "dims": [
+   1.207,
+   1.212,
+   1.207
+  ],
+  "sets": []
+ },
+ "meshpart614": {
+  "role": "Head with extras",
+  "category": "face",
+  "centre": [
+   267.66049,
+   7.34498,
+   -90.198
+  ],
+  "dims": [
+   2.261,
+   3.142,
+   2.331
+  ],
+  "sets": []
+ },
+ "meshpart615": {
+  "role": "Long fall",
+  "category": "hair",
+  "centre": [
+   381.88249,
+   11.59261,
+   -69.6503
+  ],
+  "dims": [
+   2.311,
+   3.259,
+   2.586
+  ],
+  "sets": []
+ },
+ "meshpart616": {
+  "role": "streetwear",
+  "category": "clothing",
+  "centre": [
+   -262.5835,
+   6.02244,
+   -64.6434
+  ],
+  "dims": [
+   4.247,
+   5.612,
+   1.651
+  ],
+  "sets": []
+ },
+ "meshpart617": {
+  "role": "martialArts",
+  "category": "clothing",
+  "centre": [
+   -268.1555,
+   6.02244,
+   -64.6434
+  ],
+  "dims": [
+   4.355,
+   4.199,
+   1.82
+  ],
+  "sets": []
+ },
+ "meshpart618": {
+  "role": "schoolUniform",
+  "category": "clothing",
+  "centre": [
+   447.8855,
+   6.1303,
+   -60.67275
+  ],
+  "dims": [
+   2.589,
+   2.71,
+   1.319
+  ],
+  "sets": []
+ },
+ "meshpart619": {
+  "role": "fantasyDress",
+  "category": "clothing",
+  "centre": [
+   451.12599,
+   6.13029,
+   -60.6728
+  ],
+  "dims": [
+   3.192,
+   4.02,
+   1.786
+  ],
+  "sets": []
+ },
+ "meshpart62": {
+  "role": "Head with extras",
+  "category": "face",
+  "centre": [
+   156.5465,
+   7.66931,
+   -90.084
+  ],
+  "dims": [
+   2.033,
+   1.969,
+   2.01
+  ],
+  "sets": []
+ },
+ "meshpart620": {
+  "role": "maid",
+  "category": "clothing",
+  "centre": [
+   454.33299,
+   6.13029,
+   -60.67275
+  ],
+  "dims": [
+   2.944,
+   4.0,
+   1.896
+  ],
+  "sets": []
+ },
+ "meshpart621": {
+  "role": "martialArts",
+  "category": "clothing",
+  "centre": [
+   -273.5605,
+   6.02244,
+   -64.6434
+  ],
+  "dims": [
+   4.717,
+   4.263,
+   1.473
+  ],
+  "sets": []
+ },
+ "meshpart622": {
+  "role": "suit",
+  "category": "clothing",
+  "centre": [
+   -278.6235,
+   6.02244,
+   -64.6434
+  ],
+  "dims": [
+   4.679,
+   4.217,
+   1.326
+  ],
+  "sets": []
+ },
+ "meshpart623": {
+  "role": "Dressed anatomy",
+  "category": "anatomy",
+  "centre": [
+   333.37601,
+   6.47863,
+   -100.17395
+  ],
+  "dims": [
+   4.5,
+   4.145,
+   1.384
+  ],
+  "sets": []
+ },
+ "meshpart624": {
+  "role": "Dressed anatomy",
+  "category": "anatomy",
+  "centre": [
+   338.47,
+   6.47862,
+   -100.1736
+  ],
+  "dims": [
+   4.776,
+   4.239,
+   2.083
+  ],
+  "sets": []
+ },
+ "meshpart625": {
+  "role": "Dressed anatomy",
+  "category": "anatomy",
+  "centre": [
+   343.30051,
+   6.47862,
+   -100.1736
+  ],
+  "dims": [
+   4.295,
+   4.317,
+   1.541
+  ],
+  "sets": []
+ },
+ "meshpart626": {
+  "role": "Dressed anatomy",
+  "category": "anatomy",
+  "centre": [
+   353.90051,
+   6.47862,
+   -100.17385
+  ],
+  "dims": [
+   4.383,
+   4.682,
+   1.9
+  ],
+  "sets": []
+ },
+ "meshpart627": {
+  "role": "Dressed anatomy",
+  "category": "anatomy",
+  "centre": [
+   348.53549,
+   6.47862,
+   -100.1738
+  ],
+  "dims": [
+   4.307,
+   4.305,
+   1.426
+  ],
+  "sets": []
+ },
+ "meshpart628": {
+  "role": "maid",
+  "category": "clothing",
+  "centre": [
+   -284.177,
+   6.02244,
+   -64.6434
+  ],
+  "dims": [
+   4.904,
+   4.113,
+   1.907
+  ],
+  "sets": []
+ },
+ "meshpart629": {
+  "role": "ninja",
+  "category": "clothing",
+  "centre": [
+   -289.24901,
+   6.02244,
+   -64.64335
+  ],
+  "dims": [
+   4.756,
+   4.457,
+   1.61
+  ],
+  "sets": []
+ },
+ "meshpart63": {
+  "role": "Face surface",
+  "category": "face",
+  "centre": [
+   158.0185,
+   7.22547,
+   -90.08395
+  ],
+  "dims": [
+   1.219,
+   1.219,
+   1.219
+  ],
+  "sets": []
+ },
+ "meshpart630": {
+  "role": "darkFantasy",
+  "category": "clothing",
+  "centre": [
+   -300.808,
+   6.02243,
+   -64.64335
+  ],
+  "dims": [
+   5.172,
+   4.505,
+   2.405
+  ],
+  "sets": []
+ },
+ "meshpart631": {
+  "role": "Dressed anatomy",
+  "category": "anatomy",
+  "centre": [
+   358.95799,
+   6.47862,
+   -100.17405
+  ],
+  "dims": [
+   4.808,
+   4.228,
+   1.612
+  ],
+  "sets": []
+ },
+ "meshpart632": {
+  "role": "Dressed anatomy",
+  "category": "anatomy",
+  "centre": [
+   365.4355,
+   6.47863,
+   -100.1739
+  ],
+  "dims": [
+   4.703,
+   4.338,
+   2.228
+  ],
+  "sets": []
+ },
+ "meshpart633": {
+  "role": "kimono",
+  "category": "clothing",
+  "centre": [
+   -307.334,
+   6.02244,
+   -64.6434
+  ],
+  "dims": [
+   4.734,
+   4.296,
+   1.979
+  ],
+  "sets": []
+ },
+ "meshpart634": {
+  "role": "combatCoat",
+  "category": "clothing",
+  "centre": [
+   -313.39349,
+   6.02244,
+   -64.6434
+  ],
+  "dims": [
+   4.183,
+   4.416,
+   2.075
+  ],
+  "sets": []
+ },
+ "meshpart635": {
+  "role": "suit",
+  "category": "clothing",
+  "centre": [
+   -318.6855,
+   6.02244,
+   -64.6434
+  ],
+  "dims": [
+   4.225,
+   4.189,
+   1.649
+  ],
+  "sets": []
+ },
+ "meshpart636": {
+  "role": "streetwear",
+  "category": "clothing",
+  "centre": [
+   -324.02451,
+   6.02244,
+   -64.6434
+  ],
+  "dims": [
+   4.093,
+   4.583,
+   2.613
+  ],
+  "sets": []
+ },
+ "meshpart637": {
+  "role": "priestRobe",
+  "category": "clothing",
+  "centre": [
+   -329.616,
+   6.02244,
+   -64.6434
+  ],
+  "dims": [
+   4.988,
+   4.326,
+   1.483
+  ],
+  "sets": []
+ },
+ "meshpart638": {
+  "role": "Plate and helmet",
+  "category": "armor",
+  "centre": [
+   -76.79275,
+   3.81183,
+   -127.4255
+  ],
+  "dims": [
+   2.298,
+   3.22,
+   1.515
+  ],
+  "sets": [
+   "g33"
+  ]
+ },
+ "meshpart64": {
+  "role": "Head with extras",
+  "category": "face",
+  "centre": [
+   159.2985,
+   7.5428,
+   -90.08395
+  ],
+  "dims": [
+   2.113,
+   1.912,
+   2.226
+  ],
+  "sets": []
+ },
+ "meshpart640": {
+  "role": "Cuffs and trims",
+  "category": "armor",
+  "centre": [
+   -76.8947,
+   4.32316,
+   -127.425
+  ],
+  "dims": [
+   6.379,
+   2.03,
+   1.7
+  ],
+  "sets": [
+   "g33"
+  ]
+ },
+ "meshpart641": {
+  "role": "Layered armor",
+  "category": "armor",
+  "centre": [
+   -83.04685,
+   3.81183,
+   -127.4255
+  ],
+  "dims": [
+   2.362,
+   2.69,
+   1.339
+  ],
+  "sets": [
+   "g32"
+  ]
+ },
+ "meshpart643": {
+  "role": "Cuffs and trims",
+  "category": "armor",
+  "centre": [
+   -83.1768,
+   3.81183,
+   -127.4255
+  ],
+  "dims": [
+   5.147,
+   2.29,
+   1.271
+  ],
+  "sets": [
+   "g32"
+  ]
+ },
+ "meshpart644": {
+  "role": "Layered armor",
+  "category": "armor",
+  "centre": [
+   -88.7985,
+   3.81183,
+   -127.425
+  ],
+  "dims": [
+   2.131,
+   2.124,
+   1.318
+  ],
+  "sets": [
+   "g31"
+  ]
+ },
+ "meshpart646": {
+  "role": "Cuffs and trims",
+  "category": "armor",
+  "centre": [
+   -88.88445,
+   3.81182,
+   -127.4255
+  ],
+  "dims": [
+   5.411,
+   2.858,
+   2.029
+  ],
+  "sets": [
+   "g31"
+  ]
+ },
+ "meshpart647": {
+  "role": "Layered armor",
+  "category": "armor",
+  "centre": [
+   -94.1878,
+   3.81182,
+   -127.425
+  ],
+  "dims": [
+   2.315,
+   2.519,
+   1.878
+  ],
+  "sets": [
+   "g30"
+  ]
+ },
+ "meshpart648": {
+  "role": "streetwear",
+  "category": "clothing",
+  "centre": [
+   457.67349,
+   6.13029,
+   -60.67275
+  ],
+  "dims": [
+   2.943,
+   2.955,
+   2.226
+  ],
+  "sets": []
+ },
+ "meshpart65": {
+  "role": "Head with extras",
+  "category": "face",
+  "centre": [
+   160.8315,
+   7.32216,
+   -90.08395
+  ],
+  "dims": [
+   1.219,
+   1.219,
+   1.219
+  ],
+  "sets": []
+ },
+ "meshpart651": {
+  "role": "Cuffs and trims",
+  "category": "armor",
+  "centre": [
+   -94.12305,
+   3.81183,
+   -127.4255
+  ],
+  "dims": [
+   4.912,
+   2.086,
+   1.135
+  ],
+  "sets": [
+   "g30"
+  ]
+ },
+ "meshpart652": {
+  "role": "idol",
+  "category": "clothing",
+  "centre": [
+   461.0155,
+   6.13029,
+   -60.67275
+  ],
+  "dims": [
+   2.151,
+   2.258,
+   1.353
+  ],
+  "sets": []
+ },
+ "meshpart654": {
+  "role": "idol",
+  "category": "clothing",
+  "centre": [
+   465.08749,
+   6.13029,
+   -60.6728
+  ],
+  "dims": [
+   4.907,
+   1.91,
+   1.74
+  ],
+  "sets": []
+ },
+ "meshpart655": {
+  "role": "adventurer",
+  "category": "clothing",
+  "centre": [
+   471.3535,
+   6.13029,
+   -60.67275
+  ],
+  "dims": [
+   2.157,
+   2.299,
+   1.389
+  ],
+  "sets": [
+   "g01"
+  ]
+ },
+ "meshpart657": {
+  "role": "armwear_cuffs",
+  "category": "clothing",
+  "centre": [
+   471.42,
+   6.13029,
+   -60.67275
+  ],
+  "dims": [
+   5.916,
+   1.955,
+   1.125
+  ],
+  "sets": [
+   "g01"
+  ]
+ },
+ "meshpart658": {
+  "role": "schoolUniform",
+  "category": "clothing",
+  "centre": [
+   476.49449,
+   6.13029,
+   -60.67275
+  ],
+  "dims": [
+   2.363,
+   3.431,
+   2.174
+  ],
+  "sets": []
+ },
+ "meshpart66": {
+  "role": "Ties and braids",
+  "category": "hair",
+  "centre": [
+   162.4125,
+   7.45097,
+   -69.65025
+  ],
+  "dims": [
+   2.859,
+   3.95,
+   2.921
+  ],
+  "sets": []
+ },
+ "meshpart67": {
+  "role": "officerDress",
+  "category": "clothing",
+  "centre": [
+   165.5785,
+   6.17597,
+   -60.4286
+  ],
+  "dims": [
+   2.259,
+   2.212,
+   1.613
+  ],
+  "sets": [
+   "g43"
+  ]
+ },
+ "meshpart68": {
+  "role": "adventurer",
+  "category": "clothing",
+  "centre": [
+   169.9305,
+   6.17598,
+   -60.4286
+  ],
+  "dims": [
+   2.097,
+   1.932,
+   1.472
+  ],
+  "sets": []
+ },
+ "meshpart69": {
+  "role": "schoolUniform",
+  "category": "clothing",
+  "centre": [
+   173.63451,
+   6.17597,
+   -60.42865
+  ],
+  "dims": [
+   2.185,
+   2.261,
+   1.328
+  ],
+  "sets": []
+ },
+ "meshpart71": {
+  "role": "armwear_cuffs",
+  "category": "clothing",
+  "centre": [
+   165.621,
+   6.17597,
+   -60.42865
+  ],
+  "dims": [
+   4.038,
+   1.668,
+   1.105
+  ],
+  "sets": [
+   "g43"
+  ]
+ },
+ "meshpart74": {
+  "role": "casual",
+  "category": "clothing",
+  "centre": [
+   176.564,
+   6.17598,
+   -60.42865
+  ],
+  "dims": [
+   2.094,
+   2.029,
+   1.388
+  ],
+  "sets": []
+ },
+ "meshpart75": {
+  "role": "Layered armor",
+  "category": "armor",
+  "centre": [
+   149.9775,
+   6.17598,
+   -122.832
+  ],
+  "dims": [
+   7.547,
+   5.882,
+   3.022
+  ],
+  "sets": []
+ },
+ "meshpart77": {
+  "role": "armwear_wraps",
+  "category": "clothing",
+  "centre": [
+   180.0595,
+   6.30947,
+   -60.4286
+  ],
+  "dims": [
+   4.173,
+   2.035,
+   1.31
+  ],
+  "sets": [
+   "g42"
+  ]
+ },
+ "meshpart79": {
+  "role": "Long fall",
+  "category": "hair",
+  "centre": [
+   177.53699,
+   7.45438,
+   -69.65025
+  ],
+  "dims": [
+   1.882,
+   3.66,
+   1.804
+  ],
+  "sets": []
+ },
+ "meshpart80": {
+  "role": "Long fall",
+  "category": "hair",
+  "centre": [
+   174.1365,
+   7.45438,
+   -69.65025
+  ],
+  "dims": [
+   2.301,
+   3.334,
+   1.995
+  ],
+  "sets": []
+ },
+ "meshpart81": {
+  "role": "Head with extras",
+  "category": "face",
+  "centre": [
+   201.6465,
+   7.11272,
+   -90.09155
+  ],
+  "dims": [
+   1.663,
+   1.239,
+   1.232
+  ],
+  "sets": []
+ },
+ "meshpart82": {
+  "role": "Face surface",
+  "category": "face",
+  "centre": [
+   199.9255,
+   7.11271,
+   -90.0916
+  ],
+  "dims": [
+   1.227,
+   1.222,
+   1.22
+  ],
+  "sets": []
+ },
+ "meshpart83": {
+  "role": "Face surface",
+  "category": "face",
+  "centre": [
+   203.472,
+   7.05122,
+   -90.28055
+  ],
+  "dims": [
+   1.206,
+   1.21,
+   1.206
+  ],
+  "sets": []
+ },
+ "meshpart84": {
+  "role": "Ties and braids",
+  "category": "hair",
+  "centre": [
+   171.3,
+   7.45438,
+   -69.65025
+  ],
+  "dims": [
+   2.922,
+   3.548,
+   1.975
+  ],
+  "sets": []
+ },
+ "meshpart85": {
+  "role": "Long fall",
+  "category": "hair",
+  "centre": [
+   168.3085,
+   7.45438,
+   -69.65025
+  ],
+  "dims": [
+   2.997,
+   3.51,
+   2.091
+  ],
+  "sets": []
+ },
+ "meshpart86": {
+  "role": "Ties and braids",
+  "category": "hair",
+  "centre": [
+   165.301,
+   7.45438,
+   -69.65025
+  ],
+  "dims": [
+   2.208,
+   3.707,
+   1.892
+  ],
+  "sets": []
+ },
+ "meshpart87": {
+  "role": "Long fall",
+  "category": "hair",
+  "centre": [
+   159.282,
+   7.49514,
+   -69.6503
+  ],
+  "dims": [
+   2.042,
+   3.106,
+   1.989
+  ],
+  "sets": []
+ },
+ "meshpart88": {
+  "role": "Long fall",
+  "category": "hair",
+  "centre": [
+   156.7375,
+   7.49514,
+   -69.65025
+  ],
+  "dims": [
+   2.325,
+   3.421,
+   2.014
+  ],
+  "sets": []
+ },
+ "meshpart89": {
+  "role": "Ties and braids",
+  "category": "hair",
+  "centre": [
+   153.7865,
+   7.49514,
+   -69.6503
+  ],
+  "dims": [
+   2.219,
+   3.247,
+   2.334
+  ],
+  "sets": []
+ },
+ "meshpart90": {
+  "role": "Short layers",
+  "category": "hair",
+  "centre": [
+   151.428,
+   7.49514,
+   -69.65025
+  ],
+  "dims": [
+   2.252,
+   2.965,
+   2.435
+  ],
+  "sets": []
+ },
+ "meshpart91": {
+  "role": "Face surface",
+  "category": "face",
+  "centre": [
+   150.3475,
+   7.23353,
+   -90.08395
+  ],
+  "dims": [
+   1.219,
+   1.219,
+   1.219
+  ],
+  "sets": []
+ },
+ "meshpart92": {
+  "role": "Face surface",
+  "category": "face",
+  "centre": [
+   148.539,
+   7.23353,
+   -90.08395
+  ],
+  "dims": [
+   1.2,
+   1.205,
+   1.2
+  ],
+  "sets": []
+ },
+ "meshpart93": {
+  "role": "Face surface",
+  "category": "face",
+  "centre": [
+   146.89899,
+   7.23353,
+   -90.08395
+  ],
+  "dims": [
+   1.2,
+   1.205,
+   1.2
+  ],
+  "sets": []
+ },
+ "meshpart94": {
+  "role": "Face surface",
+  "category": "face",
+  "centre": [
+   145.306,
+   7.23353,
+   -90.08395
+  ],
+  "dims": [
+   1.2,
+   1.205,
+   1.2
+  ],
+  "sets": []
+ },
+ "meshpart95": {
+  "role": "Face surface",
+  "category": "face",
+  "centre": [
+   143.665,
+   7.23353,
+   -90.08395
+  ],
+  "dims": [
+   1.2,
+   1.205,
+   1.2
+  ],
+  "sets": []
+ },
+ "meshpart96": {
+  "role": "Head with extras",
+  "category": "face",
+  "centre": [
+   142.296,
+   7.23353,
+   -90.08395
+  ],
+  "dims": [
+   1.266,
+   1.205,
+   1.254
+  ],
+  "sets": []
+ },
+ "meshpart97": {
+  "role": "Head with extras",
+  "category": "face",
+  "centre": [
+   140.5135,
+   7.23353,
+   -90.084
+  ],
+  "dims": [
+   1.567,
+   1.21,
+   1.206
+  ],
+  "sets": []
+ },
+ "meshpart98": {
+  "role": "Torso planes",
+  "category": "anatomy",
+  "centre": [
+   160.832,
+   7.32216,
+   -100.01035
+  ],
+  "dims": [
+   2.58,
+   2.235,
+   1.483
+  ],
+  "sets": []
+ },
+ "meshpart99": {
+  "role": "Torso planes",
+  "category": "anatomy",
+  "centre": [
+   157.9225,
+   7.32216,
+   -100.01035
+  ],
+  "dims": [
+   2.341,
+   1.779,
+   1.291
+  ],
+  "sets": []
+ },
+ "nurbspath_001.001": {
+  "role": "Long fall",
+  "category": "hair",
+  "centre": [
+   131.532,
+   7.51622,
+   -62.5004
+  ],
+  "dims": [
+   1.18,
+   1.238,
+   0.435
+  ],
+  "sets": []
+ },
+ "nurbspath_001.002": {
+  "role": "accessory_furCollar",
+  "category": "accessory",
+  "centre": [
+   131.532,
+   7.79502,
+   -62.36155
+  ],
+  "dims": [
+   1.962,
+   1.676,
+   0.729
+  ],
+  "sets": [
+   "set3",
+   "w9"
+  ]
+ },
+ "nurbspath_001": {
+  "role": "accessory_furCollar",
+  "category": "accessory",
+  "centre": [
+   131.532,
+   6.8704,
+   -63.0606
+  ],
+  "dims": [
+   5.26,
+   1.593,
+   2.144
+  ],
+  "sets": [
+   "g58",
+   "g61",
+   "g64",
+   "set3",
+   "w9"
+  ]
+ },
+ "r6_male.001": {
+  "role": "Face surface",
+  "category": "face",
+  "centre": [
+   131.532,
+   7.53443,
+   -63.0103
+  ],
+  "dims": [
+   1.318,
+   1.323,
+   1.318
+  ],
+  "sets": [
+   "g63"
+  ]
+ },
+ "r6_male.002": {
+  "role": "basicPlain",
+  "category": "clothing",
+  "centre": [
+   131.532,
+   5.88442,
+   -63.0123
+  ],
+  "dims": [
+   4.4,
+   2.202,
+   1.103
+  ],
+  "sets": [
+   "g56",
+   "g60",
+   "g61",
+   "g62",
+   "set3"
+  ]
+ },
+ "r6_male.003": {
+  "role": "pants",
+  "category": "clothing",
+  "centre": [
+   131.53149,
+   3.66744,
+   -63.01565
+  ],
+  "dims": [
+   2.371,
+   2.295,
+   1.269
+  ],
+  "sets": [
+   "g55"
+  ]
+ },
+ "r6_male.005": {
+  "role": "skirt",
+  "category": "clothing",
+  "centre": [
+   131.53149,
+   3.97555,
+   -63.0308
+  ],
+  "dims": [
+   2.991,
+   1.896,
+   1.789
+  ],
+  "sets": [
+   "g55"
+  ]
+ },
+ "r6_male_001": {
+  "role": "robe",
+  "category": "clothing",
+  "centre": [
+   131.532,
+   5.77134,
+   -63.04055
+  ],
+  "dims": [
+   2.628,
+   2.691,
+   1.369
+  ],
+  "sets": [
+   "g59",
+   "g62",
+   "g65",
+   "set3"
+  ]
+ },
+ "r6_male_006.001": {
+  "role": "accessory",
+  "category": "accessory",
+  "centre": [
+   131.53201,
+   6.41718,
+   -62.0199
+  ],
+  "dims": [
+   2.576,
+   0.275,
+   0.212
+  ],
+  "sets": []
+ },
+ "r6_male_006": {
+  "role": "accessory_belt",
+  "category": "accessory",
+  "centre": [
+   131.593,
+   5.43027,
+   -63.0134
+  ],
+  "dims": [
+   2.534,
+   3.445,
+   1.842
+  ],
+  "sets": [
+   "g57",
+   "g60",
+   "g65",
+   "set3"
+  ]
+ },
+ "r6_male_009.001": {
+  "role": "armwear_wraps",
+  "category": "clothing",
+  "centre": [
+   131.532,
+   5.87525,
+   -63.01275
+  ],
+  "dims": [
+   4.488,
+   2.258,
+   1.192
+  ],
+  "sets": [
+   "g56",
+   "g57",
+   "g58",
+   "g59",
+   "set3"
+  ]
+ },
+ "rig.001": {
+  "role": "fantasyVest",
+  "category": "clothing",
+  "centre": [
+   143.9565,
+   5.5808,
+   -62.8496
+  ],
+  "dims": [
+   3.033,
+   3.796,
+   2.229
+  ],
+  "sets": [
+   "g66",
+   "g67",
+   "set4",
+   "w13"
+  ]
+ },
+ "rig.002": {
+  "role": "robe",
+  "category": "clothing",
+  "centre": [
+   143.956,
+   4.14247,
+   -62.67575
+  ],
+  "dims": [
+   2.51,
+   2.201,
+   1.156
+  ],
+  "sets": [
+   "set4",
+   "w13"
+  ]
+ },
+ "rig.003": {
+  "role": "Face surface",
+  "category": "face",
+  "centre": [
+   143.957,
+   7.99247,
+   -62.6706
+  ],
+  "dims": [
+   1.318,
+   1.324,
+   1.318
+  ],
+  "sets": []
+ },
+ "rig.004": {
+  "role": "armwear_cuffs",
+  "category": "clothing",
+  "centre": [
+   143.9565,
+   6.3673,
+   -62.67165
+  ],
+  "dims": [
+   4.511,
+   2.251,
+   1.326
+  ],
+  "sets": [
+   "g66",
+   "g68",
+   "set4",
+   "w12"
+  ]
+ },
+ "rig.005": {
+  "role": "longCoat",
+  "category": "clothing",
+  "centre": [
+   143.9565,
+   5.79062,
+   -62.94175
+  ],
+  "dims": [
+   2.971,
+   4.178,
+   2.361
+  ],
+  "sets": [
+   "g67",
+   "g68",
+   "set4"
+  ]
+ },
+ "torso": {
+  "role": "noble",
+  "category": "clothing",
+  "centre": [
+   138.5105,
+   6.27196,
+   -62.6837
+  ],
+  "dims": [
+   2.277,
+   2.629,
+   1.402
+  ],
+  "sets": [
+   "g46",
+   "g51",
+   "g54",
+   "set1",
+   "w6"
+  ]
+ },
+ "torso_belt": {
+  "role": "accessory_belt",
+  "category": "accessory",
+  "centre": [
+   138.512,
+   5.6099,
+   -62.7409
+  ],
+  "dims": [
+   2.316,
+   0.346,
+   1.295
+  ],
+  "sets": [
+   "g44",
+   "g45",
+   "g46",
+   "g47",
+   "set1"
+  ]
+ },
+ "torso_belt_2": {
+  "role": "accessory_belt",
+  "category": "accessory",
+  "centre": [
+   138.512,
+   5.01844,
+   -62.38825
+  ],
+  "dims": [
+   2.036,
+   0.891,
+   0.55
+  ],
+  "sets": [
+   "g45",
+   "g53",
+   "set1"
+  ]
+ },
+ "torso_coat": {
+  "role": "longCoat",
+  "category": "clothing",
+  "centre": [
+   138.514,
+   5.59621,
+   -62.85645
+  ],
+  "dims": [
+   4.412,
+   5.161,
+   3.001
+  ],
+  "sets": [
+   "g44",
+   "g51",
+   "g52",
+   "set1",
+   "w4"
+  ]
+ },
+ "torso_tie": {
+  "role": "accessory_cravat",
+  "category": "accessory",
+  "centre": [
+   138.51,
+   6.61273,
+   -62.17565
+  ],
+  "dims": [
+   1.636,
+   1.744,
+   0.544
+  ],
+  "sets": [
+   "set1",
+   "w4",
+   "w6"
+  ]
+ },
+ "w1": {
+  "role": "armwear_darkFantasy",
+  "category": "clothing",
+  "centre": [
+   220.04601,
+   6.83143,
+   -60.67275
+  ],
+  "dims": [
+   5.936,
+   1.903,
+   1.92
+  ],
+  "sets": [
+   "g27"
+  ]
+ }
+}

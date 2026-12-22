@@ -1,0 +1,27 @@
+[
+  {
+    "name": "lock",
+    "color": "#34213f",
+    "mask": "00_lock.png"
+  },
+  {
+    "name": "plane",
+    "color": "#734172",
+    "mask": "01_plane.png"
+  },
+  {
+    "name": "crest",
+    "color": "#b36b9a",
+    "mask": "02_crest.png"
+  },
+  {
+    "name": "ribbon",
+    "color": "#fed7cb",
+    "mask": "03_ribbon.png"
+  },
+  {
+    "name": "fibers",
+    "color": "#ebabc0",
+    "mask": "04_fibers.png"
+  }
+]

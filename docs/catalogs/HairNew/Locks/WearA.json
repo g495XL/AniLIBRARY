@@ -1,0 +1,418 @@
+{
+ "sha256": "5347dc316c2f807ea820775fd5a0a37ada8e5df3d0f23e2682147ff019e72322",
+ "checks": {
+  "A001": {
+   "paths": 157,
+   "missing": 0,
+   "v": 7905,
+   "t": 13730,
+   "overlap": 0
+  },
+  "A002": {
+   "paths": 102,
+   "missing": 0,
+   "v": 7784,
+   "t": 13082,
+   "overlap": 0
+  },
+  "A003": {
+   "paths": 47,
+   "missing": 0,
+   "v": 7856,
+   "t": 14256,
+   "overlap": 0
+  },
+  "A004": {
+   "paths": 109,
+   "missing": 0,
+   "v": 7716,
+   "t": 13324,
+   "overlap": 0
+  },
+  "A005": {
+   "paths": 49,
+   "missing": 0,
+   "v": 7690,
+   "t": 13954,
+   "overlap": 0
+  },
+  "A006": {
+   "paths": 77,
+   "missing": 0,
+   "v": 7721,
+   "t": 14553,
+   "overlap": 0
+  },
+  "A007": {
+   "paths": 38,
+   "missing": 0,
+   "v": 7894,
+   "t": 15321,
+   "overlap": 0
+  },
+  "A008": {
+   "paths": 122,
+   "missing": 0,
+   "v": 7568,
+   "t": 12410,
+   "overlap": 0
+  },
+  "A009": {
+   "paths": 56,
+   "missing": 0,
+   "v": 7784,
+   "t": 15182,
+   "overlap": 0
+  },
+  "A010": {
+   "paths": 41,
+   "missing": 0,
+   "v": 7712,
+   "t": 13860,
+   "overlap": 0
+  },
+  "A011": {
+   "paths": 50,
+   "missing": 0,
+   "v": 7695,
+   "t": 14009,
+   "overlap": 0
+  },
+  "A012": {
+   "paths": 67,
+   "missing": 0,
+   "v": 7667,
+   "t": 14408,
+   "overlap": 0
+  },
+  "A013": {
+   "paths": 106,
+   "missing": 0,
+   "v": 7704,
+   "t": 13148,
+   "overlap": 0
+  },
+  "A014": {
+   "paths": 70,
+   "missing": 0,
+   "v": 7669,
+   "t": 13264,
+   "overlap": 0
+  },
+  "A015": {
+   "paths": 76,
+   "missing": 0,
+   "v": 7583,
+   "t": 12984,
+   "overlap": 0
+  },
+  "A016": {
+   "paths": 154,
+   "missing": 0,
+   "v": 7744,
+   "t": 11905,
+   "overlap": 0
+  },
+  "A017": {
+   "paths": 92,
+   "missing": 0,
+   "v": 7564,
+   "t": 12796,
+   "overlap": 0
+  },
+  "A018": {
+   "paths": 56,
+   "missing": 0,
+   "v": 7790,
+   "t": 15194,
+   "overlap": 0
+  },
+  "A019": {
+   "paths": 113,
+   "missing": 0,
+   "v": 7689,
+   "t": 13821,
+   "overlap": 0
+  },
+  "A020": {
+   "paths": 39,
+   "missing": 0,
+   "v": 7700,
+   "t": 13380,
+   "overlap": 0
+  },
+  "A021": {
+   "paths": 106,
+   "missing": 0,
+   "v": 7689,
+   "t": 13134,
+   "overlap": 0
+  },
+  "A022": {
+   "paths": 62,
+   "missing": 0,
+   "v": 7693,
+   "t": 13393,
+   "overlap": 0
+  },
+  "A023": {
+   "paths": 111,
+   "missing": 0,
+   "v": 7792,
+   "t": 13353,
+   "overlap": 0
+  },
+  "A024": {
+   "paths": 51,
+   "missing": 0,
+   "v": 7614,
+   "t": 14260,
+   "overlap": 0
+  },
+  "A025": {
+   "paths": 47,
+   "missing": 0,
+   "v": 7940,
+   "t": 14602,
+   "overlap": 0
+  },
+  "A026": {
+   "paths": 75,
+   "missing": 0,
+   "v": 7702,
+   "t": 13211,
+   "overlap": 0
+  },
+  "A027": {
+   "paths": 47,
+   "missing": 0,
+   "v": 7850,
+   "t": 15041,
+   "overlap": 0
+  },
+  "A028": {
+   "paths": 31,
+   "missing": 0,
+   "v": 7679,
+   "t": 14046,
+   "overlap": 0
+  },
+  "A029": {
+   "paths": 67,
+   "missing": 0,
+   "v": 7631,
+   "t": 13268,
+   "overlap": 0
+  },
+  "A030": {
+   "paths": 64,
+   "missing": 0,
+   "v": 7686,
+   "t": 13989,
+   "overlap": 0
+  },
+  "A031": {
+   "paths": 61,
+   "missing": 0,
+   "v": 7702,
+   "t": 13260,
+   "overlap": 0
+  },
+  "A032": {
+   "paths": 87,
+   "missing": 0,
+   "v": 7774,
+   "t": 13812,
+   "overlap": 0
+  },
+  "A033": {
+   "paths": 134,
+   "missing": 0,
+   "v": 7905,
+   "t": 12698,
+   "overlap": 0
+  },
+  "A034": {
+   "paths": 55,
+   "missing": 0,
+   "v": 7719,
+   "t": 13883,
+   "overlap": 0
+  },
+  "A035": {
+   "paths": 89,
+   "missing": 0,
+   "v": 7691,
+   "t": 13279,
+   "overlap": 0
+  },
+  "A036": {
+   "paths": 26,
+   "missing": 0,
+   "v": 7787,
+   "t": 14617,
+   "overlap": 0
+  },
+  "A037": {
+   "paths": 36,
+   "missing": 0,
+   "v": 7687,
+   "t": 14240,
+   "overlap": 0
+  },
+  "A038": {
+   "paths": 66,
+   "missing": 0,
+   "v": 7655,
+   "t": 13422,
+   "overlap": 0
+  },
+  "A039": {
+   "paths": 74,
+   "missing": 0,
+   "v": 7905,
+   "t": 13203,
+   "overlap": 0
+  },
+  "A040": {
+   "paths": 63,
+   "missing": 0,
+   "v": 7782,
+   "t": 14928,
+   "overlap": 0
+  },
+  "A041": {
+   "paths": 60,
+   "missing": 0,
+   "v": 7701,
+   "t": 13481,
+   "overlap": 0
+  },
+  "A042": {
+   "paths": 68,
+   "missing": 0,
+   "v": 7677,
+   "t": 13289,
+   "overlap": 0
+  },
+  "A043": {
+   "paths": 59,
+   "missing": 0,
+   "v": 7757,
+   "t": 13401,
+   "overlap": 0
+  },
+  "A044": {
+   "paths": 36,
+   "missing": 0,
+   "v": 7865,
+   "t": 14111,
+   "overlap": 0
+  },
+  "A045": {
+   "paths": 29,
+   "missing": 0,
+   "v": 7886,
+   "t": 14071,
+   "overlap": 0
+  },
+  "A046": {
+   "paths": 77,
+   "missing": 0,
+   "v": 7723,
+   "t": 12946,
+   "overlap": 0
+  },
+  "A047": {
+   "paths": 152,
+   "missing": 0,
+   "v": 7696,
+   "t": 13730,
+   "overlap": 0
+  },
+  "A048": {
+   "paths": 15,
+   "missing": 0,
+   "v": 6505,
+   "t": 11461,
+   "overlap": 0
+  },
+  "A049": {
+   "paths": 29,
+   "missing": 0,
+   "v": 5595,
+   "t": 10769,
+   "overlap": 0
+  },
+  "A050": {
+   "paths": 34,
+   "missing": 0,
+   "v": 6846,
+   "t": 12834,
+   "overlap": 0
+  },
+  "A051": {
+   "paths": 84,
+   "missing": 0,
+   "v": 7921,
+   "t": 13382,
+   "overlap": 0
+  },
+  "A052": {
+   "paths": 79,
+   "missing": 0,
+   "v": 7750,
+   "t": 13736,
+   "overlap": 0
+  },
+  "A053": {
+   "paths": 95,
+   "missing": 0,
+   "v": 7588,
+   "t": 12432,
+   "overlap": 0
+  },
+  "A054": {
+   "paths": 42,
+   "missing": 0,
+   "v": 7800,
+   "t": 14151,
+   "overlap": 0
+  },
+  "A055": {
+   "paths": 47,
+   "missing": 0,
+   "v": 7124,
+   "t": 12863,
+   "overlap": 0
+  },
+  "A056": {
+   "paths": 80,
+   "missing": 0,
+   "v": 7709,
+   "t": 14691,
+   "overlap": 0
+  },
+  "A057": {
+   "paths": 94,
+   "missing": 0,
+   "v": 7653,
+   "t": 12700,
+   "overlap": 0
+  },
+  "A058": {
+   "paths": 94,
+   "missing": 0,
+   "v": 7653,
+   "t": 12700,
+   "overlap": 0
+  },
+  "A059": {
+   "paths": 44,
+   "missing": 0,
+   "v": 7029,
+   "t": 13862,
+   "overlap": 0
+  }
+ }
+}

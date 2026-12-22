@@ -1,0 +1,478 @@
+﻿id,file,prior_max_missing,new_max_missing,category,role,flagged,neighbor,controls,quads,groups,original_components,old_flags,new_flags,boundary_edges,previous_outline,new_outline,watch,near_parallel,near_reference_fold
+head_hair,Hair.blend,11.38,0.04,hair,Long fall,False,False,14,3406,3,1,0,0,320,93.066,99.973,Keep the truncated crown rim separate from the ragged face curtain. Check the thin side ties edge-on.,0,18
+meshpart161,Hair.blend,5.49,0.0,hair,Long fall,False,False,18,10439,18,18,0,0,158,95.017,99.997,Build the round fringe and divide the low rear tail into three unequal points. Leave the space under the bob visible.,0,63
+meshpart162,Hair.blend,8.45,0.0,hair,Long fall,False,False,16,11691,28,28,0,0,2646,93.903,99.993,Preserve the high tied mass and its forward arch. Keep the curving side locks in front of the tie.,0,150
+meshpart165,Hair.blend,8.51,0.06,hair,Long fall,False,False,18,4823,3,1,0,0,502,93.949,99.961,Let the short bowl overlap both narrow cheek curls. Use a shallower arc over the brow than at the back.,0,14
+meshpart168,Hair.blend,10.63,0.04,hair,Long fall,False,False,16,9372,17,17,0,0,180,93.236,99.98,Start with the long backward sweep. Follow the fan of lower cuts upward and stop them before the crown band.,0,48
+meshpart245,Hair.blend,9.02,0.1,hair,Long fall,True,False,16,11107,33,33,2,0,570,92.699,99.939,Keep the slim front veils apart from the broad rear curtain. Check the little crosswise fasteners in profile.,0,54
+meshpart250,Hair.blend,8.26,0.04,hair,Long fall,False,False,19,10298,26,25,0,0,360,95.934,99.987,Treat the top band and the two hanging ties as separate anchors. Leave room under the raised part.,27,62
+meshpart251,Hair.blend,18.3,0.0,hair,Long fall,False,False,17,11047,27,26,0,0,834,90.555,99.996,Trace the broad fluted upper rim first. Let the side strips cross behind the heavy lower tips.,0,144
+meshpart252,Hair.blend,5.8,0.03,hair,Long fall,False,False,18,5601,8,8,0,0,10,95.76,99.983,"Block a rounded crown, two broad masses and the lifted thin return at each side. Preserve the narrow curl gaps.",0,19
+meshpart296,Hair.blend,19.27,0.05,hair,Long fall,False,False,17,7569,80,79,0,0,2182,91.28,99.971,"Separate the deep forehead opening, the blunt layered bob and the small pieces curling under the jaw.",0,88
+meshpart297,Hair.blend,4.21,0.04,hair,Long fall,False,False,18,6446,14,14,0,0,64,95.672,99.982,Keep the front ribbons proud of the long back plate. Stagger the two banks of rear tips.,0,16
+meshpart300,Hair.blend,9.62,0.03,hair,Long fall,False,False,16,9485,5,5,0,0,294,91.328,99.985,Protect the outward wings as rigid shapes. The long curtain changes direction near its lower third.,0,22
+meshpart317,Hair.blend,8.08,0.06,hair,Long fall,True,False,18,10815,32,32,2,0,306,89.786,99.968,Let the hanging side masses flare apart. Keep the crown ornament above the hair and the center gap open.,0,68
+meshpart323,Hair.blend,19.54,0.08,hair,Long fall,False,False,18,10514,42,42,0,0,1080,84.429,99.964,"Maintain free space between the hats, paired spirals and narrow tail ends. Rotate around the curls to check pitch.",0,10
+meshpart324,Hair.blend,8.21,0.09,hair,Long fall,False,False,20,10695,44,36,0,0,1178,92.392,99.963,"Separate the broad back fall from the shoulder tufts, then lay the pointed details over the outer planes.",0,66
+meshpart326,Hair.blend,8.13,0.09,hair,Long fall,False,False,17,11026,34,32,0,0,280,91.085,99.969,"Use an offset overhanging sweep, followed by thin hanging curls. Keep the lowest strands individually readable.",0,27
+meshpart338,Hair.blend,12.08,0.02,hair,Long fall,False,False,18,11193,14,1,0,0,1026,89.347,99.997,Give the two lower coils real return depth. Preserve both interior loops and inspect the center tail from behind.,0,71
+meshpart342,Hair.blend,32.21,0.08,hair,Long fall,False,False,14,10064,9,9,0,0,220,81.761,99.918,Follow the long diagonal sweep of the bangs. Hold the hooked cheek tips clear of the hanging side layers.,0,8
+meshpart345,Hair.blend,11.28,0.11,hair,Long fall,False,False,17,10220,1,1,0,0,308,90.096,99.926,Vary the pitch of the paired drill curls. Keep the thin middle lock and the negative space between the spirals.,0,14
+meshpart347,Hair.blend,12.4,0.03,hair,Long fall,False,False,17,11672,216,216,0,0,6676,89.188,99.987,Group the large side waves before placing the narrow returning curls. Check the far-side frizz separately.,0,108
+meshpart471,Hair.blend,11.47,0.04,hair,Long fall,False,False,16,10075,40,39,0,0,670,91.569,99.974,Match the narrow eye opening and deep high tail. Keep the lower sweep lifted away from the face strands.,25,10
+meshpart514,Hair.blend,8.71,0.03,hair,Long fall,True,False,18,11781,14,14,1,0,1870,91.694,99.986,Use two planes for the windblown fall. Keep the upper tuck and the sawtooth break at the bottom.,11,169
+meshpart525,Hair.blend,10.79,0.08,hair,Long fall,False,False,17,9034,13,13,0,0,528,93.515,99.968,Keep the long right-hand sweep distinct from the narrow opposite lock. Inspect the gathering point at the back.,0,21
+meshpart552,Hair.blend,6.72,0.04,hair,Long fall,True,False,18,9168,23,21,1,0,1132,96.233,99.983,Retain the long smooth curtain with a split down the back. Check that the fine side tie stays outside the fringe.,3,39
+meshpart611,Hair.blend,5.28,0.17,hair,Long fall,True,False,20,8013,27,25,1,0,414,94.736,99.835,Start with the revolving crown. Separate the outward middle points from the small paired curls below.,0,13
+meshpart612,Hair.blend,16.97,0.0,hair,Long fall,False,False,18,10169,58,58,0,0,1382,90.567,99.998,"Preserve the wide stepped silhouette, upper cowlick and lifted side flicks. Avoid closing the side gaps.",0,16
+meshpart615,Hair.blend,5.22,0.09,hair,Long fall,False,False,17,8092,1,1,0,0,24,94.815,99.944,Build the two suspended low bunches in relation to the bob above. Preserve the horizontal break at each tie.,0,8
+meshpart79,Hair.blend,3.63,0.09,hair,Long fall,False,False,17,3998,6,6,0,0,16,96.916,99.945,Keep the top spikes and two fine descending side locks distinct. The bottom divides into unequal tapered points.,0,14
+meshpart80,Hair.blend,4.07,0.07,hair,Long fall,False,False,18,7424,1,1,0,0,276,95.934,99.969,Use the blunt fringe height to place the face opening. Pull the lower side masses back before curling them inward.,0,30
+meshpart85,Hair.blend,11.22,0.04,hair,Long fall,False,False,18,7280,5,5,0,0,824,92.433,99.987,Respect the cap edge. Build the lower curtain in distinct hanging strips with the front locks raised.,0,24
+meshpart87,Hair.blend,4.19,0.07,hair,Long fall,False,False,16,4882,3,3,0,0,20,95.837,99.963,Keep the narrow accessories on the outer face. Maintain the broad downward sweep behind them.,0,14
+meshpart88,Hair.blend,11.24,0.12,hair,Long fall,False,False,16,9611,13,13,0,0,298,91.849,99.961,Form the flared hood of hair and the outer curl loops independently. Check the narrow center detail from above.,0,7
+nurbspath_001.001,Hair.blend,18.71,0.05,hair,Long fall,True,False,17,2670,10,8,1,0,260,80.999,99.972,This placement consists of separated lock sections. Preserve the empty center and the small low accent.,0,16
+meshpart315,Hair.blend,16.04,0.04,hair,Ornamented hair,True,False,16,11580,186,186,2,0,6504,86.823,99.994,Treat the ornament stem and small hanging pieces separately from the rounded upper hair. The diagonal projects well past the crown.,6,195
+meshpart318,Hair.blend,7.79,0.14,hair,Ornamented hair,False,False,14,10052,24,17,0,0,660,94.387,99.903,Build the paired curling horns independently from the layered side sweep. Check the shape of both horn openings.,0,27
+meshpart319,Hair.blend,32.75,0.04,hair,Ornamented hair,False,False,18,11519,12,12,0,0,290,83.109,99.985,Keep the long outer ear-like blades separate from the shorter inward mass. Preserve the fine rear flicks.,0,55
+meshpart319-2,Hair.blend,31.66,0.02,hair,Ornamented hair,False,False,18,11481,12,12,0,0,290,83.766,99.985,Keep the long outer ear-like blades separate from the shorter inward mass. Preserve the fine rear flicks. This is the alternate placement.,0,53
+meshpart328,Hair.blend,9.54,0.03,hair,Ornamented hair,False,False,16,10814,14,14,0,0,212,93.152,99.993,Preserve the tilt of the cap and the circular side hardware. Layer the curling points around the disk.,0,54
+meshpart329,Hair.blend,13.7,0.06,hair,Ornamented hair,False,False,15,9579,8,8,0,0,134,85.763,99.965,Keep the high spiral offset from the falling locks. Check the narrow side tips in front of the long curtain.,0,16
+meshpart331,Hair.blend,13.88,0.03,hair,Ornamented hair,False,False,16,11515,33,18,0,0,3302,90.148,99.987,Trace both tall blades as distinct ornaments. Keep the front mantle and the split taper below the central crest.,14,311
+meshpart331-2,Hair.blend,12.64,0.06,hair,Ornamented hair,False,False,16,11509,30,18,0,0,3370,90.115,99.982,Trace both tall blades as distinct ornaments. Keep the front mantle and the split taper below the central crest. This is the alternate placement.,23,319
+meshpart333,Hair.blend,26.02,0.07,hair,Ornamented hair,False,False,16,11223,15,12,0,0,266,88.591,99.968,"Place the long side blades above the short, backward-hooked lower locks. Preserve the narrow forehead charm.",0,66
+meshpart333-2,Hair.blend,27.22,0.05,hair,Ornamented hair,False,False,16,11227,15,12,0,0,266,88.202,99.972,"Place the long side blades above the short, backward-hooked lower locks. Preserve the narrow forehead charm. This is the alternate placement.",0,70
+meshpart339,Hair.blend,21.38,0.04,hair,Ornamented hair,True,False,14,11771,173,173,3,0,7002,83.484,99.994,"Use the large rear bow as a separate anchor. Avoid joining the long, narrow ribbons at their crossing.",0,139
+meshpart341,Hair.blend,13.96,0.04,hair,Ornamented hair,True,False,16,9320,21,21,1,0,32,87.92,99.983,Keep the hat axis tilted while the cheek locks hang vertically. Inspect the fine top loop from the side.,0,7
+meshpart160,Hair.blend,20.93,0.0,hair,Short layers,False,False,18,9506,27,27,0,0,324,91.549,99.986,Separate the two short side bunches from the center crop. Keep the tie gaps at their roots.,0,23
+meshpart163,Hair.blend,9.03,0.06,hair,Short layers,True,False,18,5989,7,3,1,0,266,94.648,99.956,Lay out the large radial wedges before cutting the short overlapping bangs. Preserve the low jagged edge.,0,5
+meshpart164,Hair.blend,5.17,0.03,hair,Short layers,False,False,18,9062,20,19,0,0,300,95.618,99.991,Place the blunt forehead edge against a rounded bob. Keep the long hooks at the sides.,0,22
+meshpart249,Hair.blend,8.69,0.07,hair,Short layers,True,False,17,9063,29,29,1,0,282,92.057,99.97,Build the goggle bridge and strap independently of the hair underneath. Preserve the thin upright detail.,0,0
+meshpart254,Hair.blend,22.86,0.04,hair,Short layers,True,False,17,7751,4,4,1,0,414,92.47,99.962,The top rises in a tuft over a broad forehead band. Keep the pointed rear layers clear of the front band.,0,15
+meshpart255,Hair.blend,11.41,0.04,hair,Short layers,False,False,17,9274,40,40,0,0,924,93.5,99.976,Keep the cut fringe as a sharp edge and the pair of long hairpins as narrow separate features.,0,34
+meshpart288,Hair.blend,7.03,0.04,hair,Short layers,False,False,18,4634,11,10,0,0,348,94.553,99.986,Preserve the broad cap and vary length along the lower bangs. Check the nape in profile.,0,116
+meshpart289,Hair.blend,3.14,0.06,hair,Short layers,False,False,18,10387,11,11,0,0,26,96.801,99.951,Lay the raised side roll over the short bob. Preserve the diagonal separation of its front ribbons.,0,52
+meshpart290,Hair.blend,14.23,0.03,hair,Short layers,False,False,16,7744,1,1,0,0,20,87.45,99.995,Keep the blade-like radial silhouette and the deep gaps between the foremost spikes.,0,21
+meshpart291,Hair.blend,20.67,0.08,hair,Short layers,False,False,16,7508,5,5,0,0,0,92.084,99.912,"Preserve the single raised loop, round crown and cheek curls. Keep the lower row of small points distinct.",0,44
+meshpart291-2,Hair.blend,21.85,0.08,hair,Short layers,False,False,16,7508,5,5,0,0,0,91.975,99.915,"Preserve the single raised loop, round crown and cheek curls. Keep the lower row of small points distinct. This is the alternate placement.",0,40
+meshpart292,Hair.blend,4.43,0.05,hair,Short layers,False,False,18,2712,1,1,0,0,0,96.303,99.963,Inspect the contrast between the long central sweep and the short rear layer. Keep the forward tip sharp.,0,14
+meshpart293,Hair.blend,26.16,0.06,hair,Short layers,False,False,18,4756,2,2,0,0,60,82.633,99.977,"Start with a continuous crown, then the offset lifted tuft, center fringe, cheek hooks, two lateral flicks and a lower nape fan.",0,11
+meshpart298,Hair.blend,3.26,0.08,hair,Short layers,False,False,17,1938,1,1,0,0,0,97.429,99.901,Match the diagonal sweep over the forehead and the deep opening underneath. Preserve the short rear cut.,0,1
+meshpart299,Hair.blend,27.62,0.03,hair,Short layers,True,False,17,8938,39,39,6,0,1384,88.317,99.986,Keep the two pointed ornaments clear of the wide rear spikes. Alternate the front lengths.,0,17
+meshpart302,Hair.blend,8.84,0.07,hair,Short layers,False,False,18,7233,4,4,0,0,114,94.583,99.979,Preserve the subtle side accents and the sharp fringe break. Check the rounded rear silhouette at eye level.,2,79
+meshpart303,Hair.blend,13.21,0.05,hair,Short layers,True,False,18,9603,3,3,1,0,206,90.115,99.953,"Follow the centered part into a pair of thick, curling face locks and shorter rising crown ends.",0,0
+meshpart305,Hair.blend,6.88,0.1,hair,Short layers,False,False,17,9101,5,5,0,0,154,94.917,99.955,Separate the two pointed structures and band from the short forward sweep. Preserve the short side hooks.,0,10
+meshpart306,Hair.blend,25.56,0.03,hair,Short layers,True,False,18,6837,18,18,1,0,322,88.961,99.992,Keep the slanted crown goggles and the forward-swept fringe independent. Check the crossing at the temple.,0,3
+meshpart307,Hair.blend,11.68,0.11,hair,Short layers,False,False,18,10493,4,4,0,0,186,90.794,99.948,Stagger the overlapping short leaves at brow height. Preserve the small change of slope at the crown.,0,8
+meshpart310,Hair.blend,15.37,0.09,hair,Short layers,True,False,18,10427,9,9,1,0,150,86.868,99.945,Follow the asymmetric high strand and broad side waves. Preserve the exposed split in the lower center.,0,29
+meshpart311,Hair.blend,15.01,0.05,hair,Short layers,False,False,18,10081,1,1,0,0,78,92.62,99.966,Maintain the oblique bang edge and stepped rear tips. Use a broad upper arc and a narrow lower return.,0,37
+meshpart322,Hair.blend,8.26,0.06,hair,Short layers,False,False,18,10578,15,15,0,0,220,92.511,99.97,Keep the two lifted tufts and the long diagonal side blade clear of the smaller swept layers.,0,49
+meshpart325,Hair.blend,16.82,0.03,hair,Short layers,False,False,16,10014,6,5,0,0,276,88.799,99.976,Model the opening below the center part before the inward cheek hook. Inspect the hanging accent underneath.,0,13
+meshpart335,Hair.blend,17.16,0.08,hair,Short layers,True,False,18,11245,77,77,1,0,198,83.647,99.975,Group the paired flower ornaments independently of the long spiraling tails and retain the small secondary ribbons.,0,23
+meshpart336,Hair.blend,14.29,0.0,hair,Short layers,True,False,18,11764,34,34,1,0,4940,90.224,99.997,Build the directional spikes from the part outward. Check the point that projects beyond the side profile.,0,328
+meshpart472,Hair.blend,15.28,0.07,hair,Short layers,True,False,18,10534,81,81,2,0,1512,90.593,99.981,Keep the near-side crest high and widen the rear tips into successive staggered rows.,0,41
+meshpart474,Hair.blend,12.69,0.01,hair,Short layers,True,False,18,9585,54,50,3,0,1614,93.551,99.996,Follow the raised goggle arch before the short cheek points and the narrow tails beneath.,0,22
+meshpart515,Hair.blend,22.75,0.02,hair,Short layers,False,False,18,10969,23,23,0,0,990,89.416,99.988,Give the broad swept sides independent depth. Inspect the two small pointed ornaments from behind.,0,124
+meshpart520,Hair.blend,9.19,0.03,hair,Short layers,True,False,18,8786,9,9,1,0,120,92.972,99.981,Keep the raised loop off the crown and preserve the thin diagonal overlay across the front.,0,168
+meshpart521,Hair.blend,15.59,0.13,hair,Short layers,False,False,16,5576,9,9,0,0,92,93.048,99.949,Keep the two top spikes independent of the short fringe. Preserve the narrow rear tail behind the temple.,0,3
+meshpart551,Hair.blend,23.4,0.02,hair,Short layers,False,False,18,11468,22,7,0,0,712,89.335,99.993,Use the broad band for the center break and build the longer backward spikes as separate overlapping rows.,0,79
+meshpart90,Hair.blend,16.01,0.03,hair,Short layers,True,False,18,9817,46,45,1,0,386,89.627,99.996,Protect the two hair ornaments and the very long cord below the crown. Check it edge-on and from above.,0,50
+meshpart167,Hair.blend,25.33,0.04,hair,Ties and braids,True,False,16,9553,20,16,3,0,422,86.923,99.987,Use a separate tapering center path for the long trailing tail. Keep the bob at the root full.,0,59
+meshpart294,Hair.blend,13.75,0.06,hair,Ties and braids,False,False,16,7098,4,4,0,0,20,87.816,99.96,Keep the tie directly below the rounded short layers. Bring the low tail into a narrow point.,0,0
+meshpart295,Hair.blend,21.55,0.1,hair,Ties and braids,False,False,14,9030,27,26,0,0,956,85.169,99.957,Establish two low braid axes. Alternate the crossings and preserve the separate ends and bands.,0,48
+meshpart301,Hair.blend,4.79,0.12,hair,Ties and braids,False,False,16,5104,18,16,0,0,452,95.535,99.898,Retain the looped upper band and both low bunches. Do not close the opening below the short front fringe.,0,0
+meshpart308,Hair.blend,11.73,0.13,hair,Ties and braids,False,False,16,9760,4,3,0,0,356,87.852,99.932,Follow the high side braid into the single crossing tail. Maintain the end curl and the raised ear-like tip.,0,23
+meshpart309,Hair.blend,35.1,0.12,hair,Ties and braids,False,False,17,10650,9,9,0,0,544,84.41,99.956,Keep the knots on either side separate from the fringe. Check the short lowered accents beside the cheeks.,0,14
+meshpart316,Hair.blend,30.08,0.11,hair,Ties and braids,True,False,15,9879,15,15,2,0,570,84.581,99.932,Preserve the two elevated side anchors and the broad ribbon-like tails that twist forward.,0,20
+meshpart320,Hair.blend,10.9,0.04,hair,Ties and braids,False,False,16,9892,4,4,0,0,352,88.399,99.979,Use a long taper on the trailing lock and a separate fine return along its edge. Maintain the center gap.,0,6
+meshpart321,Hair.blend,11.27,0.06,hair,Ties and braids,False,False,16,11351,25,25,0,0,2694,91.526,99.977,Attach the long straight face locks below the rim of the cap. Check the overhanging side disk in profile.,0,186
+meshpart327,Hair.blend,17.78,0.04,hair,Ties and braids,True,False,16,11585,137,137,1,0,6394,88.087,99.98,Keep the thin high curl above the gathered crown and the small spiral at the base of the rear sweep.,0,111
+meshpart330,Hair.blend,31.32,0.0,hair,Ties and braids,False,False,14,11687,43,40,0,0,1166,78.471,99.995,"Protect the crown structure, fine hanging ornament and the broad lower bow. Check their front and rear separation.",0,48
+meshpart332,Hair.blend,20.03,0.07,hair,Ties and braids,True,False,16,8072,21,21,1,0,72,86.02,99.969,Keep the hat brim and fine upper ornament separate. Curl the paired tails inward below their widest point.,0,0
+meshpart334,Hair.blend,22.88,0.05,hair,Ties and braids,True,False,14,8136,33,31,1,0,1112,86.094,99.953,Preserve the edge of the brim over the long side locks and the fine angled rear ties. Check both sides.,0,94
+meshpart334-2,Hair.blend,23.34,0.03,hair,Ties and braids,True,False,14,8008,33,31,1,0,1112,86.031,99.956,Preserve the edge of the brim over the long side locks and the fine angled rear ties. Check both sides. This is the alternate placement.,0,118
+meshpart337,Hair.blend,22.82,0.03,hair,Ties and braids,True,False,16,10072,43,43,3,0,680,86.93,99.957,Follow the steep high fan from its tie. Preserve the long front tendrils and the small raised crown detail.,0,30
+meshpart340,Hair.blend,11.31,0.09,hair,Ties and braids,False,False,16,10565,23,23,0,0,438,88.167,99.929,Keep the upper cap shallow and the twin lower tails full. Separate the fine curled return at each end.,0,26
+meshpart343,Hair.blend,12.07,0.2,hair,Ties and braids,False,False,16,10260,9,9,0,0,120,90.007,99.929,Use a smooth crown with a long rear sweep. Check the narrow spiral ends in front of the lower mass.,0,46
+meshpart344,Hair.blend,18.93,0.07,hair,Ties and braids,False,False,16,9405,13,13,0,0,242,92.457,99.952,Keep the long loop above the crown and the crossed cord over the short cut. Preserve the gaps beside the forehead.,0,19
+meshpart346,Hair.blend,7.73,0.02,hair,Ties and braids,False,False,16,11220,11,11,0,0,1356,92.068,99.996,Keep the braided top roll and wide swept fringe distinct. Thin down the short diagonal cheek tips gradually.,0,15
+meshpart346-2,Hair.blend,7.61,0.03,hair,Ties and braids,False,False,16,11222,11,11,0,0,1272,91.851,99.991,Keep the braided top roll and wide swept fringe distinct. Thin down the short diagonal cheek tips gradually. This is the alternate placement.,0,15
+meshpart473,Hair.blend,17.42,0.06,hair,Ties and braids,False,False,16,9174,33,33,0,0,612,89.2,99.974,Locate the high rear knot and the long drop beneath it. Keep the hairpins clear of the broad rounded front.,0,6
+meshpart550,Hair.blend,8.03,0.04,hair,Ties and braids,False,False,16,11020,12,12,0,0,260,91.453,99.986,Preserve the strong vertical divisions over the crown and gather the tail behind the lower center.,0,116
+meshpart66,Hair.blend,31.68,0.1,hair,Ties and braids,True,False,14,9147,29,28,1,0,922,83.049,99.957,Keep the broad brim separate from the short bob. Check the two long braid ends below the band.,0,5
+meshpart84,Hair.blend,31.57,0.05,hair,Ties and braids,False,False,16,6436,5,5,0,0,328,88.482,99.948,Keep the high twin anchors separated from the crown. Taper each tail independently and retain the eye gap.,0,42
+meshpart86,Hair.blend,22.43,0.12,hair,Ties and braids,False,False,15,9593,10,9,0,0,262,86.102,99.919,"Keep the long front locks framing the face, then form the stepped knotted strip behind the ear.",0,7
+meshpart89,Hair.blend,15.65,0.06,hair,Ties and braids,False,False,17,5680,8,8,0,0,84,92.317,99.953,Maintain the raised top tuft and the asymmetric hanging tail. Read the short fringe and tail separately in profile.,0,68
+circle.002,Components.blend,56.72,0.2,accessory,accessory,True,False,0,1054,3,3,2,0,64,56.889,99.966,,0,0
+handle1,Components.blend,29.29,0.06,anatomy,Dressed anatomy,True,False,0,2258,2,2,1,0,56,89.902,99.831,,0,28
+handle10,Components.blend,7.66,0.02,armor,Layered armor,True,False,0,9319,12,12,2,0,4514,94.389,99.981,,0,84
+handle13,Components.blend,6.4,0.04,armor,Cuffs and trims,True,False,0,3606,12,12,5,0,280,94.61,99.974,,0,0
+handle19,Components.blend,3.05,0.0,armor,Cuffs and trims,True,False,0,9912,32,28,2,0,1560,96.808,100.0,,0,8
+handle1_3,Components.blend,20.62,0.04,clothing,combatCoat,True,False,0,10960,33,33,3,0,928,92.662,99.987,,0,58
+handle23,Components.blend,20.81,0.13,armor,Cuffs and trims,True,False,0,9340,10,10,2,0,208,84.434,99.952,,0,0
+handle27,Components.blend,9.12,0.0,armor,Layered armor,True,False,0,10428,30,25,1,0,724,94.533,100.0,,0,99
+handle28,Components.blend,42.87,0.08,armor,Layered armor,True,False,0,4813,2,2,1,0,250,89.638,99.96,,0,0
+handle3_2,Components.blend,11.73,0.01,clothing,kimono,True,False,0,5358,24,24,3,0,204,94.627,99.998,,4,38
+handle4,Components.blend,45.0,0.12,armor,Layered armor,True,False,0,1934,3,3,2,0,1052,74.249,99.918,,0,0
+handle4_2,Components.blend,40.38,0.01,clothing,jumpsuit,True,False,0,10095,5,5,2,0,422,89.254,99.998,,0,44
+handle9,Components.blend,43.54,0.1,armor,Layered armor,True,False,0,4372,8,8,2,0,544,83.077,99.961,,0,0
+handle_10,Components.blend,16.12,0.02,armor,Layered armor,True,False,0,11052,194,194,2,0,1600,90.043,99.988,,0,4
+handle_12,Components.blend,10.35,0.06,armor,Layered armor,True,False,0,9400,35,35,2,0,788,93.628,99.985,,12,72
+handle_13,Components.blend,23.66,0.02,armor,Layered armor,True,False,0,11101,81,65,2,0,1834,88.534,99.997,,6,68
+handle_14,Components.blend,20.56,0.0,armor,Layered armor,True,False,0,10915,89,89,3,0,1630,90.792,99.997,,46,32
+handle_15,Components.blend,9.32,0.02,armor,Plate and helmet,True,False,0,7974,22,22,1,0,632,94.787,99.995,,12,52
+handle_18,Components.blend,34.16,0.02,armor,Layered armor,True,False,0,8454,31,31,2,0,596,88.955,99.985,,0,24
+handle_21,Components.blend,41.9,0.03,armor,Layered armor,True,False,0,9168,69,69,2,0,1748,89.241,99.995,,0,204
+handle_23,Components.blend,41.95,0.06,armor,Layered armor,True,False,0,6340,31,31,6,0,920,83.694,99.979,,0,0
+handle_25,Components.blend,8.85,0.03,armor,Layered armor,True,False,0,10572,28,28,8,0,80,95.113,99.982,,0,132
+handle_27,Components.blend,37.76,0.11,armor,Layered armor,True,False,0,9295,36,36,2,0,514,86.848,99.982,,0,20
+handle_28,Components.blend,2.03,0.03,armor,Layered armor,True,False,0,4868,12,12,4,0,32,98.443,99.995,,0,36
+handle_29,Components.blend,23.36,0.11,armor,Plate and helmet,True,False,0,8824,49,49,2,0,1060,90.965,99.982,,0,44
+handle_30,Components.blend,27.88,0.02,armor,Layered armor,True,False,0,9570,32,30,2,0,364,89.346,99.986,,0,0
+handle_31,Components.blend,35.4,0.0,armor,Layered armor,True,False,0,8678,45,45,11,0,820,83.683,100.0,,0,0
+handle_32,Components.blend,34.37,0.02,armor,Layered armor,True,False,0,8454,31,31,3,0,596,88.946,99.985,,0,24
+handle_34,Components.blend,25.63,0.0,armor,Layered armor,True,False,0,9825,38,36,3,0,1170,91.466,100.0,,0,148
+handle_37,Components.blend,27.52,0.03,clothing,kimono,True,False,0,9670,21,20,2,0,444,92.237,99.983,,0,8
+handle_39,Components.blend,30.86,0.06,clothing,streetwear,True,False,0,9174,27,27,4,0,884,88.392,99.974,,98,12
+handle_4,Components.blend,26.5,0.13,anatomy,Dressed anatomy,True,False,0,8452,13,13,1,0,188,93.666,99.957,,0,10
+handle_40,Components.blend,5.75,0.14,clothing,workwear,True,False,0,9094,22,22,2,0,240,94.97,99.943,,0,42
+handle_42,Components.blend,19.61,0.04,anatomy,Dressed anatomy,True,False,0,10283,65,65,3,0,950,92.24,99.966,,0,26
+handle_43,Components.blend,16.35,0.01,clothing,streetwear,True,False,0,10010,44,44,1,0,984,93.344,99.995,,4,52
+handle_44,Components.blend,11.04,0.01,clothing,priestRobe,True,False,0,9950,93,93,3,0,1444,92.201,99.993,,12,36
+handle_45,Components.blend,9.48,0.02,clothing,tribal,True,False,0,9114,32,32,3,0,832,92.549,99.991,,48,107
+handle_47,Components.blend,16.76,0.03,clothing,winterCoat,True,False,0,6690,11,11,4,0,280,92.607,99.986,,0,36
+handle_49,Components.blend,39.1,0.01,clothing,gothic,True,False,0,9648,57,55,1,0,1516,90.059,99.991,,4,16
+handle_51,Components.blend,18.4,0.0,clothing,suit,True,False,0,8913,16,16,1,0,574,94.649,100.0,,20,14
+handle_52,Components.blend,19.45,0.03,clothing,hunter,True,False,0,9922,26,26,2,0,1824,90.821,99.993,,0,13
+handle_53,Components.blend,3.62,0.04,clothing,noble,True,False,0,10477,49,49,4,0,514,97.487,99.981,,12,66
+handle_55,Components.blend,6.28,0.06,clothing,streetwear,True,False,0,8056,23,22,13,0,276,95.68,99.952,,4,32
+handle_56,Components.blend,20.32,0.03,clothing,samurai,True,False,0,9292,28,28,1,0,880,93.136,99.995,,5,16
+handle_6,Components.blend,11.63,0.09,anatomy,Dressed anatomy,True,False,0,7057,13,13,3,0,306,96.318,99.931,,0,60
+handle_7,Components.blend,24.16,0.0,anatomy,Dressed anatomy,True,False,0,10150,11,10,3,0,152,91.743,100.0,,0,20
+meshpart100,Components.blend,41.88,0.08,anatomy,Torso planes,True,False,0,3910,4,3,1,0,88,89.209,99.962,,0,0
+meshpart103,Components.blend,12.45,0.07,anatomy,Torso planes,True,False,0,9290,6,2,1,0,180,96.769,99.967,,6,4
+meshpart106,Components.blend,29.37,0.04,nonblocky,gothic,True,False,0,8682,21,19,1,0,1336,79.843,99.964,,0,0
+meshpart107,Components.blend,16.14,0.04,nonblocky,fantasyVest,True,False,0,8438,38,38,1,0,880,87.677,99.972,,0,0
+meshpart109,Components.blend,23.93,0.06,nonblocky,fantasyDress,True,False,0,9861,24,24,2,0,962,82.292,99.951,,0,4
+meshpart111,Components.blend,1.29,0.07,anatomy,Limb detail,True,False,0,1906,3,3,1,0,0,98.977,99.946,,0,2
+meshpart115,Components.blend,3.46,0.09,anatomy,Limb detail,True,False,0,4380,4,4,2,0,0,98.181,99.935,,0,0
+meshpart116,Components.blend,15.7,0.07,armor,Plate and helmet,True,False,0,7320,7,7,2,0,456,90.098,99.973,,0,0
+meshpart117,Components.blend,16.7,0.0,clothing,maid,True,False,0,7781,57,55,8,0,1458,86.712,100.0,,0,54
+meshpart139,Components.blend,30.27,0.01,clothing,streetwear,True,False,0,6059,22,21,3,0,426,91.147,99.99,,0,17
+meshpart140,Components.blend,28.49,0.05,armor,Plate and helmet,True,False,0,6073,13,13,1,0,338,87.643,99.987,,0,11
+meshpart141,Components.blend,29.4,0.03,clothing,ninja,True,False,0,5662,17,17,5,0,148,86.961,99.982,,132,20
+meshpart143,Components.blend,23.53,0.0,armor,Plate and helmet,True,False,0,10754,17,17,1,0,464,89.291,99.993,,0,46
+meshpart157,Components.blend,38.21,0.02,clothing,adventurer,True,False,0,10130,27,27,6,0,112,82.795,99.99,,65,2
+meshpart158,Components.blend,10.92,0.0,clothing,casual,True,False,0,6604,15,10,4,0,256,89.898,99.989,,80,40
+meshpart173,Components.blend,2.68,0.02,clothing,kimono,True,False,0,5238,8,8,1,0,328,98.301,99.983,,0,0
+meshpart174,Components.blend,11.33,0.03,face,Head with extras,True,False,0,10024,10,10,2,0,120,91.493,99.993,,0,78
+meshpart175,Components.blend,11.37,0.06,anatomy,Dressed anatomy,True,False,0,10089,15,15,1,0,214,95.959,99.967,,0,21
+meshpart176,Components.blend,12.48,0.06,anatomy,Dressed anatomy,True,False,0,9546,24,21,4,0,392,95.079,99.961,,8,42
+meshpart177,Components.blend,4.89,0.08,clothing,battleArmor,True,False,0,9976,19,19,2,0,164,95.927,99.984,,0,26
+meshpart178,Components.blend,20.33,0.23,clothing,martialArts,True,False,0,9938,13,13,4,0,100,87.85,99.946,,0,44
+meshpart179,Components.blend,15.41,0.02,clothing,battleArmor,True,False,0,11159,13,13,5,0,366,90.226,99.99,,0,68
+meshpart180,Components.blend,34.85,0.05,clothing,martialArts,True,False,0,10630,9,9,4,0,200,89.135,99.991,,12,56
+meshpart181,Components.blend,17.44,0.06,clothing,fantasyRobe,True,False,0,9671,27,26,3,0,794,91.917,99.977,,0,4
+meshpart182,Components.blend,28.1,0.04,clothing,uniformCoat,True,False,0,11081,75,74,1,0,958,85.045,99.987,,8,26
+meshpart185,Components.blend,14.87,0.04,clothing,royal,True,False,0,9800,15,15,2,0,216,90.847,99.987,,16,34
+meshpart186,Components.blend,33.44,0.02,clothing,streetwear,True,False,0,7476,9,9,4,0,208,87.631,99.996,,0,0
+meshpart187,Components.blend,24.26,0.23,clothing,adventurer,True,False,0,10281,42,42,3,0,510,91.394,99.916,,0,30
+meshpart188,Components.blend,23.4,0.23,clothing,adventurer,True,False,0,10283,42,42,3,0,502,91.241,99.916,,0,30
+meshpart189,Components.blend,10.91,0.07,clothing,fantasyDress,True,False,0,4729,5,5,2,0,58,93.398,99.975,,0,0
+meshpart190,Components.blend,30.67,0.03,clothing,cowboy,True,False,0,9657,39,39,2,0,554,88.169,99.984,,0,0
+meshpart192,Components.blend,16.67,0.03,clothing,heroCostume,True,False,0,10337,18,18,1,0,790,87.628,99.996,,0,0
+meshpart193,Components.blend,15.8,0.15,clothing,military,True,False,0,9650,31,31,3,0,300,89.603,99.946,,0,6
+meshpart194,Components.blend,18.05,0.05,anatomy,Dressed anatomy,True,False,0,9242,10,10,1,0,80,93.121,99.987,,0,24
+meshpart195,Components.blend,17.2,0.05,clothing,fantasyRobe,True,False,0,9686,17,17,3,0,120,92.427,99.986,,4,20
+meshpart196,Components.blend,17.07,0.03,clothing,darkFantasy,True,False,0,10138,23,21,1,0,236,86.35,99.991,,0,10
+meshpart202,Components.blend,6.94,0.02,armor,Plate and helmet,True,False,0,10096,48,48,11,0,648,95.968,99.989,,10,0
+meshpart203,Components.blend,19.35,0.03,clothing,military,True,False,0,10516,30,29,2,0,436,93.41,99.989,,12,61
+meshpart204,Components.blend,10.96,0.03,armor,Plate and helmet,True,False,0,7567,29,28,7,0,1734,91.742,99.987,,40,34
+meshpart205,Components.blend,18.82,0.01,armor,Plate and helmet,True,False,0,10746,59,59,11,0,644,93.478,99.995,,4,30
+meshpart210,Components.blend,29.08,0.04,anatomy,Dressed anatomy,True,False,0,10946,33,33,1,0,924,90.308,99.993,,0,0
+meshpart211,Components.blend,11.83,0.01,clothing,longCoat,True,False,0,11394,45,40,1,0,448,94.634,99.998,,2,58
+meshpart212,Components.blend,34.3,0.0,clothing,adventurer,True,False,0,10873,36,36,4,0,1018,91.079,100.0,,6,92
+meshpart213,Components.blend,24.15,0.02,anatomy,Dressed anatomy,True,False,0,9081,49,49,1,0,902,91.319,99.992,,0,0
+meshpart215,Components.blend,44.23,0.02,clothing,suit,True,False,0,9234,11,11,1,0,184,87.904,99.99,,0,24
+meshpart217,Components.blend,10.88,0.18,anatomy,Dressed anatomy,True,False,0,5028,14,13,2,0,364,96.413,99.945,,0,53
+meshpart218,Components.blend,20.79,0.07,clothing,noble,True,False,0,7744,15,15,3,0,508,93.099,99.979,,0,12
+meshpart219,Components.blend,31.31,0.03,clothing,military,True,False,0,2540,6,6,1,0,164,92.09,99.979,,0,0
+meshpart223,Components.blend,5.45,0.08,face,Head with extras,True,False,0,9292,10,9,2,0,64,95.644,99.954,,0,26
+meshpart226,Components.blend,9.08,0.04,face,Head with extras,True,False,0,7203,31,31,1,0,366,90.594,99.984,,0,0
+meshpart227,Components.blend,6.08,0.04,face,Head with extras,True,False,0,9732,4,4,1,0,176,95.316,99.968,,0,26
+meshpart355,Components.blend,55.22,0.03,clothing,casual,True,False,0,7308,6,6,2,0,604,88.014,99.986,,0,28
+meshpart358,Components.blend,24.26,0.07,clothing,idol,True,False,0,10262,14,13,1,0,204,90.682,99.969,,0,19
+meshpart365,Components.blend,6.37,0.0,clothing,armwear_sleeves,True,False,0,1310,5,3,1,0,188,95.24,100.0,,50,24
+meshpart366,Components.blend,8.1,0.03,clothing,armwear_sleeves,True,False,0,542,3,2,1,0,120,93.433,99.992,,0,0
+meshpart367,Components.blend,31.94,0.02,clothing,militaryDress,True,False,0,5045,13,13,1,0,350,90.035,99.989,,0,60
+meshpart368,Components.blend,4.9,0.15,clothing,armwear_cuffs,True,False,0,6238,28,28,2,0,848,97.5,99.918,,0,8
+meshpart372,Components.blend,37.29,0.0,clothing,sailorUniform,True,False,0,6174,18,16,2,0,1132,89.539,100.0,,0,0
+meshpart378,Components.blend,11.5,0.0,clothing,armwear_cuffs,True,False,0,896,4,4,2,0,0,93.839,100.0,,0,0
+meshpart390,Components.blend,4.29,0.04,anatomy,Limb detail,True,False,0,3576,4,4,1,0,72,97.907,99.994,,0,76
+meshpart397,Components.blend,8.16,0.05,anatomy,Dressed anatomy,True,False,0,9719,74,74,2,0,746,93.725,99.955,,0,16
+meshpart402,Components.blend,7.52,0.15,anatomy,Limb detail,True,False,0,4666,8,8,6,0,480,95.949,99.911,,0,0
+meshpart420,Components.blend,11.02,0.02,face,Head with extras,True,False,0,8675,15,15,2,0,254,92.542,99.989,,0,12
+meshpart428,Components.blend,18.45,0.03,face,Head with extras,True,False,0,10319,14,13,1,0,326,85.166,99.975,,0,27
+meshpart434,Components.blend,40.64,0.02,clothing,schoolUniform,True,False,0,10424,12,12,1,0,564,85.586,99.997,,0,24
+meshpart437,Components.blend,24.86,0.11,clothing,basicPlain,True,False,0,9931,8,8,2,0,14,93.074,99.948,,0,23
+meshpart438,Components.blend,21.67,0.22,clothing,martialArts,True,False,0,10418,10,10,3,0,36,93.786,99.964,,0,124
+meshpart444,Components.blend,1.5,0.06,anatomy,Torso planes,True,False,0,1671,3,3,1,0,42,98.708,99.95,,0,0
+meshpart449,Components.blend,3.18,0.07,anatomy,Limb detail,True,False,0,10622,4,4,2,0,64,97.926,99.948,,0,2
+meshpart450,Components.blend,9.14,0.06,face,Head with extras,True,False,0,7800,14,14,1,0,352,94.136,99.961,,0,30
+meshpart452,Components.blend,36.36,0.07,clothing,bodysuit,True,False,0,9720,10,10,2,0,468,87.232,99.983,,0,0
+meshpart454,Components.blend,29.99,0.15,clothing,gothic,True,False,0,3066,9,9,2,0,488,90.426,99.926,,0,0
+meshpart455,Components.blend,35.49,0.07,clothing,noble,True,False,0,5420,21,21,2,0,964,85.899,99.967,,0,0
+meshpart479,Components.blend,20.36,0.02,face,Head with extras,True,False,0,6311,11,11,1,0,522,90.063,99.992,,0,6
+meshpart480,Components.blend,14.93,0.07,face,Head with extras,True,False,0,9820,23,23,2,0,400,92.875,99.946,,0,24
+meshpart489,Components.blend,2.57,0.11,clothing,armwear_sleeves,True,False,0,12226,6,6,2,0,208,98.531,99.925,,0,8
+meshpart494,Components.blend,25.64,0.07,nonblocky,Fitted garment,True,False,0,7173,27,24,2,0,1158,88.802,99.948,,0,6
+meshpart495,Components.blend,5.88,0.0,clothing,techwear,True,False,0,9654,54,54,1,0,2364,95.593,99.998,,0,94
+meshpart497,Components.blend,11.43,0.02,nonblocky,Fitted garment,True,False,0,10938,33,33,1,0,2860,94.312,99.978,,0,85
+meshpart498,Components.blend,2.6,0.04,clothing,armwear_cuffs,True,False,0,15110,40,40,2,0,1688,97.409,99.979,,0,0
+meshpart499,Components.blend,20.67,0.07,clothing,techwear,True,False,0,7465,54,52,1,0,1634,84.359,99.981,,0,68
+meshpart501,Components.blend,20.15,0.0,clothing,armwear_cuffs,True,False,0,7488,30,28,3,0,916,86.353,99.988,,0,40
+meshpart505,Components.blend,11.59,0.0,clothing,armwear_cuffs,True,False,0,6032,66,66,1,0,992,96.565,99.995,,3,3
+meshpart506,Components.blend,14.87,0.02,clothing,adventurer,True,False,0,6323,29,27,1,0,662,88.952,99.998,,0,26
+meshpart510,Components.blend,19.64,0.05,nonblocky,Fitted garment,True,False,0,5307,21,21,1,0,634,85.245,99.962,,0,0
+meshpart519,Components.blend,19.66,0.04,nonblocky,Fitted garment,True,False,0,10790,103,103,2,0,2892,87.305,99.972,,2,31
+meshpart523,Components.blend,44.12,0.03,nonblocky,Fitted garment,True,False,0,9518,53,53,1,0,1676,81.237,99.965,,0,20
+meshpart524,Components.blend,23.33,0.06,nonblocky,Fitted garment,True,False,0,9582,21,21,1,0,1108,88.285,99.961,,0,0
+meshpart529,Components.blend,69.24,0.16,clothing,pants,True,False,0,661,1,1,1,0,70,78.142,99.96,,0,0
+meshpart530,Components.blend,62.15,0.04,clothing,casual,True,False,0,2011,2,2,1,0,142,78.306,99.993,,0,16
+meshpart534,Components.blend,25.28,0.04,nonblocky,Fitted garment,True,False,0,9799,35,35,1,0,1038,83.727,99.974,,0,82
+meshpart535,Components.blend,14.23,0.05,nonblocky,fantasyDress,True,False,0,9107,177,177,2,0,5346,86.702,99.948,,12,42
+meshpart538,Components.blend,14.58,0.25,nonblocky,skirt,True,False,0,7837,7,7,1,0,446,88.747,99.949,,0,3
+meshpart539,Components.blend,29.61,0.07,nonblocky,Fitted garment,True,False,0,11088,44,44,3,0,3128,84.399,99.951,,0,81
+meshpart543,Components.blend,32.69,0.0,clothing,casual,True,False,0,5128,13,12,3,0,484,88.638,100.0,,0,40
+meshpart545,Components.blend,13.25,0.02,clothing,pirate,True,False,0,18480,189,187,2,0,3396,90.559,99.986,,0,30
+meshpart546,Components.blend,19.8,0.02,clothing,adventurer,True,False,0,9297,18,18,1,0,210,92.301,99.997,,23,8
+meshpart547,Components.blend,32.41,0.03,clothing,streetwear,True,False,0,8276,35,35,4,0,988,84.543,99.969,,0,24
+meshpart568,Components.blend,8.22,0.01,clothing,schoolUniform,True,False,0,7048,12,11,2,0,0,94.723,99.994,,0,20
+meshpart569,Components.blend,32.56,0.0,clothing,sciFi,True,False,0,4580,7,7,1,0,20,80.497,99.958,,0,0
+meshpart570,Components.blend,28.8,0.02,clothing,suit,True,False,0,6908,36,36,1,0,712,91.422,99.996,,0,18
+meshpart571,Components.blend,28.42,0.06,clothing,kimono,True,False,0,4958,11,11,2,0,256,89.308,99.982,,4,40
+meshpart594,Components.blend,17.96,0.01,clothing,fantasyPeasant,True,False,0,6684,3,3,2,0,64,86.361,99.998,,0,8
+meshpart596,Components.blend,11.58,0.03,clothing,qipao,True,False,0,6496,21,21,2,0,976,93.522,99.955,,0,0
+meshpart603,Components.blend,20.34,0.09,clothing,darkFantasy,True,False,0,7162,24,24,4,0,92,84.481,99.973,,12,52
+meshpart604,Components.blend,30.41,0.06,anatomy,Dressed anatomy,True,False,0,4326,8,8,3,0,48,93.269,99.979,,52,0
+meshpart61,Components.blend,11.86,0.03,face,Head with extras,True,False,0,7941,5,5,1,0,206,92.511,99.988,,0,8
+meshpart610,Components.blend,34.69,0.03,clothing,streetwear,True,False,0,5020,11,11,1,0,72,87.803,99.987,,16,0
+meshpart614,Components.blend,18.87,0.03,face,Head with extras,True,False,0,9304,10,8,1,0,164,85.143,99.996,,0,4
+meshpart616,Components.blend,31.24,0.04,clothing,streetwear,True,False,0,7275,12,12,7,0,70,91.133,99.976,,0,0
+meshpart622,Components.blend,46.08,0.03,clothing,suit,True,False,0,10199,8,7,1,0,14,87.339,99.977,,2,70
+meshpart625,Components.blend,29.99,0.06,anatomy,Dressed anatomy,True,False,0,7562,16,16,2,0,220,92.708,99.971,,0,0
+meshpart626,Components.blend,23.42,0.05,anatomy,Dressed anatomy,True,False,0,9976,16,16,2,0,220,89.186,99.977,,0,13
+meshpart628,Components.blend,18.62,0.03,clothing,maid,True,False,0,10199,16,14,1,0,1202,90.901,99.986,,0,24
+meshpart629,Components.blend,42.39,0.04,clothing,ninja,True,False,0,7628,12,12,2,0,404,85.811,99.963,,0,4
+meshpart631,Components.blend,28.62,0.04,anatomy,Dressed anatomy,True,False,0,10137,25,25,1,0,150,93.008,99.987,,0,20
+meshpart632,Components.blend,18.78,0.03,anatomy,Dressed anatomy,True,False,0,10504,31,27,6,0,504,93.693,99.991,,0,46
+meshpart633,Components.blend,23.42,0.05,clothing,kimono,True,False,0,8309,15,15,1,0,322,92.831,99.977,,0,0
+meshpart634,Components.blend,15.49,0.05,clothing,combatCoat,True,False,0,10034,23,22,2,0,520,93.371,99.979,,0,0
+meshpart646,Components.blend,49.51,0.0,armor,Cuffs and trims,True,False,0,11198,73,73,5,0,1308,71.944,100.0,,0,112
+meshpart647,Components.blend,15.23,0.09,armor,Layered armor,True,False,0,9218,13,11,1,0,432,91.742,99.958,,0,16
+meshpart648,Components.blend,40.92,0.02,clothing,streetwear,True,False,0,8888,75,73,1,0,80,85.364,99.986,,0,8
+meshpart652,Components.blend,38.55,0.07,clothing,idol,True,False,0,3672,6,6,1,0,604,79.125,99.981,,0,0
+meshpart658,Components.blend,28.1,0.0,clothing,schoolUniform,True,False,0,9578,27,26,6,0,616,89.771,100.0,,0,96
+meshpart71,Components.blend,50.42,0.0,clothing,armwear_cuffs,True,False,0,4130,17,17,4,0,380,80.22,99.99,,0,12
+r6_male_006,Components.blend,69.95,0.08,accessory,accessory_belt,True,False,0,5366,26,26,6,0,816,47.993,99.968,,0,0
+rig.005,Components.blend,17.53,0.02,clothing,longCoat,True,False,0,4460,15,15,1,0,692,88.06,99.992,,46,182
+handle16,Extras/Details02.blend,35.36,0.0,armor,Cuffs and trims,False,False,0,6280,2,2,0,0,144,87.952,99.993,,0,0
+handle2,Extras/Details02.blend,31.02,0.04,anatomy,Dressed anatomy,False,False,0,9825,7,6,0,0,302,92.763,99.959,,0,71
+handle26,Extras/Details02.blend,13.15,0.03,armor,Cuffs and trims,False,False,0,5888,14,14,0,0,816,95.445,99.979,,0,0
+handle3,Extras/Details02.blend,36.97,0.0,armor,Cuffs and trims,False,False,0,9944,8,8,0,0,312,79.217,100.0,,0,16
+handle32,Extras/Details02.blend,3.24,0.0,armor,Cuffs and trims,False,False,0,11650,14,14,0,0,0,97.563,99.944,,0,44
+handle5,Extras/Details02.blend,44.44,0.07,anatomy,Dressed anatomy,False,False,0,9152,16,16,0,0,2120,85.075,99.956,,0,0
+handle_20,Extras/Details02.blend,41.37,0.03,armor,Layered armor,False,False,0,9688,11,11,0,0,180,86.835,99.983,,0,14
+handle_22,Extras/Details02.blend,26.44,0.05,armor,Layered armor,False,False,0,9706,15,15,0,0,688,90.696,99.988,,0,48
+handle_24,Extras/Details02.blend,32.0,0.02,armor,Layered armor,False,False,0,9380,38,38,0,0,688,89.014,99.989,,0,40
+handle_3,Extras/Details02.blend,28.59,0.11,anatomy,Dressed anatomy,False,False,0,10056,11,11,0,0,256,91.114,99.937,,0,6
+handle_36,Extras/Details02.blend,28.64,0.07,clothing,ninja,False,False,0,6256,15,15,0,0,348,91.052,99.974,,16,0
+handle_38,Extras/Details02.blend,26.71,0.03,clothing,streetwear,False,False,0,8824,12,12,0,0,108,92.015,99.984,,0,1
+handle_46,Extras/Details02.blend,27.8,0.06,clothing,streetwear,False,False,0,5495,7,7,0,0,186,92.829,99.988,,4,0
+handle_48,Extras/Details02.blend,24.87,0.03,clothing,uniformCoat,False,False,0,6688,11,11,0,0,312,92.813,99.995,,0,16
+handle_50,Extras/Details02.blend,21.24,0.04,clothing,fantasyRobe,False,False,0,9756,38,38,0,0,76,93.37,99.986,,4,0
+handle_54,Extras/Details02.blend,24.82,0.03,clothing,adventurer,False,False,0,10323,17,17,0,0,162,91.643,99.983,,32,2
+handle_8,Extras/Details02.blend,28.71,0.0,anatomy,Dressed anatomy,False,False,0,7726,14,14,0,0,148,92.794,99.996,,64,24
+handle_9,Extras/Details02.blend,27.95,0.12,anatomy,Dressed anatomy,False,False,0,8398,4,4,0,0,12,91.784,99.927,,0,0
+head_goggles,Extras/Details02.blend,37.67,0.0,accessory,accessory_goggles,False,False,0,958,1,1,0,0,104,80.332,99.978,,0,0
+meshpart108,Extras/Details02.blend,19.74,0.05,clothing,fantasyVest,False,False,0,4536,3,3,0,0,188,89.904,99.978,,0,8
+meshpart169,Extras/Details02.blend,29.97,0.0,clothing,hunter,False,False,0,9952,24,20,0,0,376,91.293,100.0,,0,0
+meshpart184,Extras/Details02.blend,20.63,0.07,clothing,darkCoat,False,False,0,6706,13,13,0,0,672,85.461,99.973,,0,0
+meshpart191,Extras/Details02.blend,29.96,0.0,clothing,casual,False,False,0,7718,18,18,0,0,276,92.873,99.977,,20,2
+meshpart206,Extras/Details02.blend,33.56,0.06,armor,Plate and helmet,False,False,0,6030,7,7,0,0,0,90.617,99.977,,0,24
+meshpart208,Extras/Details02.blend,10.41,0.06,armor,Cuffs and trims,False,False,0,6348,10,10,0,0,288,95.931,99.985,,0,80
+meshpart214,Extras/Details02.blend,20.13,0.03,clothing,fantasyPeasant,False,False,0,10138,10,10,0,0,592,91.742,99.988,,0,9
+meshpart224,Extras/Details02.blend,23.31,0.07,face,Head with extras,False,False,0,9366,2,2,0,0,160,91.734,99.981,,0,54
+meshpart225,Extras/Details02.blend,24.06,0.03,face,Head with extras,False,False,0,9331,11,11,0,0,274,88.619,99.986,,0,6
+meshpart350,Extras/Details02.blend,3.44,0.1,clothing,armwear_cuffs,False,False,0,2374,4,4,0,0,208,97.156,99.978,,0,4
+meshpart352,Extras/Details02.blend,10.9,0.11,clothing,armwear_cuffs,False,False,0,2212,4,4,0,0,144,96.957,99.956,,0,16
+meshpart354,Extras/Details02.blend,21.59,0.07,clothing,gothic,False,False,0,6457,4,2,0,0,330,92.721,99.963,,0,0
+meshpart363,Extras/Details02.blend,39.71,0.01,clothing,kimono,False,False,0,9367,12,12,0,0,686,89.523,99.983,,0,20
+meshpart364-2,Extras/Details02.blend,23.98,0.0,clothing,Fitted panel,False,False,0,5299,20,18,0,0,318,91.605,99.998,,0,0
+meshpart364,Extras/Details02.blend,24.17,0.0,clothing,Fitted panel,False,False,0,5299,20,18,0,0,318,91.586,99.998,,0,0
+meshpart373,Extras/Details02.blend,46.78,0.11,clothing,darkCoat,False,False,0,3364,15,15,0,0,696,83.382,99.925,,0,0
+meshpart382,Extras/Details02.blend,29.57,0.04,clothing,darkFantasy,False,False,0,1904,5,5,0,0,96,78.985,99.97,,0,0
+meshpart385,Extras/Details02.blend,23.61,0.05,clothing,fantasyDress,False,False,0,2321,4,4,0,0,534,81.247,99.969,,0,0
+meshpart387,Extras/Details02.blend,26.17,0.16,clothing,armwear_cuffs,False,False,0,2828,2,2,0,0,256,88.797,99.879,,0,0
+meshpart392,Extras/Details02.blend,35.33,0.05,clothing,princessDress,False,False,0,8512,16,16,0,0,360,89.375,99.983,,0,0
+meshpart393,Extras/Details02.blend,21.98,0.05,clothing,officerDress,False,False,0,7366,16,16,0,0,704,86.081,99.842,,0,4
+meshpart399,Extras/Details02.blend,3.16,0.05,clothing,armwear_cuffs,False,False,0,7034,8,8,0,0,432,97.542,99.978,,0,0
+meshpart403,Extras/Details02.blend,21.78,0.02,clothing,kimono,False,False,0,8820,3,3,0,0,328,90.134,99.994,,0,10
+meshpart406,Extras/Details02.blend,23.74,0.01,clothing,gothic,False,False,0,9044,8,6,0,0,416,91.699,99.909,,0,0
+meshpart425,Extras/Details02.blend,19.35,0.03,face,Head with extras,False,False,0,10142,10,10,0,0,700,87.718,99.983,,0,63
+meshpart430,Extras/Details02.blend,46.29,0.01,anatomy,Torso planes,False,False,0,3594,1,1,0,0,376,72.07,99.996,,0,0
+meshpart432,Extras/Details02.blend,21.84,0.06,anatomy,Dressed anatomy,False,False,0,10130,28,27,0,0,464,91.578,99.953,,0,24
+meshpart433,Extras/Details02.blend,32.43,0.07,clothing,schoolUniform,False,False,0,7758,16,9,0,0,412,90.499,99.982,,0,0
+meshpart436,Extras/Details02.blend,28.14,0.04,clothing,streetwear,False,False,0,9501,7,6,0,0,258,92.14,99.977,,0,38
+meshpart457,Extras/Details02.blend,1.35,0.11,clothing,armwear_cuffs,False,False,0,2016,2,2,0,0,64,99.29,99.956,,0,0
+meshpart459,Extras/Details02.blend,26.08,0.05,clothing,basicPlain,False,False,0,1110,1,1,0,0,72,90.078,99.975,,0,0
+meshpart462,Extras/Details02.blend,2.89,0.07,clothing,armwear_cuffs,False,False,0,2034,2,2,0,0,0,98.216,99.988,,0,0
+meshpart463,Extras/Details02.blend,22.29,0.28,clothing,skirt,False,False,0,400,1,1,0,0,32,87.242,99.918,,0,0
+meshpart468,Extras/Details02.blend,22.68,0.06,clothing,maid,False,False,0,5970,6,6,0,0,656,90.976,99.963,,0,0
+meshpart478,Extras/Details02.blend,9.23,0.17,clothing,armwear_cuffs,False,False,0,6314,4,4,0,0,224,97.391,99.93,,0,0
+meshpart483,Extras/Details02.blend,2.52,0.07,clothing,armwear_cuffs,False,False,0,6364,32,4,0,0,1448,97.577,99.988,,12,0
+meshpart484,Extras/Details02.blend,23.06,0.03,clothing,shrineMaiden,False,False,0,9131,10,10,0,0,426,91.299,99.968,,0,0
+meshpart488,Extras/Details02.blend,26.74,0.1,clothing,armwear_wraps,False,False,0,9116,22,22,0,0,964,89.388,99.974,,0,0
+meshpart508,Extras/Details02.blend,10.23,0.12,clothing,armwear_cuffs,False,False,0,7716,26,26,0,0,56,94.027,99.961,,0,0
+meshpart511,Extras/Details02.blend,52.86,0.05,nonblocky,Fitted garment,False,False,0,2439,4,3,0,0,262,85.368,99.965,,0,33
+meshpart517,Extras/Details02.blend,39.71,0.03,nonblocky,Fitted garment,False,False,0,10106,6,2,0,0,856,68.63,99.966,,0,25
+meshpart527,Extras/Details02.blend,17.32,0.05,nonblocky,Fitted garment,False,False,0,5760,10,10,0,0,432,87.701,99.972,,0,0
+meshpart528,Extras/Details02.blend,28.72,0.1,nonblocky,Fitted garment,False,False,0,7772,19,17,0,0,1532,79.905,99.957,,0,8
+meshpart531,Extras/Details02.blend,20.45,0.01,clothing,fantasyDress,False,False,0,8069,12,11,0,0,294,94.62,99.998,,0,28
+meshpart536,Extras/Details02.blend,43.05,0.03,nonblocky,skirt,False,False,0,8204,32,32,0,0,704,85.019,99.98,,0,3
+meshpart537,Extras/Details02.blend,22.9,0.13,nonblocky,Fitted garment,False,False,0,4970,16,16,0,0,288,88.252,99.919,,0,0
+meshpart540,Extras/Details02.blend,34.74,0.05,clothing,Tail,False,False,0,1727,5,5,0,0,1346,75.621,99.98,,0,0
+meshpart581,Extras/Details02.blend,26.3,0.04,nonblocky,Fitted garment,False,False,0,9665,9,9,0,0,542,85.172,99.99,,0,11
+meshpart584,Extras/Details02.blend,41.93,0.02,nonblocky,shorts,False,False,0,3834,6,6,0,0,188,87.174,99.98,,0,5
+meshpart586,Extras/Details02.blend,26.4,0.01,clothing,suit,False,False,0,8402,30,30,0,0,244,92.848,99.998,,0,0
+meshpart590,Extras/Details02.blend,26.24,0.0,clothing,uniformCoat,False,False,0,5353,14,12,0,0,238,92.12,100.0,,14,26
+meshpart598,Extras/Details02.blend,22.76,0.05,anatomy,Dressed anatomy,False,False,0,4418,3,3,0,0,0,94.783,99.972,,0,0
+meshpart599,Extras/Details02.blend,22.5,0.11,armor,Layered armor,False,False,0,9645,9,8,0,0,6,85.608,99.94,,0,0
+meshpart60,Extras/Details02.blend,20.97,0.01,face,Head with extras,False,False,0,9143,10,10,0,0,238,92.988,99.98,,0,0
+meshpart600,Extras/Details02.blend,20.82,0.01,clothing,longCoat,False,False,0,6622,17,15,0,0,432,93.113,99.986,,0,10
+meshpart602,Extras/Details02.blend,24.93,0.04,clothing,sciFi,False,False,0,5696,8,8,0,0,60,93.578,99.967,,0,8
+meshpart609,Extras/Details02.blend,29.49,0.13,clothing,streetwear,False,False,0,5199,10,10,0,0,294,89.535,99.972,,2,0
+meshpart621,Extras/Details02.blend,37.42,0.02,clothing,martialArts,False,False,0,10366,11,8,0,0,572,90.642,99.997,,0,40
+meshpart623,Extras/Details02.blend,26.89,0.1,anatomy,Dressed anatomy,False,False,0,9596,5,5,0,0,0,92.515,99.96,,0,84
+meshpart627,Extras/Details02.blend,28.14,0.16,anatomy,Dressed anatomy,False,False,0,8679,7,7,0,0,662,93.193,99.888,,0,28
+meshpart635,Extras/Details02.blend,23.92,0.03,clothing,suit,False,False,0,5976,6,6,0,0,92,93.597,99.983,,432,8
+meshpart640,Extras/Details02.blend,16.75,0.06,armor,Cuffs and trims,False,False,0,3652,4,4,0,0,0,95.457,99.949,,0,0
+meshpart641,Extras/Details02.blend,26.51,0.07,armor,Layered armor,False,False,0,9027,4,4,0,0,1486,88.068,99.981,,0,0
+meshpart643,Extras/Details02.blend,43.15,0.04,armor,Cuffs and trims,False,False,0,11258,32,32,0,0,0,87.86,99.993,,0,0
+meshpart657,Extras/Details02.blend,3.86,0.0,clothing,armwear_cuffs,False,False,0,3910,39,12,0,0,800,96.82,100.0,,333,28
+meshpart68,Extras/Details02.blend,23.78,0.11,clothing,adventurer,False,False,0,10667,19,19,0,0,1042,83.829,99.966,,0,59
+r6_male_006.001,Extras/Details02.blend,19.51,0.0,accessory,accessory,False,False,0,288,8,8,0,0,64,87.474,100.0,,0,0
+torso_belt,Extras/Details02.blend,52.62,0.0,accessory,accessory_belt,False,False,0,460,1,1,0,0,164,77.064,99.958,,0,0
+torso_belt_2,Extras/Details02.blend,32.3,0.0,accessory,accessory_belt,False,False,0,998,3,3,0,0,252,75.466,100.0,,0,0
+torso_tie,Extras/Details02.blend,34.57,0.26,accessory,accessory_cravat,False,False,0,640,5,5,0,0,248,80.194,99.957,,0,0
+circle.003,Components.blend,31.6,0.06,accessory,accessory_flowers,False,True,0,4804,63,0,0,0,2188,76.125,99.954,,,
+handle17,Components.blend,14.84,0.0,armor,Layered armor,False,True,0,9430,34,0,0,0,1836,87.728,100.0,,,
+handle21,Components.blend,14.29,0.02,armor,Layered armor,False,True,0,5272,12,0,0,0,1016,91.577,99.996,,,
+handle6_2,Components.blend,5.79,0.3,armor,Cuffs and trims,False,True,0,2328,2,0,0,0,336,95.271,99.93,,,
+meshpart357,Components.blend,1.27,0.0,clothing,armwear_sleeves,False,True,0,7472,2,0,0,0,0,99.18,100.0,,,
+meshpart360,Components.blend,8.25,0.03,clothing,armwear_sleeves,False,True,0,1020,2,0,0,0,0,96.557,99.991,,,
+meshpart376,Components.blend,12.82,0.04,clothing,casual,False,True,0,2550,1,0,0,0,100,91.721,99.956,,,
+meshpart388,Components.blend,24.29,0.09,anatomy,Torso planes,False,True,0,8134,1,0,0,0,400,86.71,99.953,,,
+meshpart400,Components.blend,13.61,0.13,anatomy,Torso planes,False,True,0,4318,4,0,0,0,112,94.587,99.955,,,
+meshpart446,Components.blend,1.74,0.36,anatomy,Limb detail,False,True,0,1966,2,0,0,0,0,98.518,99.907,,,
+meshpart448,Components.blend,13.84,0.05,anatomy,Dressed anatomy,False,True,0,8284,3,0,0,0,192,93.54,99.967,,,
+meshpart503,Components.blend,17.81,0.04,clothing,militaryDress,False,True,0,8661,24,0,0,0,714,92.396,99.968,,,
+meshpart549,Components.blend,64.96,0.04,clothing,armwear_cuffs,False,True,0,1288,4,0,0,0,232,75.536,99.993,,,
+meshpart644,Components.blend,35.24,0.18,armor,Layered armor,False,True,0,9150,21,0,0,0,880,82.045,99.953,,,
+meshpart651,Components.blend,2.09,0.04,armor,Cuffs and trims,False,True,0,6684,4,0,0,0,696,98.657,99.994,,,
+meshpart67,Components.blend,6.44,0.06,clothing,officerDress,False,True,0,8927,31,0,0,0,430,95.615,99.966,,,
+meshpart77,Components.blend,6.96,0.0,clothing,armwear_wraps,False,True,0,5738,10,0,0,0,104,96.951,99.994,,,
+nurbspath_001,Components.blend,15.19,0.04,accessory,accessory_furCollar,False,True,0,4284,2,0,0,0,0,93.202,99.987,,,
+nurbspath_001.002,Components.blend,12.92,0.0,accessory,accessory_furCollar,False,True,0,3850,1,0,0,0,0,90.011,100.0,,,
+r6_male.002,Components.blend,2.83,0.04,clothing,basicPlain,False,True,0,284,2,0,0,0,8,98.928,99.994,,,
+r6_male_001,Components.blend,20.92,0.01,clothing,robe,False,True,0,850,2,0,0,0,112,89.519,99.998,,,
+r6_male_009.001,Components.blend,5.18,0.0,clothing,armwear_wraps,False,True,0,1730,2,0,0,0,48,96.201,99.995,,,
+rig.001,Components.blend,5.45,0.03,clothing,fantasyVest,False,True,0,3868,20,0,0,0,844,95.492,99.993,,,
+rig.002,Components.blend,10.54,0.02,clothing,robe,False,True,0,3948,4,0,0,0,64,95.987,99.992,,,
+rig.004,Components.blend,5.34,0.09,clothing,armwear_cuffs,False,True,0,4450,10,0,0,0,440,96.98,99.975,,,
+armright,Extras/Details02.blend,6.37,0.24,clothing,armwear,False,True,0,2540,2,0,0,0,0,97.387,99.831,,,
+handle14,Extras/Details02.blend,13.15,0.04,armor,Plate and helmet,False,True,0,8520,10,0,0,0,1032,93.116,99.983,,,
+handle1_2,Extras/Details02.blend,16.04,0.1,armor,Layered armor,False,True,0,9420,6,0,0,0,872,90.057,99.972,,,
+handle24,Extras/Details02.blend,13.37,0.03,armor,Layered armor,False,True,0,4866,7,0,0,0,800,93.019,99.981,,,
+handle30,Extras/Details02.blend,7.34,0.11,armor,Plate and helmet,False,True,0,9316,29,0,0,0,24,94.711,99.933,,,
+head,Extras/Details02.blend,0.34,0.09,face,Face surface,False,True,0,1760,1,0,0,0,0,99.774,99.924,,,
+head_hat,Extras/Details02.blend,4.03,0.17,accessory,accessory_hat,False,True,0,1272,2,0,0,0,120,98.435,99.972,,,
+legright,Extras/Details02.blend,1.5,0.03,clothing,pants,False,True,0,2052,2,0,0,0,0,98.962,99.992,,,
+meshpart171,Extras/Details02.blend,1.39,0.06,clothing,armwear_wraps,False,True,0,6726,6,0,0,0,200,98.841,99.98,,,
+meshpart348,Extras/Details02.blend,13.13,0.02,clothing,noble,False,True,0,6045,35,0,0,0,490,90.722,99.988,,,
+meshpart351,Extras/Details02.blend,13.99,0.02,clothing,maid,False,True,0,6872,15,0,0,0,532,91.449,99.993,,,
+meshpart384,Extras/Details02.blend,5.18,0.03,clothing,armwear_darkFantasy,False,True,0,880,2,0,0,0,48,96.371,99.991,,,
+meshpart453,Extras/Details02.blend,2.47,0.02,clothing,darkCoat,False,True,0,6720,5,0,0,0,848,98.047,99.982,,,
+meshpart460,Extras/Details02.blend,10.54,0.03,clothing,shrineMaiden,False,True,0,8364,24,0,0,0,400,93.354,99.981,,,
+meshpart469,Extras/Details02.blend,4.79,0.11,clothing,armwear_sleeves,False,True,0,3096,2,0,0,0,64,98.145,99.957,,,
+meshpart476,Extras/Details02.blend,16.49,0.05,clothing,combatVest,False,True,0,9636,13,0,0,0,948,94.983,99.969,,,
+meshpart482,Extras/Details02.blend,18.4,0.1,clothing,kimono,False,True,0,2609,2,0,0,0,142,90.931,99.955,,,
+meshpart509,Extras/Details02.blend,7.95,0.01,clothing,bodysuit,False,True,0,3683,12,0,0,0,286,96.076,99.998,,,
+meshpart542,Extras/Details02.blend,20.04,0.04,clothing,armwear_wraps,False,True,0,1924,4,0,0,0,128,92.802,99.993,,,
+meshpart592,Extras/Details02.blend,3.6,0.09,clothing,armwear_sleeves,False,True,0,2120,2,0,0,0,96,97.755,99.98,,,
+meshpart638,Extras/Details02.blend,17.14,0.04,armor,Plate and helmet,False,True,0,2926,1,0,0,0,236,88.392,99.969,,,
+meshpart655,Extras/Details02.blend,17.76,0.02,clothing,adventurer,False,True,0,8256,41,0,0,0,608,92.858,99.984,,,
+torso,Extras/Details02.blend,8.38,0.11,clothing,noble,False,True,0,1804,1,0,0,0,0,96.502,99.903,,,
+torso_coat,Extras/Details02.blend,11.26,0.07,clothing,longCoat,False,True,0,5646,7,0,0,0,76,92.928,99.962,,,
+w1,Extras/Details02.blend,3.32,0.15,clothing,armwear_darkFantasy,False,True,0,16656,106,0,0,0,24,97.73,99.975,,,
+set_g03,Components.blend,40.81,0.16,assembly,Assembly,False,False,0,9564,39,0,4,0,1220,83.762,99.969,,,
+set_g06,Components.blend,15.89,0.02,assembly,Assembly,False,False,0,14693,90,0,1,0,1706,95.308,99.993,,,
+set_g07,Components.blend,18.73,0.0,assembly,Assembly,False,False,0,14953,84,0,4,0,2550,86.829,99.985,,,
+set_g08,Components.blend,3.4,0.02,assembly,Assembly,False,False,0,24764,94,0,3,0,4052,96.87,99.985,,,
+set_g14,Components.blend,9.01,0.08,assembly,Assembly,False,False,0,18906,7,0,2,0,256,96.922,99.952,,,
+set_g15,Components.blend,1.57,0.14,assembly,Assembly,False,False,0,3637,5,0,1,0,42,98.777,99.925,,,
+set_g17,Components.blend,10.1,0.08,assembly,Assembly,False,False,0,8984,12,0,6,0,592,95.74,99.962,,,
+set_g22,Components.blend,8.48,0.0,assembly,Assembly,False,False,0,3446,5,0,2,0,100,94.733,100.0,,,
+set_g23,Components.blend,20.43,0.02,assembly,Assembly,False,False,0,11283,41,0,3,0,1198,93.783,99.989,,,
+set_g24,Components.blend,14.22,0.12,assembly,Assembly,False,False,0,11710,5,0,1,0,472,93.066,99.97,,,
+set_g25,Components.blend,17.83,0.03,assembly,Assembly,False,False,0,11282,16,0,1,0,204,93.062,99.994,,,
+set_g26,Components.blend,31.91,0.04,assembly,Assembly,False,False,0,14780,8,0,2,0,604,92.722,99.98,,,
+set_g28,Components.blend,22.79,0.15,assembly,Assembly,False,False,0,4262,5,0,2,0,1388,86.959,99.955,,,
+set_g30,Components.blend,7.88,0.04,assembly,Assembly,False,False,0,15902,17,0,1,0,1128,95.88,99.986,,,
+set_g31,Components.blend,44.92,0.06,assembly,Assembly,False,False,0,20348,94,0,5,0,2188,76.637,99.986,,,
+set_g37,Components.blend,11.28,0.02,assembly,Assembly,False,False,0,14612,22,0,2,0,1224,92.199,99.988,,,
+set_g38,Components.blend,8.99,0.0,assembly,Assembly,False,False,0,19342,66,0,2,0,3396,91.467,100.0,,,
+set_g40,Components.blend,7.34,0.1,assembly,Assembly,False,False,0,12925,24,0,7,0,4794,94.641,99.979,,,
+set_g42,Components.blend,18.69,0.03,assembly,Assembly,False,False,0,11797,32,0,3,0,530,94.409,99.987,,,
+set_g43,Components.blend,22.58,0.03,assembly,Assembly,False,False,0,13057,48,0,4,0,810,90.495,99.977,,,
+set_g57,Components.blend,18.63,0.0,assembly,Assembly,False,False,0,7096,28,0,6,0,864,85.585,100.0,,,
+set_g60,Components.blend,11.27,0.0,assembly,Assembly,False,False,0,5650,28,0,6,0,824,94.734,100.0,,,
+set_g65,Components.blend,21.46,0.03,assembly,Assembly,False,False,0,6216,28,0,6,0,928,87.95,99.98,,,
+set_g67,Components.blend,6.51,0.02,assembly,Assembly,False,False,0,8328,35,0,1,0,1536,95.027,99.993,,,
+set_g68,Components.blend,12.29,0.02,assembly,Assembly,False,False,0,8910,25,0,1,0,1132,93.542,99.997,,,
+set_set3,Components.blend,6.19,0.0,assembly,Assembly,False,False,0,16364,35,0,6,0,984,96.149,99.997,,,
+set_set4,Components.blend,4.01,0.0,assembly,Assembly,False,False,0,21530,112,0,1,0,4228,97.343,99.998,,,
+set_g01,Extras/Details02.blend,10.79,0.12,assembly,Assembly,False,False,0,12166,80,0,0,0,1408,95.469,99.981,,,
+set_g02,Extras/Details02.blend,16.68,0.03,assembly,Assembly,False,False,0,7473,16,0,0,0,334,94.806,99.993,,,
+set_g04,Extras/Details02.blend,18.89,0.05,assembly,Assembly,False,False,0,6460,7,0,0,0,316,91.804,99.984,,,
+set_g05,Extras/Details02.blend,9.57,0.07,assembly,Assembly,False,False,0,11399,38,0,0,0,342,94.799,99.97,,,
+set_g09,Extras/Details02.blend,8.57,0.09,assembly,Assembly,False,False,0,8973,34,0,0,0,1590,95.204,99.984,,,
+set_g10,Extras/Details02.blend,12.61,0.07,assembly,Assembly,False,False,0,15950,17,0,0,0,1172,96.098,99.95,,,
+set_g11,Extras/Details02.blend,11.17,0.11,assembly,Assembly,False,False,0,9066,8,0,0,0,720,95.543,99.955,,,
+set_g12,Extras/Details02.blend,4.23,0.02,assembly,Assembly,False,False,0,10398,26,0,0,0,400,97.028,99.972,,,
+set_g13,Extras/Details02.blend,1.23,0.05,assembly,Assembly,False,False,0,8736,7,0,0,0,912,98.944,99.973,,,
+set_g18,Extras/Details02.blend,7.86,0.07,assembly,Assembly,False,False,0,14400,24,0,0,0,1136,92.834,99.984,,,
+set_g20,Extras/Details02.blend,23.18,0.09,assembly,Assembly,False,False,0,5149,6,0,0,0,790,86.553,99.943,,,
+set_g21,Extras/Details02.blend,12.65,0.02,assembly,Assembly,False,False,0,2784,7,0,0,0,144,91.257,99.99,,,
+set_g27,Extras/Details02.blend,7.76,0.11,assembly,Assembly,False,False,0,23113,110,0,0,0,354,96.444,99.982,,,
+set_g29,Extras/Details02.blend,22.66,0.07,assembly,Assembly,False,False,0,12378,17,0,0,0,288,93.644,99.984,,,
+set_g32,Extras/Details02.blend,34.75,0.06,assembly,Assembly,False,False,0,20285,36,0,0,0,1486,89.132,99.991,,,
+set_g33,Extras/Details02.blend,15.2,0.05,assembly,Assembly,False,False,0,6578,5,0,0,0,236,92.649,99.951,,,
+set_g34,Extras/Details02.blend,7.27,0.02,assembly,Assembly,False,False,0,8419,39,0,0,0,698,95.615,99.996,,,
+set_g35,Extras/Details02.blend,5.61,0.03,assembly,Assembly,False,False,0,20966,43,0,0,0,24,96.369,99.95,,,
+set_g36,Extras/Details02.blend,8.95,0.07,assembly,Assembly,False,False,0,10754,21,0,0,0,1616,95.471,99.98,,,
+set_g39,Extras/Details02.blend,25.34,0.02,assembly,Assembly,False,False,0,14800,12,0,0,0,1176,91.487,99.996,,,
+set_g41,Extras/Details02.blend,17.49,0.02,assembly,Assembly,False,False,0,16678,30,0,0,0,576,94.989,99.981,,,
+set_g44,Extras/Details02.blend,11.26,0.07,assembly,Assembly,False,False,0,6106,8,0,0,0,240,92.95,99.968,,,
+set_g45,Extras/Details02.blend,52.04,0.04,assembly,Assembly,False,False,0,1458,4,0,0,0,416,77.331,99.961,,,
+set_g46,Extras/Details02.blend,8.67,0.11,assembly,Assembly,False,False,0,2264,2,0,0,0,164,96.456,99.942,,,
+set_g47,Extras/Details02.blend,8.96,0.22,assembly,Assembly,False,False,0,3000,3,0,0,0,164,96.194,99.842,,,
+set_g48,Extras/Details02.blend,4.19,0.17,assembly,Assembly,False,False,0,2230,3,0,0,0,224,98.427,99.972,,,
+set_g49,Extras/Details02.blend,2.51,0.08,assembly,Assembly,False,False,0,2718,2,0,0,0,104,98.516,99.929,,,
+set_g53,Extras/Details02.blend,2.59,0.02,assembly,Assembly,False,False,0,3050,5,0,0,0,252,97.83,99.996,,,
+set_set1,Extras/Details02.blend,4.88,0.04,assembly,Assembly,False,False,0,14140,21,0,0,0,740,96.225,99.971,,,
+set_set2,Extras/Details02.blend,1.95,0.08,assembly,Assembly,False,False,0,3990,4,0,0,0,224,98.946,99.971,,,
+set_w0,Extras/Details02.blend,7.89,0.02,assembly,Assembly,False,False,0,9084,19,0,0,0,676,94.928,99.984,,,
+set_w1,Extras/Details02.blend,17.21,0.07,assembly,Assembly,False,False,0,19364,14,0,0,0,1184,89.801,99.984,,,
+set_w4,Extras/Details02.blend,11.64,0.07,assembly,Assembly,False,False,0,6286,12,0,0,0,324,92.859,99.962,,,
+set_w6,Extras/Details02.blend,7.58,0.11,assembly,Assembly,False,False,0,2444,6,0,0,0,248,96.683,99.918,,,

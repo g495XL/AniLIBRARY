@@ -1,0 +1,183 @@
+{
+ "size": 2048,
+ "materials": {
+  "Tailor049": [
+   {
+    "name": "Graphite",
+    "color": "171922"
+   },
+   {
+    "name": "Steel",
+    "color": "A2ADBA",
+    "mask": "Tailor049_01.png"
+   },
+   {
+    "name": "Chalk",
+    "color": "FBFDFF",
+    "mask": "Tailor049_02.png"
+   },
+   {
+    "name": "Etched lines",
+    "color": "04050B",
+    "mask": "Tailor049_03.png"
+   },
+   {
+    "name": "Ink fleck",
+    "color": "111322",
+    "mask": "Tailor049_04.png"
+   },
+   {
+    "name": "Cuff",
+    "color": "0B0B10",
+    "mask": "Tailor049_05.png"
+   },
+   {
+    "name": "Ring 0",
+    "color": "9098A4",
+    "mask": "Tailor049_06.png"
+   },
+   {
+    "name": "Glint 0",
+    "color": "EEF5FF",
+    "mask": "Tailor049_07.png"
+   },
+   {
+    "name": "Ring 1",
+    "color": "9098A4",
+    "mask": "Tailor049_08.png"
+   },
+   {
+    "name": "Glint 1",
+    "color": "EEF5FF",
+    "mask": "Tailor049_09.png"
+   },
+   {
+    "name": "Ring 2",
+    "color": "9098A4",
+    "mask": "Tailor049_10.png"
+   },
+   {
+    "name": "Glint 2",
+    "color": "EEF5FF",
+    "mask": "Tailor049_11.png"
+   },
+   {
+    "name": "Ring 3",
+    "color": "9098A4",
+    "mask": "Tailor049_12.png"
+   },
+   {
+    "name": "Glint 3",
+    "color": "EEF5FF",
+    "mask": "Tailor049_13.png"
+   }
+  ],
+  "Tailor263": [
+   {
+    "name": "Charcoal",
+    "color": "1C1C20"
+   },
+   {
+    "name": "Pinches",
+    "color": "07060A",
+    "mask": "Tailor263_01.png"
+   },
+   {
+    "name": "Satin roll",
+    "color": "474750",
+    "mask": "Tailor263_02.png"
+   },
+   {
+    "name": "Bib",
+    "color": "F9F9FA",
+    "mask": "Tailor263_03.png"
+   },
+   {
+    "name": "Soft fold",
+    "color": "8585AB",
+    "mask": "Tailor263_04.png"
+   },
+   {
+    "name": "Fine black pinstripes",
+    "color": "25243C",
+    "mask": "Tailor263_05.png"
+   },
+   {
+    "name": "Ribbon",
+    "color": "131215",
+    "mask": "Tailor263_06.png"
+   },
+   {
+    "name": "Knot",
+    "color": "313035",
+    "mask": "Tailor263_07.png"
+   }
+  ],
+  "Tailor480": [
+   {
+    "name": "Vermilion",
+    "color": "F53246"
+   },
+   {
+    "name": "Cloth turn",
+    "color": "AE1736",
+    "mask": "Tailor480_01.png"
+   },
+   {
+    "name": "Back yoke",
+    "color": "F8ECFE",
+    "mask": "Tailor480_02.png"
+   },
+   {
+    "name": "Gold soutache",
+    "color": "FFDB8A",
+    "mask": "Tailor480_03.png"
+   },
+   {
+    "name": "Stand collar",
+    "color": "A91630",
+    "mask": "Tailor480_04.png"
+   },
+   {
+    "name": "Gorget",
+    "color": "E8BD7E",
+    "mask": "Tailor480_05.png"
+   },
+   {
+    "name": "Harness",
+    "color": "471A1D",
+    "mask": "Tailor480_06.png"
+   },
+   {
+    "name": "Leather light",
+    "color": "75312F",
+    "mask": "Tailor480_07.png"
+   },
+   {
+    "name": "Gilt clasp",
+    "color": "F4D58D",
+    "mask": "Tailor480_08.png"
+   },
+   {
+    "name": "Buttons",
+    "color": "E8BB71",
+    "mask": "Tailor480_09.png"
+   },
+   {
+    "name": "Tail",
+    "color": "B8A9CC",
+    "mask": "Tailor480_10.png"
+   },
+   {
+    "name": "Tail shadow",
+    "color": "786291",
+    "mask": "Tailor480_11.png"
+   },
+   {
+    "name": "Tuft",
+    "color": "E4D6EF",
+    "mask": "Tailor480_12.png"
+   }
+  ]
+ }
+}

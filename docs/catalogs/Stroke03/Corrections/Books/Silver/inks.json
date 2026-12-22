@@ -1,0 +1,91 @@
+{
+ "size": 2048,
+ "materials": {
+  "Silver049": [
+   {
+    "name": "Graphite",
+    "color": "171922"
+   },
+   {
+    "name": "Steel",
+    "color": "A2ADBA",
+    "mask": "Silver049_01.png"
+   },
+   {
+    "name": "Chalk",
+    "color": "FBFDFF",
+    "mask": "Silver049_02.png"
+   },
+   {
+    "name": "Etched lines",
+    "color": "04050B",
+    "mask": "Silver049_03.png"
+   },
+   {
+    "name": "Tendon",
+    "color": "040408",
+    "mask": "Silver049_04.png"
+   },
+   {
+    "name": "Pinch",
+    "color": "0E1323",
+    "mask": "Silver049_05.png"
+   },
+   {
+    "name": "Ink fleck",
+    "color": "111322",
+    "mask": "Silver049_06.png"
+   },
+   {
+    "name": "Cuff",
+    "color": "0B0B10",
+    "mask": "Silver049_07.png"
+   },
+   {
+    "name": "Ring 0",
+    "color": "9098A4",
+    "mask": "Silver049_08.png"
+   },
+   {
+    "name": "Glint 0",
+    "color": "EEF5FF",
+    "mask": "Silver049_09.png"
+   },
+   {
+    "name": "Ring 1",
+    "color": "9098A4",
+    "mask": "Silver049_10.png"
+   },
+   {
+    "name": "Glint 1",
+    "color": "EEF5FF",
+    "mask": "Silver049_11.png"
+   },
+   {
+    "name": "Ring 2",
+    "color": "9098A4",
+    "mask": "Silver049_12.png"
+   },
+   {
+    "name": "Glint 2",
+    "color": "EEF5FF",
+    "mask": "Silver049_13.png"
+   },
+   {
+    "name": "Ring 3",
+    "color": "9098A4",
+    "mask": "Silver049_14.png"
+   },
+   {
+    "name": "Glint 3",
+    "color": "EEF5FF",
+    "mask": "Silver049_15.png"
+   },
+   {
+    "name": "Occluded inner planes",
+    "color": "050611",
+    "mask": "Silver049_16.png"
+   }
+  ]
+ }
+}

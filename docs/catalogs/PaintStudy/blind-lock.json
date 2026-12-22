@@ -1,0 +1,3121 @@
+{
+ "models": {
+  "circle.002": {
+   "inferred": 2.745,
+   "sha256": "6b1e9664130513509b6f848dcd2f8fa0b337c63cb885c945a775e42c19ee795e",
+   "mesh": "cf1cd27969b32219d936384de35c60f41e28cbee7c26805939d6a0ef0a68af1c",
+   "source": "Study/Pass04/evaluated"
+  },
+  "circle.003": {
+   "inferred": 0.0,
+   "sha256": "314fa2bf4ac992ec4afd8c8c5849f9461fa949345dadda5ee9c38a51cdc7fdb2",
+   "mesh": "20f2fc6b5a875ac4d693a6a83137bee2156c47b04fde8c46f5d455313877054d",
+   "source": "Study/Pass04/evaluated"
+  },
+  "cube.003": {
+   "inferred": 0.0,
+   "sha256": "408d1d126ac656e4e88b79d788584755410e5112be8fee01b45bd4742e674156",
+   "mesh": "079b8b940e5e11bbc93f68d2ebc70638fb1597da338d8a80a64061519d74d771",
+   "source": "Fitted"
+  },
+  "head_goggles": {
+   "inferred": 0.0,
+   "sha256": "47127c851da3afcdda49d4e4f614dcb4805c038ab301ebe8444516f5a75c40b4",
+   "mesh": "2740740d3368a0a66aaa6115f646e61d5cbda096cd212413fc629bceec8190d4",
+   "source": "Study/Pass04/Extras/evaluated"
+  },
+  "head_hat": {
+   "inferred": 0.0,
+   "sha256": "606cef0dbbcb8e0ac2e58960372ee815e64303291d21cf2ebc195b1e06ba8d28",
+   "mesh": "3b68c173289f7003732bb87f662cd7ce3281e4fb4a20667fff74e9c2b55fa6ef",
+   "source": "Study/Pass04/Extras/evaluated"
+  },
+  "nurbspath_001": {
+   "inferred": 0.51,
+   "sha256": "4f276e61d220907320a01aac889e65ac3f9d3ed8fe1f16e9b958e20fbbdeddec",
+   "mesh": "45eabb331e2a0fc6d3d4306109f6b99a427a118b2f4f618d60362df99fd3cdfa",
+   "source": "Study/Pass04/evaluated"
+  },
+  "nurbspath_001.002": {
+   "inferred": 1.087,
+   "sha256": "7aa93d15c553e0af71feb4fa3842bfa22c704fb02506cfb620fa603ffdfcd816",
+   "mesh": "16510ba117672b34aaa7f941521981cab8e145666a85ac5d81df2d7ad22173a1",
+   "source": "Study/Pass04/evaluated"
+  },
+  "r6_male_006": {
+   "inferred": 0.882,
+   "sha256": "8d1628bb2babb551869096f5069d17dce1cd176fe7c6f14ef54b4f62e445732a",
+   "mesh": "a83ed08dc81c4445302b48ab797ed649b826a4a23b155db1539c5e85cb297dcc",
+   "source": "Study/Pass04/evaluated"
+  },
+  "r6_male_006.001": {
+   "inferred": 0.018,
+   "sha256": "c244c79019e0c69a1bbdee5b36c7e6d6869b7fd63244dd2c33abc0ac1280f375",
+   "mesh": "69b251c43f22c047bbe5788b25623e1b3d1ce44355da8844721a8ced10f0083e",
+   "source": "Study/Pass04/Extras/evaluated"
+  },
+  "torso_belt": {
+   "inferred": 0.0,
+   "sha256": "abeba298ca1d9b5587d4d1e82d980b9add18e1007a20be4fac0cc6fc471220d6",
+   "mesh": "64c06c88c1478082ab019dc6b1c9b9112acffa76dea6aaa034daf1f59376cf55",
+   "source": "Study/Pass04/Extras/evaluated"
+  },
+  "torso_belt_2": {
+   "inferred": 0.0,
+   "sha256": "c8f9af605461eabf88e4628e647d2afca45d03d9915f366e9271a17ee6d07455",
+   "mesh": "bf57c870759563eb895b086e26a0a10a54002de5dab6c8366529a4e99acedf71",
+   "source": "Study/Pass04/Extras/evaluated"
+  },
+  "torso_tie": {
+   "inferred": 0.0,
+   "sha256": "0013f845d77a7466e6eb53b03339d51bd444d35b9c7e0b09b3c84234e379e020",
+   "mesh": "5d0f16066142f25970bf2e35f4c97cf747b24e243e45530736bf16da3a78e4b3",
+   "source": "Study/Pass04/Extras/evaluated"
+  },
+  "handle": {
+   "inferred": 15.702,
+   "sha256": "aa951e0d8015a6b619a2f69b0a730565f8a87c736401f2b73012495c5fb28a17",
+   "mesh": "5f88ca72b693750f1c112a02a2eb07e36656a7f5fd459e2ea91e736a525d5a1b",
+   "source": "Fitted"
+  },
+  "handle1": {
+   "inferred": 12.264,
+   "sha256": "d3d2b07f3d2942948f9f4e2c4b355a80b43a46b6906ba6313f86fdc3561df5ea",
+   "mesh": "e95e75569c4648964c390be0b208d8f6867854ef9934ca029396b43648694b1e",
+   "source": "Study/Pass04/evaluated"
+  },
+  "handle2": {
+   "inferred": 19.639,
+   "sha256": "57e9c6d90fbc38624c503552d58359758afb5f0eb54792c90b32e642a70d3a3e",
+   "mesh": "438480a76fd5abbd62671102a1e7035301884562af16b81f182f8bc99b9d07ec",
+   "source": "Study/Pass04/Extras/evaluated"
+  },
+  "handle5": {
+   "inferred": 0.164,
+   "sha256": "b65bef22b1b0bce8dabbf299362a9eeeef0c6e2554ce045ba4309af575f33292",
+   "mesh": "70e9b51ce6ce0549391910f428ed54626c20fb61713791cecb5555377f807e89",
+   "source": "Study/Pass04/Extras/evaluated"
+  },
+  "handle6": {
+   "inferred": 13.969,
+   "sha256": "e1609efaf80d6ddb18d4aee0551a3d8244f8c9a668ca62a5f0dae3eeb326447d",
+   "mesh": "5a9be9b67a86e61747fcefb7c132a47511426fefc4ca49153e06a457755d9ecb",
+   "source": "Fitted"
+  },
+  "handle_11": {
+   "inferred": 11.691,
+   "sha256": "8ae2a9e9562b67ea73909d545ad0e1ba53534d67d4baa8f82944a7ab17ae8521",
+   "mesh": "d617fdae2c6816a81ad73d80255b0aab384bd8c1e9b1c4dd4aa9d9d3eccf5bd8",
+   "source": "Fitted"
+  },
+  "handle_16": {
+   "inferred": 8.905,
+   "sha256": "a5435f070eb4f9fd611ebb7e6532feea8da1a8c3a8bbd910efcd33bec48b79e4",
+   "mesh": "796fa2af813b39b4effa9f07f4953284b464dc9170880ce1d23e0bbb4460a38c",
+   "source": "Fitted"
+  },
+  "handle_3": {
+   "inferred": 22.559,
+   "sha256": "fe098c2ad1862369dd468f27129498abbd33f250c480b6deb3d29fe701967d26",
+   "mesh": "ef999f4c4ea4807d7becf862551710fd5c374060f29a068e1a04956b3eab2d90",
+   "source": "Study/Pass04/Extras/evaluated"
+  },
+  "handle_4": {
+   "inferred": 37.938,
+   "sha256": "f7d2bcb0962b2e6b704ad805670c8f308a56a7d4e3a6108273abd4b6ec1895dd",
+   "mesh": "5cfab389a6343720d15fc4f74b218bf37c6f643ff1d139b1cbd23d6ef5211807",
+   "source": "Study/Pass04/evaluated"
+  },
+  "handle_41": {
+   "inferred": 14.773,
+   "sha256": "015bc37c1ed89431e98c36a62b6f5199ff80f253f25d5885fc2384384ab64a5d",
+   "mesh": "95c80ffa6e0a4c85f96427758f23cda411911918bef710693b72cddadcdc70c3",
+   "source": "Fitted"
+  },
+  "handle_42": {
+   "inferred": 33.743,
+   "sha256": "52096b5334a8c76301b1dbaeae5eb273b0ecc295da0bd5aa488aabdf874c20bb",
+   "mesh": "b03832b27cdc3ad0a629873b43f6774e107a0fb0f676c9ba2b0671c69b1de08a",
+   "source": "Study/Pass04/evaluated"
+  },
+  "handle_5": {
+   "inferred": 13.708,
+   "sha256": "32ceb541dd3427ab79a84f2926f5f3ac1b5379a83d0864a5420b84178f330f7c",
+   "mesh": "69ebf271beea2a572c82276dd5903e2fb4ef4078337edb94faf9e1cf9bf9dfa2",
+   "source": "Fitted"
+  },
+  "handle_6": {
+   "inferred": 35.168,
+   "sha256": "cc62e7018a3123251055aeca48e8210ea410f2f05fb68d2df01590ce7bc48f5a",
+   "mesh": "bea33041147686b9cd571b32f5e7e861025446a095e7a1b5ca928f24b3b9efbd",
+   "source": "Study/Pass04/evaluated"
+  },
+  "handle_7": {
+   "inferred": 17.038,
+   "sha256": "2136cdf7b0f6455a1120862c27db5346cf73ce89a8f2894d15527862ba190023",
+   "mesh": "08f534a5b5365c10907c8cf2a5fc04f0c20412b01ec5b47adf44df9075719560",
+   "source": "Study/Pass04/evaluated"
+  },
+  "handle_8": {
+   "inferred": 11.77,
+   "sha256": "8fd3d772d5836741237160ab715c3748ee6aa0cca0885dc806b936258738e0d8",
+   "mesh": "c15e12e4853c9edd12e8ad96d8778c4c270fb90fdf5ace08c6b538a3ca3e70ed",
+   "source": "Study/Pass04/Extras/evaluated"
+  },
+  "handle_9": {
+   "inferred": 14.53,
+   "sha256": "4f6d3f0c557a1873d98f9e122cb4c8d4445d294bdf5090856d1a1646fd31b123",
+   "mesh": "ffe24b37166c17aafb3749e850c55ca7fdabd5e7de29ee32cec08c5505824c20",
+   "source": "Study/Pass04/Extras/evaluated"
+  },
+  "meshpart100": {
+   "inferred": 13.694,
+   "sha256": "2f01978c71389975320c7a1f16640e507b1ebba209b727a1cd487aba44ed60a4",
+   "mesh": "56c1d5afaacb6d3f897568efb3d941fc8baa134632a68f57a8a3d0eb3c5e8ba3",
+   "source": "Study/Pass04/evaluated"
+  },
+  "meshpart101": {
+   "inferred": 5.785,
+   "sha256": "3dc8b55a3cea55e806cb2e905ee5adb785789f75fbf720c695c80c6e97a55677",
+   "mesh": "c96da9f2e9a68a160e3d115ffc1f29b8c12e238cc7541df8eb21ef1aa9bae075",
+   "source": "Fitted"
+  },
+  "meshpart102": {
+   "inferred": 5.908,
+   "sha256": "0beb0227a3a2e9225dac641c6d75e8f25073b6551ab6c70b2c698a2388d90229",
+   "mesh": "1f63e8575f1d67aa36cbb5927518896dacfeccf6e908bca881193144ce16f615",
+   "source": "Fitted"
+  },
+  "meshpart103": {
+   "inferred": 13.266,
+   "sha256": "088835e2e3f6be75cb9ed2d7df25cec8604014adf055cdebb1087c7a1525c1f4",
+   "mesh": "6f9f6b78b8187470d90b6ab59310ae1fed22ce3523eca62dad12ad53a60d1503",
+   "source": "Study/Pass04/evaluated"
+  },
+  "meshpart104": {
+   "inferred": 14.11,
+   "sha256": "1f715a9019bf0e4366dd991397038e18577f06e77b53fbb37afbbdfbd8ed5ef3",
+   "mesh": "278493ee6d9d8dea809bfd14d2e2b1caefa1bfa7aaeb3514c8c631144b267847",
+   "source": "Fitted"
+  },
+  "meshpart110": {
+   "inferred": 0.003,
+   "sha256": "e52b7463a0da6c270d80290945883ad9006e652d204290285137625d36daa86f",
+   "mesh": "b03b1fc236e3cf1b7caccc0d0eb214ad39969a930836f16c19b414f38d6e6695",
+   "source": "Fitted"
+  },
+  "meshpart111": {
+   "inferred": 23.92,
+   "sha256": "919f1b231d93bc47c2bdb3eae58d861984a7c37be1cad325973395f816426317",
+   "mesh": "6097a3e8407335e0bb0cb80fe7932927a050052f0abe26aac33f160ef09aa57c",
+   "source": "Study/Pass04/evaluated"
+  },
+  "meshpart112": {
+   "inferred": 0.0,
+   "sha256": "63f7a68dbc7f912a6d6109d6f462c19eb3c580166ab03fca6972293e3bcc01e4",
+   "mesh": "ea8379b1d097260b7415e910c9fb90e9a886eb0f053c1a5cc3f2ae3c5ab20874",
+   "source": "Fitted"
+  },
+  "meshpart113": {
+   "inferred": 0.0,
+   "sha256": "0988e4fd6f0908b5a1d589f5da84d397fbc190decbc3c859b22d5e429cb3e755",
+   "mesh": "bd648a6ae99a0b8eca596e035fa93f93f52f22b85f446088391285e6b6c0ab16",
+   "source": "Fitted"
+  },
+  "meshpart115": {
+   "inferred": 24.435,
+   "sha256": "7adfd38486e7ce9e20ef6a48f15857ed1b128cc49d408edc3acf797cb7fcf03d",
+   "mesh": "51b201a1d680403b8481be88eff4387c683d55e78af0397cb88eec8d16a7ec57",
+   "source": "Study/Pass04/evaluated"
+  },
+  "meshpart175": {
+   "inferred": 36.467,
+   "sha256": "6290ee6a1658882bc27473e2628c68cc7dc567e482daa7cf704b6e7ff0c0cac1",
+   "mesh": "7756c212b1b93c64d05893b399e472c39f11891789d6e4ddc69c1a8c51a1a7e7",
+   "source": "Study/Pass04/evaluated"
+  },
+  "meshpart176": {
+   "inferred": 35.189,
+   "sha256": "ebac9933a3dc0b0755a85f8b7f18b90dab5f501113b20369c38a5b181f5626d8",
+   "mesh": "1e524cc5fa69294c19834d09a84f2af2cfa963f069cd718a0cecc5aca6e9a6ce",
+   "source": "Study/Pass04/evaluated"
+  },
+  "meshpart194": {
+   "inferred": 11.743,
+   "sha256": "9b50ab2f9da4d9667d308cad8eb08fd79f7cca5d802bb265b7a40317771f6eaf",
+   "mesh": "aa8fb9835f663a533e2884b68739b2e0bd41e6b9354685324f1625baa82787d5",
+   "source": "Study/Pass04/evaluated"
+  },
+  "meshpart200": {
+   "inferred": 13.31,
+   "sha256": "847c2cacefa14c3a1e21a58d154e3dc3e5307acde488cc01501ac7a89a54fd4c",
+   "mesh": "bd27ef4862e5f1421eccb9055e4b5fe5dbc75916e519f37713b01baf54f20973",
+   "source": "Fitted"
+  },
+  "meshpart201": {
+   "inferred": 19.187,
+   "sha256": "96ca5a41bea33c5283b60fe33a40abeb31475f2abe7506ba8787c46b2aa1714c",
+   "mesh": "acb67831f514a40e1f55e91bd0bec23e28e3ce6915147e52f0ba1ff64f2873e8",
+   "source": "Fitted"
+  },
+  "meshpart210": {
+   "inferred": 32.447,
+   "sha256": "ce90fbff645ba7e1f66b5d917c05f8412d7abdd489cb3ad9ecfaca7a34743aab",
+   "mesh": "a785a6d5efc05726625502f0b8840823ad8fab8319d8e56d71a04858e705afa1",
+   "source": "Study/Pass04/evaluated"
+  },
+  "meshpart213": {
+   "inferred": 16.974,
+   "sha256": "114da24133e6f9217dfc840a90054b49dbcdd8ccd858e95fcdf1f3bd7b709912",
+   "mesh": "a2f4076bc3d86724b288b713ecf7825c79d6d93f37654dd8cf1a1c2ca573d0e7",
+   "source": "Study/Pass04/evaluated"
+  },
+  "meshpart217": {
+   "inferred": 28.415,
+   "sha256": "27da405935183b609d9bcd155e572dec7615759e80276ddae2d3b75ec6fc8636",
+   "mesh": "63d1a7e6683831e2c3050c7a4b40d3a4b5341fe37b6e06fb008765c98986b08a",
+   "source": "Study/Pass04/evaluated"
+  },
+  "meshpart388": {
+   "inferred": 0.0,
+   "sha256": "690573dde530416fff2679c42a6102430fed40150117e44ec9766c7cd8b8c5d6",
+   "mesh": "6066c599ec6b98c67e90530b8d2ba01f51ac136b7d18798b72fb942e972dfbcb",
+   "source": "Study/Pass04/evaluated"
+  },
+  "meshpart390": {
+   "inferred": 14.599,
+   "sha256": "01b70a64d6581bcfc39f454f032ee9a744432414873fb7dc7e1c14a81aff5fda",
+   "mesh": "9545fb686fe65853072eee09a15e4811fa93f699be9966a7242cb2f5a066ad14",
+   "source": "Study/Pass04/evaluated"
+  },
+  "meshpart395": {
+   "inferred": 0.068,
+   "sha256": "a7e1625374d743b6f9ff04383378c7ba6b56ed5cc5523000044e448f50404266",
+   "mesh": "ea54c06edacf2d5357b94aea48d472745cf2aa77969509f17e83df1193a78693",
+   "source": "Fitted"
+  },
+  "meshpart396": {
+   "inferred": 0.727,
+   "sha256": "1c7ed40bf56d5ec3ea88a1b134cebad5c9374fd6552bf38bc2ec2fb73ef10ab0",
+   "mesh": "99a125fca8207f66a1afb0bcb3e13f9bff8e18c1504955c6012b3a089938f4c8",
+   "source": "Fitted"
+  },
+  "meshpart397": {
+   "inferred": 27.378,
+   "sha256": "619e00729f657bf44ce14dbf01967583c743a26e450f0ce718c1dc1d06963995",
+   "mesh": "8dfabd21e0f18479d2794a22097673884802b8c78adc60d7892c1567629a3be0",
+   "source": "Study/Pass04/evaluated"
+  },
+  "meshpart400": {
+   "inferred": 2.09,
+   "sha256": "2cec4cddce6db4090bf6cdbc279fd999ab77ee6ff35b821090408e267a15c54a",
+   "mesh": "db1b7219364e0aa97c9ada5319dde698427bb267bf0f4df6dded849ef0d48220",
+   "source": "Study/Pass04/evaluated"
+  },
+  "meshpart402": {
+   "inferred": 0.244,
+   "sha256": "741270e3f3e8ff15168974e3751e2dc2c18d676182ccbcce50621bb3a899f72d",
+   "mesh": "a492487b761b8ba48346c703bba9141bead9c7f9acfd3db7c6a4b890dc7ba750",
+   "source": "Study/Pass04/evaluated"
+  },
+  "meshpart430": {
+   "inferred": 0.0,
+   "sha256": "61e6de5095de31ecd0c770f697ea1d5e5b31e7c05824615fdb3a71cc42d57980",
+   "mesh": "0410fcc9e697b073e49fa06ceb2cfc4787d0f3f784234af9c33a75488d25b916",
+   "source": "Study/Pass04/Extras/evaluated"
+  },
+  "meshpart431": {
+   "inferred": 9.027,
+   "sha256": "dc14868419a3129e767ac2c23bd2257f20f9ed1e2e0b92a6fd67206d5e41d7e6",
+   "mesh": "712d445eed0866cf745da250e7910dc42cc83bdf380884ac195317e05bb92821",
+   "source": "Fitted"
+  },
+  "meshpart432": {
+   "inferred": 22.506,
+   "sha256": "b882f7303439de789c2eac50ea004018bcd235a3e7229ee8f70269fde81099e7",
+   "mesh": "435430f6b8c53856e2d74bf76c66058a25906f594f4152fada2a48da24a82786",
+   "source": "Study/Pass04/Extras/evaluated"
+  },
+  "meshpart439": {
+   "inferred": 20.937,
+   "sha256": "0c8e46d60857f2c73759ebb4618136a80b90e233571aa7253d60409a38938c63",
+   "mesh": "4caa623fa9a52081bc85ed39e540f173b9bdd4a36e759ef049198974954092cc",
+   "source": "Fitted"
+  },
+  "meshpart440": {
+   "inferred": 18.154,
+   "sha256": "3683169dfbe71764e217cec3bdf159eab520304d5880a4bade32e55e95945417",
+   "mesh": "5a8ba13db60cef310f7147fb048d7a183dd2b85ed53cbd0be5f23e9fe2bb3305",
+   "source": "Fitted"
+  },
+  "meshpart442": {
+   "inferred": 0.901,
+   "sha256": "467078b2acec0dc5c3cb327212a58e1855084b08f8cb2f1b11585ee3b9258f8d",
+   "mesh": "de7911fbd7a08f0d7430c165a1cda5cc5e761469d9b0ecc13d6a1ca07f42a380",
+   "source": "Fitted"
+  },
+  "meshpart443": {
+   "inferred": 0.004,
+   "sha256": "6ed4a169259fe769d09d3e3c200bee50fb11684bf992c56a06baa0ca7a0d30f0",
+   "mesh": "c681583eb731d0e9e06a7abc2193f1af642926f453563cc4de8c1c4803ba8db3",
+   "source": "Fitted"
+  },
+  "meshpart444": {
+   "inferred": 0.22,
+   "sha256": "3b04c13cd6588452179fa9f8641e3dcd02e7d38de9d84fdbbdcc6049ed4d1e64",
+   "mesh": "2832888980478736b7815913ef024a23e9e10c48009cdbf9dde076633f33d87b",
+   "source": "Study/Pass04/evaluated"
+  },
+  "meshpart446": {
+   "inferred": 0.0,
+   "sha256": "986e09cddfe3c072eb3ac694ffa23cbb27143a3f80da3bdbc3f5adda19757246",
+   "mesh": "95ccf4ef06dafdca43a78d5b24a03364bcd817fb8370a58346781f034e389d3f",
+   "source": "Study/Pass04/evaluated"
+  },
+  "meshpart448": {
+   "inferred": 6.272,
+   "sha256": "05f3d9aec676f581d307789a7820733b8555ea9030be41bcf4365e88da2123b0",
+   "mesh": "358f2730ca9754f664c3441e5027dfbd36a28da5d68456ce682fbc3f5447c9cc",
+   "source": "Study/Pass04/evaluated"
+  },
+  "meshpart449": {
+   "inferred": 15.852,
+   "sha256": "9044565e49f70199731fe969ba3b2fb7a12bfef686d9f5c2ba75c8d8956eff25",
+   "mesh": "0de14fecf1c6d8399fc99f427456cf6cb50bac55440c1dc1ccb3144a8a3d08e1",
+   "source": "Study/Pass04/evaluated"
+  },
+  "meshpart598": {
+   "inferred": 12.662,
+   "sha256": "a988e75f627737838a07efd76f07b53c1c813b607ce0a007c1a7d9cb4b7dd178",
+   "mesh": "07f1241d986d890ce2a0831068d6b9292cb4389f4941889bf7513a9b183f8ac6",
+   "source": "Study/Pass04/Extras/evaluated"
+  },
+  "meshpart604": {
+   "inferred": 24.685,
+   "sha256": "c4ac88ae8d1ec96423b40a9045a4ca3c8ee97c8e437f129c262cc48ae38cd46a",
+   "mesh": "62a2065cce5bad4fafb77275513c76ed7bf709e539ad7e3632a86c01adbc5384",
+   "source": "Study/Pass04/evaluated"
+  },
+  "meshpart605": {
+   "inferred": 16.761,
+   "sha256": "f6fbc41ee1c0a8d74ba6041125fad30d7954ce296e5d8e9b3f024c009b6a2f05",
+   "mesh": "8aaa10a1dfcc21aa4744dbd36eb386f09f59d2a5051dd3cd116a53bbb2a957af",
+   "source": "Fitted"
+  },
+  "meshpart606": {
+   "inferred": 14.599,
+   "sha256": "a6b70fa74956b0fb5d15f05da3e5a9da44da421fb2d89996f1e2c36645800936",
+   "mesh": "eaf9e1b10b7712ec9596f942eee3e465070d27de2b7b09c3dc916cd37a3dd9de",
+   "source": "Fitted"
+  },
+  "meshpart608": {
+   "inferred": 11.723,
+   "sha256": "c124c3160d34b35ba68276f129f1cbca2e634e5a7d7736b97d035461f3feef92",
+   "mesh": "c3c45a97b876fab26d2ed1b08e64c7276c6e77ad6102928f041e3019ca402e70",
+   "source": "Fitted"
+  },
+  "meshpart623": {
+   "inferred": 16.121,
+   "sha256": "067d4f4e881b7feaff92230f8c06cad42e60fb11dd9d927199b6873e43051f7d",
+   "mesh": "e868ad751de9475cc03fbb0d7d4ed5864206a7dd9f56f058b2c2ce1724c9d956",
+   "source": "Study/Pass04/Extras/evaluated"
+  },
+  "meshpart624": {
+   "inferred": 10.923,
+   "sha256": "0a853cd8dbdb92375e7f6f25c115e4967083af1cc2d0042b6170670782c324d0",
+   "mesh": "8ddb79253cf9b58ccdc7d55d73c0e2407a2258be6830a58be71236210590ab41",
+   "source": "Fitted"
+  },
+  "meshpart625": {
+   "inferred": 28.014,
+   "sha256": "f6c9c0a99a8b7a18096484e9e3e27ef0d649b3b2a584b37fa9ab03935667ed61",
+   "mesh": "abe0ea43755f4169f3a95d2b65691939559c5c580f5902690fc346a5adeeec5a",
+   "source": "Study/Pass04/evaluated"
+  },
+  "meshpart626": {
+   "inferred": 24.086,
+   "sha256": "4184b64b2d18226c833963f442911b8596911e853a2793074cdee076881bcb1d",
+   "mesh": "c8f910fa7e47d247b3212196ccd984d81a61de03e8e54c980eb86a99868d0192",
+   "source": "Study/Pass04/evaluated"
+  },
+  "meshpart627": {
+   "inferred": 33.087,
+   "sha256": "779b8b7873391ab8a8c89d229f2321331c3a2bf1eafbb5c3bbc3200d5b7541fc",
+   "mesh": "1a9c2bd4cceb1353c2cab5160ed5f9b9c7effdd0368604f7add679fc21e56271",
+   "source": "Study/Pass04/Extras/evaluated"
+  },
+  "meshpart631": {
+   "inferred": 19.705,
+   "sha256": "82fccea81231d88d57e04901e2fc488cd21111b10dd5c7b30e589d6b8428d99a",
+   "mesh": "aa9930a57a8f9a402ad08733702debb124e182893fdbe394327ba64c37b48a91",
+   "source": "Study/Pass04/evaluated"
+  },
+  "meshpart632": {
+   "inferred": 42.955,
+   "sha256": "134253de750ed59cc4757e94c0611f7ae14282a57a4eb8d5fae07b73bbc8995b",
+   "mesh": "dd936581ba6cccec67d57155562249dc15c1bafe0ec682a156701e9af4fd8a0d",
+   "source": "Study/Pass04/evaluated"
+  },
+  "meshpart98": {
+   "inferred": 4.965,
+   "sha256": "38450338fa37d7b1369f0e9921c4c619b65b943cf9d4fd6e30d2267f8a4cb244",
+   "mesh": "9410109c6447a25b1eee7d55086fb7dfb6321002014d65710b5f421956e7e1c0",
+   "source": "Fitted"
+  },
+  "meshpart99": {
+   "inferred": 0.0,
+   "sha256": "98d1175a5ec0a29765eb81b69ca73eef9ac142345a3616dbb784c92ae753722e",
+   "mesh": "878de0f08ac8a03181d58fc1e2072ef8cf0870aa294282b31aaacac9077efd2b",
+   "source": "Fitted"
+  },
+  "handle10": {
+   "inferred": 28.266,
+   "sha256": "a89fd605795e8e5975b41e258982d662117cf9a912558199cc48f50554c70540",
+   "mesh": "f3116cd6d1c68174e6bcb7c76bdf1d923df5846f6c00fedb288e16c04a72f34a",
+   "source": "Study/Pass04/evaluated"
+  },
+  "handle11": {
+   "inferred": 3.808,
+   "sha256": "dec8f2ecf5daf51259e569a06d6a86cfda9809d758a2f7fa675fd570938ba5a1",
+   "mesh": "52142354451dc4f24b28b047cfb5f475456e0d72f1388f85bb44c8088b6079cc",
+   "source": "Fitted"
+  },
+  "handle13": {
+   "inferred": 38.465,
+   "sha256": "2fc55f311f8f09db744007130ecd2a074bf425166322135917a4c26d25c2dede",
+   "mesh": "59db2afe6566b6d856c4ef19984623920408789f543823b0c929dd3b33fa4a2a",
+   "source": "Study/Pass04/evaluated"
+  },
+  "handle14": {
+   "inferred": 9.283,
+   "sha256": "5918f862fc7bb4ce762f6cc149a3c051ee372ec21f314ef584ae3838a6e52d25",
+   "mesh": "6d54751c05d866a8bb656b2653e6a3e3ec46f45ea8ac94f66cb99c40cba272f9",
+   "source": "Study/Pass04/Extras/evaluated"
+  },
+  "handle16": {
+   "inferred": 0.02,
+   "sha256": "dc3837056ba87bbee1d48bbf194566d51bc0a713fe3ad2a970141f88ad13a175",
+   "mesh": "952454d02a675658db76f9ef1f04a5b7d4890d540bec1ec733603c079b121a94",
+   "source": "Study/Pass04/Extras/evaluated"
+  },
+  "handle17": {
+   "inferred": 1.566,
+   "sha256": "0633a45cdc44f698a16d6b09420da82662602eae35ea5df5a573d84de0bbf9a1",
+   "mesh": "d682f08662ed523312c0378b58dbc31974e54576852494b1d6871cc68cdb99d5",
+   "source": "Study/Pass04/evaluated"
+  },
+  "handle19": {
+   "inferred": 25.436,
+   "sha256": "c1b4ae7217dff95635598250bb9581b366737555724a044dc4ec6acac48e79e9",
+   "mesh": "c7ab3784f48931f0eb5c1cd4de766415cd1be72e2e9824e181f8187900d1149a",
+   "source": "Study/Pass04/evaluated"
+  },
+  "handle1_2": {
+   "inferred": 0.423,
+   "sha256": "c69cb7e2f5c77e3038603841361f38d28669af98b5d698699d8a782523fa9cc4",
+   "mesh": "9503dcfe9576ae685e7837612a3515881d4d6f73328c5bbc467dd504ee3c9243",
+   "source": "Study/Pass04/Extras/evaluated"
+  },
+  "handle20": {
+   "inferred": 11.863,
+   "sha256": "c75e1ee2dda006fb94ddbebf3b0f7e9d28e5ef6799bbee365dcf2f02207693d0",
+   "mesh": "e2a6851db489d8a07599715d27e314976993f131dbf1a34de9c84d5f17289b38",
+   "source": "Fitted"
+  },
+  "handle21": {
+   "inferred": 1.001,
+   "sha256": "747fa153f514a6b6dfbd86e6fcae8682965dd1c612d032b2bb2ba3f506f57e1a",
+   "mesh": "80104c8b53c7fdba9de37d432e9a75827bb9a6b834f04f43202ea20f98ae157f",
+   "source": "Study/Pass04/evaluated"
+  },
+  "handle23": {
+   "inferred": 0.048,
+   "sha256": "054aa4da2958bdcc3df6d13b6eaef459916773738d7d27d45c26132183f2ea01",
+   "mesh": "e6197577d660409b6a204d4a7d410b241f7593da94acefb47125aef4673e9fa3",
+   "source": "Study/Pass04/evaluated"
+  },
+  "handle24": {
+   "inferred": 1.392,
+   "sha256": "c76d90bc144ec91863b1cb73d1077a939a9f9147bd645955b97f1823faebfef2",
+   "mesh": "f927f9473d780178b9e042859037897b4288e7eb2c303d42fd3a075bacf99bf2",
+   "source": "Study/Pass04/Extras/evaluated"
+  },
+  "handle26": {
+   "inferred": 9.754,
+   "sha256": "880d954dd907e1a1982873d754c8295344301613543fb8ebe3ef57f7733c48d2",
+   "mesh": "02b9f5e08cf1d598a2bf8790a43606d831e09da27535984bb849a20c6542ae55",
+   "source": "Study/Pass04/Extras/evaluated"
+  },
+  "handle27": {
+   "inferred": 30.083,
+   "sha256": "13cafc5f37a4575e9e1eb448dae49ac68ffa6b01b918999b4b7ba0468318d28f",
+   "mesh": "60111f8f8185b6345b12ac3ea8567e4eca383faeb4db503580af3bf3eab21870",
+   "source": "Study/Pass04/evaluated"
+  },
+  "handle28": {
+   "inferred": 5.862,
+   "sha256": "e906bfcfd7d6fe2af3fe2e55aafb8ca74e37abe38b1494ead6cef0f99cd0f7ce",
+   "mesh": "a15e0bb3e158077723719b67e7e25a948b2a84863db025f92d68a7a73f68ec76",
+   "source": "Study/Pass04/evaluated"
+  },
+  "handle29": {
+   "inferred": 4.408,
+   "sha256": "9fdfd32a2ee9f325a529d45208598d32b3f32551170b8df99de8316ed5c8c4f5",
+   "mesh": "72d2e1b5ed9ac51a0a48c0f590b94dc232c01304ee2b760cfe3c5917a32e84df",
+   "source": "Fitted"
+  },
+  "handle3": {
+   "inferred": 0.0,
+   "sha256": "674eb44e0122285cdc5b7d7c03224a82212f91afafbe316f6cade7de81d6f33b",
+   "mesh": "40350b80a5df0c1ad2f2b0f1be78fc6c97f7556a0924677553495267d84ea0d0",
+   "source": "Study/Pass04/Extras/evaluated"
+  },
+  "handle30": {
+   "inferred": 4.986,
+   "sha256": "3b4c69901d9e66a302a3e61b1c8439238b912152665efd9a2c2920e282b40f8c",
+   "mesh": "21a58b2038505809da1ef8158f8103aa93c1a38b07ac673c22dc7b48839f0a83",
+   "source": "Study/Pass04/Extras/evaluated"
+  },
+  "handle32": {
+   "inferred": 20.838,
+   "sha256": "3934842804de29c86e9924eeea601bbf38a2835e1595caf1be3a0e0e2ce4fa5d",
+   "mesh": "d8a0698ca00db3931b8bbd4a87025e6f3be834a286ff9048fe51a918af5353af",
+   "source": "Study/Pass04/Extras/evaluated"
+  },
+  "handle4": {
+   "inferred": 0.0,
+   "sha256": "e9896793591eac9dd98f26452e2a52d7a839f2f9b3e06cf45fc9c76465200f97",
+   "mesh": "44d313f2afe54c3536afefa4195d596c4a4d44cec4c19bbdd02193e15c24b812",
+   "source": "Study/Pass04/evaluated"
+  },
+  "handle6_2": {
+   "inferred": 0.001,
+   "sha256": "204aaedf627f6713322742cb353ed24b50f39b014cd4a548b6c874dc485a8784",
+   "mesh": "55c3dfa73448067b16b3a0b8310f53803a62c09158dae3ac104f48d558850205",
+   "source": "Study/Pass04/evaluated"
+  },
+  "handle9": {
+   "inferred": 2.74,
+   "sha256": "60e3a28dacdc803e0c02342b4af1676b654246326c8ff3f5b49db7c493d5c5eb",
+   "mesh": "7223b08daaa267a4370bcc0786f3c0e03799a8c994a6f674f6e231c2aba71968",
+   "source": "Study/Pass04/evaluated"
+  },
+  "handle_10": {
+   "inferred": 25.708,
+   "sha256": "bbaf30dd19c616cf43d67491b1e1b5262932c1b34f93c245d6a43da863809049",
+   "mesh": "f59975108151c0df4a0be49133227ded162ba1232cb5dc4c1bfb9347e1f80576",
+   "source": "Study/Pass04/evaluated"
+  },
+  "handle_12": {
+   "inferred": 25.844,
+   "sha256": "70c0f703be80c59b991d4c656b2f7fd67bc65962f4fe27ae535c962f4d3be8b4",
+   "mesh": "6f758530a9f5e5ce508de16df227674fad39b80f5140721a2cdc571caaf255e0",
+   "source": "Study/Pass04/evaluated"
+  },
+  "handle_13": {
+   "inferred": 29.604,
+   "sha256": "8aaa4e3145e4de8a13ab93c4917bec516ab253bc4a25e5f3fd02848d2208bed1",
+   "mesh": "42696a100ee923a65c78260a3bb950f7f81f5749015a3dabef40bf231088df71",
+   "source": "Study/Pass04/evaluated"
+  },
+  "handle_14": {
+   "inferred": 31.345,
+   "sha256": "affda8acd1e7d00256095f8eb0246cbfb7a07f3ab4fe47553392c5a4240c049a",
+   "mesh": "a57e56f1396a96b0ba69e4f7c6b29b4eb18501365c3bece62e16156b46424f03",
+   "source": "Study/Pass04/evaluated"
+  },
+  "handle_15": {
+   "inferred": 30.83,
+   "sha256": "7082dbeffc899aa67de68ef8b37b386af4bb091fd8e9e807f8c745d77e9d2a64",
+   "mesh": "1f20a0c1fe6247f66556c285ed4a875eca7e7724102735081538ff95bc8d00f6",
+   "source": "Study/Pass04/evaluated"
+  },
+  "handle_17": {
+   "inferred": 17.984,
+   "sha256": "c01a79955484b5d11b9726f763713fd334ea1f83df573e1fdcb87e898acd2335",
+   "mesh": "028cf7782b0101d0c6f6ede016d28c4d293ede9352b2573c9e59164e6278f343",
+   "source": "Fitted"
+  },
+  "handle_18": {
+   "inferred": 33.75,
+   "sha256": "21daa82099ab8d722df7e683ad3c920962e4adfab2f77bfdb2ed5594ae927bac",
+   "mesh": "d224f9c19f38ca550d967edce46a9368dae23f7cc8a043651ded8cec1857224e",
+   "source": "Study/Pass04/evaluated"
+  },
+  "handle_19": {
+   "inferred": 18.39,
+   "sha256": "33f1f5085733c775dc69e4596849e55b17f6145bde4c033a9a85978f1599ed5c",
+   "mesh": "bd17e2dacbe58f99882cbed5e1fb01a32ce89c52e48c73a6a78bbb84d4d4cc18",
+   "source": "Fitted"
+  },
+  "handle_20": {
+   "inferred": 22.91,
+   "sha256": "50157090e3427d62e007e5ffaa2bdd66061fcebc518d2523a4f4fca14aae8713",
+   "mesh": "cea566c46947a1df23c2d57b6228a7f913ae9b21a017b3266c91ab94dd3f789e",
+   "source": "Study/Pass04/Extras/evaluated"
+  },
+  "handle_21": {
+   "inferred": 22.163,
+   "sha256": "3015cb94d10365c6c372107a734758f8032d67cd862deb006f3bf80a86a213b1",
+   "mesh": "57a9308dda903906177ee15a1dbf351b865145c13978a7cd40225eb1699150f5",
+   "source": "Study/Pass04/evaluated"
+  },
+  "handle_22": {
+   "inferred": 20.079,
+   "sha256": "8ac5e41447d98c251b369f33790c9bf4a12c95c1b6939e72cb53d82bc100e9e4",
+   "mesh": "a12fdd520f90aefb16c7debb9489d9d6adf6246528122f6038268d09655b78f0",
+   "source": "Study/Pass04/Extras/evaluated"
+  },
+  "handle_23": {
+   "inferred": 18.066,
+   "sha256": "e2c727cc529bd4f6cf450419b9dc785ac3a70909acc5f803f0f7ef9eb0e250c4",
+   "mesh": "53ada1dfcaf4bd50289820b64a5fc2392fdfbe625bb6ae971e0a0db252319725",
+   "source": "Study/Pass04/evaluated"
+  },
+  "handle_24": {
+   "inferred": 20.721,
+   "sha256": "9d8fa073b6ea71d51a54b5baa6ec4b90f99f2810f2544ca2e28ead7da17b31eb",
+   "mesh": "e2466130f7e2076eacd0407eea5056e57be2eff92c772da85f53819df5af983f",
+   "source": "Study/Pass04/Extras/evaluated"
+  },
+  "handle_25": {
+   "inferred": 48.041,
+   "sha256": "8cbbd3a2147cf86b46cc9b83c020ed922d1f67114ee01be4d5310f802f4bcd09",
+   "mesh": "b18fb1aa0524452e9946266c4076a3db3e53d0d942c0793a20110b370a440a68",
+   "source": "Study/Pass04/evaluated"
+  },
+  "handle_26": {
+   "inferred": 20.382,
+   "sha256": "b66a19d6f1a0d8177af3ed8d5e6f1e741ff12c275c6b3fb82e4ff1d9a6d23e05",
+   "mesh": "2abcc64503fb31ba93641d27bef7d827607e5a8a62c891db54412d8c5d9b99bd",
+   "source": "Fitted"
+  },
+  "handle_27": {
+   "inferred": 21.144,
+   "sha256": "b51e463bcae8bd98443f9def1ac4ccd62289058c645544d9c4996afac3524422",
+   "mesh": "fb30de1243a08bf53822b2b5271e91cd6f6e67412fa728bb0ce8e3ea1710531c",
+   "source": "Study/Pass04/evaluated"
+  },
+  "handle_28": {
+   "inferred": 43.998,
+   "sha256": "0680a064f84450b243b976211c395269299a4345ddaa9222e61bd53574ac7db2",
+   "mesh": "fc38180550926ec74d2dc3e3684eb967687ec16f60d166b6ae4d0da68e21a157",
+   "source": "Study/Pass04/evaluated"
+  },
+  "handle_29": {
+   "inferred": 32.0,
+   "sha256": "6b18682029251fc75d6feefca13bd766b854bc28c2e1e74a133bb9d7002dcfd8",
+   "mesh": "255cdfff57835a083d355b73155ee7b3e1ae7474084e36c65afe12c5e2fc0eae",
+   "source": "Study/Pass04/evaluated"
+  },
+  "handle_30": {
+   "inferred": 17.118,
+   "sha256": "84aa7d63f0e3f11ca8a848d0c883948a56d9887312f0f1cac3d6ac1b354be334",
+   "mesh": "96de8400fc79436dbf6d409ebbef5fbb1a32cbc1082eb656fee75bfc3b48dabe",
+   "source": "Study/Pass04/evaluated"
+  },
+  "handle_31": {
+   "inferred": 19.934,
+   "sha256": "189a1fe9415984ab9985247dc823e8b782ed68d27dd50819b7f88e10548a084a",
+   "mesh": "9fed56e9c0d2862408982959540af7a3db232d0b90f6e74eab4b4e2b06e1b305",
+   "source": "Study/Pass04/evaluated"
+  },
+  "handle_32": {
+   "inferred": 34.093,
+   "sha256": "d9516253f3269742e26e06c361197ed471fb20c4baa418b9b34ab04e9d5c1b6c",
+   "mesh": "0015f94c1dfb883302aad6ce4be07eb6c3228330ecf7fe0341c182fb69964086",
+   "source": "Study/Pass04/evaluated"
+  },
+  "handle_33": {
+   "inferred": 18.303,
+   "sha256": "0c3519fe9eaa62d24bb2cd857329f4647005059ccb8b1020c7b4850bcd488093",
+   "mesh": "fc00350ad14a9a100b98d4a435b690aa878300be23978556b432be455cd58f3f",
+   "source": "Fitted"
+  },
+  "handle_34": {
+   "inferred": 27.923,
+   "sha256": "87f9dc29074923c7a4e5fcf3b956d92c5da67739aee46b63a8fb62374463840d",
+   "mesh": "3c229b77ec12f6f6cc963cca302770391786605e4eb12d2b8834b46dd9766f7c",
+   "source": "Study/Pass04/evaluated"
+  },
+  "meshpart116": {
+   "inferred": 7.872,
+   "sha256": "0ff212f808a02803047b5ae077c951b8be9139b5c740dcc0fa6ab453aa4159da",
+   "mesh": "4d85cf94025c07b7b7f4dcc81bf084c568599d4718ebc3f1d442c8d69fb28629",
+   "source": "Study/Pass04/evaluated"
+  },
+  "meshpart140": {
+   "inferred": 16.13,
+   "sha256": "73404a9faf73494c34398a329ece712a4ad67497eec4149f32f4ab973bace1fa",
+   "mesh": "d7a0f458cedd0de60aec2b4bf90cebde7b7a09df464dfac86ac2ae67f9266fac",
+   "source": "Study/Pass04/evaluated"
+  },
+  "meshpart142": {
+   "inferred": 13.177,
+   "sha256": "8a6e4fc78dbe00698659e0b089d7045bf5eacdd7870f6ab1f82c78341c3e1602",
+   "mesh": "14df76a61caa70efc29d6464328f39eff122ea8c85bb8e25a1c51631fc734709",
+   "source": "Fitted"
+  },
+  "meshpart143": {
+   "inferred": 23.338,
+   "sha256": "4af7071a74e299e4537863ea79ac5ab3812458feef2353234dd89a52805418eb",
+   "mesh": "e8c2ac2a14278fbf1a2c69006fea20a0e6d8cd07c9676a2bdd6df88a7e8345ef",
+   "source": "Study/Pass04/evaluated"
+  },
+  "meshpart144": {
+   "inferred": 2.086,
+   "sha256": "25ccca5e962b9bae3dc895ee1e675e8a91a5f8f69e88f7a7b966820146a919b3",
+   "mesh": "9a6c860e254b62b429b7bf7f9ebf09b80c76ec991106279d60cece9628b329e3",
+   "source": "Fitted"
+  },
+  "meshpart145": {
+   "inferred": 5.181,
+   "sha256": "4a37476926a33beae833de87119b1036c68f439c4f5ebe3433b0ef2217e74da5",
+   "mesh": "63f1e29025edc59173220dd0a79a843213d4184090d2a375e8168b993902e3f5",
+   "source": "Fitted"
+  },
+  "meshpart198": {
+   "inferred": 5.892,
+   "sha256": "5835f8d0a5db273442e5babab2563c76b5324a96ebe0c50ed1b17ea95a21a15f",
+   "mesh": "e2711745082d0fc5e3525f58c96dab4cbb59989cca6f597a7b968ff97dcfacbb",
+   "source": "Fitted"
+  },
+  "meshpart202": {
+   "inferred": 55.426,
+   "sha256": "6bfff6d92c17d1c18137a2c55f770ed27f8b5398b5b2ad68fdc5c745620264b6",
+   "mesh": "f887ba3e794d6060dce7e0b6548b5790ed12229b1a661ef167a64095f03f8772",
+   "source": "Study/Pass04/evaluated"
+  },
+  "meshpart204": {
+   "inferred": 33.812,
+   "sha256": "0c6966f009a107bbc5210eb6e3ba26bd9faa1ba9c3fa3a8d646cc01d984942e6",
+   "mesh": "83d2ab15f14fa16afea2c94076e45ed47a85ac935748de36876370af67b7b212",
+   "source": "Study/Pass04/evaluated"
+  },
+  "meshpart205": {
+   "inferred": 52.57,
+   "sha256": "4e0639f25c6acbbacdbdcdd8465732470ae463c15ea1270d89edf0253a9d3851",
+   "mesh": "85350cb2cfb8623b66c72cccbfb33e290f33886ae8722bd9b0e233be88de6fac",
+   "source": "Study/Pass04/evaluated"
+  },
+  "meshpart206": {
+   "inferred": 9.226,
+   "sha256": "6d9fad55d20b7a4856293ef638c0e5d6cb0efc0d16254120cefd7ef1845acca5",
+   "mesh": "d556a0610e7a779d9f4ef66fbbf38c6495b33e12252fd4bc3839730e557bd2f0",
+   "source": "Study/Pass04/Extras/evaluated"
+  },
+  "meshpart208": {
+   "inferred": 28.65,
+   "sha256": "8e311bc1ccbe8ee3c896c72c2fea23be0a0582d056e8c13dddfb0fb73bd0d539",
+   "mesh": "dd103c7c784fc01878fc1177d512a274ec7363877ef6fe551ad94045e1b9b707",
+   "source": "Study/Pass04/Extras/evaluated"
+  },
+  "meshpart209": {
+   "inferred": 17.588,
+   "sha256": "3c9902a211d83c80da5bb29454226daffe7ff27416ae5835b295976e00fcd6b5",
+   "mesh": "7316e4874a3702e44f6eb941bbb99fe8575b2099a03b4ae246e94ae1c44e18c5",
+   "source": "Fitted"
+  },
+  "meshpart466": {
+   "inferred": 15.431,
+   "sha256": "4dc57c19f76f1027f7f5b47ccdec5eab3e3f0c9eb60f1b11596b6ed99a208645",
+   "mesh": "b22096aaf3a8b0ef2d48ef188b9868418bdff8bbbcbbff5cf904c90e14e42c6b",
+   "source": "Fitted"
+  },
+  "meshpart599": {
+   "inferred": 6.173,
+   "sha256": "ba224982b1ae5203847246096d9adbc2b9904a8ba95688f9543618e0864d676f",
+   "mesh": "430e76f29ef3d23817272c6ab2e37a215a7da512b639b4a8dd650a0aa2fe06df",
+   "source": "Study/Pass04/Extras/evaluated"
+  },
+  "meshpart607": {
+   "inferred": 18.345,
+   "sha256": "d741ccafeb3a85904c988d550b7919e9f11f4179c01a0cb0d7f524314e8af51e",
+   "mesh": "36e60c5a676725dc2db081e6b2a5e1e849bf297ccf703217e8128ed902a076ba",
+   "source": "Fitted"
+  },
+  "meshpart638": {
+   "inferred": 3.002,
+   "sha256": "11497832aad497b6c6cd030b2e3ae80d9e7cec7bab77a138ad35873a45bf5864",
+   "mesh": "894787d2211c8bfb02d557678b82298aaacacff2f8685592eb7e6e9a2493e010",
+   "source": "Study/Pass04/Extras/evaluated"
+  },
+  "meshpart640": {
+   "inferred": 1.092,
+   "sha256": "5afaaf2c9e5689b7072d7514a7cc235f3d82cca5b10efb8f3cde0edf61b1b255",
+   "mesh": "6bb4bf90c51a8f2dbb10e8631142cc6681f818cddd3934ffd3c4bb05fca34523",
+   "source": "Study/Pass04/Extras/evaluated"
+  },
+  "meshpart641": {
+   "inferred": 0.098,
+   "sha256": "1ec1b7192c738451cb7c151420e021ce176339668066bd323ded6f1336500aa0",
+   "mesh": "0d14b2a688490166b1e764a235e1370bb75b5e3ee8d6cd4e2fdce8cb972c4763",
+   "source": "Study/Pass04/Extras/evaluated"
+  },
+  "meshpart643": {
+   "inferred": 0.012,
+   "sha256": "c3948eafb7bdac81615dba9258c989efa427dfb7437ca3a5049ed41eb213bc27",
+   "mesh": "14b54a82632f44b6c1a80e8b03bd06f760192355b38a0e5b4b100e8d5d383eed",
+   "source": "Study/Pass04/Extras/evaluated"
+  },
+  "meshpart644": {
+   "inferred": 0.607,
+   "sha256": "5111703f4b0b9c91b0f2d13703eeabd5d56848192daaf78abaf4dd1570d08bee",
+   "mesh": "5dc8b2f19a4583c45878dc40c9ea352e8c8a682b2315d23ea02f1bcf7b32937b",
+   "source": "Study/Pass04/evaluated"
+  },
+  "meshpart646": {
+   "inferred": 7.942,
+   "sha256": "d9febc64a2f4c4055edfe72b0ce889605644defe66c3b0803608f1c87a685cc3",
+   "mesh": "6ec57271a60eed178adb0475034d4bd5de3bc0fc60ce248027b78c3bb540854f",
+   "source": "Study/Pass04/evaluated"
+  },
+  "meshpart647": {
+   "inferred": 12.167,
+   "sha256": "4270eb68ea970ecfc8220df8e91099adff4ed7d5dec1d4314b1dbab65048d506",
+   "mesh": "1e79501e6c6bfc24cacb32e2c28488ad386c429dbf94d0de1314f7142d569cae",
+   "source": "Study/Pass04/evaluated"
+  },
+  "meshpart651": {
+   "inferred": 0.112,
+   "sha256": "8160007a309d7ccaa288a56d030308acb2a52d44a778c457d8fa481ef69f309b",
+   "mesh": "12bded259eb6d2f637b56fda9ad6a8e67f194d8a8ef88f920e6d87c46275c8d4",
+   "source": "Study/Pass04/evaluated"
+  },
+  "meshpart75": {
+   "inferred": 22.761,
+   "sha256": "3ae8ccc2fa0abc5cd76035c84968ed1211d57c0a52a084b7a79d2e45b840b941",
+   "mesh": "349eda9f587db0a8a412bba55b4c94e3c410ef7a9c7420565001e4e86a68f920",
+   "source": "Fitted"
+  },
+  "armright": {
+   "inferred": 7.219,
+   "sha256": "208797f8b5ce3cc50aab2ae554f0db39a2872aaac2081fa47977353431d300e6",
+   "mesh": "d2923f9c7316f185d1a7ccd45fafe526424161a417fb9c2cac22b3bc5f8378fa",
+   "source": "Study/Pass04/Extras/evaluated"
+  },
+  "handle1_3": {
+   "inferred": 30.688,
+   "sha256": "025892f05e910aceaa54e3b0b98eba147840523ed2a2f0b54b2c33ef2739224c",
+   "mesh": "c742c483e631dbce008dc5efda53e0da34dc2717b14d16a80d79501b00300cc0",
+   "source": "Study/Pass04/evaluated"
+  },
+  "handle3_2": {
+   "inferred": 49.699,
+   "sha256": "8079ffa2f8c4ca24c8b658feabd01ba61defe405768d210ef39049a2532a7a2d",
+   "mesh": "079cb4b288b9d591004239af12e6ae3484693ac7bcd22f18c1df67d02c94482d",
+   "source": "Study/Pass04/evaluated"
+  },
+  "handle4_2": {
+   "inferred": 23.816,
+   "sha256": "2743679ea8678826101965af88e82c20a7a95925f274ef88949f682362334a3d",
+   "mesh": "659d2f032a6f078292b41397024aafc1e4875634a21ecb88221cbef15953cc6d",
+   "source": "Study/Pass04/evaluated"
+  },
+  "handle_36": {
+   "inferred": 29.349,
+   "sha256": "2861a1c57f134c09d0e0ba377f4e9249e9982362cc0e5c3f2b06c731d29cf49b",
+   "mesh": "bfae5f371388165481e0c101869dcba4752801231967a9360564111bdd6ccef6",
+   "source": "Study/Pass04/Extras/evaluated"
+  },
+  "handle_37": {
+   "inferred": 33.967,
+   "sha256": "8f68629166eb272004dae301afe975c51690da1bdc36e2d27bfc27f1ea67fe77",
+   "mesh": "13a78151901335ec91439254eeeec086575891ad6ee72ae6b6cc24a92c9abb5b",
+   "source": "Study/Pass04/evaluated"
+  },
+  "handle_38": {
+   "inferred": 31.997,
+   "sha256": "1fdc62a282c122a8c4c4410e2c36c11fcf7e00858325d16e6e19d058a91dc5ae",
+   "mesh": "732073cad979a04227732bd53919bb164cca88b26da49ff3162640773f6aa38c",
+   "source": "Study/Pass04/Extras/evaluated"
+  },
+  "handle_39": {
+   "inferred": 36.254,
+   "sha256": "fde90885df50d5e0cfc37cd25dded09128f9d386e646ce91b1284d39debab1b1",
+   "mesh": "ec5b62f6a97960f0a6e11a1541980450dd08979f9f0df872dafb34f93dae5990",
+   "source": "Study/Pass04/evaluated"
+  },
+  "handle_40": {
+   "inferred": 22.778,
+   "sha256": "0480b429ea30017cc4cafed860141c96401b71d6978738d81784ec616d5fc31c",
+   "mesh": "903963edebc1de99c54f112aa81015f363b03428421c17b1e493be8cc8b1cdac",
+   "source": "Study/Pass04/evaluated"
+  },
+  "handle_43": {
+   "inferred": 34.257,
+   "sha256": "276d6f3e176c57fe67dd2e380bfe7787d617691e1292bb5c8a6680f0c4852037",
+   "mesh": "e17d3fb57083982b77ccc353f03acc1c56a5415f64d4237113ae578066a1bba2",
+   "source": "Study/Pass04/evaluated"
+  },
+  "handle_44": {
+   "inferred": 34.238,
+   "sha256": "f313f4e05d67001c430508c5424c06c7f147308baa7578c1c7755254cb7f90b0",
+   "mesh": "3c7ce66d3f206328c7b3894ff25889605d9de93e2df5d36019d72fbb5597e88a",
+   "source": "Study/Pass04/evaluated"
+  },
+  "handle_45": {
+   "inferred": 35.357,
+   "sha256": "db8e69ab5cd9501cabbc57fb3455ec37a87af886b61c177b90835d17cb2a13f7",
+   "mesh": "f106b9ff70a1d28f9d5a7fd52081970cdd396b373ca1b32c049bdce5e9391e61",
+   "source": "Study/Pass04/evaluated"
+  },
+  "handle_46": {
+   "inferred": 15.797,
+   "sha256": "51c7f08e4506502d4759b7a928cf9b68e1c38d77398a5ba2462996f39d7945f8",
+   "mesh": "e94d91d14f6de236772a3ad2be6cad128c917541ef3c102839c066c0dea530bb",
+   "source": "Study/Pass04/Extras/evaluated"
+  },
+  "handle_47": {
+   "inferred": 27.281,
+   "sha256": "9724736cbdeaeb74e363a4bd26f63b9ddef720ebf9f81126d6ef8eee111b097f",
+   "mesh": "7437e7e16d7465fea219b7bf297f21533ff757d9924b126b5e26a13fe8cf1b42",
+   "source": "Study/Pass04/evaluated"
+  },
+  "handle_48": {
+   "inferred": 23.45,
+   "sha256": "fb13b08a37fcbcb857a79bc29de07ee44c16a7ddb5036c11b3e9455886e89efd",
+   "mesh": "3275df10f78bb81b1c46be3b314e456924e94c205bd1eca0f2db326fdf8c0524",
+   "source": "Study/Pass04/Extras/evaluated"
+  },
+  "handle_49": {
+   "inferred": 22.628,
+   "sha256": "463abf92461600e91d45871865cd45554a08aef75209ed9ca389aa5921327904",
+   "mesh": "a3532a6fa068f290f8df6ea3e72eb1e7ce0d2c529fdab75f7811312ec6ed63c0",
+   "source": "Study/Pass04/evaluated"
+  },
+  "handle_50": {
+   "inferred": 29.948,
+   "sha256": "bc3ddd7ccb756a1c464e95197fe1583a17956af4a0bfe2faaa2795607242aed1",
+   "mesh": "478ae4706f854b7358f2214f00f580142513464e182c5c52f9fda4e63472e471",
+   "source": "Study/Pass04/Extras/evaluated"
+  },
+  "handle_51": {
+   "inferred": 27.646,
+   "sha256": "5c6b5082b8a6b1e0b94a081c74167d4bd3ebd59398e4a10585871e9cc35f9eec",
+   "mesh": "71fafa07a7ef0fd2bd1fd897ce5fd587bb16a629c0c27e5eae73db845078100a",
+   "source": "Study/Pass04/evaluated"
+  },
+  "handle_52": {
+   "inferred": 25.061,
+   "sha256": "092c4fca4063e5094f4e5849c37fbf5fe7c5e33ebb8f2b592418ca039b7923a2",
+   "mesh": "2a443d74b1e461309bb55781a791da8a519932bb67109909a1bf054cffe4f0b0",
+   "source": "Study/Pass04/evaluated"
+  },
+  "handle_53": {
+   "inferred": 31.25,
+   "sha256": "b8d20864d8123974b110987b1fecba217274c385d24693b5b68e7d216120d57e",
+   "mesh": "7695d72e9708f45d9e80801d03b8c4b4d58238a440c32681b05ab00449d2fc8e",
+   "source": "Study/Pass04/evaluated"
+  },
+  "handle_54": {
+   "inferred": 30.799,
+   "sha256": "c3ac80a9b864156775547ea5a5430c4767198260cade96d391d312b9de018653",
+   "mesh": "767993c769292e23b319e495904ce96f9309add6ec3cabbcb46b4763014eb7c6",
+   "source": "Study/Pass04/Extras/evaluated"
+  },
+  "handle_55": {
+   "inferred": 39.748,
+   "sha256": "c540ce1fea4efe15c54ff4efa5b1905b9f620e9d85b306e076947c68aa87942e",
+   "mesh": "d1f4705e93ed8ab6d85e4973de44a13b2e7a69b05d4ac9bfd7d15e005e19cb87",
+   "source": "Study/Pass04/evaluated"
+  },
+  "handle_56": {
+   "inferred": 32.693,
+   "sha256": "6f5822cb3c2f87976bd7ddca16e1d58ae661b2a886c2f1f921f88286fa6cb53f",
+   "mesh": "ea8573458c9c54a7508b7956f1954b714667fe7b238e88344b8611b1598f3196",
+   "source": "Study/Pass04/evaluated"
+  },
+  "handle_57": {
+   "inferred": 18.945,
+   "sha256": "f432fa78353756f8aca8675fb230d3d6bec67e22eb51a2bdbf18c06c36253270",
+   "mesh": "5edc3d7aecfc4b3e71e64c934ea7d6c177c8e8047f086fadf6365cecf42fa5f0",
+   "source": "Fitted"
+  },
+  "legright": {
+   "inferred": 14.419,
+   "sha256": "22939c2b05c7ac6573ef6e0f4b1b8c62a9e87c55c0585e08071ffd1eebdc005e",
+   "mesh": "203f5b9fb03011df27614c325cc8cda5de24e4c36ae8ca3ce713de95fa3e1b9e",
+   "source": "Study/Pass04/Extras/evaluated"
+  },
+  "meshpart108": {
+   "inferred": 4.795,
+   "sha256": "c5947a59a0908c29e20d74fb88f1f70b706ed468ea5d4d72130b114e9b1c7326",
+   "mesh": "a83acaf74e2fa04f260e4bd3e4babb3de61a05406c0519a8ae444e24592e2cba",
+   "source": "Study/Pass04/Extras/evaluated"
+  },
+  "meshpart117": {
+   "inferred": 23.397,
+   "sha256": "1a031d2957ca28d1245d2bb22be28f5c74d145a0648b82c79252e838f696a5d7",
+   "mesh": "8fc0dfd96978d332dfd695558e578cadd6c0672851c3e2ec85b197ef3a40ec44",
+   "source": "Study/Pass04/evaluated"
+  },
+  "meshpart118": {
+   "inferred": 28.616,
+   "sha256": "a9d139c3ef00a5c0bdcd9f3cf379a5327dd93da6d624ce55efe740dbe26cd717",
+   "mesh": "e8ddc23ce456c628ef48920f8adb3ba6bf562499d09cd2f2608512cb5028896f",
+   "source": "Fitted"
+  },
+  "meshpart139": {
+   "inferred": 14.983,
+   "sha256": "c8f9c2b80c73ac17d1d10789195e1920e24ed3d3f8b0dc8cb964a34483ea25b3",
+   "mesh": "9547160322b05ee82867833d23c864dfed3257ceaf4091d5ca5b54f71b5a462f",
+   "source": "Study/Pass04/evaluated"
+  },
+  "meshpart141": {
+   "inferred": 32.041,
+   "sha256": "ae635c033e1393164793b8734c43d387dbf08172e1157b1977e5a8fa17e9723c",
+   "mesh": "c578fc71851536a5a8eff53ea1281112813deb4c92d66be38f048a23a42b8de1",
+   "source": "Study/Pass04/evaluated"
+  },
+  "meshpart157": {
+   "inferred": 16.152,
+   "sha256": "688485d4299764a54347a6dc80f5ec08ce2a737f14553728a22957913a77cb2f",
+   "mesh": "e12a01f0873c4c7d13bbce3d29dab40db99d09a1be5999de39d3611cd75a90d4",
+   "source": "Study/Pass04/evaluated"
+  },
+  "meshpart158": {
+   "inferred": 14.289,
+   "sha256": "cafca7ef5ecaa92c6974ea86101c2145a0ec887b01b8129fb34a6f04ecab6e11",
+   "mesh": "eee084bad1f8a06e013a8dac142983aac6a12ed5884eab63096760233a7cd14f",
+   "source": "Study/Pass04/evaluated"
+  },
+  "meshpart159": {
+   "inferred": 0.282,
+   "sha256": "2400e8c37b76ab3269675857061a41f651d9ade5717c1734b4eaa67b793f9ee7",
+   "mesh": "9a8063984e295fed0d754c42fc0bfd91bfdad661bacbf0ef1008f5047cb830e4",
+   "source": "Fitted"
+  },
+  "meshpart169": {
+   "inferred": 23.139,
+   "sha256": "97cab665fe5d19b0b9e9f83a57e260346149dc39cfdd1042c2457ca3d84ddfb4",
+   "mesh": "753860988b79c4eb5e15347a53cfaaa09883c282089c553055d97909c86acd9b",
+   "source": "Study/Pass04/Extras/evaluated"
+  },
+  "meshpart171": {
+   "inferred": 4.949,
+   "sha256": "40a9e9b066f38183a77e1a807711a7797886b31e57f232630ddac5911f9715f8",
+   "mesh": "77e492c97738d69498dba76f1b6b84abfe013f6131cbd5a8c4572e14e6cf2c3e",
+   "source": "Study/Pass04/Extras/evaluated"
+  },
+  "meshpart173": {
+   "inferred": 11.289,
+   "sha256": "c7e98da7b53b68f1f9a723b9774e9caa37e3592d78976b8250150927ff8e81f1",
+   "mesh": "8853e63111ac2d65b05f61dd9c0681593387c652d45b640cc23173450da25951",
+   "source": "Study/Pass04/evaluated"
+  },
+  "meshpart177": {
+   "inferred": 34.338,
+   "sha256": "60d0e5346cc8f2665e78148577476d2fb3bfcc1a6220691f83a1fea67bb9ef8f",
+   "mesh": "a7732b0a7e73e9f8ad9c9caffa6d5dd706ba66f51627da22cb85b5f7c9813e85",
+   "source": "Study/Pass04/evaluated"
+  },
+  "meshpart178": {
+   "inferred": 25.405,
+   "sha256": "b2180d833aba6ca5cc8251409e225db9f9588fe99770775f8eb570f27be78527",
+   "mesh": "ad9600b7019843ae8920c50b33171e316bb28dbfb0f66f544647b88be473f764",
+   "source": "Study/Pass04/evaluated"
+  },
+  "meshpart179": {
+   "inferred": 35.417,
+   "sha256": "b733a3c716f27c08aa59804c2464f8ce59b82bb555d3376c61c8214c89bedca5",
+   "mesh": "cf08daa55a029c4160e6a087a64d025554311e3a62a70f3d8922da0d938c708e",
+   "source": "Study/Pass04/evaluated"
+  },
+  "meshpart180": {
+   "inferred": 29.352,
+   "sha256": "3c5d7f46e3b403b075fed6c199aec68ef9370e14c36d36c5bda0b4bd017840da",
+   "mesh": "754c6f4a87557a7eb3ff1ccd24ffb379e534b624434554a804225d428b7b5498",
+   "source": "Study/Pass04/evaluated"
+  },
+  "meshpart181": {
+   "inferred": 30.848,
+   "sha256": "5a9e19d3fa382fe47ed83b48b8629f4c5f29d20f2fc03d083a5614d4bbb9e3bb",
+   "mesh": "beefd26222ca1c9fa1e4b6389942af1195e46c3f973268bf5d1a3bc0377e601f",
+   "source": "Study/Pass04/evaluated"
+  },
+  "meshpart182": {
+   "inferred": 7.446,
+   "sha256": "53f56e0e1774f322719316b4787a29f50b22ae86e230127d1ace93cb9c5be368",
+   "mesh": "c34967d79eeacb371bee3e19bd0c5d1c7f414d639e4929431eee6894c8b70c41",
+   "source": "Study/Pass04/evaluated"
+  },
+  "meshpart184": {
+   "inferred": 12.58,
+   "sha256": "93265bcf0aa922822d7d87cc0d048d248ed834cd4dc9b41c3bc08aaba01de6c0",
+   "mesh": "4391705b2971b6e2bd304e17f6ccf34ba97f5eba4757ee9342fbd70c7132dfe4",
+   "source": "Study/Pass04/Extras/evaluated"
+  },
+  "meshpart185": {
+   "inferred": 20.554,
+   "sha256": "c628721f41ffa1e8829190a4c5b4c2fd67601e2c20caf81ff8cdaec65e3a1d14",
+   "mesh": "bc5b2074c28570d7d46a1357552dc88dedcab9dc031ee848e1f391383014c0cf",
+   "source": "Study/Pass04/evaluated"
+  },
+  "meshpart186": {
+   "inferred": 14.599,
+   "sha256": "89c2f1153521a4d9d9117e03297d56c8404f06f12efabd7df9d823d19cdc98d8",
+   "mesh": "f92d29479c9943e62bbafcb057141aed6a0c63d36ae4563214fe85ce62a91d31",
+   "source": "Study/Pass04/evaluated"
+  },
+  "meshpart187": {
+   "inferred": 18.34,
+   "sha256": "870297d48673706112b9cf33f51eb96d224801649e122a0fe19d314fd6edbf61",
+   "mesh": "387d958bb9bba2efba7ee23d8cda76f9e34c2eebbc0a2fc438b2fab5da5953bf",
+   "source": "Study/Pass04/evaluated"
+  },
+  "meshpart188": {
+   "inferred": 17.889,
+   "sha256": "37aefd6f5893e20da620f89d31bc87ea6d61c1dea01b9e59974103978d8159d2",
+   "mesh": "84ba521e5bb5914aa82dd347693fa126f01e441c9b527145944e463e102afe4e",
+   "source": "Study/Pass04/evaluated"
+  },
+  "meshpart189": {
+   "inferred": 21.421,
+   "sha256": "b82ae5616c544eeae4a19b041251a422b4dfa5724a3c22ad3790782f6220d3ed",
+   "mesh": "1682727709cf902bb5132ff5d465ac6875e7061eb024d4531a729e33cb51fcb7",
+   "source": "Study/Pass04/evaluated"
+  },
+  "meshpart190": {
+   "inferred": 22.598,
+   "sha256": "fa705de5dca34bb3d0b25c3921e5ff23460cb7ebe117cb45652bdbf175c0cdaa",
+   "mesh": "849129cd8dc07dafb212773998f761ef57ea129120bf55ca8b1c1cdad87ad807",
+   "source": "Study/Pass04/evaluated"
+  },
+  "meshpart191": {
+   "inferred": 13.499,
+   "sha256": "d67496244e9092ee3f8c6943b6218020359f0c44fd56f30d75c5648ecedb9cf5",
+   "mesh": "cf68f16701b61a20097ff0f1ab0ced9a75652c696cb4f829ac246fb5e3b32ccc",
+   "source": "Study/Pass04/Extras/evaluated"
+  },
+  "meshpart192": {
+   "inferred": 19.952,
+   "sha256": "ec84c48acdf60a87ea0d64b3896f209828ae11730c49b66d488be8c4e0c40444",
+   "mesh": "43462e5356ba7d7c1b28bb6443fc904576f34a1bfdbb415c8288fa79d3484a4b",
+   "source": "Study/Pass04/evaluated"
+  },
+  "meshpart193": {
+   "inferred": 26.129,
+   "sha256": "f4684ae9d0cbf90bffe6ccc2e7b682d74d1b87e69e759a493b2cbc2f66c18e82",
+   "mesh": "8cec1c408f2a0c4f312231d944fd7bca996d3612c2d9ba1195745b21a9c118c9",
+   "source": "Study/Pass04/evaluated"
+  },
+  "meshpart195": {
+   "inferred": 29.883,
+   "sha256": "ed79f3aa6385a9e19938e5b920b540c63aa34bd590024306af1c79dbe0802577",
+   "mesh": "d2e96747d9f875f6bac984a99ce44777aa8dbcb270098d4e13c97624d6d1c179",
+   "source": "Study/Pass04/evaluated"
+  },
+  "meshpart196": {
+   "inferred": 14.66,
+   "sha256": "66c51ee36f27d0f0345edc30ba8a405323c133664e2308d59ee92c175afb3213",
+   "mesh": "b714687f3f176495cd1f8539246d05d726596dc78ce6512038d17acb5c528e85",
+   "source": "Study/Pass04/evaluated"
+  },
+  "meshpart203": {
+   "inferred": 37.235,
+   "sha256": "7f310b10a792839d3884bbeaf823f80b4e6588d36bcc36202f73ef5725b7ffbe",
+   "mesh": "88608b4c212b5c2ce1e664933135ea5cc4e7de886a08d1d1870cc9d7c9195742",
+   "source": "Study/Pass04/evaluated"
+  },
+  "meshpart211": {
+   "inferred": 40.891,
+   "sha256": "87d636ef0154a5e4994d8eb1f6ef01e553d269ab5deb93e98306cbbe5e965867",
+   "mesh": "cff6833a511ef665fcf0cf9bf209815d55f622da3c83ab56423cc74ad1005e5c",
+   "source": "Study/Pass04/evaluated"
+  },
+  "meshpart212": {
+   "inferred": 36.644,
+   "sha256": "f9dd3d9c85531cdcf916893db6f7f454008a2101e9bea66f5bbefd08c589f128",
+   "mesh": "6755b016a62f8f55b197d1c11659aa3bea5ae2b71424ea1548596f05325fefbc",
+   "source": "Study/Pass04/evaluated"
+  },
+  "meshpart214": {
+   "inferred": 24.555,
+   "sha256": "3c14199539d0e045cc4be5621b35ea68f08096bac606ba4cfa7af35ad6cf0276",
+   "mesh": "216af1e018b0254929d853ac20426087335acbf8d9e5f60fd141c449cb140763",
+   "source": "Study/Pass04/Extras/evaluated"
+  },
+  "meshpart215": {
+   "inferred": 32.967,
+   "sha256": "2915ff77aafdcf7d3f41609fdc7aee09e463d741499dd602380af5bdc6dc5d91",
+   "mesh": "c4cabc1750fb7711a54eaba1d8577946330c9c8495155dd68c09fd7a4fba7ce1",
+   "source": "Study/Pass04/evaluated"
+  },
+  "meshpart218": {
+   "inferred": 31.689,
+   "sha256": "bfaeafcda02fcd6da0a95c76694f82eae804a9fa9b7dd630038cda6413ca73fb",
+   "mesh": "79a479e1d3450f4a0daebc190ac31c7052ddfd719306643cd9f4e63419bb75a8",
+   "source": "Study/Pass04/evaluated"
+  },
+  "meshpart219": {
+   "inferred": 13.936,
+   "sha256": "56684d0f721ef994061e83553f708289cd1f6fc8ce26a6bf57d3d5d6fb476dfa",
+   "mesh": "b82a007eb14eb47a6d8130650d6757275edd36c9ab4360ec2aa3284a49e0c426",
+   "source": "Study/Pass04/evaluated"
+  },
+  "meshpart241": {
+   "inferred": 2.417,
+   "sha256": "f08ce5cb0d04231d209c49aee53a8fb08249e06b9433e64b09925ec3d5a9a24e",
+   "mesh": "01d9b0547fea4a089b58c359fc12c9877e4583bb21f4614dbf47f398cc09edd4",
+   "source": "Fitted"
+  },
+  "meshpart285": {
+   "inferred": 0.987,
+   "sha256": "c95a01cc96cddcfb2e42c47f170ee151b5e7feaae76dd65e13e43517fe331790",
+   "mesh": "9bfb7a59c001913963bb617299a03f189d580c860ef3ed12829c7db895e1afad",
+   "source": "Fitted"
+  },
+  "meshpart287": {
+   "inferred": 2.015,
+   "sha256": "600293eca1b1681e2bbf5e179172a29e2057a725b8c68fd509935cb56cca6ee0",
+   "mesh": "212cade4e9e0a9a050326dd2a0880510385c4be838d21ce10a4a95262f3f7370",
+   "source": "Fitted"
+  },
+  "meshpart348": {
+   "inferred": 28.588,
+   "sha256": "be2a5014dd132217608de3f8ec231a2fa59e342544dfbe1fedc09bde7bf875d4",
+   "mesh": "b8b77027264fac6f1612cec8a2b8f4826d07d1ea439ec1e28231bea262ef64e4",
+   "source": "Study/Pass04/Extras/evaluated"
+  },
+  "meshpart350": {
+   "inferred": 16.97,
+   "sha256": "4a124e536e744b5835732840cb09ae1e8c39ad5e0f2ef495a13de0433325774c",
+   "mesh": "2a3f9088db148503ad1ed29f5e71cbebad571780d95d0d35f782ce1943fc07a5",
+   "source": "Study/Pass04/Extras/evaluated"
+  },
+  "meshpart351": {
+   "inferred": 10.902,
+   "sha256": "a8db5df6ed2f467541106d894f576e9f66a548ef2b5c4004b0b111e1837a8743",
+   "mesh": "507d0b92d2745dc90d4ac0f3a353347b4129136feeddd9f3f2bae3b325865299",
+   "source": "Study/Pass04/Extras/evaluated"
+  },
+  "meshpart352": {
+   "inferred": 8.365,
+   "sha256": "4f147dc38080ba67637fb702fe6f3ed63c52e0087e1e2058107c91f64c827841",
+   "mesh": "de92fb5307ba01ff1cac8d8bc2e28e42910f6365c4e2b537906e005585db365c",
+   "source": "Study/Pass04/Extras/evaluated"
+  },
+  "meshpart354": {
+   "inferred": 0.034,
+   "sha256": "79a7b28e721fe40a516bc1fb6e715b5ff5fd5170469e59f8b1855d51132fe63f",
+   "mesh": "5dd4bed8f4ea3a2f511d44b13607b54cccf2e563f5529bffef1f2021751e2c3c",
+   "source": "Study/Pass04/Extras/evaluated"
+  },
+  "meshpart355": {
+   "inferred": 1.871,
+   "sha256": "5c5b446d97c2cfa366d4077cb54edfcc7006f507bf49be8dd8ee2a4774853be5",
+   "mesh": "7b6493563edf216b18114989d8763511f927cb992ac9ba17a75513d7c6ead9ed",
+   "source": "Study/Pass04/evaluated"
+  },
+  "meshpart357": {
+   "inferred": 0.002,
+   "sha256": "e642f1b268d46d341efa251cb22b01db3deba4747bbaa5fb2cd9ffafbc84458c",
+   "mesh": "74062840e9dce453f75b10535976cc20ef4a62038d91e43aa83956007bb30e73",
+   "source": "Study/Pass04/evaluated"
+  },
+  "meshpart358": {
+   "inferred": 16.848,
+   "sha256": "8ec276249f5df36471d3eec86f2ad1c762a48493ea100f7490abd303def86fc2",
+   "mesh": "4c4c232501a7639aa36ac78bfa62a86cfbb3f4c33cd43208985be92f8238bf73",
+   "source": "Study/Pass04/evaluated"
+  },
+  "meshpart360": {
+   "inferred": 0.122,
+   "sha256": "5642732c327d97874f518f8038b426a885bb6a33e9e66240f5a3d584cafbaf8f",
+   "mesh": "453051d3c914c89ae56853d6978f484be1f28e023ae53e078e093a3cfcda3477",
+   "source": "Study/Pass04/evaluated"
+  },
+  "meshpart363": {
+   "inferred": 15.78,
+   "sha256": "c78e171b397c63b2c973ee734489c66b677a07721951d7c80aa1cb9eacbecfc1",
+   "mesh": "614f2492f66bf3faec8803453267a91948da4064f524bdade38baec307213950",
+   "source": "Study/Pass04/Extras/evaluated"
+  },
+  "meshpart364": {
+   "inferred": 21.816,
+   "sha256": "b075ece9c77f1b038545b44757a8cddce902204c45da13f16cb17a0637436d35",
+   "mesh": "fce62415aad5e53292e8e1f0c39e42494d8ebdbf86278aed744d549932a4ce6c",
+   "source": "Study/Pass04/Extras/evaluated"
+  },
+  "meshpart364-2": {
+   "inferred": 21.823,
+   "sha256": "abf4c15135ae3dda18d4d311b9f579419279fbc96aae08b398c15817fcc6ee06",
+   "mesh": "88bcb2b9bbe2396e86ef8987b34fa844f103e04c2f7faed00fc75be75832b5d9",
+   "source": "Study/Pass04/Extras/evaluated"
+  },
+  "meshpart365": {
+   "inferred": 29.299,
+   "sha256": "6c443a05a9448ded63bf86667606b969fe048ea84a1815abf893578fc815c03e",
+   "mesh": "cd64bb40b6974959131c53f338273a469045110469f1ed6a6ab4bfb4220a82c7",
+   "source": "Study/Pass04/evaluated"
+  },
+  "meshpart366": {
+   "inferred": 2.965,
+   "sha256": "86c4f5af9b4cae8cfc58befa2cb1696c0d3bdfd812cc0b8225af973bb0a532b9",
+   "mesh": "7d568a8bc1ecc9005937ecfc471b9ff9c8a1f84cf1542d5264aad316e4de82f8",
+   "source": "Study/Pass04/evaluated"
+  },
+  "meshpart367": {
+   "inferred": 16.277,
+   "sha256": "681bac8ed71eb35a900f606f39287761582f11be7f476deb44a5259e973fd799",
+   "mesh": "b5dc1746a0ed09cce950992b5b6451c67183266b3d114af173606fc50df068e9",
+   "source": "Study/Pass04/evaluated"
+  },
+  "meshpart368": {
+   "inferred": 16.875,
+   "sha256": "8f0c47ad901089c4a1549be7f647bdb498747a564ae33b60b55758c770c32aa0",
+   "mesh": "fd39e16efc72e5b794a68c94445f000e98d4348fd76e2d2956a75c575f59247b",
+   "source": "Study/Pass04/evaluated"
+  },
+  "meshpart372": {
+   "inferred": 14.817,
+   "sha256": "5ea092b09a9a7ee65519882c1b42c5be7933259ecc515a385607edc597430088",
+   "mesh": "ae3b1a14531e91f93b8141a44a8fe3a2ab319327910cb338955bb917166403b6",
+   "source": "Study/Pass04/evaluated"
+  },
+  "meshpart373": {
+   "inferred": 0.261,
+   "sha256": "1f3509d0caeb1d16633512c331d99342dd1cbd306c81688cdd8257d23c10126c",
+   "mesh": "d21358ef66f2bce4105b872146ab96b083ddd6965d1165d606a736ad54933aa5",
+   "source": "Study/Pass04/Extras/evaluated"
+  },
+  "meshpart375": {
+   "inferred": 3.391,
+   "sha256": "5084b44612c8fdedff3bab93c49dc29277444081a9669921e26b84a5a7498124",
+   "mesh": "db90e1873c1e2a2e453c29d186bc47d4816806c5dcac2e3bb3095d8ff15f2211",
+   "source": "Fitted"
+  },
+  "meshpart376": {
+   "inferred": 2.313,
+   "sha256": "5481edeceaa1ac211921d4986cd3eaa5d5c29630672f125198ca66aedee001d9",
+   "mesh": "d1cc386254d099cfea0a826f4e3203d2da7c3caf3ceea55b8e9a14c0cbf10e06",
+   "source": "Study/Pass04/evaluated"
+  },
+  "meshpart378": {
+   "inferred": 0.0,
+   "sha256": "ad641aeed011332e6257eca4d0b151a93cd466e949a319eb64ea313b580d094c",
+   "mesh": "442d371975518ec352ac90910ba7ea4943112280485f59a4227bf850d1c05a81",
+   "source": "Study/Pass04/evaluated"
+  },
+  "meshpart381": {
+   "inferred": 5.375,
+   "sha256": "5c5686a81c41996f12a5cf538bed2b1557acab859777d7e19c1da256dfd14715",
+   "mesh": "59c0696f72c4fc4364d5e3f1c760c145119191c4132ac9517ab5d20a94675c9d",
+   "source": "Fitted"
+  },
+  "meshpart382": {
+   "inferred": 0.108,
+   "sha256": "ad7b67c2e87ffc84b11a3b1b2e7a67c560a7463914218a4299caae24a5f025da",
+   "mesh": "fb78f083637b1048d37ed89e01375b780458559ad29b22a5685340cd15eff6d2",
+   "source": "Study/Pass04/Extras/evaluated"
+  },
+  "meshpart384": {
+   "inferred": 0.0,
+   "sha256": "183632ab409a33ef9d03252a84e1f0b96167aa0f81aa0842b6c9e1f6e40419b6",
+   "mesh": "c2ca31c73266068560da60a4f7c8b67d3f02ff7176f7f4d765e53b80ddae0c73",
+   "source": "Study/Pass04/Extras/evaluated"
+  },
+  "meshpart385": {
+   "inferred": 0.085,
+   "sha256": "3861110256673fdb098349ce66e946a1a0d6957a572800f5369442c81941e5fe",
+   "mesh": "6c4750faef0345d9d73693cae5261848659b045f8d1142a044fded3f1d83c1a2",
+   "source": "Study/Pass04/Extras/evaluated"
+  },
+  "meshpart387": {
+   "inferred": 0.826,
+   "sha256": "677e617237258eed65b51ad67566bc418a3774fc5819c4d415b5a2804d0c8827",
+   "mesh": "9232023bd26cf5cbf78d043d4e982632361c869a3d605b3f5fab31ca5e3a8526",
+   "source": "Study/Pass04/Extras/evaluated"
+  },
+  "meshpart392": {
+   "inferred": 2.11,
+   "sha256": "6e0be567cf5735775c5790c098029485744c0ada542780c8f26f79cb553b585b",
+   "mesh": "0ffadfb6e671365eba1644270bf18df301e4721808e1251fbd76b8f3cba18aee",
+   "source": "Study/Pass04/Extras/evaluated"
+  },
+  "meshpart393": {
+   "inferred": 6.285,
+   "sha256": "0f87c41ab9de555de3b97a6ddb9dd7f7a1f066663a9bd5453059bc4e4a055a68",
+   "mesh": "7474bd3e727e7680c4db5d08fd8c13c8a7b8b1317dead438348222302c6ec4d5",
+   "source": "Study/Pass04/Extras/evaluated"
+  },
+  "meshpart399": {
+   "inferred": 1.71,
+   "sha256": "4ac29adfad71ba7a5e03bba5984a9180b34e808f71a66575aac35967d6b386a3",
+   "mesh": "a678eba7f770623031a95d876deb09c955dba78fb28e19ce538861dd5d8d2193",
+   "source": "Study/Pass04/Extras/evaluated"
+  },
+  "meshpart403": {
+   "inferred": 17.466,
+   "sha256": "0eb5e1b61b4938c563b1f30661857e019b9ef50cb5e529285b4a7f0408d71624",
+   "mesh": "082485d939d49bc0e731c0403cb3d79f6963f5ff6a17b6ae8eaa7582802e7f58",
+   "source": "Study/Pass04/Extras/evaluated"
+  },
+  "meshpart404": {
+   "inferred": 4.233,
+   "sha256": "9a41309dfc8d50820fabb7095098560bf2b0ace566834c1d90028fdab760e9b4",
+   "mesh": "80b6c563e63622b2c48511de59a01aa51d2a0e47b61b380e060e2e0a83a32e1a",
+   "source": "Fitted"
+  },
+  "meshpart405": {
+   "inferred": 3.941,
+   "sha256": "10ca0ec78fea2fed1911ec6d891dc82a884672e1e2edf9387e9db48dd559c107",
+   "mesh": "cdc55665362df8cbd25574fdc3bc877523fafa3f9d7a9149f9d58ebfc789bcf9",
+   "source": "Fitted"
+  },
+  "meshpart406": {
+   "inferred": 11.23,
+   "sha256": "4f17e1344bf3347434c0cec7bb091a9f4169b7964468ba5359060346ed9af0fe",
+   "mesh": "c46ea792171579ecf89ca8b5f8889a8e72c0a3cb9fdb86d3d5b583e8905b5f0e",
+   "source": "Study/Pass04/Extras/evaluated"
+  },
+  "meshpart433": {
+   "inferred": 19.708,
+   "sha256": "59fd5954389d4e33c5608599af79bb40a98c16f844524e49f605862d93480a7b",
+   "mesh": "4b97ec35ab0c46ac4d3391af4349d69604be6ba86101f4d541191a2fcb6c01f8",
+   "source": "Study/Pass04/Extras/evaluated"
+  },
+  "meshpart434": {
+   "inferred": 10.878,
+   "sha256": "1bfc0ea7678c7db2b1746d5c474807142db232d550a81abd68ed0d528dd41ee9",
+   "mesh": "10b34dcf8a66ee552e0465e05c00c11b28322067392d30c615d1ca3a1999147c",
+   "source": "Study/Pass04/evaluated"
+  },
+  "meshpart435": {
+   "inferred": 9.861,
+   "sha256": "800b384ea75bfdd0dd9b7f23fe7031cc254053720a281428ef8223887427710b",
+   "mesh": "f3c6ccda1bd65a8e7c3e64b596c52108d9a457e3cec156f5d13c824a8032ca5c",
+   "source": "Fitted"
+  },
+  "meshpart436": {
+   "inferred": 10.747,
+   "sha256": "0a2436435adc4cd812a584c44ef209cb01e1a914370f043af7900582f903bf6d",
+   "mesh": "a6cf4bfe7e2525910ce26b884a309dd9b51fb38fb34539d8da0bf76dc9c02393",
+   "source": "Study/Pass04/Extras/evaluated"
+  },
+  "meshpart437": {
+   "inferred": 27.538,
+   "sha256": "43ab9e363a4cf61b5c74786b7279d9687bfdadc10edbf1347d490e4f708c1f16",
+   "mesh": "c437f4181e8d7ebd76a448994379ce346fc24c5ac04b625cef4ae197ceb55e75",
+   "source": "Study/Pass04/evaluated"
+  },
+  "meshpart438": {
+   "inferred": 31.039,
+   "sha256": "0a71d2db112565c1d23aef1dec813e5de27c918127dbdeaa98c2d988b657ee87",
+   "mesh": "f4711bdcb079d8dbb42109f2a146c362db78fa71b54476a17e5a12aeee211931",
+   "source": "Study/Pass04/evaluated"
+  },
+  "meshpart452": {
+   "inferred": 15.834,
+   "sha256": "1c18ed0531caf1d47b058189acc450f8e06446edefb2880a427578363e64727e",
+   "mesh": "595e2481fbd29f07913946bf62e2ea7a7b2fd2fa80293de89d835f5381879afd",
+   "source": "Study/Pass04/evaluated"
+  },
+  "meshpart453": {
+   "inferred": 4.002,
+   "sha256": "fd6195411006778169009be19d8be6fde547e8711dd5cca045455f9953658a93",
+   "mesh": "424a882b85b16a76a630b8438232ee79587e9a4c5d3294ce7e1a97c05c6053ad",
+   "source": "Study/Pass04/Extras/evaluated"
+  },
+  "meshpart454": {
+   "inferred": 11.038,
+   "sha256": "e58e28d94cc6b5d1a6a434c1d8c3c8cc68731b1be551fd8f15b92b4570e28ce2",
+   "mesh": "1058e8b6e69f8fed3ce3acaf1fe9393eb8389543ef1296c7116b0459b3f4efed",
+   "source": "Study/Pass04/evaluated"
+  },
+  "meshpart455": {
+   "inferred": 8.164,
+   "sha256": "56c3b42a563d87d1ba462f328ca0e0d7d5b542f496a9ce852c9b1f34200ec9c3",
+   "mesh": "c250e65820be522ddab2cbeb1404328e749f103c00efee5eec11d7fdcea6ac2f",
+   "source": "Study/Pass04/evaluated"
+  },
+  "meshpart457": {
+   "inferred": 0.0,
+   "sha256": "78d56974210d6290f93a2577cbd3238fe60e72a66cf0463eb7d1c8ab3f85b6f9",
+   "mesh": "94904a697832d715ac5020fe7b2716bfa4acbb25e9dc445886ffeafb2ceab868",
+   "source": "Study/Pass04/Extras/evaluated"
+  },
+  "meshpart458": {
+   "inferred": 0.0,
+   "sha256": "636e40af995dcd7d1fe0152e82fd2fd12b84286d0969a0fa68009c0614023887",
+   "mesh": "82d73dcb4354a6ca4826774292789f722a6087c76b7a41e39b3c416ee9be21a1",
+   "source": "Fitted"
+  },
+  "meshpart459": {
+   "inferred": 0.0,
+   "sha256": "f7c381fb25adaed0ac09f427af67ad0f20b7b1906bab16dd0af13d1f7d162514",
+   "mesh": "3210979515309f61e52f198ae7b4ef6d32933460f382248f87ddfc7b61fea2fb",
+   "source": "Study/Pass04/Extras/evaluated"
+  },
+  "meshpart460": {
+   "inferred": 2.694,
+   "sha256": "905f9a4d5396e792a77490849828105d8832ccdb9acf1fa9cc7baec965eceb36",
+   "mesh": "54f3a328aec15e873a4e5f256c99d6e5e368c8d44538bb6e5391088e0a683ee6",
+   "source": "Study/Pass04/Extras/evaluated"
+  },
+  "meshpart462": {
+   "inferred": 0.0,
+   "sha256": "f3eb9d0b9e9ccf77f89d05f2db2df370a9b7e9c6bbdc8ce2aed08d7ad4fe5acf",
+   "mesh": "a641faa61dd9aa379e2c2a2a9c1961067bdf550c487f1740f3b2442b3e9bdb71",
+   "source": "Study/Pass04/Extras/evaluated"
+  },
+  "meshpart463": {
+   "inferred": 0.0,
+   "sha256": "feba0f46bbd29d8516d42c4e8c2c3876e5d254cea2d73d61b30d76800fb6bf7d",
+   "mesh": "d8b0196ab217fc2aef9b803077d2d12ff27c5d17f96e06eb2187389c77f65b18",
+   "source": "Study/Pass04/Extras/evaluated"
+  },
+  "meshpart464": {
+   "inferred": 0.0,
+   "sha256": "a45f63dedfb84cef850e5a3f7d7fb8efa7d3a1e6e0b2f9e607b81f4d5ebb8c2e",
+   "mesh": "6f1c701611a285044a4f263a1cab2089b6b30a043088a1f5c22781b304b5e042",
+   "source": "Fitted"
+  },
+  "meshpart467": {
+   "inferred": 1.984,
+   "sha256": "7f86fc5d2fc9b0acfd117c1cd310cd63df3080aa2c0a6963b5d1736d85cf546d",
+   "mesh": "56ba2701a1733501883081b6105db28077ab0c9ae0b3df5d95d88c9018561364",
+   "source": "Fitted"
+  },
+  "meshpart468": {
+   "inferred": 0.174,
+   "sha256": "afd86a34612d194b67f49a580f6d9cb5177587974bf4b927359e0573945e40b7",
+   "mesh": "cbb92f7bf92355e78730f1cb1e56368ae0639ce23f541f28402b726b24311e95",
+   "source": "Study/Pass04/Extras/evaluated"
+  },
+  "meshpart469": {
+   "inferred": 0.0,
+   "sha256": "70de2d836a8d851ea7b3c25fef8d06802bd4564162de768cb304e83900fa9684",
+   "mesh": "6405dc854af55c62bfa47685e0870d3f5426902c34cffdf367128ec40b33f2f7",
+   "source": "Study/Pass04/Extras/evaluated"
+  },
+  "meshpart476": {
+   "inferred": 18.468,
+   "sha256": "de3a98becf4f238fb4f6910e70efaa6ebe8ba8d06da33a5268495071179664df",
+   "mesh": "52499fcc4d7d5a375754e1f7dd0fa607b467b60ee581551df3f89df68f0b6494",
+   "source": "Study/Pass04/Extras/evaluated"
+  },
+  "meshpart478": {
+   "inferred": 4.609,
+   "sha256": "e2f368b3e787f4037dacf7bc5f44cb65d63e4b5516d2ec4443cf50591600418c",
+   "mesh": "c68b314f9be9496b7c570489292282ced1863005626237fb66a04cfdd6739ef2",
+   "source": "Study/Pass04/Extras/evaluated"
+  },
+  "meshpart482": {
+   "inferred": 0.167,
+   "sha256": "4f373dbdf4ff1ee473614ab7f2155ecf570890f9c176cd314bcc05df969f692e",
+   "mesh": "145a6a32a800feb6370377c0085cd48c34c87dedd9329bded9a404f850e704a0",
+   "source": "Study/Pass04/Extras/evaluated"
+  },
+  "meshpart483": {
+   "inferred": 0.0,
+   "sha256": "254bfe10a977b331ad87c16ceeb211865299b10f0e88937edef629f4b156430b",
+   "mesh": "05e4fe1dd138d1c6bc38654dd17fba356b592d60e8dfdc89f835aa4fe7889088",
+   "source": "Study/Pass04/Extras/evaluated"
+  },
+  "meshpart484": {
+   "inferred": 10.959,
+   "sha256": "c2b7082f83011e8c178d782f9e3314bbc8ed7a2cfb2489353a04d595dfac5b86",
+   "mesh": "2d3f323a1d1f8459ea804f64e8397f2e982668816d03045dcf1e72aacd4fe3a5",
+   "source": "Study/Pass04/Extras/evaluated"
+  },
+  "meshpart487": {
+   "inferred": 0.217,
+   "sha256": "122c7c2dd60c87d67045fde9dfa57bc7058f9416b887f5b61ed8a0edba3a574d",
+   "mesh": "ff2f5772f95e3d50b2502ec505655c653ffce70cbb54e8f2e87cfe2ebc8d5e86",
+   "source": "Fitted"
+  },
+  "meshpart488": {
+   "inferred": 2.264,
+   "sha256": "a7d1f1eff97d0a1d71301c6d10cfe4403275301b244e010e509d5a17d93e8266",
+   "mesh": "0607c39896af6345f53211da0e846714bac84f2361f5d49371685c6d7004c8f4",
+   "source": "Study/Pass04/Extras/evaluated"
+  },
+  "meshpart489": {
+   "inferred": 6.814,
+   "sha256": "b72275846f10f2e115c21aec01310db4e7b9fb25811b1d6814c9336ebe7aa697",
+   "mesh": "f57ca3228f959edc12a35fd734fbd9bd736d3767487936e42442dbffa60a5a4f",
+   "source": "Study/Pass04/evaluated"
+  },
+  "meshpart491": {
+   "inferred": 16.717,
+   "sha256": "c37265ef603b8d1fcf18378df211a144ee88e3545e2dc3d3db881089506b9e34",
+   "mesh": "2755fd7b6e1c2dcbcf9d3cbb56593fe9fd30acfff663a529c0fd5df644bd2982",
+   "source": "Fitted"
+  },
+  "meshpart495": {
+   "inferred": 35.714,
+   "sha256": "7785336b5e9029bde4682606e187a36d16234c49c04e1903786e748270b4ba38",
+   "mesh": "c57544a926e0614b8b507a34306f4372d4a6908d8708cee004684434221b2b89",
+   "source": "Study/Pass04/evaluated"
+  },
+  "meshpart498": {
+   "inferred": 19.467,
+   "sha256": "c21c72e83bcc6d2c90108e7ab2abc9aeea08a6eaa1007d9d61b7060a12782a20",
+   "mesh": "c6480f52dacb2a6ab8b9d1e864fbda21625d792dcfdc4f6b965c49e9574d2a7f",
+   "source": "Study/Pass04/evaluated"
+  },
+  "meshpart499": {
+   "inferred": 16.355,
+   "sha256": "aeb240d143cfb026fe5768390530047c09d8fc74496b4559c1118be027a39a6a",
+   "mesh": "a498149819706131fb4d5ad633588e369e08e6e93a9077a6034f3d64ffcef065",
+   "source": "Study/Pass04/evaluated"
+  },
+  "meshpart501": {
+   "inferred": 21.962,
+   "sha256": "a2a344e56457b793a7a8a0bc684534a3403a26c218c16a0dcbc399547228f4d4",
+   "mesh": "5cec9e5b98f8bfc47fabc17b05e8c5c9d3d1dabc1ada1bbfd25bc6235ea68f98",
+   "source": "Study/Pass04/evaluated"
+  },
+  "meshpart502": {
+   "inferred": 0.153,
+   "sha256": "da171644c6782448ff9cb58a8610e7805aec5ba9d79a5743ae1462f9e4bb3629",
+   "mesh": "fb8be08f8b6bae496d7057cc96b5401cc3fceac3bc62093ee03e83fb079dc337",
+   "source": "Fitted"
+  },
+  "meshpart503": {
+   "inferred": 8.398,
+   "sha256": "1d47dbc4ef05486e4a458e8d65e4e36516d4012f0bdae8ce545890d35fcb038b",
+   "mesh": "226d73492d5d2f23c45993e95708979f2551b407e29cd6927504cdb085e2f3b3",
+   "source": "Study/Pass04/evaluated"
+  },
+  "meshpart505": {
+   "inferred": 0.249,
+   "sha256": "a87dc0c78df8c78e77285bcf159842c43a66d7d4763793614b8a7a860c2ead34",
+   "mesh": "99a6d414fd2ed50a1e874fd51ea2c9343a426fa5a90dc60846c25607e3c536b1",
+   "source": "Study/Pass04/evaluated"
+  },
+  "meshpart506": {
+   "inferred": 11.534,
+   "sha256": "c51644c83cb0be4fe208becaac4f7c9c33f8a14a32dfc1952024696ea663d75d",
+   "mesh": "baa1900ea23b854bd24d4d2c9baec57b54e5bceba69b374c637d39798e77905b",
+   "source": "Study/Pass04/evaluated"
+  },
+  "meshpart508": {
+   "inferred": 8.706,
+   "sha256": "d9500c898d704b02b901f7fe9c8e1214ee9c2a3f9fa73acb395f2120813b34d1",
+   "mesh": "a79436d2a5d0ef00118570c6da5841565c221b3e65d2a7e101ab6773484f290f",
+   "source": "Study/Pass04/Extras/evaluated"
+  },
+  "meshpart509": {
+   "inferred": 5.656,
+   "sha256": "c88809723990fbd30c38a10df470cb52f1c8eb695b61e5394494a705937417fc",
+   "mesh": "e420a2066f414091b52ad8566c7b4dbf1498d6c6d470ca038301b8875d03ce31",
+   "source": "Study/Pass04/Extras/evaluated"
+  },
+  "meshpart529": {
+   "inferred": 0.0,
+   "sha256": "6df63e28ab68f5f42663b92b8c8a8bef8decdc2163df0132362d107a59fc6234",
+   "mesh": "5a859d551bd7430fd958c026f3222a2babaef1dcc2b6224e57d85bef5e222103",
+   "source": "Study/Pass04/evaluated"
+  },
+  "meshpart530": {
+   "inferred": 3.683,
+   "sha256": "b9845e6cd411dd8aebbf067860fd4a6dbc2e3d92ad19ef4eaba383a7077c4638",
+   "mesh": "60d2a4b66ccab4498c56879fe14a7a2516da6c75902c1afe5686408a5e39fa3f",
+   "source": "Study/Pass04/evaluated"
+  },
+  "meshpart531": {
+   "inferred": 3.957,
+   "sha256": "b52462078dc98d553e32ef90c771b9cfc84e540cac8d164171c0517e346567ea",
+   "mesh": "5a60c3417f60047a2390ab4d080ab8d779010712fc9eabafcb451908f22cabac",
+   "source": "Study/Pass04/Extras/evaluated"
+  },
+  "meshpart540": {
+   "inferred": 0.0,
+   "sha256": "264d780eda6ba9fe0212d5c99c60eec377e245c6ed073a72ae174b990d17ed0e",
+   "mesh": "fe3fecb5dc54ded3922acf27f3488debd671ac84e1b6750e576d334a7c68b1ea",
+   "source": "Study/Pass04/Extras/evaluated"
+  },
+  "meshpart542": {
+   "inferred": 0.109,
+   "sha256": "b94b2a14a758ac2d0fee045ece6949c7aacf7a1fd865c3a47e307729fba2242f",
+   "mesh": "f2e8137da76f50c793c7fee0a470ea3cb65bb4976d11afd453f31cdcaf5ef2f8",
+   "source": "Study/Pass04/Extras/evaluated"
+  },
+  "meshpart543": {
+   "inferred": 20.868,
+   "sha256": "c84d46489b0fed167c7eb7f3a137cade21f5fcd02ebf564e163ab72046a684f2",
+   "mesh": "3b7894e16bd8dc6f727bf38ab5ea3c1c29e41dea81b651d5875efa948462f61e",
+   "source": "Study/Pass04/evaluated"
+  },
+  "meshpart545": {
+   "inferred": 19.332,
+   "sha256": "fee5a7efbdc57b4856ec6a58363d6a80e7b69b05881b4692b2c274fff89a6e3f",
+   "mesh": "8d2de14ad8833ac20b3f83a325fb61fbf7a3b55a94c02cee34000d61a4114001",
+   "source": "Study/Pass04/evaluated"
+  },
+  "meshpart546": {
+   "inferred": 24.696,
+   "sha256": "56612757c9f751f49f93c913501a7098d59de3b1d2d46815741c5e16e85fac31",
+   "mesh": "ff9adf5d3bcb18ea44865308bc94f37abfd264a654fa213b1652b1ed5d9c5bef",
+   "source": "Study/Pass04/evaluated"
+  },
+  "meshpart547": {
+   "inferred": 12.077,
+   "sha256": "e659ff024357ac7e038f7ded2ab4b6001d104a5680fe0acbe3ffa59dd01ba27f",
+   "mesh": "c386b28f449d95f826bd3fc4012caafec0b6188c1ca36897c4c031a02a5a8ce9",
+   "source": "Study/Pass04/evaluated"
+  },
+  "meshpart549": {
+   "inferred": 0.185,
+   "sha256": "976665953064965378a1ebe7d48960abd475fdab808c0f1d2a351bce30b80bcc",
+   "mesh": "e110485f2b799435a4e59f77c3e3952d546baa34511549b401ddcc721137b6c5",
+   "source": "Study/Pass04/evaluated"
+  },
+  "meshpart568": {
+   "inferred": 5.013,
+   "sha256": "0b71b8bab3e439179ff5e46ba788398c727f1cb5431732ca1d0a19c88a4ef96f",
+   "mesh": "c89b95fbd6e7bd94c3ca064057a2c0f7fb24286080cde6ab52640e5ca6b02364",
+   "source": "Study/Pass04/evaluated"
+  },
+  "meshpart569": {
+   "inferred": 0.173,
+   "sha256": "ab4522933040a16d813ce295963b267b2796d6b96b7ddc65f9cb02218a1e1fbc",
+   "mesh": "1522a1bf1ffa801bd0c6b54b4fc455596e523a54b320e066297a99e054141be3",
+   "source": "Study/Pass04/evaluated"
+  },
+  "meshpart570": {
+   "inferred": 30.835,
+   "sha256": "3729003ffae0ca4de483fb947d92849cf30f2acf6338ff83403cf8cf9e86cb13",
+   "mesh": "bd55e50ca07fe02eb0fa1ef8baa9f1c10f684eed0d92d8afe7a66cd917a7146d",
+   "source": "Study/Pass04/evaluated"
+  },
+  "meshpart571": {
+   "inferred": 30.73,
+   "sha256": "ff122084044be6e1c96e6d5e305bd9c63b77b7cff7e919afb677e79ee1f53c47",
+   "mesh": "b0188979637b0a432682561e6752a28ef961183129a5ee55e2619de2df0fc4ad",
+   "source": "Study/Pass04/evaluated"
+  },
+  "meshpart585": {
+   "inferred": 0.003,
+   "sha256": "42ac1f0b2e87a2af88320ffba8fe1ee1d496ba7b0bcf289a0a5c9f56112227f1",
+   "mesh": "0535df58bd8a1b550d63d79aa84daca34268de1c3eacfa5dfcad9e11e12c10e0",
+   "source": "Fitted"
+  },
+  "meshpart586": {
+   "inferred": 17.075,
+   "sha256": "14f2338d909a0306fc1be69f29dc6df1ab8fd738eaba096ac2b40c0e0c3cf849",
+   "mesh": "a21fd3387610ecf4f87460a3a48733b44bbc4ec0263eba9513bf7481f3dafeec",
+   "source": "Study/Pass04/Extras/evaluated"
+  },
+  "meshpart590": {
+   "inferred": 2.006,
+   "sha256": "0b16feb7ee56e5be5ec516be196ad85448f15a06fd2761eacb8a4a88e1981193",
+   "mesh": "d6babcbe1cbc8e8211b3c89c4377abbfdbbaa3cf9caf4b4578d9e906ea5a71c0",
+   "source": "Study/Pass04/Extras/evaluated"
+  },
+  "meshpart592": {
+   "inferred": 0.0,
+   "sha256": "5023ed5b0bfdce7bbf5674f6ce487b1f9ef66d5fcdb3b33cb4e8cd830fe8e50e",
+   "mesh": "ca839bbd896c4088d0d70bd257886eb22469e476fcc7ae2a560eb2739a8c70da",
+   "source": "Study/Pass04/Extras/evaluated"
+  },
+  "meshpart593": {
+   "inferred": 0.231,
+   "sha256": "b7f4619e5bab0695e552d555b7c8f9d0b834071a45bcca29f2c74b74e12ea9be",
+   "mesh": "161c8b10b963b44138109c78f2ba7c7e946c64a6a6d5418a4f47c5d4922c719b",
+   "source": "Fitted"
+  },
+  "meshpart594": {
+   "inferred": 0.0,
+   "sha256": "77ce8debcacdeeff3ad21165e1ef16dece398925c1e2a1433be51fb35eaa8c41",
+   "mesh": "63e447caeda356838398b877400eb03b6851d6c489490bee4f48f403fc2bbb8c",
+   "source": "Study/Pass04/evaluated"
+  },
+  "meshpart595": {
+   "inferred": 0.423,
+   "sha256": "0e894bda40a8237cecdb396772e09af232727a469c791fab7f9fe1224b1e472b",
+   "mesh": "4e91258034d6e05c55ba6b89ae9af97414b5b7e676eb831a26fb8aeed3ff8c22",
+   "source": "Fitted"
+  },
+  "meshpart596": {
+   "inferred": 3.142,
+   "sha256": "ab51090f9cf174f035d53f1f81a6345008ce99bc18901285f2b881eccd3e15a9",
+   "mesh": "00b5b7e4b3e1f13a54e0903566719c9ab557bd6e83482ce93912b30764a866bc",
+   "source": "Study/Pass04/evaluated"
+  },
+  "meshpart600": {
+   "inferred": 23.236,
+   "sha256": "4891b20dcc600b88c3ace2270ad277ccab7aa4bdf5f225c6dea9c409d641497e",
+   "mesh": "18e61f149be7ea25e31875a7a477b840005cab2523ebbe75387efe3110f9f0f0",
+   "source": "Study/Pass04/Extras/evaluated"
+  },
+  "meshpart601": {
+   "inferred": 5.242,
+   "sha256": "f6268ad4af75d8e65c459b97450ca4e7803673565378186860898d6981cd6123",
+   "mesh": "2df7a283a7d782573ef873382672dfd4cf11cc97024da18af984c627d4a4fa20",
+   "source": "Fitted"
+  },
+  "meshpart602": {
+   "inferred": 17.611,
+   "sha256": "99d536e566af15f5b63cdfaf8c38daba37e2f4c3485e9c9d3cb203788ea3e258",
+   "mesh": "918975b63ee2a1f284cad76f8575f0df0f3c0c8645907eebbb77109f99645156",
+   "source": "Study/Pass04/Extras/evaluated"
+  },
+  "meshpart603": {
+   "inferred": 11.84,
+   "sha256": "7ec501967903ab53426b8e64bbeff816fbab34e079a0cc939052b82b843a7986",
+   "mesh": "bf15bf3831c6f15bbd9b0e13001ae01174b05dbf2619958f4200b7e308814c6a",
+   "source": "Study/Pass04/evaluated"
+  },
+  "meshpart609": {
+   "inferred": 17.202,
+   "sha256": "102923182294e49f2a53e11f5bc8b15e9f4d6b95df28d1beb54301fb70f5f40b",
+   "mesh": "45bbca11962e7dca197d2e200907679180894294f2fdc6813654d67817679eef",
+   "source": "Study/Pass04/Extras/evaluated"
+  },
+  "meshpart610": {
+   "inferred": 10.971,
+   "sha256": "a3a5e655c297bab3bd782b45c832b824094a35250ec8caac0e4c17a0a7e37dad",
+   "mesh": "e8b7240b2a609c77730bd817645acdc07e864fe8fbd97182df7a498cfe7c1af4",
+   "source": "Study/Pass04/evaluated"
+  },
+  "meshpart616": {
+   "inferred": 33.774,
+   "sha256": "72d7fb5ae609955481f0e49b062e9bc61baf48f2857fbf89f1227ff74337f2f9",
+   "mesh": "c6bd128d796dd5958d041c43120cd4989b465904f0c5905cea06a0ee0b9136ea",
+   "source": "Study/Pass04/evaluated"
+  },
+  "meshpart617": {
+   "inferred": 13.621,
+   "sha256": "11c55d3bffc12ac992bb5e6005d7d695c3c3cfacba59274d969dea80f08767a7",
+   "mesh": "bd911a29be0cfd680a9ecfa93824a93d604c0e2fd31a556d1f62a16c6c092a35",
+   "source": "Fitted"
+  },
+  "meshpart618": {
+   "inferred": 7.677,
+   "sha256": "4f0d04fdd0d808809269371b7e9077c6cecaacb1c0a6756c1cb09e5a853e0876",
+   "mesh": "f2e5807d64c0c9190fa8402ef36fc8d50b161d877018189cf28a60548d7d9339",
+   "source": "Fitted"
+  },
+  "meshpart619": {
+   "inferred": 0.286,
+   "sha256": "ab177b4f967dd564208a446a1bb2b60b1e020d9ea08d003f2e252e386baa177d",
+   "mesh": "00c2db8c17e456ce7a2317502e9fbc8a4781ffc29d77dd030ed5430c666dcbe4",
+   "source": "Fitted"
+  },
+  "meshpart620": {
+   "inferred": 0.819,
+   "sha256": "b9b36b48c3776e3ff0ccffe201685fceb3a46fbdae5d0ab82f5f7634f5ac2341",
+   "mesh": "2889039858edc9fea77e01003deb1c7d169c913f317af32a35041ec9390b2fb6",
+   "source": "Fitted"
+  },
+  "meshpart621": {
+   "inferred": 18.21,
+   "sha256": "df5795912eaaa54a207a1c849536f58bbbdfc4a1f8874244c1e092b70b439d05",
+   "mesh": "0837e607524d0a587466e238515fdcfef10550940801eb814c527303731c57ee",
+   "source": "Study/Pass04/Extras/evaluated"
+  },
+  "meshpart622": {
+   "inferred": 14.996,
+   "sha256": "972309b654e63ba420aabd1f3930300921f1fd406b1a1347be99ae2e89d366e1",
+   "mesh": "a9f7d8ac03c9e2184309942cf2ef99a094841277c486d5c543b0f8f896f50f99",
+   "source": "Study/Pass04/evaluated"
+  },
+  "meshpart628": {
+   "inferred": 11.437,
+   "sha256": "f775b88a8bc11a45ec59697028f9cc81fb189b0c5d8258257b6b050e34cdc345",
+   "mesh": "2f7540fd6e702148e300ff33b175945e36469f5a614b8fda05a6381312b3827f",
+   "source": "Study/Pass04/evaluated"
+  },
+  "meshpart629": {
+   "inferred": 20.632,
+   "sha256": "d340515306dff3ea611af1a9bb3539a972b67046a1777aafa19496145aa67784",
+   "mesh": "209f40e4b074f256bb48a7d95af9973f936419a1c11868d254e963bfe01bca73",
+   "source": "Study/Pass04/evaluated"
+  },
+  "meshpart630": {
+   "inferred": 4.532,
+   "sha256": "3955541b29d829c909700c34fcfd729da3277d0a69b17d0ae81f99da0e98afb5",
+   "mesh": "f4d1575d83326843771cd4c0a29ce16760dcda59ffb2d23d06138eeee3bad636",
+   "source": "Fitted"
+  },
+  "meshpart633": {
+   "inferred": 21.67,
+   "sha256": "6f1233a671ee7853ed9386edfaf428d71874b8f70b7303fc51f1c2cd91913e44",
+   "mesh": "c9a3a7966083397f8d1757acd4f95750d3be88465603639882e57b67023ebd75",
+   "source": "Study/Pass04/evaluated"
+  },
+  "meshpart634": {
+   "inferred": 36.954,
+   "sha256": "b31f70b8b87bc37d08d184ef233ff5cb036bcabad8e34121877ce694d7a5f1f6",
+   "mesh": "bf354979240202742704ec671108a8cc7d7f213c3498fa7527ab6ce2a94ba984",
+   "source": "Study/Pass04/evaluated"
+  },
+  "meshpart635": {
+   "inferred": 20.028,
+   "sha256": "0e48bd164c3d34781b88cc70fd3cabbc714c0526213591c11182cdb791878069",
+   "mesh": "af8b854911396bc21c3086aab2eb5f519702e7bc67110ac2a361fa669e3c6cb0",
+   "source": "Study/Pass04/Extras/evaluated"
+  },
+  "meshpart636": {
+   "inferred": 24.648,
+   "sha256": "b8767a5d997f0969ce30e5f10bc832344511f35d0384c501d44dcd8f4d27f97e",
+   "mesh": "972110b79a8f34ee553da709e331c58afed2dacb29e2d8cea9423098d25fb14a",
+   "source": "Fitted"
+  },
+  "meshpart637": {
+   "inferred": 21.289,
+   "sha256": "b6d160ecf7496cb971968bd3a40796a2b04b7fc906f2faefe2897a263168a3b8",
+   "mesh": "57852ac6f31d83c3a47fc31406c2ee218c2cef57e9aa7d0c43c87b51e3c41908",
+   "source": "Fitted"
+  },
+  "meshpart648": {
+   "inferred": 18.163,
+   "sha256": "1c46f617aeeabe41865135cd584e0ff7f878f19864bfd1021e294753e4fd0380",
+   "mesh": "f5d3075fabf201ff5b3d66af37618bc422941ffb0da73899c691628702d4dc02",
+   "source": "Study/Pass04/evaluated"
+  },
+  "meshpart652": {
+   "inferred": 2.142,
+   "sha256": "e5b5e81edd7571092f6c17bf0b119a94c77c5ffbf490fcdbfc0128e61edbf690",
+   "mesh": "4d204947d4e0aaa9479b73ce0d2ce33c84bf51b51abdd088e2965726d5609157",
+   "source": "Study/Pass04/evaluated"
+  },
+  "meshpart654": {
+   "inferred": 3.614,
+   "sha256": "70fe10d7cc026c39e27f010a82ff9f86216e5d061311577a77874ae89e8547e1",
+   "mesh": "eab487a0aa9ec99b1422e597d0f3929d15a165e705b7da92c4b18624d8d12fd9",
+   "source": "Fitted"
+  },
+  "meshpart655": {
+   "inferred": 1.335,
+   "sha256": "8f62cc06c0a181ac4363c2fbe3167587b1000f1150bf026579a9653e38438894",
+   "mesh": "d92750eb6e21a53efd8b3937a611986a3cd0fb8dc4ad92725430580bab2be666",
+   "source": "Study/Pass04/Extras/evaluated"
+  },
+  "meshpart657": {
+   "inferred": 0.1,
+   "sha256": "9df3cd87fefd246a813467e984e781e1a9032af01b1c57cb66614746a65354cc",
+   "mesh": "4b3dbb309eeaeba5bc6a0d6a43a9b0d370ccc46101647f74275d3d3171b71e72",
+   "source": "Study/Pass04/Extras/evaluated"
+  },
+  "meshpart658": {
+   "inferred": 24.158,
+   "sha256": "3ef7013e814858c72a0b8a102d775cc7c15440c09290ecf600c8dbdfe6386945",
+   "mesh": "37ca329723aa36cc792f725ebcaa18fe9278ba37ad46760867d4a8d4955a5c39",
+   "source": "Study/Pass04/evaluated"
+  },
+  "meshpart67": {
+   "inferred": 3.017,
+   "sha256": "b7f3654721fadc4de9be15d3c9780599f31c371159f638671931eb678e2b9c81",
+   "mesh": "bf885aed3171b4d50dedbed47122a08458b28afc07266332bcadc76c2b504ee6",
+   "source": "Study/Pass04/evaluated"
+  },
+  "meshpart68": {
+   "inferred": 3.246,
+   "sha256": "0621ab1a50c0e8a762bc79f815e988ccbb223db9667417f2659c90f22b73474c",
+   "mesh": "7e960b2edfccec4624d673f7849119ae932b807bf251c5b7c8961b430c4a426b",
+   "source": "Study/Pass04/Extras/evaluated"
+  },
+  "meshpart69": {
+   "inferred": 15.704,
+   "sha256": "d3911be8fce667358454a10ca0ea416efda7611658b0be76f5609bc65e9cb71c",
+   "mesh": "b9056561db95ffe572c8a84202ca4aac53d57f533b7d8d8f2c99fafc5820b545",
+   "source": "Fitted"
+  },
+  "meshpart71": {
+   "inferred": 9.037,
+   "sha256": "af187a19ebbd65de31d382898988aceaaba7b278b0a1189db768cc4751240890",
+   "mesh": "0d0538af3058cd29ba38b10ee0ebd4f852d02d1e1d14811b8a90f893a75fd81d",
+   "source": "Study/Pass04/evaluated"
+  },
+  "meshpart74": {
+   "inferred": 2.304,
+   "sha256": "41937e2c8dfa2a97f2eda24c143db41a16d08afa958dbe218bf191580d958df2",
+   "mesh": "c7fed69c0791c6f202a1f428aac5bb52c03542d6ccca535fef4c10f178fa5ce2",
+   "source": "Fitted"
+  },
+  "meshpart77": {
+   "inferred": 16.448,
+   "sha256": "32d984fa938f837f6e8a8a899cc2cbcf53432e5468edc478512ceb1d4181202e",
+   "mesh": "0efef9000004a96e25d7d585f1c8f1d028e52eb62fe940c36862acc96e7dfb37",
+   "source": "Study/Pass04/evaluated"
+  },
+  "r6_male.002": {
+   "inferred": 13.966,
+   "sha256": "9162662e5f119131a67841413b97b9575bfa002c5111941fe90b184858c81bd4",
+   "mesh": "5b1e98b05e7b7b35dc41ebcc5dfec8e5e8c7ef882612d127e4e66157cc5aee35",
+   "source": "Study/Pass04/evaluated"
+  },
+  "r6_male.003": {
+   "inferred": 18.278,
+   "sha256": "fa185be8e9a8da8d0e885da3f66db1850a84803362c14763f0fbe46ffec7f274",
+   "mesh": "622e585035078140bea8de453cccdaa7a6b7aee2a668eb9a3f60c495e78a6b60",
+   "source": "Fitted"
+  },
+  "r6_male.005": {
+   "inferred": 0.0,
+   "sha256": "ba6de140a11f72eb353b94e846ab09c2e424b2fcde011da30b7bfa64095a2693",
+   "mesh": "e47ca31afe445eef06478456d8e8c204626eefa4330b077ab5bf946de22b8fd2",
+   "source": "Fitted"
+  },
+  "r6_male_001": {
+   "inferred": 4.732,
+   "sha256": "d270bff6f4b9221c549684bbc36fed07f0d84d93a30717a132bb8862490bfdd5",
+   "mesh": "6f4c6a980fe87667784f6dafcab0b9fd0d6386c792def221e9d8774bc28d7471",
+   "source": "Study/Pass04/evaluated"
+  },
+  "r6_male_009.001": {
+   "inferred": 0.0,
+   "sha256": "912b8fb0cd70a8369b4ca1d6295859603c04223c531b3870797f51ce04a5a81f",
+   "mesh": "f4efd806f0f6e06cac91625197f29942398c2f3f450179d85843e7cd14c11386",
+   "source": "Study/Pass04/evaluated"
+  },
+  "rig.001": {
+   "inferred": 19.656,
+   "sha256": "0d246578bfe45a0eb11a577e1f381ce22ae2e91df8d9fa3c526158d9c28875b8",
+   "mesh": "cca976f90b53fb2a26add29dcea71223d07d0f2699f4e00b8e472fd8f35a68c1",
+   "source": "Study/Pass04/evaluated"
+  },
+  "rig.002": {
+   "inferred": 12.128,
+   "sha256": "5c6efb581d9ddd6ddb615b94d965ab9c9c4b930196ba21105c3451c6f2349a7d",
+   "mesh": "7a2d9f2cf869eb024f826c926e0ff4f4b1804cf1aa337adab3b912d6540a3d06",
+   "source": "Study/Pass04/evaluated"
+  },
+  "rig.004": {
+   "inferred": 8.151,
+   "sha256": "1194a6541dcecccb51099f3531fc2424a52bce61a4383f9e7bda041122301d73",
+   "mesh": "253ed2a464d9ad859965bd37c7a89287d273f3fc21b12b4fdc489f9da337438d",
+   "source": "Study/Pass04/evaluated"
+  },
+  "rig.005": {
+   "inferred": 1.753,
+   "sha256": "04aaf4914d61c9a6696506e52dc99e8e3f3912b90c35bfa56e5cc712b692d1a9",
+   "mesh": "e32a470553d007f1ecb8d9aeda62f8b2cd70f53a51c8c3e481a2a5678f2af108",
+   "source": "Study/Pass04/evaluated"
+  },
+  "torso": {
+   "inferred": 5.795,
+   "sha256": "815b8b5fd99f91e36c0fc6ecdd373e5cc6ffa62b4c22e951aa0a3c9154c43086",
+   "mesh": "1358208ab0eb644c73650e2c55683c035c3c2c10b3ba0a235583f255a0140374",
+   "source": "Study/Pass04/Extras/evaluated"
+  },
+  "torso_coat": {
+   "inferred": 1.387,
+   "sha256": "36cc180c453c3a3489d8429de2e2bded59e2a5070f9c009c39ce2c440192548c",
+   "mesh": "04afdf4ea9e1f2a0ef686b9c5086e7373d015893679f87272a62b77beaa152de",
+   "source": "Study/Pass04/Extras/evaluated"
+  },
+  "w1": {
+   "inferred": 10.267,
+   "sha256": "4e606384080e9e75af464138719258d5235f09975cb4061cdcc708d506fc0617",
+   "mesh": "f9acc31e46dcaf64f849c5158065494e3eddab337ba416d0b65099c19f9d4b9f",
+   "source": "Study/Pass04/Extras/evaluated"
+  },
+  "head_hair": {
+   "inferred": 3.617,
+   "sha256": "679c015f47e91a0103b8edcd73bf84dfe7a7010f16bd9d4aa9da502c71d3aaca",
+   "mesh": "5b1d9f2a1dd703cf5b50ac760810fcf1d6053cbd0a58d7dfb7d7ec21ca8d4414",
+   "source": "Study/Pass04/evaluated"
+  },
+  "meshpart160": {
+   "inferred": 26.792,
+   "sha256": "1699709a97c41de7f6e6ca2c1f08817e7196e27160f9dfa8532de199455b6932",
+   "mesh": "c56d555e004e1babdab31f8b6dc5d4b591002ce8aafcfab79172a4c36e879426",
+   "source": "Study/Pass04/evaluated"
+  },
+  "meshpart161": {
+   "inferred": 30.818,
+   "sha256": "e5629d426e3ee99f1dce9cf10f33405a1f6f3b228ac7dede700b352466ab7228",
+   "mesh": "2c135232e076f341701aa16542f9e399d15933b5eb78d8427e84feaf60bb3336",
+   "source": "Study/Pass04/evaluated"
+  },
+  "meshpart162": {
+   "inferred": 28.787,
+   "sha256": "fec6d0daa1f60d69a9473c9ad8ef01f462a512d3f53c407e2c3271cd425ca02a",
+   "mesh": "e842b026276fd173694069813c05794b5e7b7a5e093aba213307b8d0e21fc6c7",
+   "source": "Study/Pass04/evaluated"
+  },
+  "meshpart163": {
+   "inferred": 1.694,
+   "sha256": "6c04b18d9c80e7c6e30fb00c34fdf0f44625140f3225acf53f36bf66b8a60798",
+   "mesh": "cd683a99ea275c43fe3ee1d68aafec19fc992b3dc24ba977893a4f2aad63fa9f",
+   "source": "Study/Pass04/evaluated"
+  },
+  "meshpart164": {
+   "inferred": 30.529,
+   "sha256": "74bc87d4ccc49dd75a4244517a06a9693c67b327186f39a58a543310b1a87a63",
+   "mesh": "73d449ff43306ccdc8dc9e2a5dbed4b7960f455e274dff08e95cf33ebc170156",
+   "source": "Study/Pass04/evaluated"
+  },
+  "meshpart165": {
+   "inferred": 0.21,
+   "sha256": "91df68018546ffc365ba90087531bfbc1794e7edbbe7e1402e93b0d97ed92fa3",
+   "mesh": "89965868f55f76b2cfda675dec6f49b8d40e881d4d7ef3693d4e0e3979be7c62",
+   "source": "Study/Pass04/evaluated"
+  },
+  "meshpart167": {
+   "inferred": 20.587,
+   "sha256": "0c0c858e48421dbca5b2990431010391c90aefea464e92f9a97b43302436086a",
+   "mesh": "52885204f45aa9b52cd9c9ad44b4197ae1109871f72342e4bef66a5c05ff2c54",
+   "source": "Study/Pass04/evaluated"
+  },
+  "meshpart168": {
+   "inferred": 12.456,
+   "sha256": "73107d3d859cd04a7874ae77c1a0eb3961470414031afbdb5e3f15aaaa72627f",
+   "mesh": "70d0cee6c483cef0a7335f09421ba5bd1f7f6dd10a9b5723527c70c3f543f68a",
+   "source": "Study/Pass04/evaluated"
+  },
+  "meshpart245": {
+   "inferred": 15.823,
+   "sha256": "771e948f63789c3648529a811848d541ca6b2336f66796d5a9228b05a1d33314",
+   "mesh": "ae42c168050a8bae7c825be07423826a2140e7da1cebd183890f7255930d3ab3",
+   "source": "Study/Pass04/evaluated"
+  },
+  "meshpart249": {
+   "inferred": 16.986,
+   "sha256": "69065cf06d86fa922bd32c9b0a43485642e3aee765fdd3db15b1d32ffe073312",
+   "mesh": "390f13c2edca7fd407ecc3799f6a5a74f5f6ded2e0c8742c4e40b3b1e19ed1c4",
+   "source": "Study/Pass04/evaluated"
+  },
+  "meshpart250": {
+   "inferred": 36.299,
+   "sha256": "ef9cc291740e79c97e9833b3db31c2248ce11c52fc70f1c0a547d6bddf68c7dd",
+   "mesh": "6f26a9ba5cb02a721ca93e7910efa5cfe003156155e601adcdd0183243ece0f4",
+   "source": "Study/Pass04/evaluated"
+  },
+  "meshpart251": {
+   "inferred": 17.786,
+   "sha256": "675ed12983e6b9ce5a8a9a5e9b00445d7408ded86ad6227d8458af678a9a0e27",
+   "mesh": "e998c612ee7790e81bb1665ef0e8f783d10dc1fe82237d18bb6b438cc9586530",
+   "source": "Study/Pass04/evaluated"
+  },
+  "meshpart252": {
+   "inferred": 6.594,
+   "sha256": "af4ffce1f03231de6c7be2b8af0fb534bb51cd781412d0e33932b120e17ad13c",
+   "mesh": "9ae7c3bdbc868655a797d599f80b65109465dd0a163f7d7f7b1ef7acaca718ed",
+   "source": "Study/Pass04/evaluated"
+  },
+  "meshpart254": {
+   "inferred": 22.391,
+   "sha256": "7d595e0d3c3750ca64d1111b30284958be0bcaf98dcdf44b89fcbee1496fbc74",
+   "mesh": "692944ee4aea3e43e43f1b38e9d66c2c194974f820562d53fc3c3231e9e30827",
+   "source": "Study/Pass04/evaluated"
+  },
+  "meshpart255": {
+   "inferred": 3.933,
+   "sha256": "70c92386360b01d5a48e753e9d69cb5c1ae0cb1239793ae014169416527c4dc4",
+   "mesh": "61a960afc06c74473bebd5e6daf9bcb956b72e06559a6126a9e315687831ec5c",
+   "source": "Study/Pass04/evaluated"
+  },
+  "meshpart288": {
+   "inferred": 22.621,
+   "sha256": "483c4c496a08f67faf468d18149d743837c786c59b4985a12e5d38dabe1bfa6c",
+   "mesh": "0b9a53762eed23ef093707a01c9821145b6ce1e977ed101b3af5884c8da986cc",
+   "source": "Study/Pass04/evaluated"
+  },
+  "meshpart289": {
+   "inferred": 8.857,
+   "sha256": "7216947556a6ba62ad8a5f7e222d153a4d81117dba4bcdb1bb1225385667afce",
+   "mesh": "b2c96c018ee276363a4720a5167be80237756a079ff1651655d8994953d9d3bf",
+   "source": "Study/Pass04/evaluated"
+  },
+  "meshpart290": {
+   "inferred": 5.186,
+   "sha256": "367b6dcdeeb7e22ba927d2bf93c7a7ed9ed5c0d1e407fbbfe07948ac1d58f99d",
+   "mesh": "ffc303dcbe821959fe375d277bd093776b537c08588f63a995a4cfc93e53cd13",
+   "source": "Study/Pass04/evaluated"
+  },
+  "meshpart291": {
+   "inferred": 14.08,
+   "sha256": "06687da000ab13c3fb5981cb50a58dff741bc51537c6b5ab34d270ed296a9007",
+   "mesh": "155984355b9aeaa0e6b06995de9c8c5cf9b6a2774810b7f498ef8007592a2598",
+   "source": "Study/Pass04/evaluated"
+  },
+  "meshpart291-2": {
+   "inferred": 14.54,
+   "sha256": "a6a68a6e35e6bbe0a93713c1072ce4d29d2880130b98b2dae0536f8db87cc219",
+   "mesh": "d7f1e4f19b86a98e77a6b5f0b54a52cb5b5267b6d6659f67070182d694099508",
+   "source": "Study/Pass04/evaluated"
+  },
+  "meshpart292": {
+   "inferred": 2.697,
+   "sha256": "040c31baf288596d69d0b52f2851ccce489d09026fcc30309b8bbfd84461c61b",
+   "mesh": "9553d142af62a7521d3df040c6df5ec878a030de5964d12e67f161794e567e71",
+   "source": "Study/Pass04/evaluated"
+  },
+  "meshpart293": {
+   "inferred": 4.443,
+   "sha256": "32d4c53c8be5d63207de45ed491e7f7770496821f3a2ee0ebcc6bb0ba7f401d9",
+   "mesh": "0c966cf6266c234f61cd357c1e5a4b9bf0fc2068b2ecb1175131e24a50303e60",
+   "source": "Study/Pass04/evaluated"
+  },
+  "meshpart294": {
+   "inferred": 1.326,
+   "sha256": "b71e3757359459594f24143261082a381a0c0968dfc7e3a8def584f08ea83745",
+   "mesh": "5c761ef038d302b0cd706697ca0b589817578cb59e350652f1caf025c274cfa1",
+   "source": "Study/Pass04/evaluated"
+  },
+  "meshpart295": {
+   "inferred": 6.091,
+   "sha256": "356a8f01cfad8d43cb5a779c78cba8cf384db771f184c1dc0254ad0f9fc439b1",
+   "mesh": "7e50459c1f90389ef7bc0b8b52067a4c1055ccc798612d39b009d13ea5445c4a",
+   "source": "Study/Pass04/evaluated"
+  },
+  "meshpart296": {
+   "inferred": 24.465,
+   "sha256": "403a83733f05a3148f37907da46eec77b7ccc9fb6b7ab4ea37e26cca96848bbb",
+   "mesh": "b8359dde2f2c039b2a8baa07cf602b8ee475070699d3a475febf669e74435a86",
+   "source": "Study/Pass04/evaluated"
+  },
+  "meshpart297": {
+   "inferred": 6.999,
+   "sha256": "bac0a24dc048aa89de104620b42652e36b70574bb54279ab1e4705560d702aa9",
+   "mesh": "f79d33e3642231dafb13679685a61b19ed7d0bceb9e2c77282afa6691cf4f2ae",
+   "source": "Study/Pass04/evaluated"
+  },
+  "meshpart298": {
+   "inferred": 0.356,
+   "sha256": "4cb44f062a73a46be33c00abe481528c1d3eff823d719946733446454e46021f",
+   "mesh": "397ad2fae3a2493324d9506d49362aacd0dde72c9ddc69a8a4891303de227334",
+   "source": "Study/Pass04/evaluated"
+  },
+  "meshpart299": {
+   "inferred": 30.743,
+   "sha256": "bba73c8cafa156d677260b8cfd07306f4cb7944516de46ba97da6c89d8bfe8d0",
+   "mesh": "b60afbad092d14fd7d394b1982f782c4ff557aa493fc488bb07dd0a6ab6b6319",
+   "source": "Study/Pass04/evaluated"
+  },
+  "meshpart300": {
+   "inferred": 0.343,
+   "sha256": "30cf90d4c9910de21995b09e8ffa371cf3680c9f6e2c8acb3eca14d8f10ee8f8",
+   "mesh": "f845406918772ac346571b5aba1958099836742ddedd61076081a9060c0d8739",
+   "source": "Study/Pass04/evaluated"
+  },
+  "meshpart301": {
+   "inferred": 4.408,
+   "sha256": "037cddfb7a31f2c2b3bda099c8823902734eee0cbae701e86d4aa2cb6039b564",
+   "mesh": "f781628642bb3a464eb353a5b77fb6610fc73337422cb6a4eaf75a5d70700e87",
+   "source": "Study/Pass04/evaluated"
+  },
+  "meshpart302": {
+   "inferred": 4.163,
+   "sha256": "a77863bfc36033c012e55b26a787c587018f353fd62a60003a8b1dda25835369",
+   "mesh": "4102e8f4d2d174c71cf6834d8017004b1897b52feecf308f9dd407bf41ced7b8",
+   "source": "Study/Pass04/evaluated"
+  },
+  "meshpart303": {
+   "inferred": 10.192,
+   "sha256": "652331ca60e7eaaca9e64afc60c79f6293f5fe2e16d4c4030b8107de912471ee",
+   "mesh": "13788351add1e27cc6e2d52d8217e468178680ba8df6974e489af6f0ada51d79",
+   "source": "Study/Pass04/evaluated"
+  },
+  "meshpart305": {
+   "inferred": 34.284,
+   "sha256": "a52c6b4661349611c5c5e4b75e01abd610b667eabe4f98486740f858e37d0cc4",
+   "mesh": "e60340e5d006c06719d7d39eab9a261f28c75d81c299939f30d82945b075b281",
+   "source": "Study/Pass04/evaluated"
+  },
+  "meshpart306": {
+   "inferred": 7.428,
+   "sha256": "1db085bf4202958228c1587805916ffedf2cd71949d50e936e9954c58a620157",
+   "mesh": "d6e7214c7c96a5c9593574300b9c81b048e1ed77c294fbf9c6c8b269bc703c4d",
+   "source": "Study/Pass04/evaluated"
+  },
+  "meshpart307": {
+   "inferred": 15.668,
+   "sha256": "02410b83fa521538f3113752ba7d539070b23c6492594f56e39bb6ca2b1cc6ac",
+   "mesh": "3d06cd9407fd6a5b55e7822547a50ee7940a6db69c077e994e4279059852556c",
+   "source": "Study/Pass04/evaluated"
+  },
+  "meshpart308": {
+   "inferred": 2.657,
+   "sha256": "5d7c1163cfe413d0d27c7bd092ffd0423fd38d89757e0f27827d4e8a2aae0387",
+   "mesh": "992e2f2e7cd7889f0e7c60e1ca02e536b6f29bbdd4dc53174fb26a2e3e99f1ec",
+   "source": "Study/Pass04/evaluated"
+  },
+  "meshpart309": {
+   "inferred": 12.214,
+   "sha256": "454e6b419ea3d655f91533e0b501867d2f2988b011fe40778f01c750617de36a",
+   "mesh": "cdc1c7642b4ed0d625c1406a814d8ca97162ffd3758b8d7b5a3fa6c6aa9b11cb",
+   "source": "Study/Pass04/evaluated"
+  },
+  "meshpart310": {
+   "inferred": 11.693,
+   "sha256": "633257638142efa875089e37ec89bcf89e0389b3a5689200cc2f71e65151dd91",
+   "mesh": "a0d98c450040e96c1a197f7457f334f4059717a720cab60e4c725771cd089cee",
+   "source": "Study/Pass04/evaluated"
+  },
+  "meshpart311": {
+   "inferred": 14.765,
+   "sha256": "ef269b8599bf229206ab629033db3c4ca90ee393e3317f7e0a8e28b094946024",
+   "mesh": "c3e73a0f9312253e3cb609df9c53a3e53235df86f5c110cfa7e8a42fdf10f1ba",
+   "source": "Study/Pass04/evaluated"
+  },
+  "meshpart315": {
+   "inferred": 7.818,
+   "sha256": "1242b6816af0fef668d6b2d8decb1e6c218b8a954074d4419e12c0f8fbfc89e7",
+   "mesh": "bc79321f5d9cba34c09d88e8f536b3dd874b05ff213cb7e849ec957ab98f3e94",
+   "source": "Study/Pass04/evaluated"
+  },
+  "meshpart316": {
+   "inferred": 5.985,
+   "sha256": "46fad236a7fcbe786708eac6cc3ec649d5415db5482b701e829a07cca2353aad",
+   "mesh": "e1a0cd938af8df48efb3fd3cc34e7c53b9bbea74bf662fc0ab035da2bdc230ca",
+   "source": "Study/Pass04/evaluated"
+  },
+  "meshpart317": {
+   "inferred": 12.817,
+   "sha256": "ad7afb64621407ec6e31437bec5ccac194744fa450f6c523acdea4d47f6cc7ba",
+   "mesh": "72870aa00d35d59b31ef2a2b3169d07f1781d28dfe3666744ae13161a83539ae",
+   "source": "Study/Pass04/evaluated"
+  },
+  "meshpart318": {
+   "inferred": 5.123,
+   "sha256": "02247a0957683bdec4d2d98f8fb2c31e9e468169cb0eb867c4762c466ed5f80d",
+   "mesh": "ed640fae42d3c3d7850f1bfc231c19796a6b2044bcc8ed7783fd5ca5ce1933b4",
+   "source": "Study/Pass04/evaluated"
+  },
+  "meshpart319": {
+   "inferred": 12.308,
+   "sha256": "6387b71af4bb4e08f94e8bf966351fe54fa8a787d69e0b6327006cad9f0d0da1",
+   "mesh": "d56d7b0ce919ae532103a5ad603739a701d77d99e7ae39a6cf17bd64b0786da2",
+   "source": "Study/Pass04/evaluated"
+  },
+  "meshpart319-2": {
+   "inferred": 12.203,
+   "sha256": "c2dd9690eeb46b51617dd690e72ea5e70a8287e6a582d08640af3661ba05c0c1",
+   "mesh": "df6f56e7567c5cdb23dbd01988ff707bd22c24d6d6004dbfa5afea33c0893c43",
+   "source": "Study/Pass04/evaluated"
+  },
+  "meshpart320": {
+   "inferred": 8.832,
+   "sha256": "bc9d015866711520e4af5f2ae5eb305de77ecb72fff94538883007b8d05462fc",
+   "mesh": "e8e27855c9160b431e823f4464c6786ebd279269a25949f92c55468d427c70f6",
+   "source": "Study/Pass04/evaluated"
+  },
+  "meshpart321": {
+   "inferred": 15.136,
+   "sha256": "ae87819d29253e3126e4f9bdb674d99cd9d33ad45f3bd7d61284eb1e356a56be",
+   "mesh": "a7338cd85b6b71d2c244fd730b0b248a66878147f41faae38eeb8361295c02cd",
+   "source": "Study/Pass04/evaluated"
+  },
+  "meshpart322": {
+   "inferred": 10.917,
+   "sha256": "0efe0a266229f20d0b5c19610519225a8f3588cbf4fbc11d905f44208932a1b5",
+   "mesh": "d0667eddfade00b8cbaf93457e12a9a017b50ee6889fdbb079494407094c3158",
+   "source": "Study/Pass04/evaluated"
+  },
+  "meshpart323": {
+   "inferred": 22.575,
+   "sha256": "cb151eb8aa4b7d61868f9d08132655784092fa1a79c5105aa9346a70589bd925",
+   "mesh": "446eb5a929ad49b2af3a7f4cb5e20c96c43bb017dd20e81b1094d4effc0a895d",
+   "source": "Study/Pass04/evaluated"
+  },
+  "meshpart324": {
+   "inferred": 3.762,
+   "sha256": "81683fdf1061792c44564f5c79eb4a9e637b2e1c171003216d8a01bd7a60b117",
+   "mesh": "8c66ce5151adcb15ad92ab40982e5801707d4cd17839099f78daa101c5e36f8b",
+   "source": "Study/Pass04/evaluated"
+  },
+  "meshpart325": {
+   "inferred": 14.142,
+   "sha256": "c84bf14b7e929a91a6252b1121ff7b451a87f076bfe0c379eb96d9906de7f6d4",
+   "mesh": "a68c57f031b1b72c72094e17848c94985502ecb84f99cef3b6ddbe80514a6de5",
+   "source": "Study/Pass04/evaluated"
+  },
+  "meshpart326": {
+   "inferred": 9.993,
+   "sha256": "016f2279cf4c846bcc506b9bc9b8e4ab7bd5b6e96038a613e3b35ac7d5fd28f7",
+   "mesh": "3955f707b9f4cd1f136a6fc08100e1edcf78d45ccf4d0defdc87904b768c4a95",
+   "source": "Study/Pass04/evaluated"
+  },
+  "meshpart327": {
+   "inferred": 11.868,
+   "sha256": "e4634d8a30002fb009224264cca25a3fe4424760dd9cfad33e6ae96937911e11",
+   "mesh": "e41524f0ff73d7129634fbfa57e1ead60810969e696f3c9251fc22e90fb3a9dc",
+   "source": "Study/Pass04/evaluated"
+  },
+  "meshpart328": {
+   "inferred": 13.889,
+   "sha256": "a229933f6e3cc9407b8647c6d00b3a7477acedb2e43d8a948af301143464096e",
+   "mesh": "8c903ee9aa892a8f5c98ed33759df01a65a5afc1e954c337250a22dd4d8ea944",
+   "source": "Study/Pass04/evaluated"
+  },
+  "meshpart329": {
+   "inferred": 4.869,
+   "sha256": "2845f072fc732d8c9b14952d2a7b33ac30e54d3ccc564d84cb1dffd2f60528f4",
+   "mesh": "959a9c01160868a935c7b0ae3d0646d0c671350af01f72c5d7bbdaadb28b5d4e",
+   "source": "Study/Pass04/evaluated"
+  },
+  "meshpart330": {
+   "inferred": 7.069,
+   "sha256": "ca13f23adc45c6daae6c49bd54d8edddae0be880f1a055c244459ae881edd619",
+   "mesh": "88a3fd3c88cd17e60243f7faaa0f1d005c8ce6a1bf548bc0127974e048682cca",
+   "source": "Study/Pass04/evaluated"
+  },
+  "meshpart331": {
+   "inferred": 15.855,
+   "sha256": "7db98cae78987e80ce02031371af168fe7e499b596528a4ed5cfed3c5c3df236",
+   "mesh": "bb68706fb53e187689c2e53e5365e18470bd91e231ba192f712f8ae8a1595a0c",
+   "source": "Study/Pass04/evaluated"
+  },
+  "meshpart331-2": {
+   "inferred": 15.469,
+   "sha256": "cb6d555373a6d0ac754af4246f23030e446e8e1adca92e50b5539eb68f2d701a",
+   "mesh": "ddf627de961783d9b21ef78580ca03ccfa30e75d089ad8673dffb302135498f7",
+   "source": "Study/Pass04/evaluated"
+  },
+  "meshpart332": {
+   "inferred": 21.35,
+   "sha256": "853c79595d49585f800ad5f2a693577fbf2b8194c35403ce31dc158588d5abf9",
+   "mesh": "5fa732f897abf76cdf35a846bd276aff7b3fb8312aeb6c381618852331d27a81",
+   "source": "Study/Pass04/evaluated"
+  },
+  "meshpart333": {
+   "inferred": 11.318,
+   "sha256": "ca06d009c6572e3c37dbe009550c5729ec31c9debf6235e44021a15bff7daaf6",
+   "mesh": "4b1fd52169146f90e7b07347e4004e480449f91be1c50d382be71c7143627e32",
+   "source": "Study/Pass04/evaluated"
+  },
+  "meshpart333-2": {
+   "inferred": 11.985,
+   "sha256": "45da98b9fdf8ddd2114bce7cf4d1dafedb84ebbb7ddf692a7e7ec537697d7937",
+   "mesh": "2370c77ffd6e0a7515496b7386a5c820f93f8ee1e01a98c0a24aa00be9e657fa",
+   "source": "Study/Pass04/evaluated"
+  },
+  "meshpart334": {
+   "inferred": 22.815,
+   "sha256": "af428e95426304118ffc3b77c942b19ae5e7a0c5500e5e64be061efaadb03f11",
+   "mesh": "295396b6900883709f298af59c314ae61b96435358773a31c306986d814d20a6",
+   "source": "Study/Pass04/evaluated"
+  },
+  "meshpart334-2": {
+   "inferred": 23.028,
+   "sha256": "6f26b6eb4415ab236252372c6ed274820eced2693660b70fe2ce1624c91d1873",
+   "mesh": "62e4732e17f53644cb61be825ccc60db9b42f851d483771884007a04c10ad5ec",
+   "source": "Study/Pass04/evaluated"
+  },
+  "meshpart335": {
+   "inferred": 6.959,
+   "sha256": "be532ec22cd4ecdc7f438d26365f6c1c2a0fc018dc2625d2866069d6650dba92",
+   "mesh": "33782fc830b29a41be6d98168aaaef59a7e50e1cf7965e69992e89aeda22b2c8",
+   "source": "Study/Pass04/evaluated"
+  },
+  "meshpart336": {
+   "inferred": 7.416,
+   "sha256": "9b6120e7ec1336fc6759f7eec6cc6065bc19298161ac3d71f08a3866e5986b58",
+   "mesh": "364374a05de2ecd5e4a2e334d427ab1c853945a8748f9337083d2a4c094a25f0",
+   "source": "Study/Pass04/evaluated"
+  },
+  "meshpart337": {
+   "inferred": 9.789,
+   "sha256": "3ff37d41892c1117f54f0760bb16a88b93081049168ca2d2d77b73a150bb698c",
+   "mesh": "a682cb29e53a30a9a7b39a13226b3efdc67db7ed369fb509ee4495b6df90f8e2",
+   "source": "Study/Pass04/evaluated"
+  },
+  "meshpart338": {
+   "inferred": 4.196,
+   "sha256": "c41b740e5f170e2c3486d4d880911f662d0c0d253dcb426a10eb0fd4ac8e5752",
+   "mesh": "7219071aa7cdc82aed5c1c391dfdcef6e2203648c98fe56ee1c7b03787f91fad",
+   "source": "Study/Pass04/evaluated"
+  },
+  "meshpart339": {
+   "inferred": 4.438,
+   "sha256": "88cbad15709f2295a25d8994573ca15af5b9937b2b24c1dcf41d0e55fceeca42",
+   "mesh": "5edbff4910275285a75f7a7be6e9659bab4de063c1bc1bdd753e6c1883cc9495",
+   "source": "Study/Pass04/evaluated"
+  },
+  "meshpart340": {
+   "inferred": 16.657,
+   "sha256": "13371dd4e027b57ac2bb0e9ffdd8cd4b0408fa9d9784484638826a8121c47729",
+   "mesh": "581061fa82090f33c4cbca11cb2c00fe5a0fb4dfaf8332b9fac743b1788d463f",
+   "source": "Study/Pass04/evaluated"
+  },
+  "meshpart341": {
+   "inferred": 9.866,
+   "sha256": "aeb780db5fb47d401a3589d46d3000b24e097735f26886b04a9753a68776e5fd",
+   "mesh": "b1f5dbf230107a4a1cf9e8b2891591db9706c81f54f292e8423ed4c3365063e0",
+   "source": "Study/Pass04/evaluated"
+  },
+  "meshpart342": {
+   "inferred": 7.574,
+   "sha256": "900e5e431c78d59933ea3f2103340d3c7b0e3716d0422d6f37e74f5dcf00a8bc",
+   "mesh": "039cca83de1dce6f2351e29517869146291ca92c118b840717064313ef09f1ea",
+   "source": "Study/Pass04/evaluated"
+  },
+  "meshpart343": {
+   "inferred": 2.034,
+   "sha256": "f165bee8ffea361c86243f21f7baba0a03e5e6cf5e3ee6f85b61da03f98ab1ea",
+   "mesh": "e336069d29efb593cf086a5bd2d9617022de8fa3b8d8dc6fb62d6e5261514c77",
+   "source": "Study/Pass04/evaluated"
+  },
+  "meshpart344": {
+   "inferred": 7.781,
+   "sha256": "5ee0dd9801d4da298cd78219e8b8a607e2fcc8f602fae82c58e3adb6911044eb",
+   "mesh": "ba7e419e4588fc06b73cd6a84634047888bd64729499c5fd3a12d7434a511569",
+   "source": "Study/Pass04/evaluated"
+  },
+  "meshpart345": {
+   "inferred": 3.932,
+   "sha256": "0b6900bdbe20ab4d70db466e45caac7316b665de9928eac55c817ae99daacd27",
+   "mesh": "07af0ad9ecdcd5c751ed4bedcadd9951f7c51eefd3618432a94e6da94581186d",
+   "source": "Study/Pass04/evaluated"
+  },
+  "meshpart346": {
+   "inferred": 17.272,
+   "sha256": "9b87721421071c40642f25618d728101ba7c13ffc2544802a291308bd33c8be1",
+   "mesh": "b231b6e85240df52a5cdfe62937e591331ca33455544ae4e1cac112ad161c2eb",
+   "source": "Study/Pass04/evaluated"
+  },
+  "meshpart346-2": {
+   "inferred": 17.37,
+   "sha256": "b25bb477b9a37bf26f31e833a3a04ea3919e673546a74c67c703b09db2dd829c",
+   "mesh": "c0d141cf67b3dcce249cdd7127b4cb443bf2bb6ce84505e5acba722bb36dc0ba",
+   "source": "Study/Pass04/evaluated"
+  },
+  "meshpart347": {
+   "inferred": 8.266,
+   "sha256": "56a1be1902ac27bdd841ad975dfb10f7618464957b4d7b36c2bcf87f0564f33b",
+   "mesh": "1a3d7dfea7b0e135acf6cfa6bb4b542b65d38c68cad675260f2406cf291e4e64",
+   "source": "Study/Pass04/evaluated"
+  },
+  "meshpart471": {
+   "inferred": 25.881,
+   "sha256": "15cd7fcc5a6114cbe87fb3e0c4b943057b0be9c5d763d7643ffb41b94b12b465",
+   "mesh": "98ad01537cbb1f80a80d5a44944bbd0a8d29f93c89c135e7435182c145358de4",
+   "source": "Study/Pass04/evaluated"
+  },
+  "meshpart472": {
+   "inferred": 33.757,
+   "sha256": "132ba24e13965d12b2b0ae5dc74218bfbc21d772a10d54457f666110c9435423",
+   "mesh": "87bc3616a75480702a3ff0c71ab6705efd5b0503988fb1a723380cf30c9f5b06",
+   "source": "Study/Pass04/evaluated"
+  },
+  "meshpart473": {
+   "inferred": 26.949,
+   "sha256": "a44f2bf0758dce461968a3f925be186b16a806ef75ae7e4d18ed5c7c9545c05e",
+   "mesh": "c4df235fdea6171460341dffe228e702b930199593de88dee1d534f92c8da9f8",
+   "source": "Study/Pass04/evaluated"
+  },
+  "meshpart474": {
+   "inferred": 30.929,
+   "sha256": "34580bd0aa1b8516af29abd1564b6b766bdf40df67fa40d3470b1699828c3b5c",
+   "mesh": "dc8a75a783d30c2b116d7afff674cd4211c582d0db411e01744cb1cf1545a054",
+   "source": "Study/Pass04/evaluated"
+  },
+  "meshpart514": {
+   "inferred": 24.629,
+   "sha256": "fd1147df1cafb31c1ec6d22c361591e77fc1bd1c55958f3360dd82e36ecdb293",
+   "mesh": "5c640361dc5c4c0db576f136e4ab0878f6a54f48d55ca4c01e5da804d34e0bb8",
+   "source": "Study/Pass04/evaluated"
+  },
+  "meshpart515": {
+   "inferred": 27.174,
+   "sha256": "615f8e72ca50edae84e96eb8e07416dc832503afbda4840c12f6c7023e265345",
+   "mesh": "cdc608f6cabd808c013885b3a6aa752283c203504300b10c0e271982c625cf6d",
+   "source": "Study/Pass04/evaluated"
+  },
+  "meshpart520": {
+   "inferred": 33.174,
+   "sha256": "d8d4c9037aa064e89bf94a1e55e03cc7f2407dbb978615f353ea1476a4aeecea",
+   "mesh": "b54be8a15453d3321d4e9b143f8c9b054606aea45c682571fbb5507066713811",
+   "source": "Study/Pass04/evaluated"
+  },
+  "meshpart521": {
+   "inferred": 9.286,
+   "sha256": "142c6b959c48d2dfe170b7cb9c5ea1c3d9be5dff069f749385b7818c3b742a00",
+   "mesh": "786f9351fd50a8c2a70f79fdbcc7ce51cdf037b946dbc83e21057e0da78176bc",
+   "source": "Study/Pass04/evaluated"
+  },
+  "meshpart525": {
+   "inferred": 8.554,
+   "sha256": "775f4d56065a0f5cc02230d6ff50877f5e2475869e45ebbead6fbfc82b076b57",
+   "mesh": "439a8ed2d5af6958b533031c42298d5c8678628a99899f1d911407cf7df3facc",
+   "source": "Study/Pass04/evaluated"
+  },
+  "meshpart550": {
+   "inferred": 19.336,
+   "sha256": "1641ff8894a60f78ad52a25b950624ff38928baa448f1eb8d675500abe360bd5",
+   "mesh": "018192dbc655d9c337b1187832184f133ab582c1c777e191c92ed133ee0fee83",
+   "source": "Study/Pass04/evaluated"
+  },
+  "meshpart551": {
+   "inferred": 16.65,
+   "sha256": "84191e59832f7c5d8611f9434fb451092e08d2506cbede4e0b8c2b4438307311",
+   "mesh": "23bb6879197c3933a159e3762de2dbf282696a5381e22b8fd527de72c7018a3d",
+   "source": "Study/Pass04/evaluated"
+  },
+  "meshpart552": {
+   "inferred": 8.569,
+   "sha256": "a3c1e2c489b711b553950da7820ee7588b16dad32a4f9220a74728746aa8bc42",
+   "mesh": "92b9605e5dee47d7bad7e9af49202c732c586a630d9f5344ac19a8e4bb5e67e2",
+   "source": "Study/Pass04/evaluated"
+  },
+  "meshpart611": {
+   "inferred": 21.774,
+   "sha256": "1bff83b5e567ed4685e4c17736f82350f0336353899b0a5a40725574def83c93",
+   "mesh": "b0d5ff0e882a6064eb8a84a9e34e3609dc3302ced80c9f7a97283d9e8eec931f",
+   "source": "Study/Pass04/evaluated"
+  },
+  "meshpart612": {
+   "inferred": 25.497,
+   "sha256": "e6cf1325187d6dbdd845a99081b017c58a878710abe16b9e4c4e595fc73e6b49",
+   "mesh": "1b5074ff9cab5d9762ad3a9f93cf9628d32588af2330478e8180c8dd9a3742e4",
+   "source": "Study/Pass04/evaluated"
+  },
+  "meshpart615": {
+   "inferred": 3.238,
+   "sha256": "d2b4c35675d33fec575446bb7e94c7f30088215920d70f7c91a5c56a7f808712",
+   "mesh": "f7f4add01b227791a5d2c0b0eda71f4d3a019a5a01686a39bf1d0af1f4ff3091",
+   "source": "Study/Pass04/evaluated"
+  },
+  "meshpart66": {
+   "inferred": 16.962,
+   "sha256": "65ec22e4fb7b5fe79a3c619c9cc6b097bcb8d9b7671a470641a81da882cde64d",
+   "mesh": "32220b5ad4ae266e54a77bf02b033c5ded76ec73f4e63ba2ec872282138d515a",
+   "source": "Study/Pass04/evaluated"
+  },
+  "meshpart79": {
+   "inferred": 0.372,
+   "sha256": "182334f7e877ba76ef4d167e8d3e40ef5e7d0dd09958430faf6ebf3e6e0b6f4a",
+   "mesh": "67a3735d9ee7680dd6a162557945a6970623d9ee0acad6f9b4ddd73fa9678c2f",
+   "source": "Study/Pass04/evaluated"
+  },
+  "meshpart80": {
+   "inferred": 3.44,
+   "sha256": "88978f068cc7b6762f6319aa9de79482fc3ad049f8d88daa0c1464b40666c780",
+   "mesh": "a9d19392f4a7feba073cc24e260ebbbb518a7298472cf34e57d61d931c9569bb",
+   "source": "Study/Pass04/evaluated"
+  },
+  "meshpart84": {
+   "inferred": 8.767,
+   "sha256": "b97ca55aa4a3e07351daafb7b17f1ac6bfd18b1af7f8dedb7cae57f513c2bbff",
+   "mesh": "88c2999655bd6b0c826af2d5758f3eb5f30e0e181437205fce372d7fbc9f7a4b",
+   "source": "Study/Pass04/evaluated"
+  },
+  "meshpart85": {
+   "inferred": 21.922,
+   "sha256": "7794211f38692dcab1b6724e40b43505f79471a0ac0aeabab7595585089a4fea",
+   "mesh": "caa9d98e67031167242effaf1278ec6a80f477b3259c06bda2bb3622b77d0c64",
+   "source": "Study/Pass04/evaluated"
+  },
+  "meshpart86": {
+   "inferred": 10.85,
+   "sha256": "9b3fb47099720d16f280b0e0816595cff5a64b336f80c223dd40a3007b22115c",
+   "mesh": "10f8449c6ae81d5cdf99cd3bb087e11a5e939dc7c7a7e92c38d807a79af7bd6a",
+   "source": "Study/Pass04/evaluated"
+  },
+  "meshpart87": {
+   "inferred": 5.261,
+   "sha256": "c90939ce63163934dbfd8aeb882ca00355ff3bad1d916b0495ddefe8b8f6883a",
+   "mesh": "dd53e0e68363cc70f6756c9ff23f006cb46b6db76386a6a0508f0a0b6fa917cb",
+   "source": "Study/Pass04/evaluated"
+  },
+  "meshpart88": {
+   "inferred": 3.914,
+   "sha256": "bb0174f38a50278cd3b6d2a22398d2c983e06e0737102181d0e4865402b8e8e9",
+   "mesh": "05b7093888f651492eed83c131679841cd905bd7cb5e976e2c212a893be877d0",
+   "source": "Study/Pass04/evaluated"
+  },
+  "meshpart89": {
+   "inferred": 9.129,
+   "sha256": "1fd708d8a110921d54fc616379911dbbc60115c761e200c1fa1d2b85dd6e168d",
+   "mesh": "4308f03e158892a35d5e42e1c2410ed43cefd198fe36adcb827c005c32a3f731",
+   "source": "Study/Pass04/evaluated"
+  },
+  "meshpart90": {
+   "inferred": 33.348,
+   "sha256": "dfc974eadcb96e09dd75be8d930b0262a381ecef651c3e9bd66f459fcdf466a2",
+   "mesh": "cb82edaf1254c1c96cd1f5799645608e4b15829915641e096f69a8a427267979",
+   "source": "Study/Pass04/evaluated"
+  },
+  "nurbspath_001.001": {
+   "inferred": 0.115,
+   "sha256": "fdb525633c91fe0fa4b45debaa6f2ed6e06e1f1cbcf62498a27db918aa3dc546",
+   "mesh": "944abf3b30b235aaf21d4db6be00660f33a13266b1c0d8446b0f124a4f10ffe8",
+   "source": "Study/Pass04/evaluated"
+  },
+  "handle_35": {
+   "inferred": 0.019,
+   "sha256": "030d05ed9f1154cb35c7811b9bb314b7c6da206c36cc9ffe1f2925204b0525cb",
+   "mesh": "bb745ae8520da4e271d89eb868eea79e478bbd4e53a0c06a04e1748f2b99f259",
+   "source": "Fitted"
+  },
+  "meshpart106": {
+   "inferred": 4.355,
+   "sha256": "699259b62de9d56b3efad7d16f949eb0e57812e3e346f504068e50b7548b4e94",
+   "mesh": "b12793627dd6117983670237b09899ed0bc0f446ccdefb1562c5807f8dfd9a88",
+   "source": "Study/Pass04/evaluated"
+  },
+  "meshpart107": {
+   "inferred": 4.233,
+   "sha256": "2f37ef9f60c178e34d9cd435e80ef4454d6f53b146761eb5057b33fe5ad7ca73",
+   "mesh": "7c5d4a72bcff5264d75e25ddf8a01fcbaedc54b2acb2b3c56244640f272709bd",
+   "source": "Study/Pass04/evaluated"
+  },
+  "meshpart109": {
+   "inferred": 0.318,
+   "sha256": "a0a90407d36ed303c56600e73813b0904f2d96836d20930ca1e510f6e6907100",
+   "mesh": "6241eb36b8d3614ad847c6ddae04044032e9c7d479bdcb95757d774ce3c0f6ca",
+   "source": "Study/Pass04/evaluated"
+  },
+  "meshpart199": {
+   "inferred": 1.142,
+   "sha256": "f13c273c854ec5d25407be537faab0dd0a73a9e99f485216745ec63828eedcf8",
+   "mesh": "67efe6d23fa39365afdb064799d749faa48ce30c745cd358c0a056d2dac08050",
+   "source": "Fitted"
+  },
+  "meshpart492": {
+   "inferred": 4.549,
+   "sha256": "f0731e1698d59d54ecf6f4703e5e95e0789d4f72585afc308bb524aba987c3d4",
+   "mesh": "77228a0bd9f64757b8387273239931d3eaa08027219a6825f4747b0873d4bf5b",
+   "source": "Fitted"
+  },
+  "meshpart494": {
+   "inferred": 2.793,
+   "sha256": "543c7084f8b26b8e65ac097a0132d3dd5bfdbfbcab58018647e402f2edc02263",
+   "mesh": "9f77d9270082e809a0fa8332442c0067641af6fa5eac2d4536bd9f588e9c5f95",
+   "source": "Study/Pass04/evaluated"
+  },
+  "meshpart497": {
+   "inferred": 9.739,
+   "sha256": "dfb1c219bad2cddaab6ce8d853291a10782c764baaa3115808451d3e770eecdb",
+   "mesh": "13a937a483806748c38ff0d1c75e718a5a944b39ad8d0b1571faa6a3a75cdd23",
+   "source": "Study/Pass04/evaluated"
+  },
+  "meshpart510": {
+   "inferred": 2.979,
+   "sha256": "344626c05fda89d9a2df96065992806d50b0d2f4e65f1c911a8808b13d48a6cb",
+   "mesh": "007007e150f6084dbdad361a29a5c3b517a20b2de75956e61f54f6f1c340b2f8",
+   "source": "Study/Pass04/evaluated"
+  },
+  "meshpart511": {
+   "inferred": 7.99,
+   "sha256": "c358e50f702215a4f5ad5e4d859cfb60aa518d0f4c41a0b939845e3ed910e674",
+   "mesh": "dcb9e6632da29ea519a93c77097b15341e06eafe8c1f688e4a0427ab24f6c9fa",
+   "source": "Study/Pass04/Extras/evaluated"
+  },
+  "meshpart512": {
+   "inferred": 0.31,
+   "sha256": "c6daecd4e9358c5d1dcfa235323a684d82dae9264485c0a0d2ed030770020894",
+   "mesh": "a75bba937c16d38404ac8dfcaa12bdec1dc2e0805bbb1293729c8ffab3476aa4",
+   "source": "Fitted"
+  },
+  "meshpart513": {
+   "inferred": 6.43,
+   "sha256": "01cd0216084846d5ec8714182b236b74a7627218e0366bf745f60fc5a363e491",
+   "mesh": "a847f6712203119a1b07a3d0c4f3a4b478822d5e50b0dfb114db03835deccb10",
+   "source": "Fitted"
+  },
+  "meshpart516": {
+   "inferred": 10.753,
+   "sha256": "db11597179708e4bf31e070b8d4d77bf99d2b47a7fccfbac8f74d00d292c86f4",
+   "mesh": "583b7f61405d2f6999f1abfd40c6abf92097d32e5af4fa3a6b1ca6e522322fc5",
+   "source": "Fitted"
+  },
+  "meshpart517": {
+   "inferred": 0.002,
+   "sha256": "6c03a1a08b7219ccea61366cabe7a9ce76ee62b9bf6255d6d8d569f8c9e61314",
+   "mesh": "f07d2b40e0861dac0061d69b7552cc6a000bd06592cfaabfa7983a55d120b545",
+   "source": "Study/Pass04/Extras/evaluated"
+  },
+  "meshpart518": {
+   "inferred": 1.612,
+   "sha256": "867b94b6e009d125beda0fa3dec7b00f5e17c925ba64269c61e8521f2adc5a27",
+   "mesh": "fd34030c87694e7c52b89e83008f61fb0c750b9d06d4f604e3310c576a1448ec",
+   "source": "Fitted"
+  },
+  "meshpart519": {
+   "inferred": 7.61,
+   "sha256": "d66db9929249528fd5404f271797c153c7ffe1ed633f3e9367de952b73cf9056",
+   "mesh": "f83c0c1c39ae722ef144cf7f898d2e9dea8f7b7c2bba57707762cacc4986a45c",
+   "source": "Study/Pass04/evaluated"
+  },
+  "meshpart522": {
+   "inferred": 6.747,
+   "sha256": "065f9f0b92464c3368870e6ab93cea602131c5f72c74a15947c5adb689cd59ef",
+   "mesh": "a0ec002844163c1150cd6ad1478aa8131ad7816a8a9d0ab1dd7d76fa3b761a7a",
+   "source": "Fitted"
+  },
+  "meshpart523": {
+   "inferred": 2.65,
+   "sha256": "59b63f2c8e0cb91240787dc377d4a1cc3d7c06aa20fc0852e14f4770143c26b1",
+   "mesh": "1ce0b2f35a1bee67383c23ad817e094863fb1c64a66630e9f88d17ef4b6c9e32",
+   "source": "Study/Pass04/evaluated"
+  },
+  "meshpart524": {
+   "inferred": 3.82,
+   "sha256": "a48acf6b11317c399f731c22a6b4b758fcbda7cfeec11e2eba046d5771485280",
+   "mesh": "f3057a6b857be2f7ea81788351b3e9f74e35bc669618424a6644f4eafec3c21c",
+   "source": "Study/Pass04/evaluated"
+  },
+  "meshpart526": {
+   "inferred": 0.0,
+   "sha256": "86c48466d356b1bd49aca219c9b6567d67afc5580249d5721d6debfa7f5fc0d1",
+   "mesh": "d010e6b7300edaf29caf3acd784c7828692822966e97fd22e7c2a25a06d49edc",
+   "source": "Fitted"
+  },
+  "meshpart527": {
+   "inferred": 2.967,
+   "sha256": "ca9036461ecf154ed7139abea85024c23931cd008e699d741c45d5570df413f4",
+   "mesh": "d243d58d025a2afcda7b11221f53b1f4cdc0f0eb7dd23c2642772a9ce62b4ccc",
+   "source": "Study/Pass04/Extras/evaluated"
+  },
+  "meshpart528": {
+   "inferred": 0.238,
+   "sha256": "0b3f4934695f79b6a363ff7b45f08ef3f8c00fbdb842649f368fae99c67bdf6c",
+   "mesh": "a36a9a9891ff5d8b8e9d43b027952e86a1b2155b8a5f216463f21ce7ff8b6c16",
+   "source": "Study/Pass04/Extras/evaluated"
+  },
+  "meshpart532": {
+   "inferred": 4.232,
+   "sha256": "30561a39aa76a58e73629fd83ed8231fdc18be920c490a38976c3668a6a9be66",
+   "mesh": "1ee35b8cd7bc6cbd2de153da98a23e2d7ba07306ba4d827c554b6175ffac8529",
+   "source": "Fitted"
+  },
+  "meshpart532-2": {
+   "inferred": 3.798,
+   "sha256": "1e2a45d76ad5a42ecbfb73654dfb3b266b8c4f9c4e420534dfa37d172250dcf2",
+   "mesh": "db130511e59dfff21c25b0ee5cf4d5b07940db1ca1702a7e8d52e5f4f1af7e26",
+   "source": "Fitted"
+  },
+  "meshpart533": {
+   "inferred": 3.318,
+   "sha256": "a3c416afad44428dedb0a6d379a320d37048384ab89ddccd3d7ee3b4f914199b",
+   "mesh": "3587fae7618cfb7e5749b6060f2c00d25ab23a82e8f97597334dd76ec20444d2",
+   "source": "Fitted"
+  },
+  "meshpart534": {
+   "inferred": 3.725,
+   "sha256": "8c680a5fb5275b9a4431f6984b345a1bf230e27aa78a237dafb95007c4437180",
+   "mesh": "b0fb417e90266b9b468687db1fe5c170b3643238a02fc8bd6865fa188568a652",
+   "source": "Study/Pass04/evaluated"
+  },
+  "meshpart535": {
+   "inferred": 5.566,
+   "sha256": "bc7e29cfd76c004fb58236c94c9eaa04e8eb4330116800f7eddec2d68c03816a",
+   "mesh": "810a7175001f62a50f315ffeeed2454225c4990412fb60af128f39333b263901",
+   "source": "Study/Pass04/evaluated"
+  },
+  "meshpart536": {
+   "inferred": 14.647,
+   "sha256": "688f4f7473238445e2f31e13bf423cea107b070cad6f82e06d458a21997370ac",
+   "mesh": "cf6f8fa957489051cd2e2abc350f3495aeb4dfc3fdbd13d969188f5a9cd540ad",
+   "source": "Study/Pass04/Extras/evaluated"
+  },
+  "meshpart537": {
+   "inferred": 0.076,
+   "sha256": "83b7501cafbd1c14431d5962c4d8714b9b0021b2afa9e8d278bc55a1984937d0",
+   "mesh": "ad301fee84d3a7e04137bcdcab2a1bfdeaafab5d46126f366dc69c00c0b84322",
+   "source": "Study/Pass04/Extras/evaluated"
+  },
+  "meshpart538": {
+   "inferred": 1.147,
+   "sha256": "42e9728ec0aab3fdb03b4d85a1c9f71129fb3b047fba4e18a52774143aaafb1d",
+   "mesh": "61d3ea2676af7087cd313084dd1363cf7728f4588d3ae0d15684ae481a40754e",
+   "source": "Study/Pass04/evaluated"
+  },
+  "meshpart539": {
+   "inferred": 13.747,
+   "sha256": "1c8d5a49dd0b0a1b295f3fd06941911998386e352e0c0fb4a2ea655c72f4c04d",
+   "mesh": "04a2f43161011d1dc8255e96c205cf276474b83e8ceff99c142a7592064cf3e7",
+   "source": "Study/Pass04/evaluated"
+  },
+  "meshpart581": {
+   "inferred": 6.166,
+   "sha256": "782d18447be0e8f0cddcc4e56ed7b553b69a97529f2cc95de70acc270a1e8c27",
+   "mesh": "0d86537014cb2284db678cdfac3dbf09ca962069dd2f931e5b79cc0670320a86",
+   "source": "Study/Pass04/Extras/evaluated"
+  },
+  "meshpart582": {
+   "inferred": 0.058,
+   "sha256": "12a07334d2a31e525837b8c83795fecb5e384fee0dec5264a28856071349d748",
+   "mesh": "87556d4b5684d6b08c6145f5fe68691c371350276a61bbdb5a2eefd9a24bca71",
+   "source": "Fitted"
+  },
+  "meshpart583": {
+   "inferred": 0.775,
+   "sha256": "8b76e3d4b72696476e30f466bf6a8c505f35c0b92e33233a17ae75aa63fd3090",
+   "mesh": "f14581392ee92ae0d0ef46714f3dbafb3b24f5eb416b416d1953c8c5c2e4ebf7",
+   "source": "Fitted"
+  },
+  "meshpart584": {
+   "inferred": 0.439,
+   "sha256": "bb5f4bdeb46479f5f731505b183ca920879340527c59f762ebcb9fe1ee2dfd2b",
+   "mesh": "b4014ee2e3030f38b514d8574567649c5b61b58e79854dc163c39cb24b6823bc",
+   "source": "Study/Pass04/Extras/evaluated"
+  },
+  "meshpart597": {
+   "inferred": 2.016,
+   "sha256": "e7fa52eeefeb73251b751bb17d92748bb96b2d82acfdf524d4707b6a587c7a46",
+   "mesh": "bc59d4c3dcfe1447e22742982e4e28376b69943a43363d254db2eb33dcb2ad32",
+   "source": "Fitted"
+  }
+ },
+ "excluded": [
+  "head",
+  "meshpart119",
+  "meshpart120",
+  "meshpart121",
+  "meshpart122",
+  "meshpart123",
+  "meshpart147",
+  "meshpart148",
+  "meshpart149",
+  "meshpart150",
+  "meshpart151",
+  "meshpart152",
+  "meshpart153",
+  "meshpart154",
+  "meshpart155",
+  "meshpart156",
+  "meshpart174",
+  "meshpart220",
+  "meshpart221",
+  "meshpart222",
+  "meshpart223",
+  "meshpart224",
+  "meshpart225",
+  "meshpart226",
+  "meshpart227",
+  "meshpart228",
+  "meshpart229",
+  "meshpart230",
+  "meshpart231",
+  "meshpart232",
+  "meshpart233",
+  "meshpart234",
+  "meshpart253",
+  "meshpart391",
+  "meshpart407",
+  "meshpart408",
+  "meshpart409",
+  "meshpart410",
+  "meshpart411",
+  "meshpart412",
+  "meshpart413",
+  "meshpart414",
+  "meshpart415",
+  "meshpart416",
+  "meshpart418",
+  "meshpart419",
+  "meshpart420",
+  "meshpart421",
+  "meshpart422",
+  "meshpart423",
+  "meshpart424",
+  "meshpart425",
+  "meshpart426",
+  "meshpart427",
+  "meshpart428",
+  "meshpart429",
+  "meshpart450",
+  "meshpart451",
+  "meshpart475",
+  "meshpart479",
+  "meshpart480",
+  "meshpart555",
+  "meshpart556",
+  "meshpart557",
+  "meshpart558",
+  "meshpart559",
+  "meshpart561",
+  "meshpart562",
+  "meshpart563",
+  "meshpart564",
+  "meshpart565",
+  "meshpart566-2",
+  "meshpart566",
+  "meshpart567",
+  "meshpart575",
+  "meshpart589",
+  "meshpart59",
+  "meshpart60",
+  "meshpart61",
+  "meshpart613",
+  "meshpart614",
+  "meshpart62",
+  "meshpart63",
+  "meshpart64",
+  "meshpart65",
+  "meshpart81",
+  "meshpart82",
+  "meshpart83",
+  "meshpart91",
+  "meshpart92",
+  "meshpart93",
+  "meshpart94",
+  "meshpart95",
+  "meshpart96",
+  "meshpart97",
+  "r6_male.001",
+  "rig.003"
+ ],
+ "paintViews": [
+  [
+   0,
+   0
+  ],
+  [
+   180,
+   0
+  ],
+  [
+   90,
+   0
+  ],
+  [
+   -90,
+   0
+  ],
+  [
+   0,
+   90
+  ],
+  [
+   0,
+   -90
+  ],
+  [
+   40,
+   30
+  ],
+  [
+   -40,
+   30
+  ],
+  [
+   140,
+   -30
+  ],
+  [
+   -140,
+   -30
+  ]
+ ],
+ "testViews": [
+  [
+   24,
+   -12
+  ],
+  [
+   -126,
+   19
+  ],
+  [
+   71,
+   43
+  ]
+ ],
+ "code": {
+  "audit.py": "da8382be0ae7c4b8e9d991a20c9eac7ffbe176b3688b18bebc339dcac371686c",
+  "camera.py": "e23500a1cea0ec57875a3c8414acd8738b61556d2aeb51217f2f405ac87fb7a1",
+  "crop.py": "f2e6c49826624a1b6d0efec57a7b64e0c6431f2628c322fb9cae69babbf4c4f8",
+  "finalgeo.py": "1a61353fc7fb5614886e2632d21ef2b9e6cf7ce59def1f97a9b450ebb537f652",
+  "folio.py": "6177c14eb821145a6577c70415f62b6f9c1b1f5f0e75a996b44a0aaebac63d99",
+  "freeze.py": "5f7183214bc28f78c9ccb9060dee08784ed4a651937658578be6058d99de1321",
+  "library.py": "734990503b30ed0a89963071b04ba1597e44adc13ebf59e5718b82a22ffdcc71",
+  "paint.py": "bfc7768c95528854ab898ee192649fac8a327f8accabbebc01e25a3be732a1db",
+  "protect.py": "3fbefe6d5f8425a0503902dc4931bc49181f3b55097b893327eb1ff547c0fd5a",
+  "render.py": "35eaa6bed6007104cd8c2683bfbc395dd331a30a115fd1a3a3f2ab3e52b3affb",
+  "scope.py": "9c58718e8ac05f80786f14ea161ce7008785f006cdee9b392101fbaee34704db",
+  "sheets.py": "f928bab95072de2e0760dff9874dc3493f28066a328446fd40de3dbad44687ef",
+  "unwrap.py": "a919418d9a52cc6f1ad41d6c444980316e947ac233db5ccf87c1670f7027a17d"
+ },
+ "timestamp": 1797768979.7737515
+}

@@ -1,0 +1,62 @@
+[
+  {
+    "name": "paper",
+    "color": "#de9c76",
+    "mask": "00_paper.png"
+  },
+  {
+    "name": "shade",
+    "color": "#ad5c50",
+    "mask": "01_shade.png"
+  },
+  {
+    "name": "white",
+    "color": "#fff5de",
+    "mask": "02_white.png"
+  },
+  {
+    "name": "rim",
+    "color": "#422438",
+    "mask": "03_rim.png"
+  },
+  {
+    "name": "amber",
+    "color": "#b45427",
+    "mask": "04_amber.png"
+  },
+  {
+    "name": "bounce",
+    "color": "#ffa929",
+    "mask": "05_bounce.png"
+  },
+  {
+    "name": "pupil",
+    "color": "#241a2b",
+    "mask": "06_pupil.png"
+  },
+  {
+    "name": "cap",
+    "color": "#624054",
+    "mask": "07_cap.png"
+  },
+  {
+    "name": "brow",
+    "color": "#202235",
+    "mask": "08_brow.png"
+  },
+  {
+    "name": "liner",
+    "color": "#221a27",
+    "mask": "09_liner.png"
+  },
+  {
+    "name": "spark",
+    "color": "#fffcd5",
+    "mask": "10_spark.png"
+  },
+  {
+    "name": "hatch",
+    "color": "#973a34",
+    "mask": "11_hatch.png"
+  }
+]

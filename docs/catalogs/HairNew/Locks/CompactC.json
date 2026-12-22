@@ -1,0 +1,229 @@
+{
+ "sha256": "2c0ec6f94c0c6156c4582494826fa1cba69f6d192efb6d52222de8f56286506d",
+ "checks": {
+  "C001": {
+   "paths": 42,
+   "missing": 0,
+   "v": 7562,
+   "t": 13930,
+   "overlap": 411
+  },
+  "C002": {
+   "paths": 17,
+   "missing": 0,
+   "v": 7536,
+   "t": 14183,
+   "overlap": 372
+  },
+  "C003": {
+   "paths": 29,
+   "missing": 0,
+   "v": 7510,
+   "t": 13858,
+   "overlap": 399
+  },
+  "C004": {
+   "paths": 20,
+   "missing": 0,
+   "v": 7571,
+   "t": 14153,
+   "overlap": 268
+  },
+  "C005": {
+   "paths": 39,
+   "missing": 0,
+   "v": 5375,
+   "t": 10034,
+   "overlap": 963
+  },
+  "C006": {
+   "paths": 7,
+   "missing": 0,
+   "v": 7546,
+   "t": 14387,
+   "overlap": 971
+  },
+  "C007": {
+   "paths": 30,
+   "missing": 0,
+   "v": 7670,
+   "t": 13694,
+   "overlap": 419
+  },
+  "C008": {
+   "paths": 19,
+   "missing": 0,
+   "v": 3392,
+   "t": 6190,
+   "overlap": 436
+  },
+  "C009": {
+   "paths": 84,
+   "missing": 0,
+   "v": 7763,
+   "t": 13492,
+   "overlap": 563
+  },
+  "C010": {
+   "paths": 52,
+   "missing": 0,
+   "v": 7690,
+   "t": 13647,
+   "overlap": 474
+  },
+  "C011": {
+   "paths": 16,
+   "missing": 0,
+   "v": 6069,
+   "t": 11270,
+   "overlap": 339
+  },
+  "C012": {
+   "paths": 34,
+   "missing": 0,
+   "v": 7550,
+   "t": 13846,
+   "overlap": 542
+  },
+  "C013": {
+   "paths": 55,
+   "missing": 0,
+   "v": 7700,
+   "t": 13570,
+   "overlap": 755
+  },
+  "C014": {
+   "paths": 51,
+   "missing": 0,
+   "v": 7664,
+   "t": 13805,
+   "overlap": 218
+  },
+  "C015": {
+   "paths": 51,
+   "missing": 0,
+   "v": 7655,
+   "t": 13587,
+   "overlap": 235
+  },
+  "C016": {
+   "paths": 104,
+   "missing": 0,
+   "v": 7762,
+   "t": 13474,
+   "overlap": 868
+  },
+  "C017": {
+   "paths": 77,
+   "missing": 0,
+   "v": 7785,
+   "t": 13581,
+   "overlap": 170
+  },
+  "C018": {
+   "paths": 62,
+   "missing": 0,
+   "v": 7681,
+   "t": 13836,
+   "overlap": 465
+  },
+  "C019": {
+   "paths": 50,
+   "missing": 0,
+   "v": 7574,
+   "t": 14161,
+   "overlap": 330
+  },
+  "C020": {
+   "paths": 110,
+   "missing": 0,
+   "v": 7443,
+   "t": 11990,
+   "overlap": 446
+  },
+  "C021": {
+   "paths": 26,
+   "missing": 0,
+   "v": 7659,
+   "t": 13952,
+   "overlap": 737
+  },
+  "C022": {
+   "paths": 30,
+   "missing": 0,
+   "v": 7644,
+   "t": 13799,
+   "overlap": 85
+  },
+  "C023": {
+   "paths": 15,
+   "missing": 0,
+   "v": 7579,
+   "t": 14222,
+   "overlap": 251
+  },
+  "C024": {
+   "paths": 50,
+   "missing": 0,
+   "v": 7698,
+   "t": 13736,
+   "overlap": 320
+  },
+  "C025": {
+   "paths": 43,
+   "missing": 0,
+   "v": 7628,
+   "t": 14062,
+   "overlap": 434
+  },
+  "C026": {
+   "paths": 43,
+   "missing": 0,
+   "v": 7619,
+   "t": 14096,
+   "overlap": 419
+  },
+  "C027": {
+   "paths": 77,
+   "missing": 0,
+   "v": 7783,
+   "t": 13618,
+   "overlap": 379
+  },
+  "C028": {
+   "paths": 22,
+   "missing": 0,
+   "v": 7572,
+   "t": 14030,
+   "overlap": 287
+  },
+  "C029": {
+   "paths": 25,
+   "missing": 0,
+   "v": 7520,
+   "t": 14096,
+   "overlap": 592
+  },
+  "C030": {
+   "paths": 31,
+   "missing": 0,
+   "v": 7523,
+   "t": 14380,
+   "overlap": 561
+  },
+  "C031": {
+   "paths": 29,
+   "missing": 0,
+   "v": 5957,
+   "t": 10718,
+   "overlap": 572
+  },
+  "C032": {
+   "paths": 70,
+   "missing": 0,
+   "v": 7472,
+   "t": 12887,
+   "overlap": 553
+  }
+ }
+}

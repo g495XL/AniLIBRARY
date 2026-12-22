@@ -1,0 +1,82 @@
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>AniModel 04 · Geometry review</title>
+<style>
+*{box-sizing:border-box}body{max-width:1620px;padding:2.4vw 3vw;margin:auto;background:#10151d;color:#e3eaf3;font:15px/1.5 'Segoe UI',system-ui,sans-serif}header,nav,.tools,.row{display:flex;align-items:center;gap:8px;flex-wrap:wrap}header,.row{justify-content:space-between}header{border-bottom:1px solid #344152;padding-bottom:16px;margin-bottom:22px}b,small,a{color:#8de4d1}small{font-weight:700;letter-spacing:.15em}button,select,input{border:1px solid #3c4a5b;background:#1a232f;color:inherit;padding:8px 11px;font:inherit;border-radius:6px;max-width:100%}button,select{cursor:pointer}button:hover,button.on{border-color:#8de4d1;color:#8de4d1}#model{flex:1;min-width:200px}h1{font-weight:580;letter-spacing:-.03em;font-size:clamp(23px,2.35vw,37px);margin:20px 0 6px}h2{font-size:15px;margin:0}p{margin:6px 0 18px;color:#b7c6d6}.stage{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-bottom:15px}article{padding:16px 12px 10px;background:#1b2430;border:1px solid #2a3749;border-radius:12px}article:nth-child(2){background:#1d2c36;border-color:#458077}article:nth-child(2) h2{color:#8de4d1}article h2{padding-left:6px}canvas{width:100%;display:block;cursor:grab;touch-action:none}canvas:active{cursor:grabbing}.tools{margin-bottom:20px}.details{display:flex;gap:25px;margin:22px 0;flex-wrap:wrap}.details div{padding-right:24px;border-right:1px solid #324354;color:#9aaec3}.details strong{display:block;font-size:21px;font-weight:550;color:#e3eaf3;font-variant-numeric:tabular-nums}.hint,footer{font-size:13px;color:#a2b5c7}label{display:flex;gap:4px;align-items:center}input[type=checkbox]{accent-color:#8de4d1}table{width:100%;font-variant-numeric:tabular-nums;border-collapse:collapse}td,th{border-bottom:1px solid #2f3d50;padding:7px;text-align:left}th{color:#9eb3c9;font-weight:500}summary{cursor:pointer;padding:10px 0;font-size:16px}section{overflow:auto;max-height:340px}footer{margin-top:22px}a{text-underline-offset:3px}#links a{margin-left:10px}#links{margin-top:14px}.orange{color:#ffb394}input[type=range]{max-width:110px}#url{color:#a7bcce}details{border-top:1px solid #334154}button{font-size:14px}#error{color:#ffa779}button:disabled{opacity:.6}@media(max-width:750px){.stage{grid-template-columns:1fr}canvas{max-width:360px;margin:auto}.details{gap:10px}.details div{padding-right:10px}body{padding:18px}article{padding:10px}}
+</style>
+<header><small>ANIMODEL &nbsp; / &nbsp; GEOMETRY REVIEW &nbsp; 04</small><span>104 hairstyles &nbsp; · &nbsp; 203 flagged pieces &nbsp; · &nbsp; 30 in both groups</span></header>
+<nav><input id="q" size=15 placeholder="Search ID or role" aria-label="Search ID or role"><select id="group" aria-label="Collection"><option>All</option><option>Hair</option><option>Previously flagged</option><option>Assemblies</option><option>Neighbors</option><option>Cuffs</option><option>Additional details</option></select><button id="prev" aria-label="Previous">←</button><select id="model" aria-label="Model"></select><button id="next" aria-label="Next">→</button><span class="hint" id="count"></span></nav>
+<div id=error></div><main id=review>
+<div class=row><h1 id=heading></h1><div id=links></div></div>
+<p id=note></p>
+<div class=stage id=stage><article><h2>Previous fitted mesh</h2><canvas width=560 height=560></canvas></article><article><h2>Rebuilt quad mesh</h2><canvas width=560 height=560></canvas></article><article><h2>Original surface</h2><canvas width=560 height=560></canvas></article></div>
+<div class=tools><button data-v="0,0" class=on>Front</button><button data-v="1.570796,0">Profile</button><button data-v="3.14159,0">Back</button><button data-v="0,-1.570796">Top</button><button data-v=".76,-.36">¾</button><button data-v="0,1.570796">Below</button><label><input type=checkbox id=wire>Wire</label><label class=orange><input type=checkbox id=boundary>Open edges</label><label>Zoom<input type=range id=zoom min=.5 max=3 step=.05 value=1></label><span class=hint>Drag a view to rotate all three</span></div>
+<div class=details id=stats></div><p class=hint id=edit></p>
+<details id=comp><summary>Original components and missed surfaces</summary><p class=hint>Each miss is the area share of original triangles whose centers are farther than 1% of the original box diagonal from the evaluated surface. The earlier warning threshold was over 25% missed on a component occupying at least 1% of the original area.</p><section id=table></section></details>
+<details><summary>Outline checks</summary><p class=hint>Worst view compares the maximum share of missing reference pixels across these views for each version. Shared-scale silhouette overlap at 152 pixels. The original guided the new topology. These measurements describe shape retention and cannot establish accuracy on unfamiliar designs.</p><section id=views></section></details>
+</main>
+<footer>Open edges include intentional cutouts and sheet boundaries. The original view includes split vertex seams. Display meshes use quantized coordinates. Inspect the Blender files for exact vertices and small layered contacts. <a href="demo05.png">R6 curve exercise</a> · <a href="Review.csv">Review data</a></footer>
+<script src="paint.js"></script><script src="catalog.js"></script>
+<script>
+const $=k=>document.getElementById(k),pick=$('model'),stage=$('stage'),names=Object.keys(items)
+let yaw=0,pitch=0,drag=null,models=null,current=null,queued=false
+const controls=[...document.querySelectorAll('[data-v]')]
+for(let name of [...new Set(Object.values(items).filter(x=>x.category=='hair').map(x=>x.role))])$('group').add(new Option(name))
+function paint(){
+ queued=false
+ if(!models)return
+ stage.querySelectorAll('canvas').forEach((c,j)=>{
+ let data=drawMesh(models[j],c.width,yaw,pitch,+$('zoom').value,$('wire').checked,$('boundary').checked)
+ c.getContext('2d').putImageData(new ImageData(data,c.width,c.width),0,0)
+ })
+}
+function refresh(){if(!queued){queued=true;requestAnimationFrame(paint)}}
+function loadShape([id,seq]){if(current!==id)return;models=seq.map(mesh);refresh()}
+function table(headers,rows){return '<table><tr>'+headers.map(h=>'<th>'+h+'</th>').join('')+'</tr>'+rows.map(r=>'<tr>'+r.map(x=>'<td>'+x+'</td>').join('')+'</tr>').join('')+'</table>'}
+function show(k){
+ if(!k||!items[k])return
+ current=k;pick.value=k;models=null
+ if(location.hash.slice(1)!=k)history.replaceState(null,'','#'+k)
+ let r=items[k],hair=r.category=='hair',set=r.category=='assembly'
+ $('heading').textContent=k.replace('set_','')+'   /   '+r.role
+ $('links').innerHTML=(r.links.length?'Related':'')+r.links.map(l=>'<a href="#'+l+'">'+l.replace('set_','')+'</a>').join(' ')
+ $('note').textContent=r.watch||(set?'Check the inside seams and spacing at the original member offsets.':r.neighbor?'Included as an adjacent part for assembly fit checks.':'Check the visible trim and hidden return edges in profile and from below.')
+ $('stats').innerHTML=[['Rebuilt quads',r.quads.toLocaleString()],['Editable groups',r.groups],...(hair?[['Control paths',r.controls]]:[]),['Component warnings',r.old_flags+' → '+r.new_flags],['Boundary edges',r.boundary_edges.toLocaleString()],['Worst view · missing pixels',r.prior_max_missing+'% → '+r.new_max_missing+'%']].map(([l,v])=>'<div>'+l+'<strong>'+v+'</strong></div>').join('')
+ $('edit').textContent=hair?'In Hair.blend reveal “Flow • '+k+'” under 02. Enable overlays, select the curve and move its points in Edit Mode. Keep their order and count.':'In '+r.file+' find '+(set?'Set '+k.slice(4):k)+' in the Outliner and use Frame Selected. Linked parts share geometry.'
+ $('comp').hidden=!r.components.length
+ $('table').innerHTML=table(['Area rank','Area %','Triangles','Center XYZ','Before miss %','Now miss %'],r.components.map(([area,num,c,d,x,y],i)=>[i+1,area,num,c.join(' / '),x,y]))
+ $('views').innerHTML=table(['View','Previous IoU','Rebuilt IoU'],r.scores.map(([a,b],j)=>[['Front','Side','Top','Three-quarter','Low oblique','Rear oblique'][j],a+'%',b+'%']))
+ let el=document.createElement('script');el.src=(r.file=='Extras/Details02.blend'?'Extras/data/':'data/')+k+'.js';el.onload=()=>el.remove();el.onerror=()=>$('error').textContent='Keep the data folder next to Review.html.';document.head.append(el)
+}
+function filter(target){
+ let q=$('q').value.trim().toLowerCase(),g=$('group').value
+ let ids=names.filter(n=>{let r=items[n];return (g=='All'||g==r.role||g=='Hair'&&r.category=='hair'||g=='Previously flagged'&&r.flagged||g=='Neighbors'&&r.neighbor||g=='Cuffs'&&r.role.toLowerCase().includes('cuff')||g=='Additional details'&&r.file=='Extras/Details02.blend'&&!r.neighbor&&r.category!='assembly'||g=='Assemblies'&&r.category=='assembly')&&[n,r.role,r.category].join(' ').toLowerCase().includes(q)})
+ pick.replaceChildren(...ids.map(n=>new Option(n+' · '+items[n].role,n)))
+ $('count').textContent=ids.length+' entries';$('review').hidden=!ids.length
+ if(ids.length)show(ids.includes(target)?target:ids[0])
+}
+$('group').onchange=$('q').oninput=()=>filter(current)
+pick.onchange=()=>show(pick.value)
+for(let b of ['prev','next'])$(b).onclick=()=>{if(pick.length){pick.selectedIndex=(pick.selectedIndex+(b=='prev'?-1:1)+pick.length)%pick.length;show(pick.value)}}
+for(let btn of controls)btn.onclick=()=>{[yaw,pitch]=btn.dataset.v.split(',').map(Number);controls.forEach(b=>b.classList.toggle('on',b==btn));refresh()}
+stage.onpointerdown=e=>{drag=[e.clientX,e.clientY];stage.setPointerCapture(e.pointerId)}
+stage.onpointermove=e=>{if(!drag)return;yaw+=(drag[0]-e.clientX)*.01;pitch+=(drag[1]-e.clientY)*.01;drag=[e.clientX,e.clientY];controls.forEach(b=>b.classList.remove('on'));refresh()}
+stage.onlostpointercapture=()=>drag=null
+$('wire').onchange=$('boundary').onchange=$('zoom').oninput=refresh
+function navigate(){let n=location.hash.slice(1)||'meshpart293';$('q').value='';$('group').selectedIndex=0;filter(n)}
+onhashchange=navigate;navigate()
+</script></html>
+<p style="padding:.75rem;margin:0"><a href="../../../index.html#browse-studies">Ani Library · Browse studies</a></p>
+<script>
+document.addEventListener("click", async event => {
+  const link = event.target.closest("a[href]");
+  if (!link || event.defaultPrevented || !/\.(blend\d*|spp|fbx|obj|zip|mp4|mov)$/i.test(link.pathname)) return;
+  if (link.origin !== location.origin) return;
+  event.preventDefault();
+  const home = new URL("../../", location.href);
+  const key = "library/project/" + decodeURIComponent(link.pathname.slice(home.pathname.length));
+  try {
+    const response = await fetch(new URL("../../../preview-downloads.json", location.href));
+    const packages = await response.json();
+    location.href = packages[key] || new URL("../../../index.html#study-packages", location.href);
+  } catch { location.href = new URL("../../../index.html#study-packages", location.href); }
+});
+</script>

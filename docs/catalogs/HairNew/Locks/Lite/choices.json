@@ -1,0 +1,1860 @@
+{
+ "A001": {
+  "selected": "shadevar0",
+  "loss": {
+   "ready": 21.461536669216166,
+   "shadetip": 12.8628244713499,
+   "shadedirect": 14.847486386356573,
+   "shadevar0": 11.02445348010997,
+   "shadevar1": 16.37757485728814,
+   "shadevar2": 12.396956305091862,
+   "shadevar3": 14.662613062984734,
+   "shadevar4": 18.518816513049458,
+   "shadevar5": 12.886053840141305
+  }
+ },
+ "A002": {
+  "selected": "shadetip",
+  "loss": {
+   "ready": 9.553435300252094,
+   "shadetip": 5.049430084050998,
+   "shadedirect": 14.044420690460576
+  }
+ },
+ "A003": {
+  "selected": "ready",
+  "loss": {
+   "ready": 3.7782235979913867,
+   "shadetip": 3.9808683399763405,
+   "shadedirect": 5.770423483539544
+  }
+ },
+ "A004": {
+  "selected": "shadevar0",
+  "loss": {
+   "ready": 15.257003738177676,
+   "shadetip": 6.905346297599726,
+   "shadedirect": 8.456604106344562,
+   "shadevar0": 6.038433531417311,
+   "shadevar1": 11.691787949077673,
+   "shadevar2": 6.811631092920829,
+   "shadevar3": 7.210806191865107,
+   "shadevar4": 17.148873776624097,
+   "shadevar5": 6.6258568893338445
+  }
+ },
+ "A005": {
+  "selected": "shadetip",
+  "loss": {
+   "ready": 5.000765662223832,
+   "shadetip": 3.753654202565051,
+   "shadedirect": 6.887726052617913
+  }
+ },
+ "A006": {
+  "selected": "shadedirect",
+  "loss": {
+   "ready": 6.301226072240278,
+   "shadetip": 4.686155047842547,
+   "shadedirect": 4.573223005968044
+  }
+ },
+ "A007": {
+  "selected": "shadedirect",
+  "loss": {
+   "ready": 3.7174599760091676,
+   "shadetip": 3.6125919945109044,
+   "shadedirect": 3.6074857929902846
+  }
+ },
+ "A008": {
+  "selected": "shadevar0",
+  "loss": {
+   "ready": 12.898592335326732,
+   "shadetip": 11.09203038477153,
+   "shadedirect": 16.13435489129888,
+   "shadevar0": 10.663493879756489,
+   "shadevar1": 12.599813972856044,
+   "shadevar2": 10.967709970680449,
+   "shadevar3": 10.839747658396965,
+   "shadevar4": 12.431081651189075,
+   "shadevar5": 10.857389996730397
+  }
+ },
+ "A009": {
+  "selected": "shadetip",
+  "loss": {
+   "ready": 8.178851152544162,
+   "shadetip": 3.2304766155781075,
+   "shadedirect": 3.7771890626250255
+  }
+ },
+ "A010": {
+  "selected": "shadetip",
+  "loss": {
+   "ready": 4.207610298808864,
+   "shadetip": 3.7816032692337815,
+   "shadedirect": 5.476520538078368
+  }
+ },
+ "A011": {
+  "selected": "shadetip",
+  "loss": {
+   "ready": 4.3059095458791,
+   "shadetip": 3.6069939331463683,
+   "shadedirect": 5.000449076869088
+  }
+ },
+ "A012": {
+  "selected": "shadetip",
+  "loss": {
+   "ready": 4.58995017933457,
+   "shadetip": 4.256246356550174,
+   "shadedirect": 5.065296169116383
+  }
+ },
+ "A013": {
+  "selected": "shadetip",
+  "loss": {
+   "ready": 4.599261888988183,
+   "shadetip": 3.7959031712530766,
+   "shadedirect": 8.666607153464035
+  }
+ },
+ "A014": {
+  "selected": "shadevar2",
+  "loss": {
+   "ready": 9.796940757922249,
+   "shadetip": 8.49449780687544,
+   "shadedirect": 10.366086205967731,
+   "shadevar0": 8.803989710898655,
+   "shadevar1": 8.626567099394503,
+   "shadevar2": 8.142048385930806,
+   "shadevar3": 9.265471013293457,
+   "shadevar4": 8.812285608079996,
+   "shadevar5": 8.508168459362452
+  }
+ },
+ "A015": {
+  "selected": "shadetip",
+  "loss": {
+   "ready": 7.0820895352601365,
+   "shadetip": 6.405164302937287,
+   "shadedirect": 8.095441825778154
+  }
+ },
+ "A016": {
+  "selected": "shadevar0",
+  "loss": {
+   "ready": 9.44326669091423,
+   "shadetip": 8.366808022853942,
+   "shadedirect": 12.102868464347331,
+   "shadevar0": 8.014191325717915,
+   "shadevar1": 8.775192585337413,
+   "shadevar2": 8.560632132982265,
+   "shadevar3": 8.187103573510539,
+   "shadevar4": 9.059371942069346,
+   "shadevar5": 8.359125746961535
+  }
+ },
+ "A017": {
+  "selected": "shadetip",
+  "loss": {
+   "ready": 7.601805107525878,
+   "shadetip": 5.819803970780061,
+   "shadedirect": 8.049829973319145
+  }
+ },
+ "A018": {
+  "selected": "shadetip",
+  "loss": {
+   "ready": 8.154908189508273,
+   "shadetip": 3.275068430567983,
+   "shadedirect": 3.9262908834889
+  }
+ },
+ "A019": {
+  "selected": "shadetip",
+  "loss": {
+   "ready": 12.533337945835484,
+   "shadetip": 5.89362385608354,
+   "shadedirect": 7.814136499335274
+  }
+ },
+ "A020": {
+  "selected": "shadetip",
+  "loss": {
+   "ready": 4.808097532115912,
+   "shadetip": 4.753082795467229,
+   "shadedirect": 9.38669261817523
+  }
+ },
+ "A021": {
+  "selected": "shadetip",
+  "loss": {
+   "ready": 4.466739612630117,
+   "shadetip": 3.6842458485604377,
+   "shadedirect": 8.66355152681335
+  }
+ },
+ "A022": {
+  "selected": "shadetip",
+  "loss": {
+   "ready": 4.725412819206191,
+   "shadetip": 4.009258267495667,
+   "shadedirect": 7.994432689108235
+  }
+ },
+ "A023": {
+  "selected": "shadetip",
+  "loss": {
+   "ready": 8.266096730925216,
+   "shadetip": 5.46590657514632,
+   "shadedirect": 7.737143548533578
+  }
+ },
+ "A024": {
+  "selected": "ready",
+  "loss": {
+   "ready": 5.466122187778494,
+   "shadetip": 5.599984551268069,
+   "shadedirect": 6.57258330074685
+  }
+ },
+ "A025": {
+  "selected": "shadetip",
+  "loss": {
+   "ready": 7.279773118676069,
+   "shadetip": 4.991359369880262,
+   "shadedirect": 5.880217830051806
+  }
+ },
+ "A026": {
+  "selected": "shadetip",
+  "loss": {
+   "ready": 7.044470547908046,
+   "shadetip": 6.236800754241186,
+   "shadedirect": 8.303718241656766
+  }
+ },
+ "A027": {
+  "selected": "shadetip",
+  "loss": {
+   "ready": 4.200844028240194,
+   "shadetip": 3.679534282202493,
+   "shadedirect": 3.726208196994542
+  }
+ },
+ "A028": {
+  "selected": "shadetip",
+  "loss": {
+   "ready": 3.2012131414974014,
+   "shadetip": 3.167379712738249,
+   "shadedirect": 4.250764253398781
+  }
+ },
+ "A029": {
+  "selected": "shadetip",
+  "loss": {
+   "ready": 4.270260784141368,
+   "shadetip": 3.7761082333285496,
+   "shadedirect": 5.297124831779828
+  }
+ },
+ "A030": {
+  "selected": "ready",
+  "loss": {
+   "ready": 5.98452225628259,
+   "shadetip": 6.284668268963875,
+   "shadedirect": 6.58528273463922
+  }
+ },
+ "A031": {
+  "selected": "ready",
+  "loss": {
+   "ready": 4.900404250688053,
+   "shadetip": 5.03574575022778,
+   "shadedirect": 5.812288826520499
+  }
+ },
+ "A032": {
+  "selected": "shadetip",
+  "loss": {
+   "ready": 5.475687813621812,
+   "shadetip": 5.240039344809959,
+   "shadedirect": 6.229618915906614
+  }
+ },
+ "A033": {
+  "selected": "shadevar0",
+  "loss": {
+   "ready": 11.083759759584563,
+   "shadetip": 6.439785325881018,
+   "shadedirect": 8.972619970448031,
+   "shadevar0": 5.8121270908628295,
+   "shadevar1": 7.373508678231959,
+   "shadevar2": 5.908303001803054,
+   "shadevar3": 6.313387747948928,
+   "shadevar4": 8.40068702783396,
+   "shadevar5": 6.368086441579516
+  }
+ },
+ "A034": {
+  "selected": "ready",
+  "loss": {
+   "ready": 3.3958886602076035,
+   "shadetip": 3.5108357306594633,
+   "shadedirect": 4.242970511629714
+  }
+ },
+ "A035": {
+  "selected": "shadevar5",
+  "loss": {
+   "ready": 11.173831664707542,
+   "shadetip": 8.977066955253507,
+   "shadedirect": 11.775744504274295,
+   "shadevar0": 8.500716924869431,
+   "shadevar1": 9.653775150838605,
+   "shadevar2": 9.078695276724293,
+   "shadevar3": 8.38993381160279,
+   "shadevar4": 10.481255996293548,
+   "shadevar5": 8.20655333917692
+  }
+ },
+ "A036": {
+  "selected": "shadetip",
+  "loss": {
+   "ready": 4.485160057680845,
+   "shadetip": 4.454385669257837,
+   "shadedirect": 5.796709882804371
+  }
+ },
+ "A037": {
+  "selected": "shadetip",
+  "loss": {
+   "ready": 4.82366189256388,
+   "shadetip": 4.60994872664468,
+   "shadedirect": 5.028137788664779
+  }
+ },
+ "A038": {
+  "selected": "shadetip",
+  "loss": {
+   "ready": 4.591606874516101,
+   "shadetip": 4.20524344700787,
+   "shadedirect": 5.764570895525133
+  }
+ },
+ "A039": {
+  "selected": "shadetip",
+  "loss": {
+   "ready": 6.933325954349645,
+   "shadetip": 6.775419206172013,
+   "shadedirect": 8.564503129064137
+  }
+ },
+ "A040": {
+  "selected": "shadetip",
+  "loss": {
+   "ready": 8.370659949706841,
+   "shadetip": 5.208590493670803,
+   "shadedirect": 5.941335350094617
+  }
+ },
+ "A041": {
+  "selected": "shadetip",
+  "loss": {
+   "ready": 7.0408613933855815,
+   "shadetip": 6.418993200451386,
+   "shadedirect": 7.431700539252205
+  }
+ },
+ "A042": {
+  "selected": "shadetip",
+  "loss": {
+   "ready": 6.184914257419232,
+   "shadetip": 5.248324612127312,
+   "shadedirect": 7.363553136026276
+  }
+ },
+ "A043": {
+  "selected": "shadetip",
+  "loss": {
+   "ready": 8.727940883934577,
+   "shadetip": 7.232190113042227,
+   "shadedirect": 9.439621103451508
+  }
+ },
+ "A044": {
+  "selected": "ready",
+  "loss": {
+   "ready": 2.682199356341468,
+   "shadetip": 3.2045336173995853,
+   "shadedirect": 3.9262355066999217
+  }
+ },
+ "A045": {
+  "selected": "shadetip",
+  "loss": {
+   "ready": 5.825829431103036,
+   "shadetip": 5.530224996008907,
+   "shadedirect": 6.918972577572935
+  }
+ },
+ "A046": {
+  "selected": "shadetip",
+  "loss": {
+   "ready": 7.969593415892225,
+   "shadetip": 7.243678726209552,
+   "shadedirect": 10.094972910085954
+  }
+ },
+ "A047": {
+  "selected": "shadetip",
+  "loss": {
+   "ready": 5.5015823962010035,
+   "shadetip": 4.8663816585641175,
+   "shadedirect": 6.665101737320543
+  }
+ },
+ "A048": {
+  "selected": "shadedirect",
+  "loss": {
+   "ready": 2.5295641066147327,
+   "shadetip": 2.5123995658300107,
+   "shadedirect": 1.5141064010557161
+  }
+ },
+ "A049": {
+  "selected": "shadetip",
+  "loss": {
+   "ready": 3.72005385518089,
+   "shadetip": 3.600798469060839,
+   "shadedirect": 3.6701935968636445
+  }
+ },
+ "A050": {
+  "selected": "shadetip",
+  "loss": {
+   "ready": 2.5221270749719618,
+   "shadetip": 2.502212379119255,
+   "shadedirect": 2.71072941702949
+  }
+ },
+ "A051": {
+  "selected": "shadevar0",
+  "loss": {
+   "ready": 7.1047252275992125,
+   "shadetip": 6.8185285923076115,
+   "shadedirect": 11.212678241803076,
+   "shadevar0": 6.743182211504683,
+   "shadevar1": 6.844082189087224,
+   "shadevar2": 6.9274510310209925,
+   "shadevar3": 6.773915940880913,
+   "shadevar4": 7.439469996136912,
+   "shadevar5": 6.755982040423836
+  }
+ },
+ "A052": {
+  "selected": "shadetip",
+  "loss": {
+   "ready": 5.4840026391823224,
+   "shadetip": 4.93833297389949,
+   "shadedirect": 6.248738813324193
+  }
+ },
+ "A053": {
+  "selected": "shadevar5",
+  "loss": {
+   "ready": 17.1102716201523,
+   "shadetip": 13.916844766893565,
+   "shadedirect": 18.860723192696728,
+   "shadevar0": 13.963909677804153,
+   "shadevar1": 16.043966594552398,
+   "shadevar2": 14.178979574571315,
+   "shadevar3": 14.098877423500108,
+   "shadevar4": 15.83832936644251,
+   "shadevar5": 13.398391071248133
+  }
+ },
+ "A054": {
+  "selected": "shadetip",
+  "loss": {
+   "ready": 5.395287787069382,
+   "shadetip": 5.225609875162169,
+   "shadedirect": 6.120995601441002
+  }
+ },
+ "A055": {
+  "selected": "shadedirect",
+  "loss": {
+   "ready": 5.45919519820282,
+   "shadetip": 5.504612629116499,
+   "shadedirect": 5.3386888936503
+  }
+ },
+ "A056": {
+  "selected": "shadetip",
+  "loss": {
+   "ready": 6.418352578830867,
+   "shadetip": 3.389646405713227,
+   "shadedirect": 3.422174383025345
+  }
+ },
+ "A057": {
+  "selected": "shadevar5",
+  "loss": {
+   "ready": 8.777951740512137,
+   "shadetip": 8.707260366114443,
+   "shadedirect": 10.555592642947854,
+   "shadevar0": 8.810767617877335,
+   "shadevar1": 8.582072522047973,
+   "shadevar2": 8.606544839827489,
+   "shadevar3": 8.839867168152768,
+   "shadevar4": 9.242442193166273,
+   "shadevar5": 8.499060867815283
+  }
+ },
+ "A058": {
+  "selected": "shadevar5",
+  "loss": {
+   "ready": 8.777947165265285,
+   "shadetip": 8.707261967600001,
+   "shadedirect": 10.555588067701004,
+   "shadevar0": 8.81077213992364,
+   "shadevar1": 8.582076990893732,
+   "shadevar2": 8.606549415074339,
+   "shadevar3": 8.83987174339962,
+   "shadevar4": 9.242437671119966,
+   "shadevar5": 8.499065389861588
+  }
+ },
+ "A059": {
+  "selected": "shadevar0",
+  "loss": {
+   "ready": 9.808806316868376,
+   "shadetip": 9.810573560300572,
+   "shadedirect": 9.822268389202002,
+   "shadevar0": 9.770444041586348,
+   "shadevar1": 9.848574322063698,
+   "shadevar2": 9.837022299085865,
+   "shadevar3": 9.8188298928978,
+   "shadevar4": 9.876246638749322,
+   "shadevar5": 9.858465451497661
+  }
+ },
+ "B001": {
+  "selected": "shadetip",
+  "loss": {
+   "ready": 4.029776474417494,
+   "shadetip": 3.8770098417673973,
+   "shadedirect": 6.91679373500268
+  }
+ },
+ "B002": {
+  "selected": "shadetip",
+  "loss": {
+   "ready": 4.029776474417494,
+   "shadetip": 3.8770098417673973,
+   "shadedirect": 6.91679373500268
+  }
+ },
+ "B003": {
+  "selected": "shadetip",
+  "loss": {
+   "ready": 4.495244912620304,
+   "shadetip": 4.4376573728622475,
+   "shadedirect": 5.873688388648972
+  }
+ },
+ "B004": {
+  "selected": "shadetip",
+  "loss": {
+   "ready": 6.042169039747824,
+   "shadetip": 4.254153048166992,
+   "shadedirect": 9.86522999590293
+  }
+ },
+ "B005": {
+  "selected": "shadetip",
+  "loss": {
+   "ready": 2.992975558917731,
+   "shadetip": 2.8797615759808997,
+   "shadedirect": 3.7552668861243585
+  }
+ },
+ "B006": {
+  "selected": "shadetip",
+  "loss": {
+   "ready": 1.9714463633924344,
+   "shadetip": 1.8791411530383364,
+   "shadedirect": 2.8853633250444823
+  }
+ },
+ "B007": {
+  "selected": "shadetip",
+  "loss": {
+   "ready": 2.443848840029636,
+   "shadetip": 2.383194708265983,
+   "shadedirect": 3.47357266613143
+  }
+ },
+ "B008": {
+  "selected": "ready",
+  "loss": {
+   "ready": 3.0516223530824615,
+   "shadetip": 3.1536264959698332,
+   "shadedirect": 3.631728901593497
+  }
+ },
+ "B009": {
+  "selected": "shadetip",
+  "loss": {
+   "ready": 3.7079895977240787,
+   "shadetip": 3.6617184123918163,
+   "shadedirect": 7.811590233455339
+  }
+ },
+ "B010": {
+  "selected": "shadetip",
+  "loss": {
+   "ready": 2.7637730873236075,
+   "shadetip": 2.713121073383798,
+   "shadedirect": 3.3114941944231946
+  }
+ },
+ "B011": {
+  "selected": "shadetip",
+  "loss": {
+   "ready": 6.204567883428244,
+   "shadetip": 4.518401389682805,
+   "shadedirect": 7.020608574142239
+  }
+ },
+ "B012": {
+  "selected": "ready",
+  "loss": {
+   "ready": 2.5505282728849576,
+   "shadetip": 2.6355208671924584,
+   "shadedirect": 4.834219266567905
+  }
+ },
+ "B013": {
+  "selected": "shadetip",
+  "loss": {
+   "ready": 2.6280457096360053,
+   "shadetip": 2.530436121479555,
+   "shadedirect": 3.1056758540429135
+  }
+ },
+ "B014": {
+  "selected": "shadetip",
+  "loss": {
+   "ready": 3.0966318625984295,
+   "shadetip": 2.6550381922381803,
+   "shadedirect": 3.437718896274177
+  }
+ },
+ "B015": {
+  "selected": "ready",
+  "loss": {
+   "ready": 2.7697666926721665,
+   "shadetip": 2.820766294321509,
+   "shadedirect": 2.845441285867286
+  }
+ },
+ "B016": {
+  "selected": "shadetip",
+  "loss": {
+   "ready": 2.8697708028776723,
+   "shadetip": 2.5118310880876358,
+   "shadedirect": 4.2017858961386905
+  }
+ },
+ "B017": {
+  "selected": "shadedirect",
+  "loss": {
+   "ready": 4.019335218630816,
+   "shadetip": 3.845192293546014,
+   "shadedirect": 3.7608722466821796
+  }
+ },
+ "B018": {
+  "selected": "shadetip",
+  "loss": {
+   "ready": 6.027201225119774,
+   "shadetip": 5.236282293572668,
+   "shadedirect": 9.722031156302101
+  }
+ },
+ "B019": {
+  "selected": "ready",
+  "loss": {
+   "ready": 2.4677275239465732,
+   "shadetip": 2.479061801068083,
+   "shadedirect": 4.6130877262548085
+  }
+ },
+ "B020": {
+  "selected": "ready",
+  "loss": {
+   "ready": 2.533853156155462,
+   "shadetip": 2.65957710778195,
+   "shadedirect": 4.596412356411503
+  }
+ },
+ "B021": {
+  "selected": "ready",
+  "loss": {
+   "ready": 3.5252986019232653,
+   "shadetip": 3.529998570333875,
+   "shadedirect": 5.582724122535261
+  }
+ },
+ "B022": {
+  "selected": "shadetip",
+  "loss": {
+   "ready": 3.0080348581447756,
+   "shadetip": 2.917675045622266,
+   "shadedirect": 3.4830906452339954
+  }
+ },
+ "B023": {
+  "selected": "shadetip",
+  "loss": {
+   "ready": 4.208389651080382,
+   "shadetip": 3.6937567579525536,
+   "shadedirect": 5.743999607921775
+  }
+ },
+ "B024": {
+  "selected": "shadetip",
+  "loss": {
+   "ready": 2.3157594264912387,
+   "shadetip": 2.285722615890559,
+   "shadedirect": 2.7902092026808214
+  }
+ },
+ "B025": {
+  "selected": "ready",
+  "loss": {
+   "ready": 2.93063400034042,
+   "shadetip": 2.965220405198413,
+   "shadedirect": 3.7217448349494178
+  }
+ },
+ "B026": {
+  "selected": "shadetip",
+  "loss": {
+   "ready": 4.046095793775521,
+   "shadetip": 3.4295082940444033,
+   "shadedirect": 3.9510742749470578
+  }
+ },
+ "B027": {
+  "selected": "ready",
+  "loss": {
+   "ready": 4.474484339167793,
+   "shadetip": 4.510151598443219,
+   "shadedirect": 4.558554475296613
+  }
+ },
+ "B028": {
+  "selected": "ready",
+  "loss": {
+   "ready": 3.585793551837231,
+   "shadetip": 3.6363407679411135,
+   "shadedirect": 4.630317377529376
+  }
+ },
+ "B029": {
+  "selected": "ready",
+  "loss": {
+   "ready": 3.004155117625755,
+   "shadetip": 3.052690431365648,
+   "shadedirect": 3.0240817826798203
+  }
+ },
+ "B030": {
+  "selected": "ready",
+  "loss": {
+   "ready": 1.8115229452098442,
+   "shadetip": 1.9026503254997533,
+   "shadedirect": 2.150474036916939
+  }
+ },
+ "B031": {
+  "selected": "shadetip",
+  "loss": {
+   "ready": 3.4984614680839075,
+   "shadetip": 2.9581544195310494,
+   "shadedirect": 2.996765223447175
+  }
+ },
+ "B032": {
+  "selected": "shadetip",
+  "loss": {
+   "ready": 4.592667296738879,
+   "shadetip": 4.1927864824456105,
+   "shadedirect": 8.55186775729544
+  }
+ },
+ "B033": {
+  "selected": "shadetip",
+  "loss": {
+   "ready": 3.4071737607151675,
+   "shadetip": 2.993596606399697,
+   "shadedirect": 4.489059319721293
+  }
+ },
+ "B034": {
+  "selected": "shadetip",
+  "loss": {
+   "ready": 2.399754267520632,
+   "shadetip": 2.319689348668909,
+   "shadedirect": 3.7591043284897645
+  }
+ },
+ "B035": {
+  "selected": "shadetip",
+  "loss": {
+   "ready": 4.8157937758991265,
+   "shadetip": 4.646031296930694,
+   "shadedirect": 7.848248105262118
+  }
+ },
+ "B036": {
+  "selected": "shadetip",
+  "loss": {
+   "ready": 2.937401327423691,
+   "shadetip": 2.567954396962178,
+   "shadedirect": 3.4270593274570453
+  }
+ },
+ "B037": {
+  "selected": "ready",
+  "loss": {
+   "ready": 1.045774293778691,
+   "shadetip": 1.0863143870878083,
+   "shadedirect": 1.2976388602776048
+  }
+ },
+ "B038": {
+  "selected": "ready",
+  "loss": {
+   "ready": 2.3936024586714515,
+   "shadetip": 2.3991221690348343,
+   "shadedirect": 3.1589491397045064
+  }
+ },
+ "B039": {
+  "selected": "shadetip",
+  "loss": {
+   "ready": 3.1303503499981806,
+   "shadetip": 3.046089679383993,
+   "shadedirect": 5.944399383759398
+  }
+ },
+ "B040": {
+  "selected": "ready",
+  "loss": {
+   "ready": 3.307306308738111,
+   "shadetip": 3.3129661819976155,
+   "shadedirect": 4.143763020369166
+  }
+ },
+ "B041": {
+  "selected": "shadetip",
+  "loss": {
+   "ready": 3.6907561473873582,
+   "shadetip": 3.6239456092215336,
+   "shadedirect": 8.178084287675787
+  }
+ },
+ "B042": {
+  "selected": "shadetip",
+  "loss": {
+   "ready": 2.721478650877599,
+   "shadetip": 2.6238736315687397,
+   "shadedirect": 3.841907325252161
+  }
+ },
+ "B043": {
+  "selected": "ready",
+  "loss": {
+   "ready": 0.4489045319767937,
+   "shadetip": 0.45540084433319117,
+   "shadedirect": 0.7644024995477354
+  }
+ },
+ "B044": {
+  "selected": "shadetip",
+  "loss": {
+   "ready": 3.1310025855848003,
+   "shadetip": 3.062183001933172,
+   "shadedirect": 5.275520953296448
+  }
+ },
+ "B045": {
+  "selected": "shadetip",
+  "loss": {
+   "ready": 3.930514829845931,
+   "shadetip": 3.833381897822054,
+   "shadedirect": 5.652110641908924
+  }
+ },
+ "B046": {
+  "selected": "shadetip",
+  "loss": {
+   "ready": 2.82608465335658,
+   "shadetip": 2.710902400855817,
+   "shadedirect": 3.3705777310159974
+  }
+ },
+ "B047": {
+  "selected": "shadedirect",
+  "loss": {
+   "ready": 2.932791988282337,
+   "shadetip": 2.8567792825598497,
+   "shadedirect": 2.843183873255275
+  }
+ },
+ "B048": {
+  "selected": "shadetip",
+  "loss": {
+   "ready": 4.3174392163920405,
+   "shadetip": 4.1161500426442466,
+   "shadedirect": 7.57106380842651
+  }
+ },
+ "B049": {
+  "selected": "shadetip",
+  "loss": {
+   "ready": 5.683975343739242,
+   "shadetip": 5.376753251949198,
+   "shadedirect": 11.174291908455153
+  }
+ },
+ "B050": {
+  "selected": "shadetip",
+  "loss": {
+   "ready": 4.978055755442896,
+   "shadetip": 3.907705820243857,
+   "shadedirect": 5.71340647235218
+  }
+ },
+ "B051": {
+  "selected": "shadetip",
+  "loss": {
+   "ready": 3.749750824864874,
+   "shadetip": 3.7225340260768647,
+   "shadedirect": 5.673029605150912
+  }
+ },
+ "B052": {
+  "selected": "shadetip",
+  "loss": {
+   "ready": 4.071032142216782,
+   "shadetip": 3.8450769302904435,
+   "shadedirect": 8.085072320906209
+  }
+ },
+ "B053": {
+  "selected": "shadetip",
+  "loss": {
+   "ready": 3.9024046361322355,
+   "shadetip": 3.748057488280648,
+   "shadedirect": 6.697160107167324
+  }
+ },
+ "B054": {
+  "selected": "shadetip",
+  "loss": {
+   "ready": 4.622123696476833,
+   "shadetip": 4.016582129888685,
+   "shadedirect": 7.666864332514004
+  }
+ },
+ "B055": {
+  "selected": "shadetip",
+  "loss": {
+   "ready": 5.884371137677576,
+   "shadetip": 4.968742977923453,
+   "shadedirect": 9.724069537608438
+  }
+ },
+ "B056": {
+  "selected": "shadetip",
+  "loss": {
+   "ready": 4.149757552949941,
+   "shadetip": 2.9039247282533758,
+   "shadedirect": 7.078974397138657
+  }
+ },
+ "B057": {
+  "selected": "shadevar0",
+  "loss": {
+   "ready": 7.815442205383733,
+   "shadetip": 6.879250185421325,
+   "shadedirect": 12.440436605349356,
+   "shadevar0": 6.304922178199065,
+   "shadevar1": 6.608699962991176,
+   "shadevar2": 6.419992880889953,
+   "shadevar3": 7.12274949234668,
+   "shadevar4": 6.614506681183922,
+   "shadevar5": 6.890514803573992
+  }
+ },
+ "B058": {
+  "selected": "shadetip",
+  "loss": {
+   "ready": 4.765765232013404,
+   "shadetip": 4.609644010686129,
+   "shadedirect": 9.683350458410324
+  }
+ },
+ "B059": {
+  "selected": "ready",
+  "loss": {
+   "ready": 4.949018954485819,
+   "shadetip": 5.129926395247413,
+   "shadedirect": 6.00293192815883
+  }
+ },
+ "B060": {
+  "selected": "shadevar1",
+  "loss": {
+   "ready": 13.964431522078046,
+   "shadetip": 13.46332335441228,
+   "shadedirect": 22.287942003030903,
+   "shadevar0": 12.885819407484632,
+   "shadevar1": 12.54407588077771,
+   "shadevar2": 13.319392586843257,
+   "shadevar3": 14.524745484541622,
+   "shadevar4": 14.193918063670194,
+   "shadevar5": 13.783803259381752
+  }
+ },
+ "B061": {
+  "selected": "shadetip",
+  "loss": {
+   "ready": 4.279826937730231,
+   "shadetip": 4.143151061191568,
+   "shadedirect": 7.0682888117252345
+  }
+ },
+ "B062": {
+  "selected": "shadetip",
+  "loss": {
+   "ready": 5.689505494383513,
+   "shadetip": 5.312183680873082,
+   "shadedirect": 7.4945679264819365
+  }
+ },
+ "B063": {
+  "selected": "shadetip",
+  "loss": {
+   "ready": 5.184361448291129,
+   "shadetip": 3.776664713231218,
+   "shadedirect": 4.004251047369399
+  }
+ },
+ "B064": {
+  "selected": "shadetip",
+  "loss": {
+   "ready": 5.886840040686727,
+   "shadetip": 5.509317405312883,
+   "shadedirect": 11.222948634743709
+  }
+ },
+ "B065": {
+  "selected": "shadetip",
+  "loss": {
+   "ready": 4.618859902921127,
+   "shadetip": 4.3065521859865035,
+   "shadedirect": 8.170356932855961
+  }
+ },
+ "B066": {
+  "selected": "ready",
+  "loss": {
+   "ready": 5.253925195139416,
+   "shadetip": 5.384289773301126,
+   "shadedirect": 9.322585971429904
+  }
+ },
+ "B067": {
+  "selected": "shadetip",
+  "loss": {
+   "ready": 5.727169195718529,
+   "shadetip": 4.862518313528751,
+   "shadedirect": 9.614907967227321
+  }
+ },
+ "B068": {
+  "selected": "ready",
+  "loss": {
+   "ready": 4.136766405349499,
+   "shadetip": 4.269365159830514,
+   "shadedirect": 5.055115405196615
+  }
+ },
+ "B069": {
+  "selected": "shadetip",
+  "loss": {
+   "ready": 4.378778545083396,
+   "shadetip": 3.9983571907968454,
+   "shadedirect": 6.1083797818818
+  }
+ },
+ "B070": {
+  "selected": "shadetip",
+  "loss": {
+   "ready": 4.236521093980452,
+   "shadetip": 3.9157207024726333,
+   "shadedirect": 8.117332919202454
+  }
+ },
+ "B071": {
+  "selected": "shadetip",
+  "loss": {
+   "ready": 5.93437309876411,
+   "shadetip": 5.2136380246895175,
+   "shadedirect": 10.334008989626154
+  }
+ },
+ "B072": {
+  "selected": "shadevar0",
+  "loss": {
+   "ready": 15.577489189504558,
+   "shadetip": 15.53288147702498,
+   "shadedirect": 23.502674819371673,
+   "shadevar0": 14.976037476604546,
+   "shadevar1": 15.012859856244013,
+   "shadevar2": 15.10916373976843,
+   "shadevar3": 15.031919634451517,
+   "shadevar4": 16.398840404615697,
+   "shadevar5": 15.430279049681316
+  }
+ },
+ "B073": {
+  "selected": "shadetip",
+  "loss": {
+   "ready": 3.543651848503936,
+   "shadetip": 3.3437571726804265,
+   "shadedirect": 4.995730947593811
+  }
+ },
+ "B074": {
+  "selected": "shadetip",
+  "loss": {
+   "ready": 5.351167126575018,
+   "shadetip": 4.554131609759311,
+   "shadedirect": 6.627741385666148
+  }
+ },
+ "B075": {
+  "selected": "shadetip",
+  "loss": {
+   "ready": 6.410154867180252,
+   "shadetip": 6.091575863794562,
+   "shadedirect": 10.548819154728305
+  }
+ },
+ "B076": {
+  "selected": "shadetip",
+  "loss": {
+   "ready": 3.6032863547905754,
+   "shadetip": 3.4076342892517806,
+   "shadedirect": 4.677267475101862
+  }
+ },
+ "B077": {
+  "selected": "shadevar0",
+  "loss": {
+   "ready": 7.635818063163022,
+   "shadetip": 7.001352387002678,
+   "shadedirect": 13.098456375876001,
+   "shadevar0": 6.537196558355063,
+   "shadevar1": 6.748470514361694,
+   "shadevar2": 6.818861221483353,
+   "shadevar3": 7.048823886280301,
+   "shadevar4": 6.840321882519869,
+   "shadevar5": 7.211373992592116
+  }
+ },
+ "B078": {
+  "selected": "shadetip",
+  "loss": {
+   "ready": 4.774290632301074,
+   "shadetip": 4.578534731620981,
+   "shadedirect": 9.952088642705899
+  }
+ },
+ "B079": {
+  "selected": "ready",
+  "loss": {
+   "ready": 4.623518566138726,
+   "shadetip": 4.788918886223671,
+   "shadedirect": 5.815003807045392
+  }
+ },
+ "B080": {
+  "selected": "shadetip",
+  "loss": {
+   "ready": 5.395688524966755,
+   "shadetip": 5.178381668067679,
+   "shadedirect": 7.1302966666245435
+  }
+ },
+ "B081": {
+  "selected": "ready",
+  "loss": {
+   "ready": 6.182488019021984,
+   "shadetip": 6.31664394092595,
+   "shadedirect": 13.398397563909667
+  }
+ },
+ "B082": {
+  "selected": "shadetip",
+  "loss": {
+   "ready": 4.611276118427785,
+   "shadetip": 4.34165121618332,
+   "shadedirect": 6.881251326524251
+  }
+ },
+ "B083": {
+  "selected": "shadetip",
+  "loss": {
+   "ready": 4.860240221518679,
+   "shadetip": 4.735728884426119,
+   "shadedirect": 7.378586920036321
+  }
+ },
+ "B084": {
+  "selected": "shadevar0",
+  "loss": {
+   "ready": 18.319246644274727,
+   "shadetip": 18.46514120592777,
+   "shadedirect": 27.781364919383527,
+   "shadevar0": 18.178900866705433,
+   "shadevar1": 18.66394355172774,
+   "shadevar2": 19.1845428347246,
+   "shadevar3": 18.662609551216136,
+   "shadevar4": 20.75498387789993,
+   "shadevar5": 18.750772848787577
+  }
+ },
+ "B085": {
+  "selected": "shadetip",
+  "loss": {
+   "ready": 5.411280001010174,
+   "shadetip": 5.069731741299494,
+   "shadedirect": 6.933992155189628
+  }
+ },
+ "B086": {
+  "selected": "shadetip",
+  "loss": {
+   "ready": 4.291651272269661,
+   "shadetip": 4.060950325493284,
+   "shadedirect": 5.2876392494403
+  }
+ },
+ "B087": {
+  "selected": "shadetip",
+  "loss": {
+   "ready": 8.552502468872172,
+   "shadetip": 6.248245726309243,
+   "shadedirect": 9.665981162995621
+  }
+ },
+ "B088": {
+  "selected": "shadetip",
+  "loss": {
+   "ready": 5.73201953026823,
+   "shadetip": 5.154772952880817,
+   "shadedirect": 8.300843995953803
+  }
+ },
+ "B089": {
+  "selected": "shadetip",
+  "loss": {
+   "ready": 3.7090895844887486,
+   "shadetip": 3.5665739284651825,
+   "shadedirect": 5.539037565537118
+  }
+ },
+ "B090": {
+  "selected": "shadetip",
+  "loss": {
+   "ready": 5.6538024687272355,
+   "shadetip": 5.458968727488077,
+   "shadedirect": 6.358738572973561
+  }
+ },
+ "B091": {
+  "selected": "shadetip",
+  "loss": {
+   "ready": 3.4476569214985044,
+   "shadetip": 2.917866522748482,
+   "shadedirect": 2.9742998955806894
+  }
+ },
+ "B092": {
+  "selected": "shadevar1",
+  "loss": {
+   "ready": 15.067842688657109,
+   "shadetip": 15.35672459960459,
+   "shadedirect": 22.94894559028098,
+   "shadevar0": 15.080212438770833,
+   "shadevar1": 13.918225739627069,
+   "shadevar2": 15.414191536395956,
+   "shadevar3": 15.265739019891022,
+   "shadevar4": 15.015538723339496,
+   "shadevar5": 15.18395402440502
+  }
+ },
+ "B093": {
+  "selected": "ready",
+  "loss": {
+   "ready": 3.0605240786850954,
+   "shadetip": 3.063821699224216,
+   "shadedirect": 3.428952371292736
+  }
+ },
+ "B094": {
+  "selected": "ready",
+  "loss": {
+   "ready": 2.8199832380799865,
+   "shadetip": 2.8536566744580076,
+   "shadedirect": 3.150679663091031
+  }
+ },
+ "B095": {
+  "selected": "ready",
+  "loss": {
+   "ready": 3.989980004879982,
+   "shadetip": 4.105725669435493,
+   "shadedirect": 5.328445278809613
+  }
+ },
+ "B096": {
+  "selected": "ready",
+  "loss": {
+   "ready": 2.9866990517619243,
+   "shadetip": 2.999834684329006,
+   "shadedirect": 4.066644483676985
+  }
+ },
+ "B097": {
+  "selected": "shadetip",
+  "loss": {
+   "ready": 4.831486940711489,
+   "shadetip": 4.495663088653215,
+   "shadedirect": 9.776630489094371
+  }
+ },
+ "B098": {
+  "selected": "shadetip",
+  "loss": {
+   "ready": 3.5399173848367407,
+   "shadetip": 3.4745697567247484,
+   "shadedirect": 6.315017892535224
+  }
+ },
+ "B099": {
+  "selected": "shadetip",
+  "loss": {
+   "ready": 3.4058900793989473,
+   "shadetip": 3.1620241288257165,
+   "shadedirect": 5.571326252188055
+  }
+ },
+ "B100": {
+  "selected": "ready",
+  "loss": {
+   "ready": 3.410602195206347,
+   "shadetip": 3.511937746992741,
+   "shadedirect": 4.306802319299763
+  }
+ },
+ "B101": {
+  "selected": "shadetip",
+  "loss": {
+   "ready": 3.837295022244092,
+   "shadetip": 3.5467143977755313,
+   "shadedirect": 4.86490095888442
+  }
+ },
+ "B102": {
+  "selected": "shadetip",
+  "loss": {
+   "ready": 7.442995665189093,
+   "shadetip": 5.602726505823283,
+   "shadedirect": 11.419811292267466
+  }
+ },
+ "B103": {
+  "selected": "shadetip",
+  "loss": {
+   "ready": 3.930036642133879,
+   "shadetip": 3.574121377961972,
+   "shadedirect": 8.902902462521823
+  }
+ },
+ "B104": {
+  "selected": "ready",
+  "loss": {
+   "ready": 3.705968666165034,
+   "shadetip": 3.802527091355082,
+   "shadedirect": 4.4388273990703695
+  }
+ },
+ "B105": {
+  "selected": "shadetip",
+  "loss": {
+   "ready": 1.8838954500139231,
+   "shadetip": 1.8587987633012049,
+   "shadedirect": 1.9966177294408953
+  }
+ },
+ "B106": {
+  "selected": "ready",
+  "loss": {
+   "ready": 2.6466977020442037,
+   "shadetip": 2.763836684484039,
+   "shadedirect": 3.8128811652387604
+  }
+ },
+ "B107": {
+  "selected": "shadetip",
+  "loss": {
+   "ready": 3.1598039077050752,
+   "shadetip": 3.0950777828463476,
+   "shadedirect": 4.519614442139762
+  }
+ },
+ "B108": {
+  "selected": "ready",
+  "loss": {
+   "ready": 2.747794336065241,
+   "shadetip": 2.774108188342619,
+   "shadedirect": 4.278805346398258
+  }
+ },
+ "B109": {
+  "selected": "shadevar0",
+  "loss": {
+   "ready": 5.256027165314911,
+   "shadetip": 4.494469961964327,
+   "shadedirect": 8.53088141340229,
+   "shadevar0": 4.456072109173007,
+   "shadevar1": 5.2871789098492155,
+   "shadevar2": 4.555997279744048,
+   "shadevar3": 4.584810017920903,
+   "shadevar4": 5.081843158684324,
+   "shadevar5": 4.516123092818364
+  }
+ },
+ "B110": {
+  "selected": "ready",
+  "loss": {
+   "ready": 3.7713317714477723,
+   "shadetip": 3.9264191419486245,
+   "shadedirect": 4.723343378144077
+  }
+ },
+ "B111": {
+  "selected": "ready",
+  "loss": {
+   "ready": 2.8993899624103934,
+   "shadetip": 3.0656547497399793,
+   "shadedirect": 5.5341013166251125
+  }
+ },
+ "B112": {
+  "selected": "shadetip",
+  "loss": {
+   "ready": 3.166049294641099,
+   "shadetip": 2.9547834875298915,
+   "shadedirect": 3.1121022903560864
+  }
+ },
+ "B113": {
+  "selected": "shadetip",
+  "loss": {
+   "ready": 3.2648120261167106,
+   "shadetip": 3.1858485694509033,
+   "shadedirect": 3.8434368518740554
+  }
+ },
+ "B114": {
+  "selected": "shadetip",
+  "loss": {
+   "ready": 3.3290499092156534,
+   "shadetip": 3.2361881044627614,
+   "shadedirect": 5.243992392882438
+  }
+ },
+ "B115": {
+  "selected": "shadetip",
+  "loss": {
+   "ready": 2.613887570408936,
+   "shadetip": 2.5168668522348185,
+   "shadedirect": 4.498768929782996
+  }
+ },
+ "B116": {
+  "selected": "shadedirect",
+  "loss": {
+   "ready": 1.2203879532138178,
+   "shadetip": 1.2045544591669328,
+   "shadedirect": 1.1856937547241868
+  }
+ },
+ "B117": {
+  "selected": "ready",
+  "loss": {
+   "ready": 2.5356086008202214,
+   "shadetip": 2.577973326688697,
+   "shadedirect": 3.8411062595938175
+  }
+ },
+ "B118": {
+  "selected": "ready",
+  "loss": {
+   "ready": 3.047907944591967,
+   "shadetip": 3.0629240014581693,
+   "shadedirect": 4.137888593511901
+  }
+ },
+ "B119": {
+  "selected": "shadetip",
+  "loss": {
+   "ready": 2.599846306259665,
+   "shadetip": 2.585671053574357,
+   "shadedirect": 3.1348657754406277
+  }
+ },
+ "B120": {
+  "selected": "shadetip",
+  "loss": {
+   "ready": 5.755040788479836,
+   "shadetip": 5.411979359981099,
+   "shadedirect": 8.848044303276364
+  }
+ },
+ "B121": {
+  "selected": "ready",
+  "loss": {
+   "ready": 2.98542055992185,
+   "shadetip": 3.0510735947144676,
+   "shadedirect": 4.697508054896517
+  }
+ },
+ "B122": {
+  "selected": "ready",
+  "loss": {
+   "ready": 3.9490328212035872,
+   "shadetip": 4.000461963986253,
+   "shadedirect": 5.272283993662608
+  }
+ },
+ "B123": {
+  "selected": "ready",
+  "loss": {
+   "ready": 3.966767412463806,
+   "shadetip": 4.024932630132516,
+   "shadedirect": 5.230556585972921
+  }
+ },
+ "B124": {
+  "selected": "shadetip",
+  "loss": {
+   "ready": 5.012169857748943,
+   "shadetip": 4.844734452716532,
+   "shadedirect": 6.350543589332494
+  }
+ },
+ "B125": {
+  "selected": "ready",
+  "loss": {
+   "ready": 4.181299626039659,
+   "shadetip": 4.242532150080606,
+   "shadedirect": 8.553117918261389
+  }
+ },
+ "B126": {
+  "selected": "shadetip",
+  "loss": {
+   "ready": 2.3432706378275268,
+   "shadetip": 2.3234956997238143,
+   "shadedirect": 3.200804142265625
+  }
+ },
+ "B127": {
+  "selected": "shadetip",
+  "loss": {
+   "ready": 2.47204096021313,
+   "shadetip": 2.2855398247616656,
+   "shadedirect": 2.665112253238213
+  }
+ },
+ "C001": {
+  "selected": "ready",
+  "loss": {
+   "ready": 3.86595432967934,
+   "shadetip": 3.911520006473342,
+   "shadedirect": 4.965870352645704
+  }
+ },
+ "C002": {
+  "selected": "shadetip",
+  "loss": {
+   "ready": 3.862733453526716,
+   "shadetip": 3.862586191747468,
+   "shadedirect": 4.83828132083442
+  }
+ },
+ "C003": {
+  "selected": "ready",
+  "loss": {
+   "ready": 2.707324130182891,
+   "shadetip": 2.8663327888247596,
+   "shadedirect": 3.756617631428054
+  }
+ },
+ "C004": {
+  "selected": "shadetip",
+  "loss": {
+   "ready": 3.4300536375011568,
+   "shadetip": 3.3928927960554915,
+   "shadedirect": 4.621807321270723
+  }
+ },
+ "C005": {
+  "selected": "ready",
+  "loss": {
+   "ready": 3.458910607571518,
+   "shadetip": 3.6152359272133605,
+   "shadedirect": 4.074191158426373
+  }
+ },
+ "C006": {
+  "selected": "ready",
+  "loss": {
+   "ready": 2.29630631243234,
+   "shadetip": 2.3595251578646748,
+   "shadedirect": 2.695966260465926
+  }
+ },
+ "C007": {
+  "selected": "ready",
+  "loss": {
+   "ready": 4.745904318847015,
+   "shadetip": 4.967727918786968,
+   "shadedirect": 8.71934129536677
+  }
+ },
+ "C008": {
+  "selected": "shadetip",
+  "loss": {
+   "ready": 1.6194831314299316,
+   "shadetip": 1.5234801200997699,
+   "shadedirect": 2.538509904579879
+  }
+ },
+ "C009": {
+  "selected": "shadetip",
+  "loss": {
+   "ready": 2.187948176054177,
+   "shadetip": 2.1600842281451342,
+   "shadedirect": 6.919531751680824
+  }
+ },
+ "C010": {
+  "selected": "ready",
+  "loss": {
+   "ready": 3.8340826606524767,
+   "shadetip": 4.495528018701559,
+   "shadedirect": 7.332937716285311
+  }
+ },
+ "C011": {
+  "selected": "shadetip",
+  "loss": {
+   "ready": 2.97199642849318,
+   "shadetip": 2.956456075854446,
+   "shadedirect": 3.5359561552127188
+  }
+ },
+ "C012": {
+  "selected": "shadetip",
+  "loss": {
+   "ready": 3.871828017053403,
+   "shadetip": 3.545978757412855,
+   "shadedirect": 4.775351031292345
+  }
+ },
+ "C013": {
+  "selected": "shadetip",
+  "loss": {
+   "ready": 2.052806687459252,
+   "shadetip": 2.0226016387469903,
+   "shadedirect": 5.537872660249245
+  }
+ },
+ "C014": {
+  "selected": "ready",
+  "loss": {
+   "ready": 3.9667527648540477,
+   "shadetip": 4.099020318827573,
+   "shadedirect": 6.123933439513436
+  }
+ },
+ "C015": {
+  "selected": "shadetip",
+  "loss": {
+   "ready": 2.995036396921733,
+   "shadetip": 2.9216643685848362,
+   "shadedirect": 5.647498716629125
+  }
+ },
+ "C016": {
+  "selected": "shadetip",
+  "loss": {
+   "ready": 3.4970931943097217,
+   "shadetip": 3.304013530856163,
+   "shadedirect": 6.323965790128584
+  }
+ },
+ "C017": {
+  "selected": "shadetip",
+  "loss": {
+   "ready": 4.119505528746926,
+   "shadetip": 3.8407934520340845,
+   "shadedirect": 9.3403408929364
+  }
+ },
+ "C018": {
+  "selected": "shadetip",
+  "loss": {
+   "ready": 4.1768716939502895,
+   "shadetip": 3.2153403391373185,
+   "shadedirect": 6.575533422568437
+  }
+ },
+ "C019": {
+  "selected": "ready",
+  "loss": {
+   "ready": 2.4940175537112443,
+   "shadetip": 2.541061672917816,
+   "shadedirect": 4.0607565251895
+  }
+ },
+ "C020": {
+  "selected": "shadetip",
+  "loss": {
+   "ready": 5.051783838673645,
+   "shadetip": 3.6755945665369048,
+   "shadedirect": 8.900684027888317
+  }
+ },
+ "C021": {
+  "selected": "shadetip",
+  "loss": {
+   "ready": 4.4366101234265365,
+   "shadetip": 3.9922446274654764,
+   "shadedirect": 6.270219435837211
+  }
+ },
+ "C022": {
+  "selected": "ready",
+  "loss": {
+   "ready": 2.1966614746017026,
+   "shadetip": 2.198006258002959,
+   "shadedirect": 4.057373681123078
+  }
+ },
+ "C023": {
+  "selected": "shadedirect",
+  "loss": {
+   "ready": 1.7733576227303873,
+   "shadetip": 1.6983772208506904,
+   "shadedirect": 1.570451961212953
+  }
+ },
+ "C024": {
+  "selected": "shadetip",
+  "loss": {
+   "ready": 3.1711859465052123,
+   "shadetip": 3.0963039823212943,
+   "shadedirect": 5.497574625228813
+  }
+ },
+ "C025": {
+  "selected": "shadetip",
+  "loss": {
+   "ready": 3.0296154741638843,
+   "shadetip": 2.857562342641539,
+   "shadedirect": 4.075348635344737
+  }
+ },
+ "C026": {
+  "selected": "shadetip",
+  "loss": {
+   "ready": 2.9132092085278694,
+   "shadetip": 2.833921734519766,
+   "shadedirect": 4.105251228194994
+  }
+ },
+ "C027": {
+  "selected": "shadetip",
+  "loss": {
+   "ready": 3.319080328536201,
+   "shadetip": 3.2694805357998424,
+   "shadedirect": 8.124062382084148
+  }
+ },
+ "C028": {
+  "selected": "ready",
+  "loss": {
+   "ready": 4.495178682574133,
+   "shadetip": 4.9717814122250745,
+   "shadedirect": 6.527147525753797
+  }
+ },
+ "C029": {
+  "selected": "ready",
+  "loss": {
+   "ready": 2.159373449904961,
+   "shadetip": 2.1595139657053,
+   "shadedirect": 2.594245052941841
+  }
+ },
+ "C030": {
+  "selected": "shadetip",
+  "loss": {
+   "ready": 4.840829364142663,
+   "shadetip": 4.686348534565319,
+   "shadedirect": 4.939741882044837
+  }
+ },
+ "C031": {
+  "selected": "ready",
+  "loss": {
+   "ready": 3.025047966981054,
+   "shadetip": 3.3365537673896166,
+   "shadedirect": 4.2397658451391
+  }
+ },
+ "C032": {
+  "selected": "shadetip",
+  "loss": {
+   "ready": 4.129179117761402,
+   "shadetip": 3.884290277776154,
+   "shadedirect": 7.016998872632929
+  }
+ }
+}

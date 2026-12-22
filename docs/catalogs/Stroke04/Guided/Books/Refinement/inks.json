@@ -1,0 +1,491 @@
+{
+ "size": 2048,
+ "materials": {
+  "Fix300": [
+   {
+    "name": "Ground   4",
+    "color": "662629"
+   },
+   {
+    "name": "Local color   10",
+    "color": "7e756d",
+    "mask": "Fix300_10.png"
+   },
+   {
+    "name": "Deep ink   0",
+    "color": "33191b",
+    "mask": "Fix300_00.png"
+   },
+   {
+    "name": "Return   3",
+    "color": "592326",
+    "mask": "Fix300_03.png"
+   },
+   {
+    "name": "Return   5",
+    "color": "6f262c",
+    "mask": "Fix300_05.png"
+   },
+   {
+    "name": "Deep ink   2",
+    "color": "4c2022",
+    "mask": "Fix300_02.png"
+   },
+   {
+    "name": "Deep ink   1",
+    "color": "3f1d1f",
+    "mask": "Fix300_01.png"
+   },
+   {
+    "name": "Crest light   15",
+    "color": "e3d6af",
+    "mask": "Fix300_15.png"
+   },
+   {
+    "name": "Local color   7",
+    "color": "5d4f3e",
+    "mask": "Fix300_07.png"
+   },
+   {
+    "name": "Local color   9",
+    "color": "6f6657",
+    "mask": "Fix300_09.png"
+   },
+   {
+    "name": "Return   6",
+    "color": "76272e",
+    "mask": "Fix300_06.png"
+   },
+   {
+    "name": "Crest light   14",
+    "color": "ddac6d",
+    "mask": "Fix300_14.png"
+   },
+   {
+    "name": "Local color   13",
+    "color": "a69d81",
+    "mask": "Fix300_13.png"
+   },
+   {
+    "name": "Local color   11",
+    "color": "a97b50",
+    "mask": "Fix300_11.png"
+   },
+   {
+    "name": "Accent   12",
+    "color": "c89862",
+    "mask": "Fix300_12.png"
+   },
+   {
+    "name": "Local color   8",
+    "color": "8f5b3f",
+    "mask": "Fix300_08.png"
+   }
+  ],
+  "Fix314": [
+   {
+    "name": "Ground   10",
+    "color": "972b2c"
+   },
+   {
+    "name": "Return   6",
+    "color": "591b1b",
+    "mask": "Fix314_06.png"
+   },
+   {
+    "name": "Accent   12",
+    "color": "af3739",
+    "mask": "Fix314_12.png"
+   },
+   {
+    "name": "Crest light   15",
+    "color": "fafafa",
+    "mask": "Fix314_15.png"
+   },
+   {
+    "name": "Accent   11",
+    "color": "a43233",
+    "mask": "Fix314_11.png"
+   },
+   {
+    "name": "Local color   7",
+    "color": "38383d",
+    "mask": "Fix314_07.png"
+   },
+   {
+    "name": "Accent   9",
+    "color": "852525",
+    "mask": "Fix314_09.png"
+   },
+   {
+    "name": "Local color   8",
+    "color": "40444a",
+    "mask": "Fix314_08.png"
+   },
+   {
+    "name": "Return   5",
+    "color": "2e2c32",
+    "mask": "Fix314_05.png"
+   },
+   {
+    "name": "Return   4",
+    "color": "232228",
+    "mask": "Fix314_04.png"
+   },
+   {
+    "name": "Crest light   14",
+    "color": "bdc1d4",
+    "mask": "Fix314_14.png"
+   },
+   {
+    "name": "Deep ink   2",
+    "color": "18171c",
+    "mask": "Fix314_02.png"
+   },
+   {
+    "name": "Local color   13",
+    "color": "807a80",
+    "mask": "Fix314_13.png"
+   },
+   {
+    "name": "Return   3",
+    "color": "3e1111",
+    "mask": "Fix314_03.png"
+   },
+   {
+    "name": "Deep ink   0",
+    "color": "080607",
+    "mask": "Fix314_00.png"
+   },
+   {
+    "name": "Deep ink   1",
+    "color": "200808",
+    "mask": "Fix314_01.png"
+   }
+  ],
+  "Fix346": [
+   {
+    "name": "Ground   6",
+    "color": "88888b"
+   },
+   {
+    "name": "Return   5",
+    "color": "4a5a90",
+    "mask": "Fix346_05.png"
+   },
+   {
+    "name": "Return   4",
+    "color": "3f4c7a",
+    "mask": "Fix346_04.png"
+   },
+   {
+    "name": "Crest light   15",
+    "color": "fde8cc",
+    "mask": "Fix346_15.png"
+   },
+   {
+    "name": "Local color   8",
+    "color": "c6beb1",
+    "mask": "Fix346_08.png"
+   },
+   {
+    "name": "Local color   10",
+    "color": "d7cebf",
+    "mask": "Fix346_10.png"
+   },
+   {
+    "name": "Local color   7",
+    "color": "afb3bd",
+    "mask": "Fix346_07.png"
+   },
+   {
+    "name": "Local color   13",
+    "color": "e6dfd2",
+    "mask": "Fix346_13.png"
+   },
+   {
+    "name": "Local color   11",
+    "color": "ccced7",
+    "mask": "Fix346_11.png"
+   },
+   {
+    "name": "Local color   12",
+    "color": "d8d8e0",
+    "mask": "Fix346_12.png"
+   },
+   {
+    "name": "Crest light   14",
+    "color": "e0e0e7",
+    "mask": "Fix346_14.png"
+   },
+   {
+    "name": "Local color   9",
+    "color": "bec2cb",
+    "mask": "Fix346_09.png"
+   },
+   {
+    "name": "Return   3",
+    "color": "363e59",
+    "mask": "Fix346_03.png"
+   },
+   {
+    "name": "Deep ink   2",
+    "color": "262b3c",
+    "mask": "Fix346_02.png"
+   },
+   {
+    "name": "Deep ink   1",
+    "color": "161821",
+    "mask": "Fix346_01.png"
+   },
+   {
+    "name": "Deep ink   0",
+    "color": "050506",
+    "mask": "Fix346_00.png"
+   }
+  ],
+  "Fix264": [
+   {
+    "name": "Ground   5",
+    "color": "26272b"
+   },
+   {
+    "name": "Deep ink   1",
+    "color": "131114",
+    "mask": "Fix264_01.png"
+   },
+   {
+    "name": "Deep ink   2",
+    "color": "161518",
+    "mask": "Fix264_02.png"
+   },
+   {
+    "name": "Return   3",
+    "color": "1c1c1f",
+    "mask": "Fix264_03.png"
+   },
+   {
+    "name": "Crest light   15",
+    "color": "f4f4f5",
+    "mask": "Fix264_15.png"
+   },
+   {
+    "name": "Local color   10",
+    "color": "cacadc",
+    "mask": "Fix264_10.png"
+   },
+   {
+    "name": "Return   4",
+    "color": "212225",
+    "mask": "Fix264_04.png"
+   },
+   {
+    "name": "Crest light   14",
+    "color": "ededf0",
+    "mask": "Fix264_14.png"
+   },
+   {
+    "name": "Local color   12",
+    "color": "d8d8e3",
+    "mask": "Fix264_12.png"
+   },
+   {
+    "name": "Local color   13",
+    "color": "e3e3ea",
+    "mask": "Fix264_13.png"
+   },
+   {
+    "name": "Local color   11",
+    "color": "d1d1e0",
+    "mask": "Fix264_11.png"
+   },
+   {
+    "name": "Local color   9",
+    "color": "c5c5d8",
+    "mask": "Fix264_09.png"
+   },
+   {
+    "name": "Local color   8",
+    "color": "bfbfd5",
+    "mask": "Fix264_08.png"
+   },
+   {
+    "name": "Local color   7",
+    "color": "babad2",
+    "mask": "Fix264_07.png"
+   },
+   {
+    "name": "Deep ink   0",
+    "color": "0e0c0e",
+    "mask": "Fix264_00.png"
+   },
+   {
+    "name": "Return   6",
+    "color": "b2b2cc",
+    "mask": "Fix264_06.png"
+   }
+  ],
+  "Fix324": [
+   {
+    "name": "Ground   2",
+    "color": "2b2e2e"
+   },
+   {
+    "name": "Deep ink   1",
+    "color": "252828",
+    "mask": "Fix324_01.png"
+   },
+   {
+    "name": "Return   4",
+    "color": "303434",
+    "mask": "Fix324_04.png"
+   },
+   {
+    "name": "Deep ink   0",
+    "color": "1c1f20",
+    "mask": "Fix324_00.png"
+   },
+   {
+    "name": "Local color   8",
+    "color": "8b8c84",
+    "mask": "Fix324_08.png"
+   },
+   {
+    "name": "Return   3",
+    "color": "282f3a",
+    "mask": "Fix324_03.png"
+   },
+   {
+    "name": "Return   5",
+    "color": "353b3f",
+    "mask": "Fix324_05.png"
+   },
+   {
+    "name": "Local color   9",
+    "color": "9c9c93",
+    "mask": "Fix324_09.png"
+   },
+   {
+    "name": "Local color   12",
+    "color": "c6c3b6",
+    "mask": "Fix324_12.png"
+   },
+   {
+    "name": "Local color   11",
+    "color": "b0afa7",
+    "mask": "Fix324_11.png"
+   },
+   {
+    "name": "Local color   13",
+    "color": "d5d0c1",
+    "mask": "Fix324_13.png"
+   },
+   {
+    "name": "Crest light   15",
+    "color": "e8e2d2",
+    "mask": "Fix324_15.png"
+   },
+   {
+    "name": "Return   6",
+    "color": "5f676e",
+    "mask": "Fix324_06.png"
+   },
+   {
+    "name": "Accent   7",
+    "color": "d68e2f",
+    "mask": "Fix324_07.png"
+   },
+   {
+    "name": "Crest light   14",
+    "color": "cad3d3",
+    "mask": "Fix324_14.png"
+   },
+   {
+    "name": "Accent   10",
+    "color": "eeaa3f",
+    "mask": "Fix324_10.png"
+   }
+  ],
+  "Fix291": [
+   {
+    "name": "Ground   8",
+    "color": "a2a2a2"
+   },
+   {
+    "name": "Local color   9",
+    "color": "adadad",
+    "mask": "Fix291_09.png"
+   },
+   {
+    "name": "Return   3",
+    "color": "2a2a2a",
+    "mask": "Fix291_03.png"
+   },
+   {
+    "name": "Local color   11",
+    "color": "c5c5c5",
+    "mask": "Fix291_11.png"
+   },
+   {
+    "name": "Local color   13",
+    "color": "d9d9d9",
+    "mask": "Fix291_13.png"
+   },
+   {
+    "name": "Local color   12",
+    "color": "cfcfcf",
+    "mask": "Fix291_12.png"
+   },
+   {
+    "name": "Local color   10",
+    "color": "bababa",
+    "mask": "Fix291_10.png"
+   },
+   {
+    "name": "Crest light   14",
+    "color": "e2e2e2",
+    "mask": "Fix291_14.png"
+   },
+   {
+    "name": "Deep ink   1",
+    "color": "0c0c0f",
+    "mask": "Fix291_01.png"
+   },
+   {
+    "name": "Deep ink   2",
+    "color": "222222",
+    "mask": "Fix291_02.png"
+   },
+   {
+    "name": "Return   5",
+    "color": "3c3a3e",
+    "mask": "Fix291_05.png"
+   },
+   {
+    "name": "Return   4",
+    "color": "323233",
+    "mask": "Fix291_04.png"
+   },
+   {
+    "name": "Crest light   15",
+    "color": "ebebeb",
+    "mask": "Fix291_15.png"
+   },
+   {
+    "name": "Local color   7",
+    "color": "8e8e8e",
+    "mask": "Fix291_07.png"
+   },
+   {
+    "name": "Deep ink   0",
+    "color": "050302",
+    "mask": "Fix291_00.png"
+   },
+   {
+    "name": "Return   6",
+    "color": "4f4c4e",
+    "mask": "Fix291_06.png"
+   }
+  ]
+ }
+}
