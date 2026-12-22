@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Codex starter prompt · Ani Library</title>
+<link rel="stylesheet" href="style.css">
+<style>
+  .prompt-page { width: min(850px, calc(100% - 32px)); }
+  .prompt-page h1 { margin-block: 1rem; font-size: clamp(2rem, 6vw, 3.5rem); }
+  .prompt-toolbar { display: flex; align-items: center; flex-wrap: wrap; gap: .75rem; margin-block: 1rem; }
+  .prompt-text { width: 100%; min-height: 31rem; resize: vertical; padding: 1rem; border: 1px solid var(--line); border-radius: .65rem; background: var(--field); color: inherit; font: .95rem/1.55 ui-monospace, monospace; }
+</style>
+<main class="wrap prompt-page">
+  <a href="./">Ani Library</a>
+  <h1>Codex starter prompt</h1>
+  <p>Paste this into a new Codex chat and replace the task placeholder.</p>
+  <div class="prompt-toolbar">
+    <button class="button" id="copy-prompt" type="button">Copy prompt</button>
+    <a href="Ani-Skills.zip" download>Download the three skills</a>
+    <span id="copy-status" aria-live="polite"></span>
+  </div>
+  <textarea class="prompt-text" id="starter-prompt" aria-label="Codex starter prompt" readonly spellcheck="false">Use Ani Library as the reference library for this task.
+
+My task: [Describe what you want to model, texture, rig, or check. Add any constraints on which evidence Codex may use.]
+
+Start by identifying the relevant skill. Load its SKILL.md and follow the linked local references it calls for if the skill is installed. If it is missing, the three-skill ZIP is at https://g495xl.github.io/AniLIBRARY/Ani-Skills.zip. Each skill folder includes its guide, references, and scripts. Use the public notes below when a browser-readable reference is enough. Tell me if you cannot access a required guide, page, or file.
+
+Choose the route that matches the task:
+- AniModel handles geometry, silhouette, sculpting, hair construction, and retopology. The reconstruction atlas is https://g495xl.github.io/AniLIBRARY/catalogs/Study/outputs/AniModel.html and the Pass 04 repair notes are https://g495xl.github.io/AniLIBRARY/references/library/project/Study/Pass04/README.html.
+- AniTexture handles UVs, materials, and stylized texture painting. The PaintStudy method is https://g495xl.github.io/AniLIBRARY/references/library/project/PaintStudy/Study.html and the Stroke04 report is https://g495xl.github.io/AniLIBRARY/references/library/project/Stroke04/Report.html. Keep faces protected unless I explicitly authorize face work.
+- DynamicHeads handles facial rigs, skin weights, FACS poses, cages, FBX export, and Studio validation. Start with the KingOfC construction notes at https://g495xl.github.io/AniLIBRARY/references/skill/dynamicheads/references/mask-study.html or the cage and Studio notes at https://g495xl.github.io/AniLIBRARY/references/skill/dynamicheads/references/outer-cage.html. If building a new head, also load the modeling and texturing guidance as the skill directs.
+
+Site map:
+- Study catalogs and previews: https://g495xl.github.io/AniLIBRARY/#browse-studies. Each catalog with notes has a Study notes section.
+- Skill references and study notes: https://g495xl.github.io/AniLIBRARY/references/. Use this to find the guide, report, or method for the current step.
+- Editable sources and full-resolution material: https://g495xl.github.io/AniLIBRARY/#study-packages. Expand a package's file list or use your browser's Find to identify a file path. Download and extract only the package containing the specific Blender, Painter, or source file needed.
+
+Respect the task's evidence limits. For a blind attempt, use only the permitted inputs and keep past results and reference answers out of the working stage. Previews are for browsing. Use the original files if exact colors, fine details, or editing matter. Name the notes and files you used and verify the result with the relevant skill's checks.</textarea>
+</main>
+<script>
+  const button = document.getElementById("copy-prompt");
+  const prompt = document.getElementById("starter-prompt");
+  const status = document.getElementById("copy-status");
+  button.addEventListener("click", async () => {
+    try {
+      await navigator.clipboard.writeText(prompt.value);
+      status.textContent = "Copied.";
+    } catch {
+      prompt.focus();
+      prompt.select();
+      status.textContent = "Prompt selected. Press Ctrl+C or Command+C to copy.";
+    }
+  });
+</script>
+</html>
