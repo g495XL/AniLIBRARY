@@ -1,0 +1,117 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>HairNew/README.md · Ani Library</title><link rel="stylesheet" href="../../../reader.css"><main><nav><a href="../../../../index.html">Ani Library</a> / <a href="../../../index.html">References</a></nav><h1 id="hairstudynew-218-head-studies">HairStudyNew • 218 head studies</h1>
+<p>Open <a href="../../../../catalogs/HairNew/Review.html">Review.html</a> beside the plates_final folder. Search for a study code or the numeric MeshPart ID. The arrows step through each filtered list. Click any strip to enlarge the six views. The first row is the reference, the second is the blind study, and the third is the compact copy. The regular R6 head is shown in blue-gray to distinguish it from the hair. All comparisons use geometry only.</p>
+<table>
+<thead>
+<tr>
+<th>Section</th>
+<th align="right">Placements</th>
+<th>Blind master</th>
+<th>Compact study</th>
+<th align="right">Surface F1</th>
+<th align="right">Near-head fit</th>
+<th align="right">Hair silhouette</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>A · Regular</td>
+<td align="right">59</td>
+<td>BlindA</td>
+<td>FittedA</td>
+<td align="right">69.20%</td>
+<td align="right">49.14%</td>
+<td align="right">93.02%</td>
+</tr>
+<tr>
+<td>B · Mixed hair and accessories</td>
+<td align="right">127</td>
+<td>BlindB</td>
+<td>FittedB</td>
+<td align="right">76.48%</td>
+<td align="right">60.09%</td>
+<td align="right">94.18%</td>
+</tr>
+<tr>
+<td>C · Supplied head and hair</td>
+<td align="right">32</td>
+<td>BlindC</td>
+<td>FittedC</td>
+<td align="right">44.59%</td>
+<td align="right">39.23%</td>
+<td align="right">84.60%</td>
+</tr>
+<tr>
+<td>All placements, equal weights</td>
+<td align="right">218</td>
+<td></td>
+<td></td>
+<td align="right">69.83%</td>
+<td align="right">54.07%</td>
+<td align="right">92.46%</td>
+</tr>
+</tbody></table>
+<p>Each Blender file is a grid. Search the Outliner by code, select the hair and press Numpad period. Each hair is a mesh parented to its copy of the fixed Male_Head from r6 blender rigs FIXED.blend. The heads share mesh data. The source rig has no armature. Work on a duplicate. All full-resolution studies precede reduction. Fitted A–C are reduced and locally repaired versions with no source surface transfer. The folder also retains intermediate work.</p>
+<h2 id="blind-protocol">Blind protocol</h2>
+<p>HairStudyNew.blend contains one joined object. To make individual view sets, the rendering tool used group labels from the matching NewHairStudy OBJ and checked spatial correspondence with the Blend geometry. It read the source to separate and render placements. The modeling process received the studio-lit RGB views and their camera calibration, the placement IDs and the fixed head. It received no source vertex positions, face lists, topology statistics, depth buffers, wireframes or cross-sections. This is a calibrated multi-view study. Single-photo performance may differ substantially.</p>
+<p>The regular row ran first. Each placement used 144 untextured images at 192 × 192 from three turntable sweeps. Stereo correspondence, silhouette carving and surface nets produced new sculpt meshes. The workflow adjusted ridges from visible lighting, estimated a seat for the head, cut the inner opening and relaxed contact zones. The crowns, parts and locks were reconstructed by script. Thin surfaces, interior roots, separate tips, ornaments, open ribbons and overlapping layers are the main weaknesses. Repeated placements remain separate, so 218 entries need not represent 218 unique designs.</p>
+<p>The blind Blend files were saved, hashed and reopened. Membership, nonempty geometry and finite positions were verified for every pair. The comparison tool required all three matching hashes before exporting the geometry for inspection. The renderer, blind reconstruction and scoring code are separate. The original Blend was read with automatic scripts disabled and never saved. No texture or material edits were made.</p>
+<h2 id="how-to-interpret-the-scores">How to interpret the scores</h2>
+<ul>
+<li><strong>Surface F1</strong> uses 4,096 area-weighted samples each way with fixed seeds and nearest-triangle distances. A sample passes within 1% of the reference hair bounding-box diagonal. F1 is the harmonic mean of precision and coverage. The same tests at 0.5% and 0.02 units appear in the CSV. No best-fit alignment was used for the reported scores.</li>
+<li><strong>Near-head fit</strong> uses the same 4,096 area-weighted points on the regular head. Compare each point&#39;s nearest distance to each hair. Include points within 0.15 units of either hair. Fit is the percentage with an absolute gap difference of at most 0.05 units, about 4.2% of head width. This measures gap agreement. It can favor a build that reproduces an original intersection. Rest intersections are checked independently.</li>
+<li><strong>A and B</strong> have no supplied head position. Both sides use the same blind seat and scale. Fifty-two standalones used a uniform size adjustment before comparison. These scores measure agreement on the chosen rig and cannot establish an artist&#39;s intended anchor.</li>
+<li><strong>C</strong> has a supplied head. After locking the builds, the inspection tool selected the likely head component and estimated its center by fitting the regular rounded head profile. Several source heads are partial. The blind placement stays fixed while the original hair is measured relative to its own head. The median center error was 0.074 units. Non-head objects, including ornaments and occasional face details, remain in the comparison group. The automated separation can leave remnants or remove close-fitting tips.</li>
+<li><strong>Silhouette</strong> is the mean intersection over union of six aligned hair-only masks at 224 × 224. The regular head is excluded. This outline measure misses internal layers and surface ridges.</li>
+<li><strong>Compression</strong> preserved 99.85% mean outline overlap against the blind master. The compact studies averaged 69.81% F1 and 53.99% fit against the references. Maximum individual totals including one head were 6,867 vertices and 13,406 triangles. The grid files contain many separate pairs. All reopened compact meshes passed the rest intersection and over-shared-edge checks. 152 have open borders, including cut inner edges. Inspect seams, small floating pieces and merged locks before reuse. No shoulder, neck or motion tests were run.</li>
+</ul>
+<h2 id="what-the-topology-inspection-taught">What the topology inspection taught</h2>
+<table>
+<thead>
+<tr>
+<th>Section</th>
+<th align="right">Median hair width / head width</th>
+<th align="right">Depth / head width</th>
+<th align="right">Height / head width</th>
+<th align="right">Median original triangles</th>
+<th align="right">Median separate islands</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>A</td>
+<td align="right">1.69</td>
+<td align="right">1.51</td>
+<td align="right">2.62</td>
+<td align="right">3,988</td>
+<td align="right">20</td>
+</tr>
+<tr>
+<td>B</td>
+<td align="right">1.93</td>
+<td align="right">1.78</td>
+<td align="right">2.32</td>
+<td align="right">3,945</td>
+<td align="right">9</td>
+</tr>
+<tr>
+<td>C</td>
+<td align="right">1.59</td>
+<td align="right">1.51</td>
+<td align="right">1.55</td>
+<td align="right">3,344.5</td>
+<td align="right">6.5</td>
+</tr>
+</tbody></table>
+<p>Dimensions include fitted scale and ornaments. Ratios describe this set and should not be imposed on a new design. The head measures about 1.198 units across and 1.202 high. Across all placements the median original hair group used 7,609 stored vertices but only 1,938 distinct positions at five-decimal precision. Splits can encode seams and shading. Preserve separate shells when their gaps or overlap convey the shape.</p>
+<ul>
+<li><a href="../../../../catalogs/HairNew/Review.html#A020">A020 · part 634</a> has one connected source shell. Its main spikes survived with 86.81% F1 and 79.01% fit. Thin tips still rounded off.</li>
+<li><a href="../../../../catalogs/HairNew/Review.html#A001">A001 · part 174</a> has 87 source islands. A 93.47% outline overlap coexists with only 37.57% F1 and 13.70% fit. Plan the inner cap, rear fan and separate tapered rows before sculpting these styles.</li>
+<li><a href="../../../../catalogs/HairNew/Review.html#A032">A032 · part 649</a> has 23 islands. The paired braids retained an outline of 94.18% but reached only 21.67% fit. Keep the crossing order and sculpt the gaps between lobes.</li>
+<li><a href="../../../../catalogs/HairNew/Review.html#B025">B025 · part 66</a> has a high hat. Its outline can dominate the measurements. Assess the under-brim hairline separately from hat height and hanging ends.</li>
+<li><a href="../../../../catalogs/HairNew/Review.html#C005">C005 · part 708</a> exposed a large anchor error. Its surface F1 was 24.69% on the head and 61.24% in the original camera frame. A simple shift can improve surface agreement while leaving the interior opening wrong.</li>
+</ul>
+<p>Among standalones, 24 single-island originals averaged 79.86% F1 and 63.28% fit. The 65 with at least 20 islands averaged 69.41% F1 and 50.97% fit. The compact reconstructions have a median of one island. Additional sculpt density alone cannot restore the absent overlaps.</p>
+<h2 id="audit-files">Audit files</h2>
+<p><a href="../../../../catalogs/HairNew/Scores.csv">Scores.csv</a> contains the original IDs, dimensions, stored and welded counts, islands, boundaries, head shifts, fit scales, precision, coverage and both stages. Vertices and triangles in the columns named vertices and triangles include the regular head. The columns v, t, finalV and finalT are hair-only. Silhouette and fit values are percentages. Border counts and edge diagnostics use triangulated geometry. Original connectivity groups positions rounded to five decimals. Head-to-hair overlap counts are triangle pairs. Frame metrics for C compare in camera space as a diagnostic only. Blind and fitted JSON files record checksums and individual pair budgets. Use a fresh directory for a repeat study and keep post, audit, results, original topology and this report away from any new blind trial.</p>
+<h2 id="separate-guided-c-trial">Separate guided C trial</h2>
+<p>Guided C uses the head centers measured after inspection. The same photographic drafts were cut again around the regular head at the measured locations, with a revised inner margin and small-fragment cleanup. The guided compact file averaged 69.69% surface F1 and 41.89% fit. Fit rose for 22 of 32 compared with the blind masters. These figures are outside the blind totals. The original camera-frame diagnostic averaged 68.41% F1 and 37.18% fit. The guided trial changed both anchor and cutout, so these comparisons do not isolate a single cause.</p>
+<p>For new paired references, line up the visible lower head before shaping the crown and retain that seat across all cameras. Judge the temple opening, forehead, ears and nape individually. Use a continuous underlayer for support where the design calls for one and build distinct outer shells for repeated spiky tiers, braid crossings and flyaways. Recheck per-region head clearance before reduction.</p>
+</main></html>

@@ -1,0 +1,145 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Ink02/Report.md · Ani Library</title><link rel="stylesheet" href="../../../reader.css"><main><nav><a href="../../../../index.html">Ani Library</a> / <a href="../../../index.html">References</a></nav><h1 id="faces-and-hair-blind-pass-02">Faces and hair | Blind pass 02</h1>
+<p><a href="../../../../catalogs/Ink02/Index.html">Compare all 254 subjects</a> · <a href="../../../../catalogs/Ink02/Detail.png">Four close comparisons</a> · <a href="../../../../catalogs/Ink02/Change.csv">Every change</a> · <a href="../../../../catalogs/Ink02/Results.csv">Current scores</a> · <a href="../../../../catalogs/Ink02/Angles.csv">Angles</a> · <a href="../../../../catalogs/Ink02/Contours.csv">Contour evidence</a></p>
+<p>Both hair collections exceeded 92% mean contour agreement on three withheld views. Every collection mean for face features, hair color, overlap and overall match held or improved. Individual exceptions remain. The main metric allows a two-pixel displacement at 320 × 320.</p>
+<table>
+<thead>
+<tr>
+<th>Blender file</th>
+<th align="right">Subjects</th>
+<th align="right">Hair contours, first → second</th>
+<th align="right">Overall match, first → second</th>
+<th align="right">Hair contours ≥ 92%</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>FaceStudy</td>
+<td align="right">95 placements</td>
+<td align="right">—</td>
+<td align="right">98.85 → 99.62%</td>
+<td align="right">—</td>
+</tr>
+<tr>
+<td>LiteB</td>
+<td align="right">127 hair only</td>
+<td align="right">91.90 → <strong>94.76%</strong></td>
+<td align="right">95.96 → 97.57%</td>
+<td align="right">104/127</td>
+</tr>
+<tr>
+<td>LiteC</td>
+<td align="right">31 visible face and hair pairs</td>
+<td align="right">91.68 → <strong>96.18%</strong></td>
+<td align="right">97.07 → 98.20%</td>
+<td align="right">28/31</td>
+</tr>
+<tr>
+<td><a href="../../../../catalogs/Ink02/Index.html#C001">C001</a></td>
+<td align="right">1 visible hair, no expression</td>
+<td align="right">97.21 → 98.94%</td>
+<td align="right">96.11 → 97.58%</td>
+<td align="right">1/1</td>
+</tr>
+</tbody></table>
+<p>All 32 LiteC hairstyles together averaged 96.26% on contours. The earlier LiteB mean stored in the CSV is 91.9048% and rounds directly to 91.90%. The previously published 91.91% used an intermediate rounded value. The LiteB increase is 2.85 percentage points. The paired LiteC increase is 4.49 points.</p>
+<h2 id="view-and-edit">View and edit</h2>
+<p>Open the <a href="../../../../catalogs/Ink02/Index.html">gallery</a> locally. Filter by ID or feature, sort by weakest contours and choose a camera or a stage. <strong>Show first pass</strong> changes the image while the score panel keeps the new results and the numeric comparison. The first-pass switch relies on the adjacent InkStudy folder. The design observations are the original reference notes, loaded for review after the second freeze. The score changes and review notes describe this pass.</p>
+<p>The packed Blender copies are separate from the masters and first pass. Use Material Preview or a render for the inner-cap color. Solid texture mode can show the external pigment on both sides. The LiteB heads remain unpainted. LiteC is intended for the supplied hair and head together. Do not assume covered skin is ready for a hair swap. Direct Blender renders are available for <a href="../../../../catalogs/Ink02/FaceStudy-preview.png">the faces</a>, <a href="../../../../catalogs/Ink02/LiteB-preview.png">LiteB</a> and <a href="../../../../catalogs/Ink02/LiteC-preview.png">LiteC</a>.</p>
+<p>There are 286 native 2048 × 2048 Base Color exports, 1,134 Painter fills and 848 mask effects across 36 books. Each nonuniform set uses a ground and value-separated color layers made from the new 3D stroke art. A mask can control several regions. For an isolated edit duplicate a layer, add a local selection and repaint only the chosen feature. Select the painted object in Blender to see its Paint set and Painter project properties. A paired C set uses a D set with the same number for skin.</p>
+<p>The drive had little free space. Eight saved native projects were retained and reopened for verification. One additional book was rebuilt and checked. All 36 books keep their meshes, sources, grayscale masks, manifests and tested rebuild path. The loose maps are in Color. The full records are in Books.</p>
+<table>
+<thead>
+<tr>
+<th>Ready Painter projects</th>
+<th>Contents</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>B_01, B_02, B_07, B_14, B_16</td>
+<td>B001–016, B049–056, B105–112 and B121–127</td>
+</tr>
+<tr>
+<td>C_05, C_07</td>
+<td>C017–020 and C025–028 with their corresponding heads</td>
+</tr>
+<tr>
+<td>F_08, F_09</td>
+<td>F057–072 including the soft blush studies</td>
+</tr>
+</tbody></table>
+<p>To regenerate a compact project on this machine, finish the current Painter session and use Rebuild.ps1 from the Ink02 directory. Replace the book ID with the gallery entry. The command checks the inputs, launches a dedicated Painter session, verifies the fill and mask counts, then saves into Rebuilt. It refuses to overwrite an existing rebuild. B_02 was tested from its compact inputs.</p>
+<pre><code class="language-powershell">.\Rebuild.ps1 -Book F_02
+</code></pre>
+<p>Painter flagged a pending change after exporting B_14. That session was saved separately as B14Session.spp before reopening and exporting the original B_14.spp. Use the book linked above for the frozen version.</p>
+<h2 id="what-improved-and-what-still-needs-work">What improved and what still needs work</h2>
+<p><img src="../../../../catalogs/Ink02/Detail.png" alt="Reference, first pass and second pass" loading="lazy"></p>
+<ul>
+<li><strong>Blush.</strong> On the <a href="../../../../catalogs/Ink02/Blush.csv">12 preselected faces</a>, average absolute RGB error in smooth under-eye regions fell from 3.59 to 0.84 levels out of 255, a 76.6% reduction. All 12 improved. The broader cheek windows including ink fell from 8.49 to 3.33. In F067 the nested pink bands became a continuous warm fade. The lower lashes, small marks and smile now separate from it. Some fine hatching in F065 is still too soft. The smooth-region high-frequency residual is 0.69 against 0.88 in the reference, so there is some oversmoothing.</li>
+<li><strong>Fine pale strands.</strong> On <a href="../../../../catalogs/Ink02/White.csv">18 selected hairstyles over 54 held frames</a>, mean absolute brightness error on 156,430 pale pixels near a dark separator fell from 11.20 to 7.78 levels, about 30.6%. The fraction still above the brightness threshold rose from 87.11% to 90.96%. C017 went from 74.04% to 88.55% retained and B121 from 79.68% to 91.59%. B014, B036 and B118 had slightly higher brightness error. The test also picks up pale ornament edges. It cannot count individual hairs.</li>
+<li><strong>B109.</strong> The lining now ends cleanly at the white fringe. The bright-and-dark alternation still loses contrast at grazing angles. Its contour match is 99.63% but the overall match is 90.37%, the only LiteB result below 92% for overall match. The weakest hair view is 88.63% at 72° / 38°.</li>
+<li><strong>Flat masses and small accents.</strong> In B124, fine false lines spread through the gold inset beneath the dark spikes. Its contour score fell to 43.07%. In C023 a tiny pink iris accent on the hair-associated surface was lost. Only 52 reference edge pixels contributed to one view and the other two views had no detectable hair contours. Its 66.67% shows the sensitivity of sparse evidence. C017 has a stray pale mark beneath the chin from below. Inspect the actual pictures.</li>
+<li><strong>Individual changes.</strong> All 127 LiteB hair matches and 31 paired LiteC overall matches improved. LiteB contour scores improved on 115, declined on 11 and tied on one. All 31 paired hair contour scores improved. FaceStudy F012 and F071 declined by 0.24 and 0.59 points on expression score. Five paired face subscores also declined, most on C014 at 0.97 points. The largest drops and every other change are in <a href="../../../../catalogs/Ink02/Change.csv">Change.csv</a>. The gallery highlights exceptions. No corrections were made after review.</li>
+</ul>
+<h2 id="controls-and-scoring">Controls and scoring</h2>
+<p>The same subject set and the broad failure types were familiar. All painting observations were fresh model displays. The original texture PNGs, original UVs, earlier stroke plans, scored renders and prior results files were excluded from painting. The previously prepared independent receiving geometry and its blank UV layout were reused. The unpainted row was excluded. FaceStudy used the expressly requested face studies and LiteC expressions. All held reference frames were rendered after sealing the new maps.</p>
+<p>A program fitted complete 3D marks to permitted working views. This was <strong>numerically assisted painting</strong>. The brush chose one pigment and opacity profile for an entire mark, fitting the combined color change across working views. It replayed 5,107,173 marks on the receiving meshes without camera projection. Blender furnished reference displays. Substance 3D Painter 12 assembled editable texture fills and effects and exported the maps. This was neither a freehand-only exercise nor an evaluation of arbitrary unseen art styles.</p>
+<p>Compared with the first pass, the brush can blend a full range of pigments. Hair used 18 working angles with three samples per pixel and improved silhouette alignment. The hair front is a working view with different sampling between passes. The front face checks use the same feature window as before. The extra cameras and alignment changed alongside the brush, so the full gain cannot be attributed to any one technique.</p>
+<table>
+<thead>
+<tr>
+<th>Independent check</th>
+<th align="right">LiteB</th>
+<th align="right">LiteC pairs</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Earlier mean color → current</td>
+<td align="right">97.89 → 98.63%</td>
+<td align="right">96.88 → 97.86%</td>
+</tr>
+<tr>
+<td>Earlier mean overlap → current</td>
+<td align="right">98.02 → 98.93%</td>
+<td align="right">97.96 → 99.07%</td>
+</tr>
+<tr>
+<td>Earlier hair match → current</td>
+<td align="right">95.96 → 97.57%</td>
+<td align="right">94.91 → 96.96%</td>
+</tr>
+<tr>
+<td>New texture alone, contour agreement</td>
+<td align="right">94.49%</td>
+<td align="right">96.18%</td>
+</tr>
+<tr>
+<td>New material, earlier framing, contour agreement</td>
+<td align="right">94.51%</td>
+<td align="right">95.92%</td>
+</tr>
+<tr>
+<td>New material, earlier framing, hair match</td>
+<td align="right">96.33%</td>
+<td align="right">95.03%</td>
+</tr>
+<tr>
+<td>Exact edge locations, nonempty views</td>
+<td align="right">73.06%</td>
+<td align="right">73.26%</td>
+</tr>
+<tr>
+<td>Within one pixel, nonempty views</td>
+<td align="right">91.91%</td>
+<td align="right">93.36%</td>
+</tr>
+<tr>
+<td>Within two pixels, nonempty views</td>
+<td align="right">94.70%</td>
+<td align="right">95.96%</td>
+</tr>
+</tbody></table>
+<p>The <a href="../../../../catalogs/Ink02/Fixed.csv">fixed-framing check</a> verified pixel-identical withheld hair references and matching geometry and UV files for both runs. It applied the first pass alignment to the new frozen textures. Both contour means still passed, and both hair matches improved. Some of the main score gain comes from placement. A separate uniform reverse color was supported by working views for 30 hair materials. The texture-only check disables that branch.</p>
+<p>Standalone front face color went from 98.98% to 99.54%, and contour agreement from 98.71% to 99.70%. The separate whole-head oblique match rose from 99.08% to 99.35%. Visible LiteC faces averaged 99.44%, up from 99.23%. The 31 paired results average face and hair equally. C001 is reported separately.</p>
+<p>Color is 100 times one minus the mean absolute sRGB channel error on shared foreground divided by 255. Hair match averages color multiplied by fractional foreground intersection over union across three held angles. The face score equally weights front color and internal contours in the visible feature window. Images are measured at 320 × 320. Angles 10, 11 and 12 are 25° / −13°, −125° / 21° and 72° / 38°. Contours use a 3 × 3 Gaussian at sigma 0.65, Canny 32/65, two-pixel erosion of shared coverage and two-direction hits in a square window. The earlier metric gives a perfect tie to two empty edge sets. The strict check excludes those views and retains unilateral misses. There were 377/381 nonempty LiteB and 88/93 nonempty paired LiteC views.</p>
+<p>The extra wash test uses symmetric ellipses below the eyes on 512-pixel fronts. A local five-pixel grayscale range below 16 defines a smooth area. The pale-strand check uses reference luminance at least 195 next to a drop of 50 within two pixels on common hair interiors. Both checks are descriptive and keep their own sample masks. They do not alter the headline scores.</p>
+<p><a href="Protocol.html">Protocol</a> · <a href="Regions.html">Regions</a> · <a href="../../../../catalogs/Ink02/Stages.csv">Broad and fine stages</a> · <a href="../../../../catalogs/Ink02/lock.json">Freeze manifest</a> · File verification · Painter verification · Rebuild verification</p>
+</main></html>

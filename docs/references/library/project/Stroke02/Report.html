@@ -1,0 +1,90 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Stroke02/Report.md · Ani Library</title><link rel="stylesheet" href="../../../reader.css"><main><nav><a href="../../../../index.html">Ani Library</a> / <a href="../../../index.html">References</a></nav><h1 id="anitexture-02-independent-surface-paint">AniTexture 02 · Independent surface paint</h1>
+<p><a href="../../../../catalogs/Stroke02/Index.html">Open the gallery</a> · <a href="../../../../catalogs/Stroke02/Results.csv">Piece results</a> · <a href="../../../../catalogs/Stroke02/Assemblies.csv">Assembly results</a> · <a href="../../../../catalogs/Stroke02/Review/Cadet_turn.png">Cadet turnaround</a> · <a href="../../../../catalogs/Stroke02/Corrections/BeforeAfter.png">Guided corrections</a></p>
+<h2 id="results">Results</h2>
+<p>The 491 selected pieces average <strong>79.38%</strong> on the repeat cameras, down 17.52 percentage points from the earlier projection pass. Median match is 80.48%. A new angle generated after locking the work scored <strong>79.18%</strong>. Each piece counts equally. Neither percentage measures exact texture identity.</p>
+<table>
+<thead>
+<tr>
+<th>Group</th>
+<th align="right">Count</th>
+<th align="right">Previous projection</th>
+<th align="right">No projection</th>
+<th align="right">New angle</th>
+<th align="right">Interior edge agreement</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Accessories</td>
+<td align="right">12</td>
+<td align="right">96.12%</td>
+<td align="right">81.19%</td>
+<td align="right">81.05%</td>
+<td align="right">51.34%</td>
+</tr>
+<tr>
+<td>Anatomy</td>
+<td align="right">66</td>
+<td align="right">96.25%</td>
+<td align="right">73.44%</td>
+<td align="right">72.86%</td>
+<td align="right">46.27%</td>
+</tr>
+<tr>
+<td>Armor</td>
+<td align="right">70</td>
+<td align="right">96.41%</td>
+<td align="right">77.70%</td>
+<td align="right">78.05%</td>
+<td align="right">62.88%</td>
+</tr>
+<tr>
+<td>Clothing</td>
+<td align="right">203</td>
+<td align="right">97.01%</td>
+<td align="right">77.59%</td>
+<td align="right">77.15%</td>
+<td align="right">46.13%</td>
+</tr>
+<tr>
+<td>Hair</td>
+<td align="right">104</td>
+<td align="right">98.67%</td>
+<td align="right">88.64%</td>
+<td align="right">88.48%</td>
+<td align="right">45.03%</td>
+</tr>
+<tr>
+<td>Non-blocky</td>
+<td align="right">36</td>
+<td align="right">93.65%</td>
+<td align="right">76.26%</td>
+<td align="right">76.96%</td>
+<td align="right">49.25%</td>
+</tr>
+<tr>
+<td>All</td>
+<td align="right">491</td>
+<td align="right">96.90%</td>
+<td align="right"><strong>79.38%</strong></td>
+<td align="right"><strong>79.18%</strong></td>
+<td align="right"><strong>48.66%</strong></td>
+</tr>
+</tbody></table>
+<p>The average shared color similarity was 80.10% and silhouette overlap was 99.10%. Only 30.22% of common foreground pixels were within an average channel error of 12. The geometry and broad color family often read correctly even when the pattern placement was wrong. A dark upper sleeve and a light cuff can have the same palette as the reversed arrangement. The five weakest cases illustrate that failure.</p>
+<h2 id="what-was-independent">What was independent</h2>
+<p>The original visible model was available as a reference. The first test had already been seen in this conversation. This is a repeat on familiar subjects, with one new held-out view. The rebuilt, source-guided geometry and its independent UVs were reused to hold shape constant. The face exclusions remained in force, including 97 omitted face entries and protection on 18 mixed pieces. No original UVs, texture PNGs or earlier projected paint were used to construct the new catalog maps.</p>
+<p>For color selection, the script reduced visible, masked front and back observations to unordered color swatches and their frequencies. The drawing functions receive no source pixels or camera coordinates. Artist-specified paths, analytic shapes, garment coordinates and repeated procedural design families create grayscale masks on the target surface. Native Painter color fills receive those masks. Painter 12 creates the final composite, saves the SPP and exports Base Color directly. The catalog contains 3,166 selected fills. This was programmatic painting using editable masked fills. No freehand strokes were performed. Different pieces share design rules, so some are clearly simplified and some have missing motifs. This is not an exact reproduction of the original artwork or a test of manually drawing 491 individual pieces.</p>
+<p>All final map choices were made before <a href="../../../../catalogs/Stroke02/lock.json">locking hashes</a>. The repeat cameras are yaw and elevation (24°, −12°), (−126°, 19°) and (71°, 43°). The new camera is (−61°, −22°). The first image row is a front view for inspection. The following three are the repeat comparison and the last is the new camera. To keep the old test comparable, scoring uses the same 320-square view buffers. These thumbnails do not show native 2K detail. Use the linked PNGs and Blender libraries to check the real maps.</p>
+<p>For each camera, color agreement equals one minus the mean absolute sRGB channel difference on common foreground divided by 255. Multiply by silhouette intersection over union, then average the three products to compute each repeat score. Difference is 100% less that score. The new view is calculated separately. Edge agreement checks interior Canny contours within two pixels, with full credit for two empty edge sets. Group scores average their members. They do not measure how the pieces shade one another.</p>
+<h2 id="files">Files</h2>
+<p>Assemblies.blend uses the adjacent six Blender libraries. Keep them together. The 80 sets contain 169 linked placements. Use the Outliner to find a piece by ID and frame the selection. Each object records its Painter book and texture set. <a href="../../../../catalogs/Stroke02/Index.html">The gallery</a> maps each ID to the selected SPP and the exported PNG. The catalog uses 87 Painter projects. Earlier experiments in Books and Color have been retained separately from the selections in Results.csv. Follow the gallery for the selected work.</p>
+<p>The 87 selected catalog projects and Cadet were reopened in Painter and checked for resolution, fill counts, base-color sources and masks. Blender verified all selected packed map hashes and sizes, UV layers, mixed-piece exclusions and linked assembly counts. Only the base-color channel was repainted and compared.</p>
+<h2 id="cadet-correction">Cadet correction</h2>
+<p>4K Painter · Packed Blender · <a href="../../../../catalogs/Stroke02/Color/Cadet.png">4K map</a> · <a href="../../../../catalogs/Stroke02/mirror.json">Mirror measurements</a></p>
+<p>The previous design switched to different trim rules at the side, and the belt changed height with signed horizontal position. The new design draws both sides using one continuous angle, a common belt elevation and mirrored hardware. Its front and rear remain distinct. The mean absolute RGB error on overlapping opposite profiles after flipping fell from 7.89 to 1.00 levels out of 255 in 960-square renders. Minor differences remain because of mesh shape, UV sampling and filtering. This separate red outfit is not the original navy meshpart367 test.</p>
+<h2 id="resolution">Resolution</h2>
+<p>The original shared 2048-square atlases allocated only 512 × 512 per part. This pass assigns each item a dedicated 2048 × 2048 set, a sixteenfold pixel budget. Cadet uses a native 4096 × 4096 set. The masks were drawn at the target size and Painter exported with infinite dilation. Actual density depends on packing and surface area. Increasing the export size alone cannot reconstruct detail that was never painted. Adobe documents <a href="https://experienceleague.adobe.com/en/docs/substance-3d-painter/using/interface/texture-set/texture-set-settings">texture set resolution</a>, <a href="https://experienceleague.adobe.com/en/docs/substance-3d-painter/using/getting-started/export/export-window/export-settings">set-specific export overrides</a> and <a href="https://experienceleague.adobe.com/en/docs/substance-3d-painter/using/technical-support/workflow-issues/export-issues/texture-dilation-or-padding">padding for mipmaps</a>.</p>
+<h2 id="post-review-work">Post-review work</h2>
+<p><a href="../../../../catalogs/Stroke02/Corrections/BeforeAfter.png">Original, blind, corrected</a> · SPP · Blender · <a href="../../../../catalogs/Stroke02/Corrections/After.csv">Scores</a></p>
+<p>The five weakest pieces were repainted after the comparison. The rows show meshpart113 (36.03 → 88.51), meshpart469 (45.80 → 95.88), meshpart390 (47.84 → 88.17), meshpart396 (52.76 → 65.75) and meshpart546 (53.32 → 84.59). Fixes included reversing the wrong fabric-to-skin transition, moving the cuff to the wrist and separating the pale outer coat from the dark inner clothing. These are guided scores. The blind files and averages remain unchanged.</p>
+</main></html>

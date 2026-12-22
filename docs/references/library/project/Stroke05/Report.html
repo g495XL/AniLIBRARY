@@ -1,0 +1,121 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Stroke05/Report.md · Ani Library</title><link rel="stylesheet" href="../../../reader.css"><main><nav><a href="../../../../index.html">Ani Library</a> / <a href="../../../index.html">References</a></nav><h1 id="anitexture-pass-05">AniTexture · Pass 05</h1>
+<p><a href="../../../../catalogs/Stroke05/Index.html">Interactive comparison</a> · <a href="../../../../catalogs/Stroke05/Compare.png">Four examples</a> · Packed Blender collection · <a href="Plan.html">Protocol</a> · <a href="../../../../catalogs/Stroke05/lock.json">Frozen manifest</a></p>
+<p><strong>Linework and folds both passed the 92% mean target.</strong> This is a new blind repaint of all 36 pieces in the 41 established detail checks. The rest of the 491-piece catalog was outside this test. Both versions were evaluated again on the same pieces. No guided correction was applied.</p>
+<h2 id="what-changed">What changed</h2>
+<table>
+<thead>
+<tr>
+<th>Fixed front crops</th>
+<th align="right">Pass 04 edges</th>
+<th align="right">Pass 05 edges</th>
+<th align="right">At least 92%</th>
+<th align="right">Pass 04 color</th>
+<th align="right">Pass 05 color</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><a href="../../../../catalogs/Stroke05/Review/Linework.png">Linework</a></td>
+<td align="right">91.12%</td>
+<td align="right"><strong>96.31%</strong></td>
+<td align="right">7 / 8</td>
+<td align="right">96.51%</td>
+<td align="right">97.71%</td>
+</tr>
+<tr>
+<td><a href="../../../../catalogs/Stroke05/Review/Folds.png">Folds</a></td>
+<td align="right">90.21%</td>
+<td align="right"><strong>96.19%</strong></td>
+<td align="right">9 / 10</td>
+<td align="right">98.42%</td>
+<td align="right">98.81%</td>
+</tr>
+<tr>
+<td><a href="../../../../catalogs/Stroke05/Review/Ornaments.png">Ornaments</a></td>
+<td align="right">97.03%</td>
+<td align="right"><strong>97.08%</strong></td>
+<td align="right">11 / 11</td>
+<td align="right">96.73%</td>
+<td align="right">97.01%</td>
+</tr>
+<tr>
+<td><a href="../../../../catalogs/Stroke05/Review/Hair.png">Hair</a></td>
+<td align="right">94.22%</td>
+<td align="right"><strong>94.22%</strong></td>
+<td align="right">9 / 12</td>
+<td align="right">98.26%</td>
+<td align="right">98.26%</td>
+</tr>
+</tbody></table>
+<p>These figures measure contours inside fixed <strong>working-front</strong> crops on a 320-pixel frame. The check accepts a corresponding edge within two pixels along each axis. It counts both directions and erodes the common foreground before Canny detection. All 41 reference crops contained edges. Several checks come from the same object. Each crop has equal weight. <a href="../../../../catalogs/Stroke05/Details.csv">Individual measurements</a> include both missed and extra pixels.</p>
+<p>As a sensitivity test, <a href="../../../../catalogs/Stroke05/Tolerance.csv">one-pixel agreement</a> rose from 87.22% to 93.84% for lines and 87.49% to 94.01% for folds. Exact pixel agreement rose from 66.87% to 76.75% and 67.56% to 78.08% respectively. These stricter tests use the same saved exports. None influenced the paint.</p>
+<h2 id="independent-angles">Independent angles</h2>
+<table>
+<thead>
+<tr>
+<th>36 pieces, paired cameras</th>
+<th align="right">Prior match</th>
+<th align="right">New match</th>
+<th align="right">Prior color</th>
+<th align="right">New color</th>
+<th align="right">Prior edges</th>
+<th align="right">New edges</th>
+<th align="right">Within 12, prior → new</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Original three withheld angles</td>
+<td align="right">97.11</td>
+<td align="right"><strong>97.30</strong></td>
+<td align="right">97.58</td>
+<td align="right">97.78</td>
+<td align="right">92.44</td>
+<td align="right">93.83</td>
+<td align="right">89.77 → 90.92</td>
+</tr>
+<tr>
+<td>Fourth, −37° / +16°</td>
+<td align="right">97.14</td>
+<td align="right"><strong>97.38</strong></td>
+<td align="right">97.62</td>
+<td align="right">97.86</td>
+<td align="right">93.44</td>
+<td align="right">94.64</td>
+<td align="right">89.16 → 90.52</td>
+</tr>
+<tr>
+<td>New, +52° / −17°</td>
+<td align="right">96.89</td>
+<td align="right"><strong>97.16</strong></td>
+<td align="right">97.38</td>
+<td align="right">97.64</td>
+<td align="right">91.95</td>
+<td align="right">93.34</td>
+<td align="right">87.72 → 89.22</td>
+</tr>
+<tr>
+<td>Five-angle average</td>
+<td align="right">97.07</td>
+<td align="right"><strong>97.29</strong></td>
+<td align="right">97.55</td>
+<td align="right">97.77</td>
+<td align="right">92.54</td>
+<td align="right">93.90</td>
+<td align="right">89.24 → 90.50</td>
+</tr>
+</tbody></table>
+<p>Percentages use common-foreground mean absolute sRGB channel error. Color equals one minus that error divided by 255. Match multiplies color by silhouette intersection over union for each camera before averaging. The five-angle difference from 100 is 2.71 points and the mean silhouette overlap is unchanged at 99.50%. Within 12 counts foreground pixels with mean absolute channel error at most 12. The weakest mean camera for match was +71° / +43° at 97.07%. The lowest three-camera piece match was 85.67% on meshpart492. <a href="../../../../catalogs/Stroke05/Results.csv">Results</a> cover the three repeat angles and <a href="../../../../catalogs/Stroke05/Angles.csv">Angles</a> contains both versions for every view.</p>
+<h2 id="what-i-see-in-the-paintings">What I see in the paintings</h2>
+<ul>
+<li><strong>Coat lining, meshpart590.</strong> The bright vertical front trim and the plain inner panel are different surfaces. The previous horizontal mottling is gone. The linework crop moved from 72.53% to 99.12%. The same improvement appears on obliques. Facing, stroke count and antialiasing changed together, so the size of the gain cannot be assigned to facing alone.</li>
+<li><strong>Dark trousers, meshpart635.</strong> The broad diagonal roll reads more clearly. Edge agreement reached 100% on just 131 reference edge pixels. The original has smoother intermediate values. A perfect edge match here leaves visible tonal steps.</li>
+<li><strong>Red jacket, meshpart618.</strong> The waist still has stray pale marks. The front crop reached 90.18%, with 604 extra and 69 missed contour pixels. Try isolating the hem, lapel and undershirt by receiving component on a future attempt. Another global sharpening pass risks reinforcing the error.</li>
+<li><strong>Dark sleeve, meshpart469.</strong> The narrow contact under the ridge still fades too early. 81.94% edges with 84 missed and zero extra pixels despite 99.55% color. Preserve an independent tapered contact and soften the raised roll separately.</li>
+<li><strong>Cost of the change.</strong> Three linework, two fold and three ornament checks declined individually. All three ornament drops were below 0.40 points. The crossed collar on meshpart460 gained color but lost 1.43 points of whole-view edges over five cameras. The small gold pendant still reads red. A rare accent can disappear from a 16-ink palette. Check inventory and hue separately from edges. The three hair controls below 92% were meshpart164, meshpart323 and meshpart552. The test preserves the group averages but does not certify every piece.</li>
+</ul>
+<h2 id="how-the-test-was-run">How the test was run</h2>
+<p>Only the ten permitted working renders of the familiar models and the face-filtered receiving geometry with independent UVs informed the paint. Three pieces used fitted receiving geometry and 33 used the existing evaluated recreations. No original texture, UV or earlier painting was used as a paint source. No image projection, original-surface sampling or freehand painting. The system numerically fitted whole object-space marks using 16 observed swatches. Their masks were drawn in the receiving UVs. Adobe Substance 3D Painter 12 composited editable Base Color fills and exported all 36 maps at native 2048 × 2048.</p>
+<p>The 17 linework and fold pieces used a whole-piece comparison of fresh standard and facing-restricted marks. Larger and smaller tips, shadow weighting and seven mask widths were compared on eight of the ten working views, with extra weight on front and back. A color and outlier limit constrained the decision. No crop coordinates were passed to this selection. All 17 chose facing restriction plus the shorter tip. The other 19 were painted anew as standard controls. The final plans retained 292,356 marks, including overpainting. Painter grouped them into 575 fills with 539 masked layers. Editing an ink can affect more than one garment feature.</p>
+<p>For the 17 experimental pieces, <a href="../../../../catalogs/Stroke05/Stages.csv">replaying stored stages</a> across five withheld views gave 93.07%, 94.82% and 95.17% interior edges after the broad, directional and short marks respectively. The final Painter exports gave 94.99% on that subset. The short step improved mean color from 97.91% to 97.93% before compositing. It reduced edges on four of those pieces. Compare final texture sampling separately from direct geometric replay.</p>
+<p>All six Painter projects and the exports were hashed before the comparison. The fifth angle was rendered after this lock. Saved projects reopened with their expected texture sizes, fills and mask effects. Portable replay regenerated all 539 mask arrays exactly and refitted two plans. The Blender collection was saved, reopened and checked against the export hashes. All faces were excluded. A mixed hair mesh retained 2,941 protected triangles with a blank material in Blender. See Painter audit, mask replay and <a href="../../../../catalogs/Stroke05/verified.json">Blender checks</a>.</p>
+<p>The study measures numerical reconstruction of familiar models. A new character from a single illustration requires independent landmark drawing and hypotheses for hidden regions. No result here measures that ability directly.</p>
+</main></html>

@@ -1,0 +1,97 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>HairNew/Locks/Lite/README.md · Ani Library</title><link rel="stylesheet" href="../../../../../reader.css"><main><nav><a href="../../../../../../index.html">Ani Library</a> / <a href="../../../../../index.html">References</a></nav><h1 id="r6-hair-lite">R6 hair · Lite</h1>
+<p><a href="../../../../../../catalogs/HairNew/Locks/Lite/Review.html">Review all 218</a> · <a href="../../../../../../catalogs/HairNew/Locks/Lite/Compare.jpg">Before and after</a> · <a href="../../../../../../catalogs/HairNew/Locks/Lite/Wire.jpg">Wireframes</a> · <a href="../../../../../../catalogs/HairNew/Locks/Lite/Scores.csv">Individual measurements</a></p>
+<p>Use the Lite grids for the reduced hair. Each collection has a baked hair mesh with its attached details and a separate copy of the regular R6 head. Search for the code in the Outliner, select the hair and press Numpad period. For a hair-only export select just the mesh named with the four-character code. Keep the head available to check placement.</p>
+<table>
+<thead>
+<tr>
+<th>Blender 5.0 file</th>
+<th>Contents</th>
+<th align="right">Styles</th>
+<th align="right">Mean vertices</th>
+<th align="right">Mean triangles</th>
+<th align="right">Mean outline overlap</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>LiteA</td>
+<td>Regular hair</td>
+<td align="right">59</td>
+<td align="right">1,947</td>
+<td align="right">3,249</td>
+<td align="right">99.38%</td>
+</tr>
+<tr>
+<td>LiteB</td>
+<td>Mixed styles and attached details</td>
+<td align="right">127</td>
+<td align="right">1,883</td>
+<td align="right">3,412</td>
+<td align="right">99.71%</td>
+</tr>
+<tr>
+<td>LiteC</td>
+<td>Supplied head pair studies</td>
+<td align="right">32</td>
+<td align="right">1,856</td>
+<td align="right">3,493</td>
+<td align="right">99.86%</td>
+</tr>
+<tr>
+<td>All</td>
+<td></td>
+<td align="right">218</td>
+<td align="right">1,896</td>
+<td align="right">3,380</td>
+<td align="right">99.64%</td>
+</tr>
+</tbody></table>
+<h2 id="budget-and-fit">Budget and fit</h2>
+<p>These are Blender hair-mesh counts. They include ornaments, hats and any other details already in the fitted hair. Each separate head adds 425 vertices and 846 triangles. The full grids contain many placements. The project budget applies to each individual hairstyle.</p>
+<ul>
+<li>Vertices fell from 1,549,426 to 413,429 across the set, a 73.32% reduction. Individual results range from 1,767 to 2,000.</li>
+<li>Triangles fell from 2,715,337 to 736,853, a 72.86% reduction. Individual results range from 1,915 to 3,520. Every hairstyle has at least 480 triangles of headroom against the requested 4,000-triangle ceiling.</li>
+<li>All 13,495 fitted hair and detail groups are represented by faces. The integer <strong>lock</strong> attribute now lives on faces. Adjacent sections may share edge vertices. Use the original Curves grids for independent edits. The project retains the unchanged Wear comparison grids and full-resolution masters in the sibling Models folder.</li>
+<li>I reopened all three Lite files and verified counts, group membership, parenting, placement, head geometry, finite coordinates and head intersections. The checks found zero hair-to-head triangle intersections, loose vertices, duplicate indexed faces, collapsed triangles at the tested threshold, over-shared edges or inconsistent adjacent winding. Open edges remain on intentional ribbons, return cuts and the underside.</li>
+<li>The total number clear of body contacts at rest remained 21. Nine were clear at rest and all four temporary yaw checks of ±15° and ±30°. These are head-fitted studies. The longer styles still need clearance work for a specific torso and outfit. Raw triangle-pair counts depend on tessellation.</li>
+<li>Shading uses baked custom corner normals. Sharp edges, normal splits and export options can increase the imported vertex count. Recheck the exported mesh in its destination. This package was tested in Blender. No Roblox upload or marketplace validation was performed.</li>
+</ul>
+<h2 id="what-to-look-at">What to look at</h2>
+<p>Compare <a href="../../../../../../catalogs/HairNew/Locks/Lite/Review.html#A020">A020</a> for layered tips, <a href="../../../../../../catalogs/HairNew/Locks/Lite/Review.html#A032">A032</a> for braid crossings and <a href="../../../../../../catalogs/HairNew/Locks/Lite/Review.html#C006">C006</a> for small accessories. Check <a href="../../../../../../catalogs/HairNew/Locks/Lite/Review.html#A053">A053</a> for fine curl spacing and <a href="../../../../../../catalogs/HairNew/Locks/Lite/Review.html#B084">B084</a> for changes around the rear bun and hanging ribbons. The reduction is lossy. Fine strands can become more angular, and some narrow gaps, seam shadows and tiny tips differ from Wear.</p>
+<p>The viewer uses the same head, scale, cameras and neutral light for both meshes. Select any angle to enlarge it. Sort by outline, shading or scalp gaps to inspect the largest changes first. The earlier Wear grid is above Lite in the six-view comparison.</p>
+<h2 id="how-the-measurements-work">How the measurements work</h2>
+<p>All comparisons use the approved Wear mesh at its existing placement. Each is a compression comparison, independent of the earlier blind and source-guided study scores.</p>
+<table>
+<thead>
+<tr>
+<th>Measure</th>
+<th align="right">Mean</th>
+<th align="right">Lowest</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Six-view outline overlap</td>
+<td align="right">99.64%</td>
+<td align="right">97.16% on A053</td>
+</tr>
+<tr>
+<td>Nearby scalp-gap agreement</td>
+<td align="right">99.98%</td>
+<td align="right">98.72% on B027</td>
+</tr>
+<tr>
+<td>Surface F1 within 0.5% of the Wear diagonal</td>
+<td align="right">99.99%</td>
+<td align="right">99.35% on B109</td>
+</tr>
+</tbody></table>
+<p>Outline is the mean intersection over union of six 320-pixel hair-only masks. The lowest individual angle was 96.64% on A053. Gap agreement uses 4,096 regular-head samples, includes those within 0.15 units of either mesh and tests a difference of at most 0.05 units. Surface F1 combines 4,096 area-weighted samples in each direction with nearest-triangle distances. The CSV includes 1%, 0.5% and fixed 0.02-unit tolerances. A sample passing a tolerance can still differ visually.</p>
+<p>The CSV also records the 95th and 99th percentiles of the one-way Wear-to-Lite distance, crown and lowest-tip height changes, and average absolute shading differences in 8-bit channel values over the combined occupied pixels of the matched previews. These values guide review. No single number expresses the perceived quality of a hairstyle.</p>
+<h2 id="repeating-the-reduction">Repeating the reduction</h2>
+<ol>
+<li>Preserve the full curve master and fitted Wear surface first. Capture the evaluated mesh, section IDs and corner normals. Keep the head separate.</li>
+<li>Try reducing both the Wear geometry and a version with matched borders from the evaluated curve master at the recorded Wear seat. Match both edge endpoints before sharing a station. Keep unrelated locks separate and preserve their sharp boundaries. A simple uniform reduction opened the crown on B084 and shortened A004&#39;s fringe.</li>
+<li>Use a quadric edge-collapse cost with added boundary constraints. Protect terminal points, crest height and the last face of each group. Reject reversals and protect the scalp. Spend detail on exposed bends and screen silhouettes. Fewer triangles can suffice on open strips.</li>
+<li>Transfer normals from the corresponding Wear section and average only within each smooth fan. Compare six shaded views, detached strands, changes to the visible head and full extents. Retest the worst styles with different boundary and tip weights.</li>
+<li>Recheck the actual solid head after reduction. An edge can cross it even if both endpoints clear. Lift local offending vertices and rerun the triangle test. Verify the saved geometry and both budgets again after seam repair.</li>
+</ol>
+</main></html>

@@ -1,0 +1,181 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Stroke04/Report.md · Ani Library</title><link rel="stylesheet" href="../../../reader.css"><main><nav><a href="../../../../index.html">Ani Library</a> / <a href="../../../index.html">References</a></nav><h1 id="anitexture-04-directional-painting">AniTexture 04 · Directional painting</h1>
+<p><a href="../../../../catalogs/Stroke04/Index.html">Gallery</a> · <a href="../../../../catalogs/Stroke04/Workflow.html">Interactive stroke viewer</a> · <a href="../../../../catalogs/Stroke04/Details.png">Front details</a> · <a href="../../../../catalogs/Stroke04/Tones.png">Tone experiment</a> · <a href="../../../../catalogs/Stroke04/Results.csv">Full results</a> · Blender assemblies</p>
+<h2 id="blind-comparison">Blind comparison</h2>
+<p><strong>96.58% repeat match</strong> across 491 pieces, with 3.42% remaining difference. The earlier independent repaint scored 84.54%. The new camera scored <strong>96.70%</strong>. Each piece has equal weight. Median repeat match was 97.75%.</p>
+<table>
+<thead>
+<tr>
+<th>Group</th>
+<th align="right">Pieces</th>
+<th align="right">Prior match</th>
+<th align="right">Current match</th>
+<th align="right">Color</th>
+<th align="right">Interior edges</th>
+<th align="right">New angle</th>
+<th align="right">Pieces ≥92 match</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Accessory</td>
+<td align="right">12</td>
+<td align="right">86.27%</td>
+<td align="right">96.46%</td>
+<td align="right">96.83%</td>
+<td align="right">93.28%</td>
+<td align="right">96.50%</td>
+<td align="right">12</td>
+</tr>
+<tr>
+<td>Anatomy</td>
+<td align="right">66</td>
+<td align="right">81.70%</td>
+<td align="right">95.91%</td>
+<td align="right">96.83%</td>
+<td align="right">92.84%</td>
+<td align="right">96.17%</td>
+<td align="right">56</td>
+</tr>
+<tr>
+<td>Armor</td>
+<td align="right">70</td>
+<td align="right">83.67%</td>
+<td align="right">96.02%</td>
+<td align="right">97.00%</td>
+<td align="right">91.97%</td>
+<td align="right">95.94%</td>
+<td align="right">63</td>
+</tr>
+<tr>
+<td>Clothing</td>
+<td align="right">203</td>
+<td align="right">83.45%</td>
+<td align="right">96.72%</td>
+<td align="right">97.52%</td>
+<td align="right">93.23%</td>
+<td align="right">96.82%</td>
+<td align="right">184</td>
+</tr>
+<tr>
+<td>Hair</td>
+<td align="right">104</td>
+<td align="right">90.31%</td>
+<td align="right">98.28%</td>
+<td align="right">98.31%</td>
+<td align="right">92.19%</td>
+<td align="right">98.20%</td>
+<td align="right">104</td>
+</tr>
+<tr>
+<td>Nonblocky</td>
+<td align="right">36</td>
+<td align="right">80.36%</td>
+<td align="right">93.23%</td>
+<td align="right">96.61%</td>
+<td align="right">90.79%</td>
+<td align="right">94.20%</td>
+<td align="right">23</td>
+</tr>
+<tr>
+<td>All</td>
+<td align="right">491</td>
+<td align="right">84.54%</td>
+<td align="right">96.58%</td>
+<td align="right">97.44%</td>
+<td align="right">92.60%</td>
+<td align="right">96.70%</td>
+<td align="right">442</td>
+</tr>
+</tbody></table>
+<p>Across the repeated cameras, shared color agreement changed from 85.30% to 97.44%. Interior edge agreement changed from 45.06% to 92.60%. The share of common pixels within an average channel error of 12 is 88.38%. Color reached 92% on 486 pieces, and edges reached it on 333. At recorded precision, 489 pieces improved on both measures and two tied.</p>
+<p>The 92% target applies separately to color, match and detail. A high average does not imply every piece reached the target. The lowest repeat scores are <a href="../../../../catalogs/Stroke04/Review/meshpart583.jpg">meshpart583</a> at 79.60%, <a href="../../../../catalogs/Stroke04/Review/meshpart522.jpg">meshpart522</a> at 82.62%, <a href="../../../../catalogs/Stroke04/Review/meshpart142.jpg">meshpart142</a> at 82.67%, <a href="../../../../catalogs/Stroke04/Review/meshpart532-2.jpg">meshpart532-2</a> at 82.82%.</p>
+<h2 id="four-detail-checks">Four detail checks</h2>
+<p>The <a href="../../../../catalogs/Stroke04/Details.csv">41 regions</a> were chosen on visible front views before painting. Each row measures <strong>interior edge agreement</strong> and color in those areas. A region can include more than one type of mark. The percentages are location checks on familiar views. They cannot rate the artistic quality of a fold or identify an ornament by name.</p>
+<table>
+<thead>
+<tr>
+<th>Focus</th>
+<th align="right">Checks</th>
+<th align="right">Prior edges</th>
+<th align="right">New edges</th>
+<th align="right">Prior color</th>
+<th align="right">New color</th>
+<th align="right">Checks ≥92 edges</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><a href="../../../../catalogs/Stroke04/Review/Linework.png">Linework</a></td>
+<td align="right">8</td>
+<td align="right">54.33%</td>
+<td align="right">91.12%</td>
+<td align="right">81.24%</td>
+<td align="right">96.50%</td>
+<td align="right">5</td>
+</tr>
+<tr>
+<td><a href="../../../../catalogs/Stroke04/Review/Folds.png">Folds</a></td>
+<td align="right">10</td>
+<td align="right">44.32%</td>
+<td align="right">90.21%</td>
+<td align="right">89.76%</td>
+<td align="right">98.42%</td>
+<td align="right">7</td>
+</tr>
+<tr>
+<td><a href="../../../../catalogs/Stroke04/Review/Ornaments.png">Ornaments</a></td>
+<td align="right">11</td>
+<td align="right">56.13%</td>
+<td align="right">97.03%</td>
+<td align="right">84.17%</td>
+<td align="right">96.73%</td>
+<td align="right">11</td>
+</tr>
+<tr>
+<td><a href="../../../../catalogs/Stroke04/Review/Hair.png">Hair</a></td>
+<td align="right">12</td>
+<td align="right">58.54%</td>
+<td align="right">94.22%</td>
+<td align="right">89.73%</td>
+<td align="right">98.26%</td>
+<td align="right">9</td>
+</tr>
+</tbody></table>
+<p>All 41 checks contained reference edges. On the detail sheets green indicates a nearby counterpart, orange a missed reference contour and blue an extra painted contour. Fine strokes can change a thin border by one pixel without changing its apparent direction. Inspect the image and both error types.</p>
+<h2 id="what-changed-during-the-pass">What changed during the pass</h2>
+<p>The <a href="../../../../catalogs/Stroke04/PenTrials.csv">pen experiment</a> uses 36 distinct pieces from those regions and tests the three repeat cameras. The same object-space renderer evaluates broad and fine stroke stages to isolate refinement from UV filtering. Adding narrow marks changed interior edges from <strong>90.27% to 92.70%</strong> and color from 97.06% to 97.53%. They improved edges on 35 of 36. The corresponding Painter exports reached 92.44% edges and 97.58% color after mask filtering and UV sampling.</p>
+<p>The <a href="../../../../catalogs/Stroke04/BlendTrials.csv">tone study</a> keeps the palette and marks fixed, with a wider filter restricted to nearby colors. The softer variants never replace the official results.</p>
+<table>
+<thead>
+<tr>
+<th>Variant group</th>
+<th align="right">Main color</th>
+<th align="right">Soft color</th>
+<th align="right">Main edges</th>
+<th align="right">Soft edges</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><a href="../../../../catalogs/Stroke04/Review/BlendHair.png">Hair</a></td>
+<td align="right">98.20%</td>
+<td align="right">98.12%</td>
+<td align="right">92.57%</td>
+<td align="right">90.50%</td>
+</tr>
+<tr>
+<td><a href="../../../../catalogs/Stroke04/Review/BlendCloth.png">Six outfits</a></td>
+<td align="right">97.93%</td>
+<td align="right">97.92%</td>
+<td align="right">96.38%</td>
+<td align="right">89.44%</td>
+</tr>
+</tbody></table>
+<h2 id="method-and-limits">Method and limits</h2>
+<p>The subjects were familiar from earlier work. The <a href="Plan.html">test plan</a> uses face-safe visible original model renders 0–9 for numerical fitting. Earlier paintings, benchmark views, source textures and source UVs were excluded from paint construction. The 97 standalone face entries were omitted, with conservative exclusions on 18 mixed pieces. Geometry and independently prepared receiving UVs were held fixed. The new camera was rendered after the <a href="../../../../catalogs/Stroke04/lock.json">lock</a>. The results cannot establish performance on an unfamiliar photograph or a differently proportioned body.</p>
+<p>The procedure proposed new chisel marks, tapered cuts, ellipses and ovals in the target object&#39;s coordinates. It compared the change in render error for whole candidate strokes over the working views, testing directions, widths, lengths and swatches. This is automated reference fitting with extensive numerical feedback. No reference imagery was projected. No freehand brush strokes were used. Stroke plans preserve 2,704,220 accepted marks, including later overpainting. Stages one to four establish forms. The last two sweep narrow strokes in several directions.</p>
+<p>Grayscale receiving masks were made at 2048 × 2048. Painter 12 combined 7,801 native Base Color fills across 82 selected projects and exported the PNGs. Two additional projects hold 12 tone variants. Layers are organized by ink. A shared fill can affect several motifs. Use the saved plan or an extra mask when editing a single fastener. Only Base Color was authored. <a href="../../../../catalogs/Stroke04/Review/Turn.png">Turn checks</a> and <a href="../../../../catalogs/Stroke04/Review/FoldCheck.png">fold checks</a> show eight pieces with an illustrative directional light. Their lit views are for inspection only.</p>
+<p>The repeat cameras are (24°, −12°), (−126°, 19°) and (71°, 43°), averaging 96.50%, 96.81% and 96.44%. The new view is (−37°, 16°), with 97.50% color and 93.22% edge agreement. Each 320 × 320 view uses one minus the mean absolute sRGB channel difference on common foreground divided by 255. Multiply by silhouette intersection over union and average the camera products for match. Average silhouette overlap is 99.10%. Interior Canny contours are counted in both directions within two pixels per axis. Two empty edge sets receive full credit. A high result at this scale can hide stepped tones, small gaps and inaccurate recesses at native size.</p>
+<p>The gallery needs the adjacent Stroke03 directory for the prior comparison column. Keep the six packed libraries beside Assemblies.blend. The <a href="../../../../catalogs/Stroke04/Assemblies.csv">80 assembly scores</a> are averages of member pieces. They cannot verify contacts or shadows between assembled parts.</p>
+<h2 id="guided-revisions-and-verification">Guided revisions and verification</h2>
+<p><a href="Guided/Notes.html">Guided study notes</a> · <a href="../../../../catalogs/Stroke04/Guided/Revisions.png">Six revisions</a> · Painter project · Packed Blender file · <a href="../../../../catalogs/Stroke04/Guided/Local/Comparison.png">Local jacket study</a></p>
+<p>All six first revisions were evaluated together on the same front checks, with the remaining checks unchanged. Linework reached <strong>94.75%</strong> and folds <strong>95.72%</strong> after review. They are outside the blind totals. The separate local jacket edit kept the hem clean while improving repeat color. Individual details can still fall below 92%.</p>
+<p>The Painter audit reopened all 84 study projects, including identical copies of the two interrupted projects. Re-exporting those copies reproduced all 12 affected PNGs byte for byte. The gallery uses the verified copies so the user can open them independently. Blender verification checked the packed map hashes, dimensions, receiving UVs and 169 linked placements. The first new-angle render exhausted memory and produced an empty image. Six smaller sections preserved the camera and pixel scale. All 491 replacement views contained foreground. The repeat measurements stayed unchanged.</p>
+</main></html>
