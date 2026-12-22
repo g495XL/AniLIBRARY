@@ -26,3 +26,35 @@ function load(){let p=new URLSearchParams(location.hash.slice(1));$('collection'
 $('shortcuts').innerHTML='<a class=pill href="#mode=Study+notes">Study notes</a> '+['spiky','braid','short','long','tied'].map(t=>'<a class=pill href="#role=hair&q='+t+'">'+t+'</a>').join('')+'<a class=pill href="#role=faces_heads">Faces</a><a class=pill href="#style=painted_folds">Painted folds</a><a class=pill href="#role=uniform&style=soft_shaded">Soft uniforms</a>';
 for(let k of fs)$(k).oninput=()=>{if(k=='collection')menu();limit=60;render();history.replaceState(null,'','#'+new URLSearchParams(fs.map(k=>[k,$(k).value])))};
 $('reset').onclick=()=>{history.replaceState(null,'',location.pathname);load()};$('more').onclick=()=>{limit+=60;render()};window.onhashchange=load;load()</script></html>
+<script data-ani-enlarged="ani-enlarged-v1">
+(() => {
+  const root = new URL("../../../", location.href);
+  const map = fetch(new URL("enlarged-preview-map.json", root))
+    .then(response => response.ok ? response.json() : null).catch(() => null);
+  function imageKey(url) {
+    const path = new URL(url, location.href);
+    if (path.origin !== root.origin || !path.pathname.startsWith(root.pathname)) return "";
+    return decodeURIComponent(path.pathname.slice(root.pathname.length));
+  }
+  function enlarged(key, data) {
+    if (!data) return null;
+    const photo = key.match(/^reference\/v2_library\/study\/thumbs\/([^/]+)\.jpg$/);
+    if (photo && data.photos.includes(photo[1])) return "enlarged/photos/" + photo[1] + ".webp";
+    return data.studies[key];
+  }
+  document.addEventListener("click", async event => {
+    if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    const anchor = event.target.closest("a[href]");
+    const image = event.target.closest("img");
+    if (!anchor && (!image || image.closest("button"))) return;
+    const original = anchor ? anchor.href : image.currentSrc;
+    if (!/\.(jpe?g|png|webp)$/i.test(new URL(original, location.href).pathname)) return;
+    const key = imageKey(original);
+    if (!key) return;
+    event.preventDefault();
+    const better = enlarged(key, await map);
+    if (better) location.assign(new URL(better, root));
+    else if (anchor) location.assign(original);
+  });
+})();
+</script>

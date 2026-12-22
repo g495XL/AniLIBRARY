@@ -80,3 +80,36 @@ document.addEventListener("click", async event => {
   } catch { location.href = new URL("../../../index.html#study-packages", location.href); }
 });
 </script>
+
+<script data-ani-enlarged="ani-enlarged-v1">
+(() => {
+  const root = new URL("../../../", location.href);
+  const map = fetch(new URL("enlarged-preview-map.json", root))
+    .then(response => response.ok ? response.json() : null).catch(() => null);
+  function imageKey(url) {
+    const path = new URL(url, location.href);
+    if (path.origin !== root.origin || !path.pathname.startsWith(root.pathname)) return "";
+    return decodeURIComponent(path.pathname.slice(root.pathname.length));
+  }
+  function enlarged(key, data) {
+    if (!data) return null;
+    const photo = key.match(/^reference\/v2_library\/study\/thumbs\/([^/]+)\.jpg$/);
+    if (photo && data.photos.includes(photo[1])) return "enlarged/photos/" + photo[1] + ".webp";
+    return data.studies[key];
+  }
+  document.addEventListener("click", async event => {
+    if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    const anchor = event.target.closest("a[href]");
+    const image = event.target.closest("img");
+    if (!anchor && (!image || image.closest("button"))) return;
+    const original = anchor ? anchor.href : image.currentSrc;
+    if (!/\.(jpe?g|png|webp)$/i.test(new URL(original, location.href).pathname)) return;
+    const key = imageKey(original);
+    if (!key) return;
+    event.preventDefault();
+    const better = enlarged(key, await map);
+    if (better) location.assign(new URL(better, root));
+    else if (anchor) location.assign(original);
+  });
+})();
+</script>
