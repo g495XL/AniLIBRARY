@@ -1,0 +1,130 @@
+"""Fit complete variable-pigment marks on a registered RECEIVING surface.
+
+Use only allowed visible renders. Never use source UVs, source texture maps,
+past paintings, protected regions, unseen evaluation views or projected color.
+Use a drawing workflow instead if the user wants an unaided or hand-painted test.
+Requires NumPy and the Windows DLL built from pressure.c.
+"""
+import ctypes as ct
+from pathlib import Path
+import numpy as np
+
+
+def _ptr(*arrays):
+    return [a.ctypes.data_as(ct.c_void_p) for a in arrays]
+
+
+def _scratch(count):
+    return (np.empty((count, 4), "f"), np.empty(136**3+1, "i"),
+            np.empty((count, 13), "f"))
+
+
+def _surface(points, normals):
+    points = np.asarray(points, dtype="f")
+    normals = np.asarray(normals, dtype="f")
+    if points.shape != (len(points), 3) or points.shape != normals.shape:
+        raise ValueError("Expected matching N x 3 coordinates and normals")
+    if not 1 <= len(points) <= 4194304 or not np.isfinite(points).all() or np.max(np.abs(points)) > 215:
+        raise ValueError("Check object units and batch size")
+    if not np.allclose(np.linalg.norm(normals, axis=1), 1, atol=.002):
+        raise ValueError("Check unit normals in a single object frame")
+    return np.ascontiguousarray(np.column_stack([points, normals]), dtype="f")
+
+
+class Pressure:
+    def __init__(self, library):
+        self.dll = ct.CDLL(str(Path(library).resolve(strict=True)))
+        self.dll.train.restype = ct.c_int
+        self.dll.print3d.restype = None
+        self.dll.train.argtypes = [ct.c_int] + [ct.c_void_p]*8 + [ct.c_int]*6
+        self.dll.print3d.argtypes = [ct.c_int] + [ct.c_void_p]*6 + [ct.c_int]
+
+    def fit(self, frames, *, seed=23281, effort=1., stages=8):
+        """Each frame has observed BGRA8, target XYZ, unit normals, valid mask,
+        and confidence in 0..1. All arrays have matching H x W. Geometry uses
+        320 units per image width. A point has the same coordinates in every view.
+        """
+        if not 0 < seed < 100000000 or not .01 <= effort <= 3 or stages not in range(1,9):
+            raise ValueError("Invalid seed, effort or stage count")
+        batches = []
+        for image, pos, normal, valid, weight in frames:
+            if (image.shape != valid.shape+(4,) or image.dtype != np.uint8
+                    or valid.dtype != bool or normal.shape != valid.shape+(3,)
+                    or pos.shape != normal.shape or weight.shape != valid.shape):
+                raise ValueError("Frame shape or mask dtype mismatch")
+            keep = valid & (image[:,:,3] > 218) & (weight > 0)
+            if not keep.any():
+                continue
+            batches.append((_surface(pos[keep], normal[keep]), image[keep,:3], weight[keep]))
+        if not batches:
+            raise ValueError("No visible evidence")
+        s, observed, wt = (np.ascontiguousarray(np.concatenate(seq), dtype="f")
+                           for seq in zip(*batches))
+        n = len(s)
+        if not 128 <= n <= 2000000 or not np.isfinite(wt).all() or wt.max() > 1:
+            raise ValueError("Check total observations and confidence")
+        base = np.median(observed[::5], axis=0).astype("f")
+        order = np.random.default_rng(seed).permutation(n)
+        s, observed, wt = s[order], observed[order], wt[order]
+        now = np.broadcast_to(base, (n,3)).copy()
+        dots, grid, buffer = _scratch(n)
+        marks = np.zeros((110000,20), "f")
+        trials = np.array([360,1560,5400,10800,14600,19900,24500,25500])
+        trials = trials * np.clip(n / 380000,.36,1.38) * effort
+        counts = []
+        count = 0
+        for i, jump in enumerate([32,8,1,1,1,1,1,1][:stages]):
+            count = self.dll.train(n, *_ptr(s, observed, now, wt, dots, grid, buffer, marks),
+                                   len(marks), seed*11+i, i, jump, count, int(trials[i]))
+            if not 0 <= count < len(marks):
+                raise ValueError("Stroke budget reached. Split the receiving surface.")
+            counts.append(count)
+        return dict(ground=base, counts=np.array(counts), marks=marks[:count].copy())
+
+    def draw(self, points, normals, plan, stage=None):
+        """Replay solely on the receiving object. Returns floating point BGR."""
+        s = _surface(points, normals)
+        marks = np.ascontiguousarray(plan["marks"], dtype="f")
+        base = np.asarray(plan["ground"], dtype="f")
+        counts = plan["counts"]
+        stage = len(counts) if stage is None else stage
+        if (base.shape != (3,) or not np.isfinite(base).all()
+                or marks.shape != (len(marks),20) or len(marks)>110000
+                or not np.isfinite(marks).all() or np.any(np.abs(marks)>1e10)
+                or stage not in range(1,len(counts)+1)):
+            raise ValueError("Invalid stroke plan")
+        end = int(counts[stage-1])
+        if not 0 <= end <= len(marks) or np.any((marks[:,19]<0)|(marks[:,19]>1)):
+            raise ValueError("Invalid count or flow")
+        now = np.broadcast_to(base,(len(s),3)).copy()
+        dots, grid, buffer = _scratch(len(s))
+        self.dll.print3d(len(s), *_ptr(s, now, dots, grid, buffer, marks), end)
+        return np.clip(now,0,255)
+
+
+def check(library):
+    """A generated curved strip and soft blush with two narrow highlights."""
+    y, x = np.mgrid[-1:1:128j,-1:1:128j].astype("f")
+    xyz = np.stack([100*x,100*y,20*np.cos(x)],axis=2)
+    normal = np.stack([.2*np.sin(x),0*x,1+0*x],axis=2)
+    normal /= np.linalg.norm(normal,axis=2,keepdims=True)
+    data = np.full((128,128,4),[194,221,245,255],dtype="f")
+    data[:,:,:3] -= np.exp(-5*(x*x+y*y))[:,:,None]*np.array([43,97,6])
+    data[(abs(x-.23*y*y)<.022)|(abs(x-.23*y*y+.09)<.018),:3]=250
+    image=data.astype(np.uint8)
+    engine=Pressure(library)
+    plan=engine.fit([(image,xyz,normal,np.ones(x.shape,bool),np.ones_like(x))],effort=.38)
+    sample=xyz.reshape(-1,3)
+    direction=normal.reshape(-1,3)
+    errors=[]
+    for stage in [2,8]:
+        direct=engine.draw(sample,direction,plan,stage).reshape(128,128,3)
+        errors.append(float(np.abs(direct-image[:,:,:3]).mean()))
+    assert errors[1]<errors[0]
+    assert np.allclose(engine.draw(sample,-direction,plan),plan['ground'])
+    print("Two-stage and full mean absolute errors",errors,"Reverse side clear")
+
+
+if __name__=="__main__":
+    import sys
+    check(sys.argv[1])

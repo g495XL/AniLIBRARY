@@ -1,0 +1,25 @@
+-- Studio Command Bar in Edit mode. Select the newly imported KingOfC-Gaze model.
+local m=assert(game:GetService("Selection"):Get()[1])
+assert(m:IsA("Model") and m.Name=="KingOfC-Gaze","Select the new KingOfC-Gaze model")
+local item=assert(m:FindFirstChild("Head_Geo"),"Expected the fresh import with Head_Geo")
+assert(item:FindFirstChildOfClass("FaceControls") and item:FindFirstChildOfClass("WrapTarget"))
+local sa=item:FindFirstChildOfClass("SurfaceAppearance")
+if not sa then
+    assert(item.TextureID~="", "Assign KingOfC-Gaze.png to the MeshPart first")
+    sa=Instance.new("SurfaceAppearance")
+    sa.ColorMapContent=item.TextureContent
+    sa.Parent=item
+end
+sa.AlphaMode=Enum.AlphaMode.Overlay
+item.TextureID=""
+item.Color=Color3.fromRGB(230,155,100)
+
+item.Name="Head"
+local s=Instance.new("StringValue",item) s.Name="AvatarPartScaleType" s.Value="Classic"
+for name,pos in pairs({NeckRigAttachment=Vector3.new(.058,-.595,.023),HatAttachment=Vector3.new(.058,.59,.023),HairAttachment=Vector3.new(.058,.58,.023),FaceFrontAttachment=Vector3.new(.058,.02,-.61),FaceCenterAttachment=Vector3.new(.058,.02,0)}) do local a=Instance.new("Attachment",item) a.Name=name a.Position=pos end
+
+
+if m:FindFirstChild("RootPart") then m.RootPart.Anchored=true end
+game:GetService("Selection"):Set({item.FaceControls})
+game:GetService("ChangeHistoryService"):SetWaypoint("Colorable gaze display")
+

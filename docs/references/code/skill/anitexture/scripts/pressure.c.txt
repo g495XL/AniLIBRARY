@@ -1,0 +1,178 @@
+#define API __declspec(dllexport)
+typedef unsigned char u8;
+typedef unsigned int uint;
+float _fltused=0;
+typedef struct {float x,y,z;} V;
+typedef struct {V p,n;} Surface;
+typedef struct {V p; int id;} Dot;
+typedef struct {V p,A,B,C; float kind,ink,stage,gain;} Mark;
+typedef struct {V p,u,v,n;float a,b,d;int shape;} Dab;
+typedef struct {Dot *dots; int *grid; float step;int N; short *cost; int *now; uint rng;Surface *surface;} Page;
+static inline float sqr(float a){return a*a;}
+static inline float ab(float a){return __builtin_fabsf(a);}
+static inline float root(float a){return __builtin_sqrtf(a);}
+static inline float hi(float a,float b){return a>b?a:b;}
+static inline float lo(float a,float b){return a<b?a:b;}
+static inline V mul(V a,float s){return (V){a.x*s,a.y*s,a.z*s};}
+static inline V add(V a,V b){return (V){a.x+b.x,a.y+b.y,a.z+b.z};}
+static inline V sub(V a,V b){return (V){a.x-b.x,a.y-b.y,a.z-b.z};}
+static inline float dot(V a,V b){return a.x*b.x+a.y*b.y+a.z*b.z;}
+static inline V unit(V a){return mul(a,1.f/root(dot(a,a)+1e-20f));}
+static inline V cross(V a,V b){return (V){a.y*b.z-a.z*b.y,a.z*b.x-a.x*b.z,a.x*b.y-a.y*b.x};}
+static inline uint next(Page *p){uint x=p->rng;x^=x<<13;x^=x>>17;x^=x<<5;return p->rng=x;}
+static inline float randf(Page *p){return ((next(p)>>8)*0.000000059604644775390625f);}
+static inline float signf0(Page *p){return 2.f*randf(p)-1.f;}
+static inline int cell(Page *p,float x){return (int)lo(p->N-1,hi(0,(x+160.f)*p->step));}
+static inline int gridkey(Page *p,V pos){return cell(p,pos.x)+p->N*(cell(p,pos.y)+p->N*cell(p,pos.z));}
+static void init(Page *p,int m,int jump,Surface *s){
+ p->surface=s;
+ int K=p->N*p->N*p->N;
+ for(int j=0;j<=K;j++)p->grid[j]=0;
+ for(int j=0;j<m;j+=jump)p->grid[gridkey(p,s[j].p)]++;
+ int count=0;
+ for(int i=0;i<K;i++){count+=p->grid[i];p->grid[i]=count;}
+ p->grid[K]=count;
+ for(int j=0;j<m;j+=jump){int k=gridkey(p,s[j].p);p->dots[--p->grid[k]]=(Dot){s[j].p,j};}
+}
+static inline V extent(V a){return mul(a,1.f/(dot(a,a)+1.e-15f));}
+#define BOX(m) V A=extent(m.A),B=extent(m.B),C=extent(m.C); \
+ float dx=ab(A.x)+ab(B.x)+ab(C.x),dy=ab(A.y)+ab(B.y)+ab(C.y),dz=ab(A.z)+ab(B.z)+ab(C.z); \
+ int X=cell(p,m.p.x-dx),Y=cell(p,m.p.y-dy),Z=cell(p,m.p.z-dz),U=cell(p,m.p.x+dx),T=cell(p,m.p.y+dy),W=cell(p,m.p.z+dz);
+
+/* A stroke stores object-space support, pressure profile and pigment only.
+   Minimize quadratic error of an entire brush impression. No target texel
+   or camera coordinates are available to the playback code. */
+typedef struct {Mark m; V color; float flow;} Ink;
+typedef struct {Surface s; V goal,under; float weight;} Spot;
+static inline float press(Mark m,V x,V n){
+ V q=sub(x,m.p);
+ float t=dot(q,m.C);
+ if(ab(t)>=1.f||dot(n,m.C)<=0.f)return 0;
+ float a=dot(q,m.A),b=dot(q,m.B);
+ float r=a*a+b*b+t*t*.44f;
+ if(m.kind==2)r=hi(a*a,b*b)+t*t*.19f;
+ if(m.kind==3){float w=.85f-.45f*a;r=hi(a*a,b*b/(w*w+1e-9f))+t*t*.25f;}
+ if(r>=1)return 0;
+ if(m.kind==0)return (1-r)*(1-r);
+ return lo(1.f,(1-r)*(m.kind==4?1.7f:5.f));
+}
+static inline V bound(V a){return (V){lo(255,hi(0,a.x)),lo(255,hi(0,a.y)),lo(255,hi(0,a.z))};}
+static inline float mag(V a){return dot(a,a);}
+static inline V blend(V a,V b,float k){return add(a,mul(sub(b,a),k));}
+#define EACH for(int z=Z;z<=W;z++)for(int y=Y;y<=T;y++){int base=p->N*(y+z*p->N);for(int l=p->grid[base+X];l<p->grid[base+U+1];l++){Spot *v=&data[l];float k=press(m,v->s.p,v->s.n);if(k<=0)continue;
+static inline Ink judge_color(Page *p,Spot *data,Dab h,int need,float flow){
+ Mark m={h.p,mul(h.u,1/h.a),mul(h.v,1/h.b),mul(h.n,1/h.d),(float)h.shape,0,0,0};
+ BOX(m)
+ float den=0,constant=0;int count=0;
+ V sum={0};
+ EACH
+ k*=flow;
+ V err=sub(v->goal,v->under);
+ float w=k*v->weight;
+ den+=k*w;
+ sum=add(sum,mul(add(err,mul(v->under,k)),w));
+ constant-=w*(2*dot(v->under,err)+k*mag(v->under));count++;
+ }}
+ V rgb={0};
+ if(count>=need&&den>need*.14f*flow*flow){
+  rgb=bound(mul(sum,1.f/den));
+  m.gain=constant+2*dot(rgb,sum)-den*mag(rgb);
+ }
+ return (Ink){m,rgb,flow};
+}
+static void lay(Page *p,Spot *data,Ink ink){
+ Mark m=ink.m;
+ BOX(m)
+ EACH
+ v->under=blend(v->under,ink.color,k*ink.flow);
+ }}
+}
+static inline Dab turn0(Dab h,float x){
+ h.u=unit(add(h.u,mul(h.v,x)));h.v=cross(h.n,h.u);return h;
+}
+static inline Dab change(Page *p,Dab a,float step){
+ float k=step*signf0(p);
+ switch(next(p)%10){
+ case 0: case 1:a=turn0(a,k*.68f);break;
+ case 2:a.a*=1+k;break;
+ case 3:a.b*=1+k;break;
+ case 4:a.p=add(a.p,mul(a.u,a.a*k));break;
+ case 5:case 6:a.p=add(a.p,mul(a.v,a.b*k));break;
+ case 7:a.shape=next(p)%5;break;
+ case 8:a.b*=1+k*.7f;a.p=add(a.p,mul(a.v,a.b*k*.58f));break;
+ default:a.d*=1+k*.8f;
+ }
+ a.a=lo(71,hi(.55f,a.a));a.b=lo(52,hi(.255f,a.b));a.d=lo(28,hi(.46f,a.d));return a;
+}
+static inline Dab begin(Page *p,Surface s,int j){
+ V n=s.n,base=ab(n.y)<.9f?(V){0,1,0}:(V){1,0,0};
+ V u=unit(cross(n,base)),v=cross(n,u);
+ float r=randf(p),w=randf(p);
+ if(next(p)%3)u=unit(add(mul(u,signf0(p)),mul(v,signf0(p))));
+ float a=j==0?21+35*r:j==1?10+16*r:j==2?5+10*r:j==3?2.8f+6*r:j==4?2.3f+3.7f*r:j==5?1.65f+1.9f*r:j==6?.95f+1.37f*r:.67f+1.13f*r;
+ float b=j==0?a*(.4f+.5f*w):j==1?3+9*w:j==2?1.6f+4*w:j==3?.84f+2*w:j==4?.63f+1.12f*w:j==5?.48f+.58f*w:j==6?.34f+.42f*w:.27f+.32f*w;
+ int shape=next(p)%5;
+ if(j<=3 && r<.25f)shape=0;
+ float d=lo(a,hi(1,b*1.12f+a*.085f));
+ return (Dab){s.p,u,cross(n,u),n,a,b,d,shape};
+}
+static void prepare(Page *p,Spot *data,Surface *s,V *goal,V *now,float *weight,int size,int step){
+ init(p,size,step,s);
+ for(int j=0;j<p->grid[p->N*p->N*p->N];j++){
+  int i=p->dots[j].id;
+  data[j]=(Spot){s[i],goal?goal[i]:now[i],now[i],weight?weight[i]:1};
+ }
+}
+API int train(int size,Surface *s,V *goal,V *now,float *weight,Dot *dots,int *grid,Spot *data,Ink *out,int cap,int seed,int stage,int jump,int count,int trials){
+ int N=stage==0?16:stage==1?36:stage==2?64:stage<5?100:136;
+ Page pg={dots,grid,N/320.f,N,0,0,seed};Page *p=&pg;
+ prepare(p,data,s,goal,now,weight,size,jump);
+ if(stage<=2)for(int j=0;j<count;j++)lay(p,data,out[j]);
+ int K=p->grid[N*N*N];
+ int need=stage<=1?15:stage==2?12:stage==3?9:stage<=5?6:stage==6?4:3;
+ float bar=stage<=1?1500:stage==2?750:stage==3?410:stage==4?250:stage==5?170:stage==6?124:115;
+ for(int i=0;i<trials && count<cap;i++){
+  int id=next(p)%K;
+  if(stage>=2){
+   float loss=0;
+   for(int k=0;k<(stage<=3?3:6);k++){
+    int test=next(p)%K;Spot b=data[test];
+    float score=mag(sub(b.goal,b.under))*b.weight;
+    if(score>loss){loss=score;id=test;}
+   }
+   if(loss<12.f)continue;
+  }
+  Surface a=data[id].s;
+  Dab h=begin(p,a,stage);
+  float flow=randf(p)>.24f?1.f:.5f;
+  Ink best=judge_color(p,data,h,need,flow);
+  if(stage>=3){
+   Dab t=h;
+   for(int k=1;k<6;k++){
+    t=turn0(t,.57735027f);
+    Ink r=judge_color(p,data,t,need,flow);
+    if(r.m.gain>best.m.gain){best=r;h=t;}
+   }
+  }
+  if(best.m.gain<bar)continue;
+  int iters=stage<3?14:stage<6?10:8;
+  if(best.m.gain>12000)iters+=5;
+  for(int k=0;k<iters;k++){
+    Dab t=change(p,h,k*3<iters*2?.67f:.24f);
+    Ink r=judge_color(p,data,t,need,k==2?1.f:best.flow);
+    if(r.m.gain>best.m.gain){best=r;h=t;}
+  }
+  best.m.stage=stage+1;
+  out[count++]=best;
+  lay(p,data,best);
+ }
+ if(jump==1)for(int i=0;i<K;i++)now[p->dots[i].id]=data[i].under;
+ return count;
+}
+API void print3d(int size,Surface *s,V *now,Dot *dots,int *grid,Spot *data,Ink *out,int count){
+ Page pg={dots,grid,112/320.f,112,0,0,17};Page *p=&pg;
+ prepare(p,data,s,0,now,0,size,1);
+ for(int j=0;j<count;j++)lay(p,data,out[j]);
+ for(int i=0;i<size;i++)now[p->dots[i].id]=data[i].under;
+}
+int DllMainCRTStartup(void *h,unsigned long r,void *p){return 1;}

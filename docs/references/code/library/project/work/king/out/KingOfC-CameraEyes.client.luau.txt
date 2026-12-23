@@ -1,0 +1,49 @@
+-- LocalScript in StarterPlayer > StarterPlayerScripts.
+-- The target is a displayed head in Workspace. Use one copy per target.
+local RunService = game:GetService("RunService")
+local TARGET = "KingOfC-Gaze"
+local YAW_LIMIT = math.rad(33)
+local PITCH_LIMIT = math.rad(23)
+local SPEED = 12
+local key = "CameraEyes_" .. TARGET
+local face, head
+local x, y = 0, 0
+local function write(a,b)
+    face.EyesLookLeft = math.max(-a,0)
+    face.EyesLookRight = math.max(a,0)
+    face.EyesLookUp = math.max(b,0)
+    face.EyesLookDown = math.max(-b,0)
+end
+local function aim(p)
+    local forward = -p.Z
+    if forward <= 0.001 then return 0,0 end
+    local a = math.atan2(p.X,forward)/YAW_LIMIT
+    local b = math.atan2(p.Y,math.sqrt(p.X*p.X+forward*forward))/PITCH_LIMIT
+    -- Keep blended diagonal poses inside the tested travel envelope.
+    local norm = math.max(1, math.abs(a)+math.abs(b))
+    local fade = math.clamp(forward/math.max(.001,p.Magnitude)*5,0,1)
+    return a*fade/norm,b*fade/norm
+end
+
+RunService:BindToRenderStep(key,Enum.RenderPriority.Camera.Value+1,function(dt)
+    if not face or not face:IsDescendantOf(workspace) then
+        local model = workspace:FindFirstChild(TARGET)
+        if not model then return end
+        head = model:FindFirstChild("Head") or model:FindFirstChild("Head_Geo")
+        face = head and head:FindFirstChildOfClass("FaceControls")
+        x,y = 0,0
+        if not face then return end
+    end
+    local camera = workspace.CurrentCamera
+    if not camera then return end
+    local p = head.CFrame:PointToObjectSpace(camera:GetRenderCFrame().Position)
+    local a,b = aim(p)
+    local weight = 1 - math.exp(-SPEED*dt)
+    x += (a-x)*weight
+    y += (b-y)*weight
+    write(x,y)
+end)
+script.Destroying:Connect(function()
+    RunService:UnbindFromRenderStep(key)
+    if face and face.Parent then write(0,0) end
+end)

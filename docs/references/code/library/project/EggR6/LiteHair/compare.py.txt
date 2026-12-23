@@ -1,0 +1,20 @@
+import cv2 as cv,numpy as np,json
+from pathlib import Path
+P=Path(__file__).parent
+def read(k):
+ return [(np.array(v)-[0,0,1.8],np.array(f)) for v,f in json.loads((P/(k+'.json')).read_text()).values()]
+def view(L,a,e):
+ u,v=np.sin(a),np.cos(a);b,c=np.sin(e),np.cos(e)
+ M=np.array([[v,u,0],[b*u,-b*v,-c]]).T
+ A=np.zeros((1024,1024),np.uint8)
+ for p,f in L:
+  q=np.int32(np.rint(p@M*410+512))
+  for t in q[f]:cv.fillConvexPoly(A,t,1)
+ return A
+H=read('master');L=read('lite')
+scores=[]
+for a,e in [(i,5) for i in range(0,360,45)]+[(0,90),(0,-35)]:
+ M,N=[view(l,*np.radians([a,e])) for l in (H,L)]
+ scores.append(100*(M&N).sum()/(M|N).sum())
+ print(a,e,round(scores[-1],2))
+print('Mean IoU',np.mean(scores))

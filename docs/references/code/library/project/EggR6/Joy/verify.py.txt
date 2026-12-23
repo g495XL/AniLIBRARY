@@ -1,0 +1,24 @@
+bpy.context.preferences.filepaths.save_version=0
+dest=str(P.parent/'Luffy_Lite_Laugh.blend')
+bpy.ops.wm.save_as_mainfile(filepath=dest)
+bpy.ops.wm.open_mainfile(filepath=dest)
+s=bpy.context.scene;h=s.objects['Male_Head'];locks=list(bpy.data.collections[col].objects);head=tree(h)
+assert len(locks)==49 and all(o.parent==h for o in locks)
+check()
+for k in ['Suit','Gear','AnimeInk','Laugh']:
+ folder=P.parent/'Cel' if k in ['Suit','Gear'] else (P if k=='Laugh' else P.parent/'AnimeHair')
+ assert bpy.data.images[k+'.png'].packed_file.data==(folder/(k+'.png')).read_bytes()
+for group in [locks,s.objects]:
+ deps=bpy.context.evaluated_depsgraph_get();ms=[o.evaluated_get(deps).data for o in group if o.type=='MESH']
+ v=sum(len(m.vertices) for m in ms);t=sum(len(m.loop_triangles) for m in ms)
+ print('evaluated',v,t)
+ assert v<8000 and t<20000
+for yaw in [-30,-15,0,15,30]:
+ M=Matrix.Rotation(math.radians(yaw),4,'Z')
+ parts=[tree(o) for o in s.objects if o.type=='MESH' and o.parent!=h and o!=h and o.name.startswith(('Straw','Dropped','Hood lip','Sleeve'))]
+ print('Yaw',yaw,[o.name for o in locks if any(tree(o,M).overlap(p) for p in parts)])
+s.cycles.samples=16
+exec((P/'shots.py').read_text())
+shot('Front',0,-.13,6.75,900)
+shot('Turn',.62,-.13,6.75,900)
+

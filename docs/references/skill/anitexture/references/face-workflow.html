@@ -43,7 +43,7 @@
 <td>Check full size for waviness and thumbnail size for lost gaps. Keep occluding hair, hands and props off a standalone skin map.</td>
 </tr>
 </tbody></table>
-<p>Use <a href="expressions.html">expression construction</a> for non-blind drawing details and <a href="painter.html">Painter workflow</a> for layer setup. For a scripted mask recipe use the face-only part of <a href="../../../../Ani-Skills.zip">stroke_masks.py</a>. Render only changed layers or faces while iterating. Use a local brush or path edit for a one-off corner. Preserve a full-resolution draft before any guided fitting.</p>
+<p>Use <a href="expressions.html">expression construction</a> for non-blind drawing details and <a href="painter.html">Painter workflow</a> for layer setup. For a scripted mask recipe use the face-only part of <a href="../../../code/skill/anitexture/scripts/stroke_masks.py.txt">stroke_masks.py</a>. Render only changed layers or faces while iterating. Use a local brush or path edit for a one-off corner. Preserve a full-resolution draft before any guided fitting.</p>
 <h2 id="3-diagnose-on-the-mesh">3. Diagnose on the mesh</h2>
 <p>Compare the same face alone and assembled. Inspect the front, both turns, a tilt, the rear and the intended camera. Check at about 192 pixels per head and in a close-up. Use a numbered grid to separate UV distortion from drawing errors. On a rounded R6 head keep the expression on the frontal surface and check that the rear seam cannot sample through it. Choose resolution from the smallest stroke and UV coverage. A 2048-square map is a useful starting point for a dedicated close-up face.</p>
 <table>
@@ -80,7 +80,7 @@
 </tbody></table>
 <p>Change one cause at a time. Preserve approved areas. Recheck both eyes, mouth and shading after every significant revision. Stop when the remaining difference is hidden, ambiguous or caused by the fixed geometry. Record that limitation.</p>
 <h2 id="4-compare-when-the-views-support-it">4. Compare when the views support it</h2>
-<p>Use <a href="../../../../Ani-Skills.zip">face_review.py</a> with Python, NumPy and OpenCV. It reads the artwork and proofs and prints a Markdown table. It does not paint or fit the face. For blind work run it only after freezing and only against permitted rendered views. For guided work label any numerical fitting on the same reference explicitly.</p>
+<p>Use <a href="../../../code/skill/anitexture/scripts/face_review.py.txt">face_review.py</a> with Python, NumPy and OpenCV. It reads the artwork and proofs and prints a Markdown table. It does not paint or fit the face. For blind work run it only after freezing and only against permitted rendered views. For guided work label any numerical fitting on the same reference explicitly.</p>
 <p>Create a new JSON file beside the proofs. This example illustrates the format only. Replace all landmarks and polygons from the new drawing. Use opaque proofs with identical framing. Use a square front render for a curved or packed UV layout. A front artwork map is suitable only if its coordinates correspond to the proof frame. Record which one was measured.</p>
 <pre><code class="language-json">{
   &quot;reference&quot;: &quot;source.png&quot;,

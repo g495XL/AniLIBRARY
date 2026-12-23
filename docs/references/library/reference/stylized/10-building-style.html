@@ -1,0 +1,59 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>stylized/10-building-style.md · Ani Library</title><link rel="stylesheet" href="../../../reader.css"><main><nav><a href="../../../../index.html">Ani Library</a> / <a href="../../../index.html">References</a></nav><h1 id="stylized-environments-by-finish">Stylized environments by finish</h1>
+<p><a href="../INDEX.html">Style index</a></p>
+<p>Environment references are separate from the V2 character measurements. Match the environment sheet before applying these older examples.</p>
+<h2 id="style-selection">Style selection</h2>
+<ul>
+<li>Flat cel and graphic. Read the silhouette, roof line, value blocks and sign edges before adding repeated detail.</li>
+<li>Soft shaded and painted. Check colour transitions on broad walls before contact shadows.</li>
+<li>Textured and reflective. Match the scale of marks to doors and windows. Separate lit effects from the underlying palette.</li>
+</ul>
+<h2 id="environment-procedures">Environment procedures</h2>
+<p>Distilled from the 15 references the user sent with the story-mode brief (Dec 3 2026): the old set (<code>u01</code>-<code>u09</code>) plus six new ones (<code>u12</code>-<code>u17</code>, see <code>08</code>). The user wants <strong>stylized</strong> buildings: stylized Painter materials, stylized building conventions, chunky readable shapes. Realistic references (<code>u12</code>, <code>u13</code>, <code>u14</code>) are there for <em>what</em> to build (layout, clutter, street furniture), never for <em>how it should look</em>.</p>
+<h2 id="1-what-every-reference-building-has-in-common">1. What every reference building has in common</h2>
+<ol>
+<li><strong>Three bands on every facade.</strong> A heavy base (plinth, arcade, shutters, darker or warmer material), a repeating body (window bays), a crown (cornice, parapet, roof trim, eaves). <code>u12</code> school: tan panelled plinth, gray-blue ribbon-window floors, white cornice. <code>u13</code>: stone base with garage doors, grid of bays, deep cornice. <code>u06</code> temple: stone plinth, white wall with red timber, blue tile roof. Never leave a facade as one flat material from ground to roof.</li>
+<li><strong>Bays on a grid.</strong> Pilasters or columns split the body into equal bays (6-10 studs wide), each bay gets the same window module. Variety comes from swapping modules inside the grid (glazed / louvered / blind / lit), not from breaking the grid (<code>u12</code>, <code>u13</code>).</li>
+<li><strong>Depth.</strong> Windows sit 0.3-0.6 studs back from the wall plane, frames and sills stand proud, cornices overhang 1-2 studs. Stylize by pushing these further than real (x1.5): depth is what catches the light and the cel shadow.</li>
+<li><strong>Clutter that tells you who lives there.</strong> Fire escapes and stair cages (<code>u13</code>, <code>u14</code>), AC units, vents and louvers, pipes and cable runs on walls, signs and awnings (<code>u02</code>), lanterns on wires (<code>u02</code>, <code>u05</code>), water tanks on roofs (<code>u04</code>). Put clutter on the street-facing side and on roof edges where the silhouette shows it.</li>
+<li><strong>Things that cross the sky.</strong> Utility poles with sagging bundles of wires (<code>u05</code>, <code>u12</code>, <code>u14</code>), light poles with curved arms (<code>u12</code>), cables between buildings. They frame the view and sell &quot;Japanese town&quot; faster than any building.</li>
+<li><strong>One landmark per view.</strong> A tower, a cathedral, a big scoreboard, a pagoda, a giant prop (<code>u02</code> teddy bear, <code>u03</code> cathedral, <code>u04</code> red tower). Everything else is quieter so the landmark reads.</li>
+</ol>
+<h2 id="2-how-to-make-it-stylized-not-realistic">2. How to make it stylized (not realistic)</h2>
+<ul>
+<li><strong>Shapes:</strong> chunky, simplified, exaggerated proportions; bevel every visible edge with one consistent width (0.1-0.2 studs on buildings); slight lean or taper on wood and posts (<code>u10</code> gate); roofs with upturned eaves for Japanese buildings (<code>u06</code>).</li>
+<li><strong>Fewer, bigger pieces.</strong> A real facade has 40 small panels; the stylized one has 8 big ones with a fat bevelled seam between them.</li>
+<li><strong>Materials:</strong> stylized Painter libraries only (<code>04</code> section 8): painted colour variation, soft value gradients top-to-bottom, light edge highlights, dark crevices. No photo textures, no grime noise, no micro-detail.</li>
+<li><strong>Colour:</strong> flat clear base colours per material zone, warm light / cool shadow, saturation a step higher than the reference photo. Pick the palette from the brief, then sample the reference for values only.</li>
+<li><strong>Glass:</strong> a dark tinted pane with one or two painted diagonal light streaks, or an emissive warm &quot;lit room&quot; for some windows (<code>u06</code> lattice windows, <code>u13</code> lit offices). Never real reflections.</li>
+<li><strong>Lighting carries the anime look:</strong> crisp shadows, strong sun, bloom on lit windows and floodlights, haze for depth (<code>06</code> section 5).</li>
+</ul>
+<h2 id="3-field-rule-for-the-soccer-maps-users-dec-3">3. Field rule for the soccer maps (user&#39;s, Dec 3)</h2>
+<ul>
+<li><strong>Nothing on the pitch.</strong> The playing field stays clean: turf, lines, goals. All buildings, stands, props and decoration sit <strong>outside the boundary</strong>, behind the border wall or fence.</li>
+<li>Build every map like the first map (the existing Match stadium): same pitch size and position, decor around it.</li>
+<li>Each map lives in <strong>ServerStorage</strong> of the Match place (one Model per map); the match loads only the chosen map into Workspace. Keep each map one Model with a <code>Pitch</code> part at the same origin so gameplay code never moves.</li>
+</ul>
+<h2 id="4-blue-lock-indoor-arena-second-selection-refs-u15-u17">4. Blue Lock indoor arena (Second Selection refs <code>u15</code>-<code>u17</code>)</h2>
+<ul>
+<li><strong>Volume:</strong> enclosed hall, barrel-vault roof (round arch) on curved steel trusses with purlins; the field fills the floor wall-to-wall with a narrow run-off.</li>
+<li><strong>Walls:</strong> huge dark panels (<code>#0c151c</code>-<code>#121c25</code>, near black with a teal-navy cast), divided by light steel columns (<code>#39434f</code>-<code>#4c555c</code>) every bay and two or three horizontal steel girts. A darker dado band at the bottom, benches along it.</li>
+<li><strong>Lights:</strong> big rectangular floodlights made of a grid of white cells (4x6 or so), on the columns high up and along the roof; they are the brightest thing and should bloom.</li>
+<li><strong>Scoreboard:</strong> a dark slate-blue panel (<code>#45526d</code> frame) above one goal between two columns, big &quot;A 0 VS 0 B&quot; digits.</li>
+<li><strong>Emblem:</strong> a large white pentagon-flower emblem painted on the wall panels. Make an <strong>original</strong> emblem with the same feel (the user&#39;s no-franchise-marks rule).</li>
+<li><strong>Turf:</strong> two-tone mown stripes across the pitch (anime frames: <code>#778d32</code> / <code>#3c5819</code>; tone them to the game&#39;s own turf), crisp white lines.</li>
+<li><strong>Second Selection (map 4)</strong> is built from these refs: same layout as the first-selection map, dressed as above.</li>
+<li><strong>Third Selection variant (map 6, user&#39;s brief):</strong> take the first-selection map, make the blue pillars gray, the white walls black with gray plating, and close the ceiling in a round arch.</li>
+</ul>
+<h2 id="5-japanese-school-set-map-1-pre-blue-lock-reused-for-map-7-seiran-academy">5. Japanese school set (map 1 Pre-Blue Lock, reused for map 7 Seiran academy)</h2>
+<p>Modules to build once and reuse:</p>
+<ul>
+<li>School block: 3-4 floors, plinth band, ribbon windows in bays, stair tower with tall vertical window, flat roof with parapet, rooftop fence and water tank, clock on the façade.</li>
+<li>Covered outdoor walkway (thin columns + flat roof), gymnasium with a curved roof, equipment shed with roller shutter.</li>
+<li>Metal bleachers (3-5 rows), school scoreboard, chain-link and mesh fences on posts, goals.</li>
+<li>Running track in warm orange (<code>u12</code> road lines and the brief&#39;s &quot;warm concrete orange track&quot;).</li>
+<li>Street layer outside the fence: utility poles + sagging wires, curved streetlights, vending machines, bike racks, crosswalk stripes, tactile yellow paving (<code>u12</code>).</li>
+<li>Seiran (map 7) swaps the palette to white / pastel blue / navy / soft pink, adds cherry-blossom trees, flower beds and decorative trims (<code>u09</code>-style gold-trim restraint).</li>
+</ul>
+<p>Local sources include user images and ArtStation images. The arena views are u15 through u17.</p>
+<p>Historical cross-references unavailable within ClaudeRefs include <code>01-style-families.md</code>, <code>03-modeling.md</code>, <code>04-texturing.md</code>, <code>06-roblox-assembly-lighting.md</code>, <code>08-reference-library.md</code></p>
+</main></html>

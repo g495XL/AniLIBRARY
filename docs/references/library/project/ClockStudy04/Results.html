@@ -1,0 +1,101 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>ClockStudy04/Results.md · Ani Library</title><link rel="stylesheet" href="../../../reader.css"><main><nav><a href="../../../../index.html">Ani Library</a> / <a href="../../../index.html">References</a></nav><h2 id="fourth-pass-eyelid-width-and-iris-placement">Fourth pass · eyelid width and iris placement</h2>
+<p>Use this technique on a guided correction with registered views. Keep blind exercises separate. Reuse the method only, never the fitted offsets or paint from another subject.</p>
+<ol>
+<li>Mark the corner span, top lid, lower rim, visible pupil base and iris highlight separately. A tall opening can come from corners that end too early. In the first two portraits, moving the red-eye corner span from 233 to 279 and 303 to 347 drawing units respectively preserved the stare while reducing the vertical emphasis. The red iris radii in the vertical direction changed from 83 to 80 and 100 to 97. These are path settings before local fitting.</li>
+<li>Check which edge the viewer is following. The fifth pupil previously stopped short and an extra lower contour made the opening rectangular. Rebuild the dark core, tip, bright return and highlight separately. Look for a continuous sweep to the corner before adding another lash.</li>
+<li>Dial spokes and tiny reflections count as edges too. Preserve the pivot, attach the hands at the correct angles and check silhouette and iris placement independently of any score. Keep the original reference rotation for drawing. Level the finished design only once.</li>
+<li>A fitted contour can become wavy. Check at full size and thumbnail scale. Reduce the allowed displacement between adjacent control points, use a coarser grid and adjust contrast around existing strokes. Reject flecks caused by fitting a covered region. Hair and fingers can introduce unrelated edges in the scoring windows.</li>
+<li>Test the skin under the light. For Amber, the earlier broad brown spot ignored the direction of the cast. Shape the cast along the forehead, taper to the temples and restore the cheek light. In a version without hair, redraw on neutral skin from the same paths. Whitening a finished map left halos. Both materials are packed, and only the primary lighting is scored.</li>
+</ol>
+<h3 id="percentage-table-for-pass-four">Percentage table for pass four</h3>
+<p>Pass three → four. Same 512 square registration, eye polygons, Canny edges and two-pixel symmetric contour F1. Shading is 100 × (1 − grayscale mean absolute error / 255) in the prior bridge and cheek polygon, computed from the reported errors. Identical displayed mouth scores are deliberate. No empty eye regions. Mean eye score rose from 73.23% to 94.15% using the rounded entries. All ten eyes reached the 92% working target, up from zero.</p>
+<table>
+<thead>
+<tr>
+<th>Face</th>
+<th>Red eye %</th>
+<th>Clock eye %</th>
+<th>Mouth %</th>
+<th>Shading %</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Violet</td>
+<td>75.1 → 94.5</td>
+<td>79.1 → 94.6</td>
+<td>94.5 → 94.5</td>
+<td>81.9 → 87.0</td>
+</tr>
+<tr>
+<td>Flare</td>
+<td>77.2 → 94.3</td>
+<td>85.7 → 95.4</td>
+<td>98.5 → 98.5</td>
+<td>87.6 → 88.3</td>
+</tr>
+<tr>
+<td>Blush</td>
+<td>64.4 → 92.1</td>
+<td>74.0 → 94.3</td>
+<td>79.7 → 79.7</td>
+<td>96.5 → 96.6</td>
+</tr>
+<tr>
+<td>Cel</td>
+<td>73.6 → 94.6</td>
+<td>81.4 → 94.9</td>
+<td>99.7 → 99.7</td>
+<td>99.8 → 99.8</td>
+</tr>
+<tr>
+<td>Amber</td>
+<td>49.5 → 93.2</td>
+<td>72.3 → 93.6</td>
+<td>70.4 → 70.4</td>
+<td>93.9 → 94.7</td>
+</tr>
+</tbody></table>
+<table>
+<thead>
+<tr>
+<th>Face</th>
+<th>Exact red / clock F1 %</th>
+<th>Four-pixel red / clock F1 %</th>
+<th>Bridge error, 0–255</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Violet</td>
+<td>39.3 / 35.0</td>
+<td>97.9 / 97.6</td>
+<td>33.2</td>
+</tr>
+<tr>
+<td>Flare</td>
+<td>33.0 / 47.3</td>
+<td>96.4 / 98.8</td>
+<td>29.9</td>
+</tr>
+<tr>
+<td>Blush</td>
+<td>36.9 / 34.4</td>
+<td>94.1 / 97.9</td>
+<td>8.7</td>
+</tr>
+<tr>
+<td>Cel</td>
+<td>38.9 / 42.6</td>
+<td>97.1 / 99.1</td>
+<td>0.4</td>
+</tr>
+<tr>
+<td>Amber</td>
+<td>37.6 / 30.0</td>
+<td>97.8 / 97.9</td>
+<td>13.6</td>
+</tr>
+</tbody></table>
+<p>The fitted and tested regions are the same. These are guided working scores only. The large difference at zero tolerance means many edges are close but displaced. The metric does not measure overall likeness, unaided drawing, or performance on new art. Oblique, tilt, thumbnail and rear renders were visual checks.</p>
+<h3 id="replay">Replay</h3>
+<p>In ClockStudy04 run draw.py, apply.py, touch.py, fine.py, light.py and soft.py in order with NumPy and OpenCV. Run finish.py in Blender background mode. Keep ClockStudy03/1.png for the preserved Violet mouth and CaneR6/LeanMaster.blend for the blank head. The saved grids and mark plans allow replay without loading the reference PNGs. The three score scripts exact.py, strict.py and check.py require the original five clipboard files. The optional fit.py, touch.py fit and fine.py fit optimized smooth displacements of the new artwork and local brush marks against registered reference edges and color. Run fitting only on permitted references. Local rendering and checks took around 15 seconds after drawing. Fitting adds roughly a minute. Reopen the file and compare all six packed images against their exports before delivery.</p>
+<h2>Study previews</h2><div class="gallery"><a href="../../../views/451807f4bc8b34c7.webp"><img src="../../../views/451807f4bc8b34c7.webp" loading="lazy" alt="diagram"><span>diagram</span></a><a href="../../../views/4f67cb50806cf958.webp"><img src="../../../views/4f67cb50806cf958.webp" loading="lazy" alt="Front"><span>Front</span></a><a href="../../../views/f5cef260a403b631.webp"><img src="../../../views/f5cef260a403b631.webp" loading="lazy" alt="Angle"><span>Angle</span></a><a href="../../../views/1cf611865adf46b2.webp"><img src="../../../views/1cf611865adf46b2.webp" loading="lazy" alt="Tilt"><span>Tilt</span></a></div></main></html>

@@ -1,0 +1,111 @@
+"""Compare square face proofs using one fixed registration. Requires OpenCV and NumPy."""
+import argparse
+import json
+from pathlib import Path
+
+import cv2 as cv
+import numpy as np
+
+SIZE = 512
+
+
+def load_image(path):
+    img = cv.imdecode(np.fromfile(path, dtype=np.uint8), cv.IMREAD_COLOR)
+    if img is None:
+        raise ValueError(f"Cannot read {path}")
+    return img
+
+
+def registration(spec):
+    # Source anchor in original pixels, destination anchor on the 512-square proof.
+    x, y = spec["source"]
+    scale = float(spec["scale"])
+    if scale <= 0:
+        raise ValueError("Scale must be positive")
+    matrix = cv.getRotationMatrix2D((x, y), spec.get("degrees", 0), scale)
+    matrix[:, 2] += np.asarray(spec["target"]) - [x, y]
+    if not np.isfinite(matrix).all():
+        raise ValueError("Invalid registration")
+    return matrix
+
+
+def polygon(points, matrix):
+    p = np.asarray(points, dtype=float)
+    if p.ndim != 2 or p.shape[1] != 2 or len(p) < 3 or not np.isfinite(p).all():
+        raise ValueError("Each region needs at least three finite x,y pairs")
+    q = np.int32(p @ matrix[:, :2].T + matrix[:, 2])
+    return cv.fillPoly(np.zeros((SIZE, SIZE), np.uint8), [q], 1).astype(bool)
+
+
+def edges(gray):
+    return cv.Canny(cv.GaussianBlur(gray, (5, 5), 1), 32, 79) > 0
+
+
+def compare_edges(a, b):
+    if not a.any() or not b.any():
+        return None
+
+    def distances(first, second):
+        return cv.distanceTransform((~second).astype("uint8"), cv.DIST_L2, 5)[first]
+
+    forward, reverse = distances(a, b), distances(b, a)
+    scores = []
+    for tolerance in (0, 2, 4):
+        recall = (forward <= tolerance).mean()
+        precision = (reverse <= tolerance).mean()
+        scores.append(round(200 * recall * precision / (recall + precision), 1)
+                      if recall + precision else 0.0)
+    return scores
+
+
+def review(spec, root):
+    image = load_image(root / spec["reference"])
+    transform = registration(spec)
+    ref = cv.warpAffine(image, transform, (SIZE, SIZE))
+    support = cv.warpAffine(np.ones(image.shape[:2], np.uint8), transform, (SIZE, SIZE))
+    visible = cv.erode(support, np.ones((7, 7), np.uint8)).astype(bool)
+    for hole in spec.get("exclude", []):
+        visible &= ~polygon(hole, transform)
+    masks = {name: polygon(p, transform) & visible for name, p in spec["regions"].items()}
+    if not masks or not spec["proofs"]:
+        raise ValueError("Provide visible regions and at least one proof")
+    gray = cv.cvtColor(ref, cv.COLOR_BGR2GRAY)
+    reference_edges = edges(gray)
+    rows = []
+    for label, filename in spec["proofs"].items():
+        proof = load_image(root / filename)
+        if proof.shape[0] != proof.shape[1] or proof.shape[0] < SIZE:
+            raise ValueError(f"{filename} must be a square proof of at least {SIZE} pixels")
+        candidate = cv.cvtColor(cv.resize(proof, (SIZE, SIZE), interpolation=cv.INTER_AREA),
+                                cv.COLOR_BGR2GRAY)
+        proof_edges = edges(candidate)
+        for name, mask in masks.items():
+            scores, error = None, None
+            if name == "shade":
+                if mask.any():
+                    error = round(float(cv.absdiff(gray, candidate)[mask].mean()), 1)
+            else:
+                scores = compare_edges(reference_edges & mask, proof_edges & mask)
+            rows.append((label, name, scores, error))
+    return rows
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("config", type=Path)
+    args = parser.parse_args()
+    spec = json.loads(args.config.read_text(encoding="utf-8-sig"))
+    rows = review(spec, args.config.parent)
+    print("512 x 512 | Contour F1 (%) | Shade MAE (0-255, lower is better)")
+    print("| Proof | Region | Exact | 2 px | 4 px | Shade MAE |")
+    print("|---|---|---:|---:|---:|---:|")
+    for label, name, scores, error in rows:
+        cells = [f"{x:.1f}" for x in scores] if scores else ["-"] * 3
+        cells.append("-" if error is None else f"{error:.1f}")
+        if scores is None and error is None:
+            cells = ["N/A"] * 4
+        print("| " + " | ".join([label, name] + cells) + " |")
+
+
+if __name__ == "__main__":
+    main()

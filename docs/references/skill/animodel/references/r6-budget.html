@@ -18,7 +18,7 @@
 <p>Reopen the delivery and recount. If exporting, also check the exported version for extra vertices from splits. Compare matched views at full size. Inspect shading, seams, clipping and missing parts. Repeat fit tests. Silhouette overlap measures the outline alone.</p>
 <h2 id="roblox-hair">Roblox hair</h2>
 <p>For the finished accessory copy, aim for 1,000–2,000 vertices and approximately 2,000–4,000 triangles. Keep the final triangle count comfortably below 4,000. The Lite study used 3,520 triangles as its final reduction target. A ribbon-heavy mesh may need fewer triangles for its vertex count. Count hats and attached ornaments. Exclude the reference head only from this accessory subtotal.</p>
-<p>Use <a href="../../../../Ani-Skills.zip">the 218-style Lite study</a> and <a href="../../../../Ani-Skills.zip">comparison viewer</a> for permitted guided work. The approved Wear meshes averaged 7,107 vertices. Lite averaged 1,896 with 3,380 triangles. The 99.64% mean outline overlap measures compression of known geometry.</p>
+<p>Use <a href="../../../library/project/HairNew/Locks/Lite/README.html">the 218-style Lite study</a> and <a href="../../../../catalogs/HairNew/Locks/Lite/Review.html">comparison viewer</a> for permitted guided work. The approved Wear meshes averaged 7,107 vertices. Lite averaged 1,896 with 3,380 triangles. The 99.64% mean outline overlap measures compression of known geometry.</p>
 <ol>
 <li>Capture the finished source, visible and underside views, evaluated normals and section labels. Keep the high-resolution controls intact.</li>
 <li>Avoid reducing every strip by one fixed ratio. It opened the crown on B084 and lost a large return on A053. Match edge stations only where both endpoints share a real seam. Use per-face lock IDs when the reduced mesh shares boundary vertices. Retain the last face of each section, then check its actual size and shape.</li>
@@ -28,9 +28,9 @@
 <h2 id="chain-r6-example">Chain R6 example</h2>
 <p>The <a href="../../../../Ani-Skills.zip">master</a> had 57,700 evaluated triangles. The first reduction reached 6,212 vertices and 11,543 triangles, with visible faceting at the crown and loop emblem. The <a href="../../../../Ani-Skills.zip">final delivery</a> used 7,848 vertices and 15,071 triangles. The additional geometry improved those contours and restored thickness to the yoke, sash and long tabard.</p>
 <ul>
-<li>The <a href="../../../../Ani-Skills.zip">reduction script</a> kept all 66 locks. It sampled 16 cross-sections on the crown and fringe and 12 on temple and nape locks. Choose counts by curvature for each new design.</li>
+<li>The <a href="../../../code/library/project/ChainR6/reduce.py.txt">reduction script</a> kept all 66 locks. It sampled 16 cross-sections on the crown and fringe and 12 on temple and nape locks. Choose counts by curvature for each new design.</li>
 <li>Keep the full path around tight emblem bends while reducing the number of points across the strip. Simplify repeated chain links while preserving their openings and alternating orientation.</li>
-<li>Review the <a href="../../../../Ani-Skills.zip">matched comparison</a> and inspect the head and jewelry separately. Mean whole-body silhouette overlap was 99.82% across four views, yet the user still noticed a hair mismatch. Check the master against the reference independently.</li>
+<li>Review the <a href="../../../views/1c66c3f52b23ebda.webp">matched comparison</a> and inspect the head and jewelry separately. Mean whole-body silhouette overlap was 99.82% across four views, yet the user still noticed a hair mismatch. Check the master against the reference independently.</li>
 </ul>
 <h2 id="academy-example">Academy example</h2>
 <table>
@@ -52,6 +52,6 @@
 <td align="right">13,345</td>
 </tr>
 </tbody></table>
-<p>The skirt and trim fell from 13,170 to 1,349 vertices while retaining the pleats and frill. All 68 hair locks remained. The <a href="../../../../Ani-Skills.zip">comparison</a> and <a href="../../../../Ani-Skills.zip">multiple views</a> show small edge and shading differences. Mean silhouette intersection over union was 99.34% across four views. The profile scored lowest at 98.66%.</p>
-<p>The <a href="../../../../Ani-Skills.zip">reduction script</a> assumes Academy object names, ring order and topology. Adapt its methods to each new build.</p>
+<p>The skirt and trim fell from 13,170 to 1,349 vertices while retaining the pleats and frill. All 68 hair locks remained. The <a href="../../../views/7e211481b6b0d867.webp">comparison</a> and <a href="../../../views/e6083fb49b707d70.webp">multiple views</a> show small edge and shading differences. Mean silhouette intersection over union was 99.34% across four views. The profile scored lowest at 98.66%.</p>
+<p>The <a href="../../../code/library/project/AhogeR6/reduce.py.txt">reduction script</a> assumes Academy object names, ring order and topology. Adapt its methods to each new build.</p>
 </main></html>

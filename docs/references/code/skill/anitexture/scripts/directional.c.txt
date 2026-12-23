@@ -1,0 +1,167 @@
+#define API __declspec(dllexport)
+typedef unsigned char u8;
+typedef unsigned int uint;
+float _fltused=0;
+typedef struct {float x,y,z;} V;
+typedef struct {V p,n;} Surface;
+typedef struct {V p; int id;} Dot;
+typedef struct {V p,A,B,C; float kind,ink,stage,gain;} Mark;
+typedef struct {V p,u,v,n;float a,b,d;int shape;} Dab;
+typedef struct {Dot *dots; int *grid; float step;int N; short *cost; int *now; uint rng;} Page;
+static inline float sqr(float a){return a*a;}
+static inline float ab(float a){return __builtin_fabsf(a);}
+static inline float root(float a){return __builtin_sqrtf(a);}
+static inline float hi(float a,float b){return a>b?a:b;}
+static inline float lo(float a,float b){return a<b?a:b;}
+static inline V mul(V a,float s){return (V){a.x*s,a.y*s,a.z*s};}
+static inline V add(V a,V b){return (V){a.x+b.x,a.y+b.y,a.z+b.z};}
+static inline V sub(V a,V b){return (V){a.x-b.x,a.y-b.y,a.z-b.z};}
+static inline float dot(V a,V b){return a.x*b.x+a.y*b.y+a.z*b.z;}
+static inline V unit(V a){return mul(a,1.f/root(dot(a,a)+1e-20f));}
+static inline V cross(V a,V b){return (V){a.y*b.z-a.z*b.y,a.z*b.x-a.x*b.z,a.x*b.y-a.y*b.x};}
+static inline uint next(Page *p){uint x=p->rng;x^=x<<13;x^=x>>17;x^=x<<5;return p->rng=x;}
+static inline float randf(Page *p){return ((next(p)>>8)*0.000000059604644775390625f);}
+static inline float signf0(Page *p){return 2.f*randf(p)-1.f;}
+static inline int cell(Page *p,float x){return (int)lo(p->N-1,hi(0,(x+160.f)*p->step));}
+static inline int gridkey(Page *p,V pos){return cell(p,pos.x)+p->N*(cell(p,pos.y)+p->N*cell(p,pos.z));}
+static void init(Page *p,int m,int jump,Surface *s){
+ int K=p->N*p->N*p->N;
+ for(int j=0;j<=K;j++)p->grid[j]=0;
+ for(int j=0;j<m;j+=jump)p->grid[gridkey(p,s[j].p)]++;
+ int count=0;
+ for(int i=0;i<K;i++){count+=p->grid[i];p->grid[i]=count;}
+ p->grid[K]=count;
+ for(int j=0;j<m;j+=jump){int k=gridkey(p,s[j].p);p->dots[--p->grid[k]]=(Dot){s[j].p,j};}
+}
+static inline int hit(Mark m,V pt){
+ V q=sub(pt,m.p);
+ float a=dot(q,m.A),b=dot(q,m.B),d=dot(q,m.C);
+ if(m.kind==0)return hi(ab(a),hi(ab(b),ab(d)))<1.f;
+ if(m.kind==1)return a*a+b*b+d*d<1.f;
+ if(m.kind==2)return (ab(a)<1.f)&(ab(b)<.75f-.49f*a)&(ab(d)<1.f);
+ return (a*a+b*b<1.f)&(ab(d)<1.f);
+}
+static inline V extent(V a){return mul(a,1.f/(dot(a,a)+1.e-15f));}
+#define BOX(m) V A=extent(m.A),B=extent(m.B),C=extent(m.C); \
+ float dx=ab(A.x)+ab(B.x)+ab(C.x),dy=ab(A.y)+ab(B.y)+ab(C.y),dz=ab(A.z)+ab(B.z)+ab(C.z); \
+ int X=cell(p,m.p.x-dx),Y=cell(p,m.p.y-dy),Z=cell(p,m.p.z-dz),U=cell(p,m.p.x+dx),T=cell(p,m.p.y+dy),W=cell(p,m.p.z+dz);
+#define LOOP for(int z=Z;z<=W;z++)for(int y=Y;y<=T;y++){int base=p->N*(y+z*p->N);for(int j=p->grid[base+X];j<p->grid[base+U+1];j++){Dot d=p->dots[j];if(!hit(m,d.p))continue;
+static inline void set(Page *p,Mark m,int render){
+ BOX(m)
+ LOOP
+ int i=d.id;
+ p->now[i]=render?(int)m.ink:p->cost[i*16+(int)m.ink];
+ }}
+}
+// Each trial proposes one solid ink and one complete 3D brush mark. Compare the change
+// in total render loss for each available swatch. No colors are sampled by the drawing code.
+static inline Mark judge(Page *p,Dab d,int threshold){
+ Mark m={d.p,mul(d.u,1/d.a),mul(d.v,1/d.b),mul(d.n,1/d.d),(float)d.shape,0,0,0};
+ BOX(m)
+ int totals[16]={0},sum=0,count=0;
+ LOOP
+ int i=d.id;sum+=p->now[i];count++;
+ short *loss=p->cost+16*i;
+ for(int k=0;k<16;k++)totals[k]+=loss[k];
+ }}
+ if(count<threshold)return m;
+ int win=0;for(int k=1;k<16;k++)if(totals[k]<totals[win])win=k;
+ m.ink=win;m.gain=(float)(sum-totals[win]);
+ return m;
+}
+static inline Dab turn(Dab a,float ang){
+ a.u=unit(add(a.u,mul(a.v,ang)));a.v=cross(a.n,a.u);return a;
+}
+static inline Dab propose(Page *p,Surface s,float length,float width,int family){
+ V n=s.n,base=ab(n.y)<.9?(V){0,1,0}:(V){1,0,0};
+ V u=unit(cross(n,base)),v=cross(n,u);
+ int k=next(p)%10;
+ if(k==0)u=v;
+ else if(k>2)u=unit(add(mul(u,signf0(p)),mul(v,signf0(p))));
+ int t=next(p)%10;
+ int shape=t<3?0:t<6?1:t<(family==1?9:8)?2:3;
+ float depth=lo(length,hi(2.15f,1.07f*width+length*.1f));
+ return (Dab){s.p,u,cross(n,u),n,length,width,depth,shape};
+}
+static inline Dab mutate(Page *p,Dab a,float scale){
+ int op=next(p)%9;
+ float t=scale*signf0(p);
+ if(op==0)a.a*=1+t;
+ if(op==1)a.b*=1+t;
+ if(op==2||op==3)a.p=add(a.p,mul(a.v,a.b*t));
+ if(op==4)a.p=add(a.p,mul(a.u,a.a*t));
+ if(op==5||op==6)a=turn(a,t*(op==5?1.4f:.38f));
+ if(op==7)a.shape=next(p)%4;
+ if(op==8){a.b*=1.f+t*.62f;a.p=add(a.p,mul(a.v,signf0(p)*a.b*scale*.63f));a=turn(a,t*.37f);}
+ a.a=lo(94,hi(2.25f,a.a));a.b=lo(70,hi(.405f,a.b));
+ return a;
+}
+API int fit(int m,Surface *s,short *loss,int *now,Dot *dots,int *grid,Mark *out,int cap,
+ int seed,int stage,int jumps,int baseink,int ntrials,int family){
+ int N=stage==0?16:stage==1?32:stage==2?52:80;
+ Page pg={dots,grid,N/320.f,N,loss,now,seed};Page *p=&pg;
+ init(p,m,jumps,s);
+ for(int i=0;i<m;i+=jumps)now[i]=loss[i*16+baseink];
+ int num=0;
+ for(;num<cap&&out[num].stage>0;num++)set(p,out[num],0);
+ int minhits=stage<2?14:stage==2?10:stage==3?8:7;
+ for(int iter=0;iter<ntrials&&num<cap;iter++){
+  Surface a=s[next(p)%m];
+  float r=randf(p),w=randf(p);
+  float len=stage==0?23+48*r:stage==1?10+22*r:stage==2?4.5f+14*r:3+7*r;
+  float wid=stage==0?len*(.26f+.7f*w):stage==1?len*(.11f+.51f*w):stage==2?1.06f+5*w*w:.68f+2.2f*w*w;
+  if(stage>0&&(next(p)%6==0)){len*=1.72f;wid*=.68f;}
+  Dab h=propose(p,a,len,wid,family);
+  if(stage>=4){
+   h.a=2.3f;h.b=1.36f;h.d=1.86f;h.shape=1;
+   Mark m={h.p,mul(h.u,1/h.a),mul(h.v,1/h.b),mul(h.n,1/h.d),1,0,0,0};
+   {BOX(m)
+    int miss=0;
+    LOOP
+    miss+=p->now[d.id];
+    }}
+    if(miss<510)continue;
+   }
+   h.a=stage==4?6.9f:3.45f;
+   h.b=stage==4?.76f:.595f;h.d=1.8f;
+   h.shape=next(p)%4;
+  }
+  Mark best=judge(p,h,minhits);
+  if(stage>=4){
+   Dab a0=h;
+   for(int j=1;j<9;j++){
+    a0=turn(a0,.36397023f);
+    Mark t=judge(p,a0,minhits);
+    if(t.gain>best.gain){best=t;h=a0;}
+   }
+  }
+  int limit=stage==0?280:stage==1?220:stage==2?185:stage==3?165:stage==4?130:112;
+  if(best.gain<limit)continue;
+  int cycles=stage<2?18:13;
+  if(best.gain>1600)cycles+=8;
+  for(int it=0;it<cycles;it++){
+   Dab candidate=mutate(p,h,it*3<cycles*2?.72f:.29f);
+   Mark test=judge(p,candidate,minhits);
+   if(test.gain>best.gain){best=test;h=candidate;}
+  }
+  best.stage=stage+1;
+  set(p,best,0);out[num++]=best;
+ }
+ return num;
+}
+API void draw(int m,Surface *s,int *now,Dot *dots,int *grid,Mark *marks,int count,int baseink){
+ Page pg={dots,grid,80/320.f,80,0,now,17};Page *p=&pg;
+ init(p,m,1,s);
+ for(int i=0;i<m;i++)now[i]=baseink;
+ for(int j=0;j<count;j++)set(p,marks[j],1);
+}
+// Compute a table of scalar costs for the 16 candidate inks in the working renders.
+API void costs(int m,u8 *rgb,u8 *pal,short *loss){
+ for(int i=0;i<m;i++)for(int k=0;k<16;k++){
+  int v=0;
+  for(int c=0;c<3;c++){int d=(int)rgb[3*i+c]-pal[3*k+c];v+=d<0?-d:d;}
+  loss[16*i+k]=v+(v*v)/335;
+ }
+}
+int DllMainCRTStartup(void *h,unsigned long r,void *p){return 1;}
+

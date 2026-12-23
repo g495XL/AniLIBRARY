@@ -1,0 +1,123 @@
+"""Draw a layered silhouette from the 293 front/profile study using the supplied curve paths."""
+import sys,os
+sys.path.insert(0,os.getcwd())
+from lib import *
+from math import cos,sin,pi,atan2
+import base64
+variant=sys.argv[-1]
+bpy.ops.wm.read_factory_settings(use_empty=True)
+body=collection('00 • Fixed body');heads=collection('01 • Crown volume');profiles=collection('90 • Templates')
+profiles.hide_viewport=profiles.hide_render=True
+with bpy.data.libraries.load(str(Path.home()/'Documents/r6 blender rigs FIXED.blend'),link=False)as(src,dst):
+ dst.objects=[n for n in src.objects if n.startswith('Female_')]
+for o in dst.objects:body.objects.link(o)
+with bpy.data.libraries.load(str(Path.home()/'Downloads/Hair curves.blend'),link=False)as(src,dst):
+ dst.objects=['NurbsPath.278','NurbsPath.282']
+templates=dst.objects
+for o in templates:profiles.objects.link(o);profiles.objects.link(o.data.bevel_object)
+bpy.context.view_layer.update()
+H=body.objects['Female_Head']
+layers={k:collection('%02d • '%(j+2)+k)for j,k in enumerate(['Fringe','Temple','Crown','Back','Nape'])}
+def mesh(n,v,f):
+ m=bpy.data.meshes.new(n);m.from_pydata(v,[],f);m.validate();m.update()
+ o=bpy.data.objects.new(n,m);heads.objects.link(o);o.parent=H
+ for face in m.polygons:face.use_smooth=True
+ return o
+def polar(deg,r,z):
+ a=deg*pi/180;return (r*sin(a),-r*cos(a),z)
+v=[];f=[];N=36
+for j,(r,z)in enumerate([(.653,None),(.684,.305),(.643,.466),(.549,.616),(.411,.725),(.242,.786),(.078,.8)]):
+ for i in range(N):
+  a=i*2*pi/N
+  h=z if z is not None else -.12+.44*max(0,cos(a))**2.3
+  x,y,h=polar(i*360/N,r,h);v.append((x+.095*(j/6)**3,y+.16*(j/6)**2,h))
+  if j:
+   a=j*N+i;b=j*N+(i+1)%N;f.append((a-N,b-N,b,a))
+f.append(tuple(range(6*N,7*N)));cap=mesh('Scalp cover • keep behind fringe',v,f)
+locks=[]
+def path(layer,pts,width,kind=0,twist=0):
+ # All inputs root first, template parameterization starts at the tip.
+ ob=templates[kind].copy();ob.data=ob.data.copy();layers[layer].objects.link(ob)
+ ob.name=layer+' %02d'%(len(layers[layer].objects));ob.parent=H;ob.matrix_basis.identity()
+ data=ob.data;sp=data.splines[0];sp.points.add(len(pts)-4)
+ sp.order_u=4;sp.use_endpoint_u=True;data.resolution_u=4
+ radii=[.38,1,.88,.007]if len(pts)==4 else [.33,.94,1.06,.68,.007]
+ for j,(p,xyz,rad) in enumerate(zip(sp.points,reversed(pts),reversed(radii))):
+  p.co=(*xyz,1);p.radius=rad*width/.23052;p.tilt=0
+ locks.append((ob,pts,twist))
+# Bangs break off the central sweep. Leave the two eye windows higher than the cheek tips.
+for a,b,end,w in [(-51,-68,-.30,.33),(-37,-44,-.11,.327),(-26,-30,.065,.28),(-14,-18,.14,.27),(2,-3,-.062,.355),(16,20,.182,.268),(28,36,.075,.268),(39,42,-.145,.316),(51,66,-.32,.34)]:
+ path('Fringe',[(.075,.173,.768),polar(a*.66-11,.53,.764),polar(a-6,.824,.517+.055*sin(a)),polar(a+.4*(b-a)+3,.854,.245+.5*end),polar(b,.824,end)],w,0,(b-a)*.016)
+for s in [-1,1]:
+ for a,b,z,r,w in [(65,71,-.29,.86,.34),(78,91,-.45,.763,.355),(98,110,-.28,.904,.37),(121,133,-.415,.83,.377)]:
+  path('Temple',[(.108,.124,.765),polar(s*a*.82,.54,.753),polar(s*a,.796,.46),polar(s*(a+3),.84,.033),polar(s*b,r,z+.033*s)],w,0,s*.23)
+ # Outer contour tufts have deliberate breaks in height and reach.
+ for a,b,z,r in [(44,70,.33,1.03),(64,86,-.054,1.13),(81,94,-.185,1.01),(95,128,-.061,1.06)]:
+  path('Temple',[(.062,.138,.748),polar(s*(a-16),.56,.768),polar(s*(a-3),.854,.47),polar(s*a,.88,z+.12),polar(s*b,r-.032,z+s*.048)],.371,0,s*.32)
+for i in range(9):
+ a=118+15*i
+ path('Back',[(.09,.176,.746),polar(a+7,.47,.76),polar(a-5,.851,.492),polar(a+1,.926,.11),polar(a+8,.983,-.12+.121*cos(i*2.4))],.338,0,.22)
+for tier in [0,1]:
+ for i in range(8):
+  a=129+i*14+tier*6
+  end=-.446-.269*tier+.222*(abs(180-a)/53)**2+.06*cos(i*2.87+tier)
+  if tier and abs(a-180)>19:end=-.426+.035*sin(i*2.87)
+  if tier and abs(a-180)<=19:a=180+(a-180)*.76
+  path('Nape',[polar(a-6,.632,.39),polar(a,.87-.06*tier,.296),polar(a-7,.944-.084*tier,end+.21),polar(a+1,.87-.01*tier,end)],.338,0,.12)
+# Lifted cowlick and short, off-center crown passes.
+for q,w in [
+ ([(.073,.12,.763),(.223,.691,.886),(.32,.89,.34),(.48,.932,.16)],.302),
+ ([(.073,.09,.759),(-.35,.69,.842),(-.5,.813,.387),(-.738,.793,.288)],.337),
+ ([(.11,.18,.72),(.30,.18,.845),(.252,-.03,.894),(.028,-.294,1.046)],.227),
+ ([(.13,.19,.767),(.35,.108,.824),(.393,-.13,.752),(.652,-.423,.56)],.24),
+ ([(.073,.198,.762),(-.29,.156,.873),(-.504,.154,.664),(-.793,.314,.825)],.26),
+ ([(.106,.155,.762),(.536,.25,.856),(.725,.258,.464),(.942,.253,.525)],.277),
+ ([(.068,.20,.751),(-.112,-.24,.799),(-.554,-.41,.676),(-.87,-.20,.485)],.316),
+ ([(.084,.18,.76),(.155,.573,.797),(.115,.765,.541),(.047,1.016,.489)],.244)]:
+ path('Crown',q,w,0,.15)
+def evaluated(ob):
+ dg=bpy.context.evaluated_depsgraph_get();o=ob.evaluated_get(dg);m=o.to_mesh();v,t=meshdata(m);o.to_mesh_clear()
+ return v,t
+# Align the closed triangular ridge toward the outside using the measured frame of the bevel.
+bpy.context.view_layer.update()
+for ob,pts,twist in locks:
+ v,t=evaluated(ob)
+ rings=v.reshape(-1,3,3);i=len(rings)//2
+ mid=rings[i];center=mid.mean(0);tangent=Vector(rings[i+1].mean(0)-rings[i-1].mean(0)).normalized()
+ normal=Vector(mid[2]-center).normalized();outward=Vector(center)-Vector((0,0,.02))
+ angle=atan2(tangent.dot(normal.cross(outward)),normal.dot(outward))
+ for j,p in enumerate(ob.data.splines[0].points):p.tilt=angle+twist*(.5-j/(len(pts)-1))
+bpy.context.view_layer.update();view(H.location,2.92)
+bpy.context.view_layer.objects.active=cap;cap.select_set(True)
+file=Path('Layered'+variant+'.blend').resolve()
+assert not file.exists()
+bpy.ops.wm.save_as_mainfile(filepath=str(file),compress=True)
+bpy.ops.wm.open_mainfile(filepath=str(file),load_ui=False,use_scripts=False)
+H=bpy.data.objects['Female_Head'];bpy.context.view_layer.update()
+T=tree(evaluated(H));hits=[];contacts=[];bodytests=[]
+for item in bpy.context.scene.objects:
+ if item.type=='MESH' and item.name.startswith('Female_') and item!=H:
+  vertices,tris=evaluated(item);mat=H.matrix_world.inverted()@item.matrix_world
+  bodytests.append((item.name,tree((np.array([tuple(mat@Vector(v))for v in vertices]),tris))))
+T=tree(evaluated(H));parts=[];count=0
+for o in bpy.context.scene.objects:
+ if o.parent!=H:continue
+ v,t=evaluated(o);assert np.isfinite(v).all() and len(t)
+ if T.overlap(tree((v,t))):hits.append(o.name)
+ for nm,B in bodytests:
+  if B.overlap(tree((v,t))):contacts.append([nm,o.name])
+ parts.append((v,t+count));count+=len(v)
+print('Other body contacts',contacts)
+from mathutils import Matrix
+for angle in [-15,15,-30,30]:
+ rot=np.array(Matrix.Rotation(math.radians(angle),3,'Z'))
+ print('Yaw',angle,[(nm,j)for j,(v,t)in enumerate(parts) for nm,B in bodytests if B.overlap(tree((v@rot.T,t-t.min())))])
+obs=[o for o in bpy.context.scene.objects if o.parent==H]
+trees=[tree(evaluated(o))for o in obs]
+print('Floating',[obs[i].name for i,a in enumerate(trees)if not any(i!=j and a.overlap(b)for j,b in enumerate(trees))])
+def encode(a):return base64.b64encode(a.tobytes()).decode()
+v=np.vstack([x[0]for x in parts]);t=np.vstack([x[1]for x in parts])
+print('pieces, triangle count, head contacts, width height',len(parts),len(t),hits,np.ptp(v,axis=0))
+hv,ht=evaluated(H)
+data=[[encode(np.rint(x*24900).astype('<i2')),encode(y.astype('<u2')),False] for x,y in [(np.vstack((v,hv)),np.vstack((t,ht+count))),(v,t)]]
+dump('demo'+variant,data)

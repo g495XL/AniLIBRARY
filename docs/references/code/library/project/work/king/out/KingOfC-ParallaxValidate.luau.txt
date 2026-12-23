@@ -1,0 +1,27 @@
+-- Studio Edit mode. Paste this entire file into the Command Bar. Read Output.
+-- Use the display after running KingOfC-ParallaxSetup.
+local modelName = "KingOfC-Parallax"
+local model = assert(workspace:FindFirstChild(modelName), "Could not find "..modelName.." in Workspace")
+local item = assert(model:FindFirstChild("Head"), "Select the R15 test copy with a Head MeshPart")
+local AvatarCreationService = game:GetService("AvatarCreationService")
+
+local function buildBodyPartInput(body, partName)
+    assert(partName == "Head" and body:IsA("MeshPart") and body.Name == partName, "Expected a MeshPart named Head")
+    return assert(body:Clone(), "Head must be Archivable")
+end
+
+local copy = buildBodyPartInput(item, "Head")
+local ok, passed, issues = pcall(AvatarCreationService.ValidateUGCBodyPartAsync, AvatarCreationService, nil, copy, Enum.BodyPart.Head)
+copy:Destroy()
+local result
+if not ok then
+    result = "ERROR: " .. tostring(passed)
+elseif passed then
+    result = "PASSED"
+elseif issues and #issues > 0 then
+    result = "FAILED:\n" .. table.concat(issues, "\n")
+else
+    result = "INCONCLUSIVE: No diagnostic returned."
+end
+print(modelName .. " head check: " .. result)
+return result

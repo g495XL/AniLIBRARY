@@ -1,0 +1,100 @@
+"""Draw authored cubic ribbons as grayscale Painter masks and an RGBA preview.
+
+The recipe uses local landmark coordinates. Only the recipe determines the marks.
+Requires Python 3.10+, NumPy and Pillow. See references/expressions.md.
+"""
+import argparse
+import json
+import math
+from pathlib import Path
+
+import numpy as np
+from PIL import Image, ImageDraw, ImageFilter
+
+
+def ribbon(control, widths, scale):
+    """Offset a cubic along its tangent normal. Widths are full widths at equal arc intervals."""
+    points = np.asarray(control, dtype=float) * scale
+    widths = np.asarray(widths, dtype=float) * scale
+    if points.shape != (4, 2) or widths.ndim != 1 or len(widths) < 2:
+        raise ValueError("Supply four points and at least two widths")
+    if not np.isfinite(points).all() or not np.isfinite(widths).all() or widths.min() < 0:
+        raise ValueError("Check coordinates and widths")
+    spans = np.diff(points, axis=0)
+    length = np.linalg.norm(spans, axis=1).sum()
+    count = min(4096, max(48, math.ceil(length / 2)))
+    t = np.linspace(0, 1, count)[:, None]
+    u = 1 - t
+    weights = np.hstack((u**3, 3*u*u*t, 3*u*t*t, t**3))
+    path = weights @ points
+    tangent = np.gradient(path, axis=0)
+    normal = np.column_stack((-tangent[:, 1], tangent[:, 0]))
+    normal /= np.maximum(np.linalg.norm(normal, axis=1)[:, None], 1e-9)
+    distance = np.r_[0, np.cumsum(np.linalg.norm(np.diff(path, axis=0), axis=1))]
+    if distance[-1] < 1e-6:
+        raise ValueError("Mark has zero length")
+    radius = np.interp(distance, np.linspace(0, distance[-1], len(widths)), widths) / 2
+    offset = normal * radius[:, None]
+    return [tuple(p) for p in np.vstack((path + offset, (path - offset)[::-1]))]
+
+
+def layer_mask(layer, dims, scale):
+    mask = Image.new("L", dims)
+    draw = ImageDraw.Draw(mask)
+    for mark in layer["marks"]:
+        ink = 0 if mark.get("erase") else 255
+        if "ellipse" in mark:
+            draw.ellipse(tuple(x * scale for x in mark["ellipse"]), fill=ink)
+        elif "shape" in mark:
+            draw.polygon([(x*scale, y*scale) for x, y in mark["shape"]], fill=ink)
+        else:
+            draw.polygon(ribbon(mark["curve"], mark["width"], scale), fill=ink)
+    if layer.get("softness"):
+        mask = mask.filter(ImageFilter.GaussianBlur(layer["softness"] * scale))
+    return mask
+
+
+def draw_recipe(recipe, directory, width, part="all"):
+    source_width, source_height = recipe["size"]
+    height = round(width * source_height / source_width)
+    if min(width, height) < 2 or max(width, height) > 8192:
+        raise ValueError("Check canvas aspect ratio or width")
+    supersample = 3 if max(width, height) <= 2048 else 2 if max(width, height) <= 4096 else 1
+    dims = width*supersample, height*supersample
+    scale = width*supersample/source_width
+    directory.mkdir(exist_ok=True, parents=True)
+    composite = Image.new("RGBA", (width, height))
+    masks = {}
+    layers = [layer for layer in recipe["layers"]
+              if part == "all" or layer.get("part") == part]
+    if not layers:
+        raise ValueError(f"No layers for {part}")
+    index = []
+    for i, layer in enumerate(layers):
+        name = layer["name"]
+        if not name.isidentifier() or name in masks:
+            raise ValueError("Choose unique identifier names for layers")
+        mask = layer_mask(layer, dims, scale).resize((width,height), Image.Resampling.LANCZOS)
+        if "clip" in layer:
+            from PIL import ImageChops
+            mask = ImageChops.multiply(mask, masks[layer["clip"]])
+        masks[name] = mask
+        filename = f"{i:02}_{name}.png"
+        mask.save(directory / filename)
+        index.append(dict(name=name, color=layer["color"], mask=filename))
+        color = Image.new("RGBA", (width,height), layer["color"])
+        color.putalpha(mask)
+        composite = Image.alpha_composite(composite, color)
+    composite.save(directory / "preview.png")
+    (directory / "layers.json").write_text(json.dumps(index, indent=2), encoding="utf-8")
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("recipe", type=Path)
+    parser.add_argument("output", type=Path)
+    parser.add_argument("--width", default=2048, type=int)
+    parser.add_argument("--part", choices=["all", "hair", "face"], default="all")
+    args = parser.parse_args()
+    draw_recipe(json.loads(args.recipe.read_text(encoding="utf-8-sig")), args.output, args.width, args.part)
+

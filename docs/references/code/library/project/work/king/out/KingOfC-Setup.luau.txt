@@ -1,0 +1,17 @@
+-- Run in Studio Edit mode with the newly imported KingOfC-Fitted model selected.
+local selection = game:GetService("Selection")
+local source = selection:Get()[1]
+assert(source and source:IsA("Model") and source:FindFirstChild("Head_Geo"), "Select the imported KingOfC-Fitted model")
+local model = source:Clone()
+model.Name = "KingOfC-R15-Test"
+local item = model.Head_Geo
+assert(item:FindFirstChildOfClass("FaceControls") and item:FindFirstChildOfClass("WrapTarget"), "Check the FBX import and Uses Cages")
+item.Name="Head"
+local s=Instance.new("StringValue",item) s.Name="AvatarPartScaleType" s.Value="Classic"
+for name,pos in pairs({NeckRigAttachment=Vector3.new(.058,-.595,.023),HatAttachment=Vector3.new(.058,.59,.023),HairAttachment=Vector3.new(.058,.58,.023),FaceFrontAttachment=Vector3.new(.058,.02,-.61),FaceCenterAttachment=Vector3.new(.058,.02,0)}) do local a=Instance.new("Attachment",item) a.Name=name a.Position=pos end
+
+model:PivotTo(model:GetPivot()+Vector3.new(2.5,0,0))
+if model:FindFirstChild("RootPart") then model.RootPart.Anchored=true end
+model.Parent=workspace
+selection:Set({item.FaceControls})
+game:GetService("ChangeHistoryService"):SetWaypoint("KingOfC R15 test copy")

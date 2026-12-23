@@ -1,0 +1,58 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>faces/R6-proportions.md · Ani Library</title><link rel="stylesheet" href="../../../reader.css"><main><nav><a href="../../../../index.html">Ani Library</a> / <a href="../../../index.html">References</a></nav><h1 id="faces-by-finish-and-fit">Faces by finish and fit</h1>
+<p>Use actual ClaudeRefs models and photos for construction and finish. Follow the hybrid workflow in SKILL.md. Earlier assistant projects document techniques and failure cases only.</p>
+<p><a href="../../../../reference/v2_library/study/index.html#category=face">Face cards</a> · <a href="../INDEX.html">Style index</a> · Historical diagnostics only</p>
+<h2 id="flat-cel-and-graphic-eyes">Flat cel and graphic eyes</h2>
+<p>Compare 418 with 589 for narrow upper lids. Check 413 against 412 for the difference between brow shape and a split-light shadow. Compare 119 with 564 for eyelash grouping and 416 with 120 for a larger opening. Keep the white opening, iris clipping and brow as separate decisions. Heavy brows change expression at the inner corner. Correct the lid before adding iris exposure. Mirror the outline only where the reference agrees, then restore gaze, marks and light direction separately.</p>
+<h2 id="soft-shaded-and-painted-faces">Soft shaded and painted faces</h2>
+<p>Compare 475 and 575 for the boundary of blush under the eyes. Compare 563 and 567 for stronger planes. Take the shape of the nose and the distance down to the lip shadow from the supplied source. Copy neither the facial pixels nor a default sparkle recipe. The median quiet share on 61 face surfaces is 95.62% across front and back. This includes the plain back. Keep face paint concentrated in the features unless the drawing shows a broad shadow.</p>
+<h2 id="fitted-heads-and-landmarks">Fitted heads and landmarks</h2>
+<p>The 61 face surfaces have median 931 triangles and 392.7 apparent texels per unit. The 35 heads with extras have 3,778 triangles and 211.6 texels per unit. Neither number sets the eye scale. Compare 425 with 428 for fringe visibility. Use 225 only for fitted framing. Distinguish one-eye references with a patch from accidental fringe occlusion. Inspect the portrait again with the collar.</p>
+<p>In the corrected Amber, Clock and Petal sheet, successive eye-to-nose, nose-to-mouth and mouth-to-chin distances are 53/12/33, 31/27/33 and 36/30/37 pixels. Divide by each iris spacing of 74, 87 and 82 if comparing across scales. Their V1 to V2 outer spans changed from 53.2 to 76.4%, 62.9 to 81.6% and 59.3 to 78.7%. Preserve the smaller option. Recheck wrapped distortion and eyelid shape before resizing anything.</p>
+<h2 id="measurement-procedure-and-historical-sample">Measurement procedure and historical sample</h2>
+<p><strong>Measure the current reference before drawing.</strong> Keep a short landmark record for each face. The supplied expression and art style take priority over the V2 sample.</p>
+<ol>
+<li>Use the closest frontal view. Mark the centreline, eye line and chin. Estimate positions hidden by bangs only where needed and label those estimates. Exclude hair and ears from width. When the face outline is hidden, use iris-centre spacing as a common unit for comparing visible features.</li>
+<li>Record each eye opening&#39;s width and height, inner gap, iris diameter and spacing, lid coverage, brow angle and brow-to-lid gap. Keep narrow or small eyes when supported. Preserve the gaze, lash taper and visible glints. Do not widen the eyes just to meet an average.</li>
+<li>Mark the nose tip, nostrils, mouth corners, mouth line, visible lip edges, chin and distinctive marks. Compare eye-to-nose, nose-to-upper-lip, lip separation, lower-lip-to-chin and mouth width. For a single ink line, use that line as the mouth landmark and keep any lower shadow separate. Leave absent features absent.</li>
+<li>Check the straight-on R6 render against the source at matching scale. Inspect with and without the intended hair when available. If the fringe hides an eye, check hair placement before resizing the eyes. Preserve approved features during revisions and adjust only the mismatched distances.</li>
+</ol>
+<p><strong>Historical V2 comparison</strong></p>
+<p>Measure a straight, orthographic render of the textured head. Crop to the skin silhouette without hair, ears or accessories. Divide horizontal distances by head width and vertical distances by head height from the top. Check the wrapped result at thumbnail and full size.</p>
+<table>
+<thead>
+<tr>
+<th>Landmark</th>
+<th align="right">Median</th>
+<th align="right">Study comparison band</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Outer lash tip to outer lash tip</td>
+<td align="right">79.7%</td>
+<td align="right">72–85%</td>
+</tr>
+<tr>
+<td>Iris centre to iris centre</td>
+<td align="right">38.7%</td>
+<td align="right">36–41%</td>
+</tr>
+<tr>
+<td>Eye centre row</td>
+<td align="right">51.3%</td>
+<td align="right">48–55%</td>
+</tr>
+<tr>
+<td>Mouth row</td>
+<td align="right">81.3%</td>
+<td align="right">78–84%</td>
+</tr>
+</tbody></table>
+<p>These bands are descriptive only. The 12 heads had a median mouth width of 18.3% and a median eye-to-mouth distance of about 30% of head height. Preserve small smiles and wide mouths where appropriate. Flat texture dimensions alone cannot predict the rendered proportions.</p>
+<ul>
+<li>Set the gaze and iris spacing first. Change opening width, iris size and brow position independently when the source calls for it. Preserve the reference iris shape, lid overlap and light direction. Avoid scaling the whole face or adding catchlights.</li>
+<li>For straight faces keep the gaze level, nose and mouth centred, with no camera tilt. Preserve one-sided lighting and intentional differences such as mismatched irises. Follow the latest corrected sheet.</li>
+<li>Amber, Clock and Petal showed why a smaller V1 eye can work once hair frames the face. Retain the original eye option when comparing revisions. Judge lower-face spacing separately.</li>
+<li>Check the front render again after fitting and packing. Compare source, prior version and revision at equal head size. Record any estimate and meaningful exception.</li>
+</ul>
+<p>Study basis: 12 selected textured V2 heads, IDs 418, 589, 562, 558, 556, 555, 565, 233, 228, 119, 122 and 416. Use 233 for narrow gold eyes, 556 for tapered lashes and 565 for round eyes. Local measurements and comparison are in <code>.agents/skills/animaker/assets/studies/FaceScale/Source/Proportions.csv</code> and <code>.agents/skills/animaker/assets/studies/FaceScale/Study.png</code>.</p>
+</main></html>

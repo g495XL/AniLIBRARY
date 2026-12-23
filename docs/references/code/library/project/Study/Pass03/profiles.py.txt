@@ -1,0 +1,50 @@
+"""Measured profile reconstructions for failure cases. Coordinates relative to each placement."""
+from math import pi,cos,sin
+import numpy as np
+def sweep(rows,closed=True,wrap=False,caps=False):
+ m=len(rows);n=len(rows[0]);t=[]
+ for i in range(m if wrap else m-1):
+  for j in range(n if closed else n-1):
+   a=i*n+j;b=i*n+(j+1)%n;c=(a+n)%(n*m);d=(b+n)%(n*m)
+   t.extend([(a,b,d),(a,d,c)])
+ if caps:
+  for j in range(1,n-1):
+   a=(m-1)*n;t.extend([(0,j+1,j),(a,a+j,a+j+1)])
+ return np.array(rows).reshape(-1,3),np.array(t)
+def join(pairs):
+ vs=[];fs=[];offset=0
+ for v,t in pairs:vs.append(v);fs.append(t+offset);offset+=len(v)
+ return np.vstack(vs),np.vstack(fs)
+def eyewear():
+ parts=[]
+ for s in [-1,1]:
+  # Two shallow tilted lens and rim stacks.
+  rows=[]
+  for y,r in [(-.664,.176),(-.676,.196),(-.764,.196),(-.776,.185),(-.776,.163),(-.792,.16),(-.801,.105)]:
+   rows.append([(s*(.25+r*cos(t)-.13*(y+.776)),y+.139*r*cos(t),r*sin(t))for t in [i*pi/6 for i in range(12)]])
+  parts.append(sweep(rows,caps=True))
+  path=[(.422,-.699,.024),(.645,-.389,.041),(.755,-.082,.048),(.714,.272,.045),(.571,.551,.037),(.402,.665,.027),(0,.768,.006)]
+  rows=[]
+  for i,(x,y,z) in enumerate(path):
+   X,Y,_=path[min(i+1,len(path)-1)];u,v,_=path[max(i-1,0)];d=((X-u)**2+(Y-v)**2)**.5
+   rows.append([(s*(x+a*(Y-v)/d),y-a*(X-u)/d,z+b)for a,b in [(-.035,-.016),(.035,-.016),(.035,.016),(-.035,.016)]])
+  parts.append(sweep(rows))
+ parts.append(sweep([[(x,y,z)for y,z in [(-.77,-.016),(-.68,-.016),(-.68,.016),(-.77,.016)]]for x in [-.074,.074]],caps=True))
+ return join(parts)
+def millinery():
+ rows=[]
+ for r,z in [(.68,.565),(.743,.527),(.77,.432),(.776,.17),(.793,.14),(.793,.063),(.77,.053),(.78,-.084)]:
+  rows.append([(.154+r*cos(t),r*sin(t),z+.009*cos(t))for t in [j*pi/20 for j in range(40)]])
+ v,t=sweep(rows);t=np.vstack((t,[(0,j,j+1)for j in range(1,39)]))
+ brim=[rows[-1]]
+ for h in [.18,.4,.62,.8,.99,1]:
+  row=[]
+  for j in range(40):
+   a=pi*j/20;x=cos(a);y=sin(a)
+   X=.15+2.325*x-.30*min(0,x)**4
+   Y=2.17*y
+   Z=-.16-.40*min(0,x)**2-.13*max(0,x)**4
+   row.append(tuple((1-h)*np.array(rows[-1][j])+h*np.array([X,Y,Z])))
+  brim.append(row)
+ return join([(v,t),sweep(brim)])
+

@@ -1,0 +1,53 @@
+import bpy,math,sys
+from mathutils import Vector,Matrix
+from mathutils.bvhtree import BVHTree
+from pathlib import Path
+P=Path(__file__).parent
+s=bpy.context.scene;h=s.objects['Male_Head'];col='Anime | Ink sweeps';locks=list(bpy.data.collections[col].objects)
+def tree(o,M=Matrix.Identity(4)):
+ return BVHTree.FromPolygons([M@o.matrix_world@v.co for v in o.data.vertices],[f.vertices[:] for f in o.data.polygons])
+def check():
+ for o in s.objects:
+  if o==h or o.name.startswith(('Receiver','Antenna')):
+   q=tree(o);bad=[a.name for a in locks if tree(a).overlap(q)]
+   if bad:print(o.name,bad)
+def peak():return max((o.matrix_world@v.co).z for o in locks for v in o.data.vertices)
+print('before',peak())
+for o in locks:
+ for v in o.data.vertices:
+  x,y,z=v.co
+  t=(v.index//6)/(len(o.data.vertices)//6-1)
+  w=min(1,max(0,(z-1.97)/.52))
+  v.co.z+=.154*w*w*(3-2*w)
+  if o.name=='Crown | broken tuft':
+   v.co.x+=.46*t*(1-t)-.238*t**3
+   v.co.z+=.158*t**1.7
+  if o.name=='Crown | crossing':
+   v.co.x-=.278*t**3
+   v.co.z+=.249*t**4
+  if o.name=='Crown | left flick':
+   v.co.x+=.102*t**2
+   v.co.z+=.072*math.sin(math.pi*t)
+ guides={
+ 'Crown | crossing':[(.0,-.094,2.42),(.15,-.089,2.52),(.43,-.062,2.553),(.385,-.075,2.862),.115],
+ 'Crown | broken tuft':[(-.155,-.154,2.435),(.017,-.137,2.605),(.135,-.09,2.696),(-.081,-.06,2.937),.135]}
+ if o.name in guides:
+  a,b,d,e,width=guides[o.name];a,b,d,e=map(Vector,(a,b,d,e))
+  for v in o.data.vertices:
+   t=(v.index//6)/(len(o.data.vertices)//6-1);q=1-t
+   center=a*q**3+3*b*q*q*t+3*d*q*t*t+e*t**3
+   direction=((b-a)*q*q+(d-b)*2*q*t+(e-d)*t*t).normalized()
+   axis=Vector((0,-1,0)).cross(direction).normalized()
+   angle=math.tau*(v.index%6)/6
+   v.co=center+width*(.75+.45*math.sin(t*math.pi))*q**.77*(axis*math.cos(angle)+direction.cross(axis)*.69*math.sin(angle))+.00055*(axis*math.cos(angle)+direction.cross(axis)*math.sin(angle))
+ o.data.update()
+bpy.context.view_layer.update();print('after',peak());check()
+im=next(n for n in h.active_material.node_tree.nodes if n.type=='TEX_IMAGE')
+im.image=bpy.data.images.load(str(P/'Laugh.png'));im.image.pack();h.active_material.name='Sunlit laugh'
+s.camera.location.z+=.11
+if '--final' in sys.argv:
+ exec((P/'verify.py').read_text())
+else:
+ s.cycles.samples=4
+ exec((P/'shots.py').read_text())
+

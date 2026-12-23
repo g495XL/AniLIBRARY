@@ -1,0 +1,125 @@
+"""Fit and replay a finite list of object-space marks. Only use face-safe inputs.
+
+Requires 64-bit Windows, NumPy, OpenCV, and a locally built directional.c DLL.
+All positions are on the RECEIVING geometry. Do not supply source geometry, UVs,
+texture files, colors sampled at 3D points, old paintings or test views.
+"""
+import ctypes
+from pathlib import Path
+import cv2 as cv
+import numpy as np
+
+
+def _ptr(*arrays):
+    if not all(a.flags.c_contiguous and a.flags.aligned for a in arrays):
+        raise ValueError("Native buffers must be contiguous and aligned")
+    return [ctypes.c_void_p(a.ctypes.data) for a in arrays]
+
+
+def _grid():
+    return np.empty(80**3+1, np.int32)
+
+
+def _palette(ref, seed):
+    rng = np.random.default_rng(seed)
+    cv.setRNGSeed(seed)
+    s = ref[rng.integers(0, len(ref), size=12000)].astype('f')
+    luma = s @ np.array([.114, .587, .299], 'f')
+    chroma = np.ptp(s, axis=1)
+    s = np.concatenate([s, s[luma.argsort()[:310]], s[luma.argsort()[-310:]], s[chroma.argsort()[-310:]]])
+    opts = (cv.TERM_CRITERIA_MAX_ITER | cv.TERM_CRITERIA_EPS, 16, .15)
+    _, _, centers = cv.kmeans(s, 16, None, opts, 1, cv.KMEANS_PP_CENTERS)
+    pal = np.rint(centers).clip(0, 255).astype(np.uint8)
+    return pal[np.argsort(pal.mean(1))]
+
+
+class Pens:
+    def __init__(self, built_dll):
+        self.core = ctypes.CDLL(str(Path(built_dll).resolve(strict=True)))
+        self.core.costs.restype = self.core.draw.restype = None
+        self.core.fit.restype = ctypes.c_int
+
+    def fit(self, frames, seed=11231, hair=False, effort=1.0, palette=None):
+        """Each frame is (observed BGRA, target XYZ, target normal, valid bool).
+
+        Supply registered 320-square working views. Target positions are centered
+        in the same object frame in every view and scaled to 320 units per frame.
+        Valid excludes background and every protected area on both sides.
+        """
+        if not 1 <= seed <= 100000000 or not .01 <= effort <= 4:
+            raise ValueError("Check seed and effort")
+        geo, refs = [], []
+        for image, xyz, normal, valid in frames:
+            if image.shape != (320,320,4) or image.dtype != np.uint8:
+                raise ValueError("Working frames must be 320 square BGRA8")
+            if xyz.shape != (320,320,3) or normal.shape != xyz.shape or valid.shape != image.shape[:2] or valid.dtype != bool:
+                raise ValueError("Check receiving surface arrays and mask")
+            use = valid & (image[:,:,3] > 220)
+            geo.append(np.column_stack([xyz[use], normal[use]]))
+            refs.append(image[use,:3])
+        s = np.ascontiguousarray(np.vstack(geo), dtype='f')
+        ref = np.ascontiguousarray(np.vstack(refs))
+        m = len(s)
+        if not 128 <= m <= 1700000 or not np.isfinite(s).all():
+            raise ValueError("Insufficient coverage, excessive work, or invalid numbers")
+        if np.max(np.abs(s[:,:3])) > 200 or not np.allclose(np.linalg.norm(s[:,3:], axis=1), 1, atol=.002):
+            raise ValueError("Use normalized positions and unit face normals")
+        pal = _palette(ref, seed) if palette is None else np.ascontiguousarray(palette)
+        if pal.shape != (16,3) or pal.dtype != np.uint8:
+            raise ValueError("Expected 16 BGR8 swatches")
+        loss = np.empty((m,16), np.int16)
+        self.core.costs(m, *_ptr(ref, pal, loss))
+        base = int(np.argmin(loss.sum(0)))
+        order = np.random.default_rng(seed).permutation(m)
+        s, loss = s[order], loss[order]
+        dots = np.empty((m,4),'f')
+        now, grid = np.empty(m, np.int32), _grid()
+        out = np.zeros((48000,16),'f')
+        trials = np.array([520,2320,9500,30500,44000,85000])*effort*np.clip(m/260000,.48,1.35)
+        counts = []
+        for j, step in enumerate([20,5,1,1,1,1]):
+            count = self.core.fit(m, *_ptr(s, loss, now, dots, grid, out), len(out), seed*7+j, j, step, base, int(trials[j]), int(bool(hair)))
+            if count < 0 or count >= len(out):
+                raise ValueError("Stroke budget reached. Split the receiving material.")
+            counts.append(count)
+        return dict(pal=pal, base=base, counts=counts, marks=out[:count].copy())
+
+    def draw(self, positions, plan, stage=6):
+        """Return ink IDs at receiving surface positions, with no view input."""
+        pos = np.ascontiguousarray(positions, dtype=np.float32)
+        m = len(pos)
+        if pos.shape != (m,3) or not 1 <= m <= 4194304 or not np.isfinite(pos).all() or np.abs(pos).max()>200:
+            raise ValueError("Check receiving positions. Chunk large maps.")
+        marks = np.ascontiguousarray(plan['marks'], dtype='f')
+        base = int(plan['base'])
+        if stage not in range(1,7) or not 0 <= base < 16:
+            raise ValueError("Invalid stage or base")
+        count = int(plan['counts'][stage-1])
+        if marks.shape != (len(marks),16) or not 0 <= count <= len(marks) <= 48000 or not np.isfinite(marks).all() or (marks.size and np.abs(marks).max()>1e10):
+            raise ValueError("Invalid stroke plan")
+        if np.any((marks[:,13]<0)|(marks[:,13]>15)):
+            raise ValueError("Invalid ink")
+        s = np.empty((m,6),'f')
+        s[:,:3], s[:,3:] = pos, 0
+        now, dots, grid = np.empty(m,np.int32), np.empty((m,4),'f'), _grid()
+        self.core.draw(m, *_ptr(s, now, dots, grid, marks), count, base)
+        return now.astype(np.uint8)
+
+
+def masks(labels, base, sigma=1.49, occupied=None):
+    """Yield (ink ID, coverage) from a padded uint8 target label map, bottom up.
+
+    Give each ink its own Base Color fill. Skip masking the ground. Later
+    layers use conditional alpha to avoid exposing the ground at boundaries.
+    """
+    if labels.ndim != 2 or labels.dtype != np.uint8 or labels.max() > 15 or not 0 <= base < 16 or not 0 < sigma < 5:
+        raise ValueError("Invalid ink map or edge radius")
+    area = np.bincount(labels.ravel() if occupied is None else labels[occupied], minlength=16)
+    order = [base] + [int(k) for k in np.argsort(area)[::-1] if k != base and area[k]]
+    accum = np.zeros_like(labels)
+    for i in order:
+        a = cv.GaussianBlur(cv.compare(labels,int(i),cv.CMP_EQ), (9,9), sigma)
+        accum = cv.add(accum, a)
+        yield i, None if i == base else cv.divide(a, accum, scale=255)
+
+

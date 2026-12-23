@@ -1,0 +1,51 @@
+// Square orthographic views, top-left origin. All coordinates measured in pixels.
+#define api __declspec(dllexport)
+typedef unsigned char byte;
+float _fltused=0;
+static inline float ab(float a){return a<0?-a:a;}
+static inline float max(float a,float b){return a>b?a:b;}
+static inline float min(float a,float b){return a<b?a:b;}
+static inline int cl(int k,int n){return k<0?0:(k<n?k:n-1);}
+api void raster(int N,int F,float *pos,float *attr,float *out,float *Z,int *id){
+ for(int f=0;f<F;f++,pos+=9,attr+=9){
+ float x=pos[0],y=pos[1],a=pos[3]-x,b=pos[6]-x,c=pos[4]-y,d=pos[7]-y,det=a*d-b*c;
+ if(ab(det)<1e-9f)continue;
+ int L=cl(min(x,min(pos[3],pos[6])),N),R=cl(max(x,max(pos[3],pos[6])),N);
+ int T=cl(min(y,min(pos[4],pos[7])),N),B=cl(max(y,max(pos[4],pos[7])),N);
+ for(int j=T;j<=B;j++)for(int i=L;i<=R;i++){
+ float u=((i+.5f-x)*d-(j+.5f-y)*b)/det,v=((j+.5f-y)*a-(i+.5f-x)*c)/det,w=1-u-v;
+ if(min(w,min(u,v))<-.00001f)continue;
+ int k=j*N+i;float z=pos[2]*w+pos[5]*u+pos[8]*v;
+ if(z<Z[k])continue;
+ Z[k]=z;id[k]=f;
+ for(int h=0;h<3;h++)out[3*k+h]=attr[h]*w+attr[3+h]*u+attr[6+h]*v;
+ }}}
+api void stroke(int M,int N,float *xyz,int* face,float *normal,float *R,float *Z,byte *img,float *sum,float *weights,float *best,int view){
+ for(int i=0;i<M;i++,xyz+=3){
+ int f=face[i];if(f<0)continue;
+ float p[3];
+ for(int h=0;h<3;h++)p[h]=R[h*3]*xyz[0]+R[h*3+1]*xyz[1]+R[h*3+2]*xyz[2];
+ float x=N*(.5f+p[0])-.5f,y=N*(.5f-p[1])-.5f;
+ if(x<0||y<0||x>=N-1||y>=N-1)continue;
+ int X=x,Y=y,k=Y*N+X;
+ float u=x-X,v=y-Y;
+ float nz=ab(R[6]*normal[3*f]+R[7]*normal[3*f+1]+R[8]*normal[3*f+2]);
+ float dep=Z[(int)(y+.5f)*N+(int)(x+.5f)]-p[2];
+ if(dep>.009f)continue;
+ float color[3]={0,0,0},alpha=0;
+ for(int j=0;j<4;j++){
+ int t=k+(j&1)+N*(j>>1);
+ float b=((j&1)?u:1-u)*((j>>1)?v:1-v)*img[t*4+3]/255.f;
+ alpha+=b;for(int h=0;h<3;h++)color[h]+=b*img[4*t+h];}
+ if(alpha<.08f)continue;
+ float weight=(nz+.02f)*alpha;
+ weight*=weight;weight*=weight;weight*=weight;
+ if(view<2)weight*=1.45f;
+ if(dep>.003f)weight*=.08f;
+ if(weight<best[i]*.09f)continue;
+ if(weight>best[i]*11){weights[i]=0;for(int h=0;h<3;h++)sum[3*i+h]=0;}
+ best[i]=max(best[i],weight);
+ weights[i]+=weight;for(int h=0;h<3;h++)sum[3*i+h]+=weight*color[h]/alpha;
+ }}
+
+int DllMainCRTStartup(void *h,unsigned long r,void *p){return 1;}

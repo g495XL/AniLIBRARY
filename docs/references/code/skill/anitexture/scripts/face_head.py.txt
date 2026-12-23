@@ -1,0 +1,68 @@
+import bpy,math
+from pathlib import Path
+from mathutils import Vector
+'R6 front artwork proof. Run via face_pass.cjs.'
+import sys
+P=Path.cwd()
+source,key,mode=sys.argv[sys.argv.index("--")+1:]
+bpy.ops.wm.read_factory_settings(use_empty=True)
+sc=bpy.context.scene
+with bpy.data.libraries.load(source) as (a,b):
+ b.objects=['Male_Head']
+h=b.objects[0];sc.collection.objects.link(h)
+bpy.context.view_layer.update();h.hide_render=False;h.hide_viewport=False;m=h.data;vs=[h.matrix_world@v.co for v in m.vertices]
+print(h.dimensions,h.location,vs[0])
+center=h.matrix_world @ (sum((Vector(b) for b in h.bound_box),Vector())/8)
+for v,q in zip(m.vertices,vs):v.co=q-center
+h.parent=None;h.matrix_world=__import__('mathutils').Matrix.Identity(4)
+
+draft=mode=='draft'
+name='Draft' if draft else key
+assert max(abs(h.dimensions[i]-s) for i,s in enumerate((1.1978,1.1978,1.2024)))<.002, 'Expected project R6 head'
+h.name='R6 | '+name;m.name='R6 Head'
+m.materials.clear()
+for u in list(m.uv_layers):m.uv_layers.remove(u)
+uv=m.uv_layers.new(name='Expression')
+for f in m.polygons:
+ for i in f.loop_indices:
+  x,y,z=m.vertices[m.loops[i].vertex_index].co
+  # This preset is for a front-only painting with plain color at the margins.
+  u=.5+x/1.2024
+  if f.center.y>0 or abs(f.center.z)>.599: u=.999
+  uv.data[i].uv=(u,.5+z/1.2024)
+mat=bpy.data.materials.new(name+' | Unlit cel');mat.use_nodes=True;m.materials.append(mat)
+t=mat.node_tree;t.nodes.clear()
+def node(kind,label,x,y):
+ o=t.nodes.new('ShaderNode'+kind);o.location=(x,y);o.name=label;o.label=label;return o
+def tex(key,x,y):
+ n=node('TexImage',key,x,y);n.image=bpy.data.images.load(str(P/(key+'.png')));n.image.pack();n.image.filepath='//'+key+'.png';n.extension='EXTEND';return n
+flat=tex(name,0,120);result=flat.outputs[0]
+e=node('Emission','Illustrated color',345,120);out=node('OutputMaterial','Surface',575,120)
+t.links.new(result,e.inputs[0]);t.links.new(e.outputs[0],out.inputs[0]);t.nodes.active=flat
+sc.world=bpy.data.worlds.new('Ink');sc.world.color=(.017,.017,.025)
+sc.view_settings.view_transform='Standard';sc.render.engine='CYCLES';sc.cycles.samples=6 if draft else 16;sc.cycles.use_denoising=False
+cam=bpy.data.cameras.new('Front');cam.type='ORTHO';ob=bpy.data.objects.new('Camera',cam);sc.collection.objects.link(ob);sc.camera=ob;ob.hide_set(True)
+ob.location=(0,-12,0);ob.rotation_euler=(math.pi/2,0,0)
+sc.render.resolution_x=sc.render.resolution_y=1024;sc.render.resolution_percentage=100;cam.ortho_scale=1.36
+for area in bpy.context.screen.areas:
+ if area.type=='VIEW_3D':
+  v=area.spaces.active;v.overlay.show_overlays=False;v.shading.light='FLAT';v.shading.color_type='TEXTURE';v.region_3d.view_rotation=ob.rotation_euler.to_quaternion();v.region_3d.view_perspective='ORTHO';v.region_3d.view_distance=1.62
+bpy.context.view_layer.objects.active=h;h.select_set(True)
+bpy.context.preferences.filepaths.save_version=0
+dest=str(P/(name+'.blend'));bpy.ops.wm.save_as_mainfile(filepath=dest,relative_remap=False);bpy.ops.wm.open_mainfile(filepath=dest)
+sc=bpy.context.scene
+h=sc.objects['R6 | '+name]
+assert bpy.data.images[name+'.png'].packed_file.data==(P/(name+'.png')).read_bytes()
+print('Packed image check OK')
+def shot(label,angle=0,tilt=0,size=432):
+ h.rotation_euler=(tilt,0,angle)
+ sc.render.resolution_x=sc.render.resolution_y=size
+ sc.render.filepath=str(P/(('Draft' if draft else '')+label+'.png'));bpy.ops.render.render(write_still=True)
+shot('Front',size=1024)
+shot('Icon',size=192)
+if not draft:
+ shot('Left',-.56);shot('Right',.56);shot('Profile',1.5);shot('Rear',math.pi);shot('High',0,.62);shot('Low',0,-.62)
+
+
+
+

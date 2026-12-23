@@ -1,0 +1,133 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>AniTexture · Ani Library</title><link rel="stylesheet" href="../../reader.css"><main><nav><a href="../../../index.html">Ani Library</a> / <a href="../../index.html">References</a></nav><h1 id="anitexture">AniTexture</h1>
+<p>Work on versioned copies. Preserve the supplied geometry, proportions, bindings and original material assignments on the master. For a missing form, record a geometry request separately. A painted line cannot fix a hole in a silhouette.</p>
+<h2 id="read-before-starting-and-verify-before-delivery">Read before starting and verify before delivery</h2>
+<p>First identify the requested scope, permitted evidence and target style. The current brief takes precedence. For blind, image-only or restricted tasks exclude forbidden examples, measurements, previous results and source assets, including through companion skills. Freeze the independent version before any permitted guided review. Keep revisions separate.</p>
+<p>For ordinary work open the files in every applicable row below, relative to this SKILL.md. Read the relevant sections before making decisions. For a critique use the same evidence without editing. If no row fits, use the closest applicable method below. A catalog listing or URL alone does not count. Record a specific observation from each relevant study, the decision it informs and the check that could disprove it. Inspect a matching visual example when available and permitted. Use the bundled text offline or the linked original. If both are unavailable, identify the gap and limit claims to what was actually checked.</p>
+<ul>
+<li>Painting, materials or UV work → references/painter.md and studies/PaintStudy/Study.md. For resolution problems add references/resolution.md. For a style translation add references/translation.md and references/shading.md.</li>
+<li>Strokes, folds, seams or illustrated shading → also read studies/Stroke04/Plan.md, studies/Stroke04/Report.md and studies/Stroke04/Guided/Notes.md. For fine lines read references/pressure.md. For lining bleed read references/facing.md.</li>
+<li>Hair or explicitly requested faces → studies/Ink02/Report.md plus references/hair-styles.md or references/face-workflow.md respectively. Keep faces protected by default. For blind work use only permitted procedure guidance such as references/blind.md and defer results.</li>
+</ul>
+<p>Match the intended style per material and subject. In a flat cel style trace tapered shadow masses along the fabric tension and inspect the unlit base color. Preserve gradients when the target uses them. On a duplicate compare draft, exported map and reopened applied material at identical framing and display transform. Inspect full-size crops and normal viewing size. Check UV seams, reversed surfaces, lining bleed, fine accents, skin transitions and protected regions. Trace blur through source pixels, UV coverage, filtering and export before increasing map size. Correct the smallest failing mask and recheck neighboring regions and the reverse view. Show side-by-side evidence for each item, including regressions.</p>
+<p>Preserve the original. Compare at fixed camera, scale and lighting. Label inferred views. Inspect every item in a batch, correct the worst visible mismatch within scope, then repeat the failed check and a previously good view. Stop when the brief is met or report the remaining obstacle. Keep editable masters separate from delivery copies. Put logs and helper scripts in a separate source folder when delivering files.</p>
+<p>In the handoff name the notes and specific lessons used, show the comparison or link its local file, identify the tested revision, give actual results and flag skipped checks with reasons. Distinguish observed, inferred and untested details. Never substitute historical scores for this asset&#39;s results.</p>
+<p>For an explicitly requested R6 expression read <a href="references/face-pass.html">face pass</a> and check its runtime dependencies. For project painting read the <a href="../project-paint/SKILL.html">project guide</a> and project versions of <a href="../project-paint/references/expressions.html">expressions</a>, <a href="../project-paint/references/face-workflow.html">face workflow</a> and <a href="../project-paint/references/egghead-smile.html">smile study</a> where relevant.</p>
+<p>Use <a href="LIBRARY.html">Library links</a> for web versions of project-relative references and comparisons when local files are absent.</p>
+<h3 id="study-notes">Study notes</h3>
+<p>Use earlier studies only when the current task permits that evidence.</p>
+<ul>
+<li><a href="https://g495xl.github.io/AniLIBRARY/references/library/project/PaintStudy/Study.html">PaintStudy method and evaluation</a></li>
+<li><a href="https://g495xl.github.io/AniLIBRARY/references/library/project/Stroke04/Plan.html">Stroke04 plan</a></li>
+<li><a href="https://g495xl.github.io/AniLIBRARY/references/library/project/Stroke04/Report.html">Stroke04 results</a></li>
+<li><a href="https://g495xl.github.io/AniLIBRARY/references/library/project/Stroke04/Guided/Notes.html">Stroke04 guided refinements</a></li>
+<li><a href="https://g495xl.github.io/AniLIBRARY/references/library/project/Ink02/Report.html">Ink02 face and hair study</a></li>
+</ul>
+<h2 id="web-library">Web library</h2>
+<p>See <a href="LIBRARY.html">Library links</a> for the public study catalogs and source downloads.
+Follow the current task&#39;s evidence limits before opening earlier studies.</p>
+<h2 id="intended-shading-style-before-painting">Intended shading style before painting</h2>
+<p>Use the user&#39;s stated style first. Otherwise infer it from permitted references and label the inference. If unclear, keep the form versatile and note the uncertainty. Allow a mix by region, such as cel hair with soft cloth. In blind work use only the brief and permitted views, excluding prior handoffs that reveal answers.</p>
+<p>Read the approved geometry in neutral shading. Identify shadows already produced by depth, overlap or target lighting. Preserve mesh shape, normals and bindings. Return missing physical forms to AniModel as separate requests. A modeling brief alone never authorizes UV or paint work.</p>
+<table>
+<thead>
+<tr>
+<th>Style</th>
+<th>AniTexture treatment</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Anime Flat</td>
+<td>Use clean color blocks, sparse accents and minimal gradients.</td>
+</tr>
+<tr>
+<td>Anime Cel</td>
+<td>Place crisp shadow shapes along plane changes. Break highlight bands at lock overlaps.</td>
+</tr>
+<tr>
+<td>Anime Hand-Painted</td>
+<td>Build broad value changes first. Add selective crease lines, broken hair sheen and illustrated accents on separate masks.</td>
+</tr>
+<tr>
+<td>Anime Semi-Realistic</td>
+<td>Follow curvature with gradual transitions, local contact shadows and material-specific highlights.</td>
+</tr>
+</tbody></table>
+<p>Record the style, modeled forms and reserved paint details. Put printed motifs such as haori diamonds in the base design. Compare flat color with the lit result at display size from front and oblique views. Relight to catch doubled creases or fixed shadows that conflict with moving light. Correct the paint layers first.</p>
+<h2 id="choose-the-evidence">Choose the evidence</h2>
+<ul>
+<li><strong>Blind original model</strong> — Only observe the actual model as rendered. Never open original UVs, image files, material graphs for clues, texture sheets, web views, examples of the same asset or earlier paint results. Treat the renderer as a black box. Keep target geometry separate. Pick test cameras in advance. See <a href="references/blind.html">blind work and evaluation</a>.</li>
+<li><strong>Image, illustration or photograph</strong> — Start with the supplied image and the intended body. For an expressly requested face, start with the <a href="references/face-workflow.html">face workflow</a>. Use <a href="references/translation.html">reference to outfit</a> for clothing. Mark guesses for hidden views. Never claim measured accuracy for an invisible region.</li>
+<li><strong>Corrections</strong> — Preserve the last approved version. Inspect the surface in context and alone at identical scale and compare before and after. Keep post-comparison corrections separate from blind work.</li>
+</ul>
+<h2 id="paint">Paint</h2>
+<ol>
+<li>Protect faces before making any paint, sample or mask. Only an explicit request to paint a particular face or study authorizes that exception. A hair reference with a visible expression alone leaves the face protected. Inspect mixed meshes, companions, eye decals and inserts under hair. Omit protected standalone faces. For mixed pieces isolate protected polygons on a duplicate and exclude their projected pixels from every camera and from scoring. Keep the original face material on existing assets. Use a neutral unpainted slot on blank replicas. Exclude ambiguous regions conservatively and record lost coverage.</li>
+<li>Identify what gives the material its identity. Write a causal prediction for each major light or dark family and a test that could disprove it. See <a href="references/shading.html">shading and style</a>. Establish big color regions first. Compare the result at intended display size before adding grain or tiny trim.</li>
+<li>Follow <a href="references/painter.html">Painter workflow</a> for UVs, mesh maps, reusable fills, hand corrections, exports and verification. For blind tests default to independent painting without projection unless explicitly requested. Use scripts for repeated marks, coverage and measurements. See <a href="references/resolution.html">resolution and symmetry</a> before choosing texture size, planning mirrored details or crossing a seam. Make deliberate shapes for hems, folds, jewelry and lock accents. Use a brush, path or mask when a scripted effect misses the design. Do not claim manual strokes or Painter work without performing them.</li>
+<li>Inspect front, back, side, top, underside and grazing views. Check front chains, armpits, overlap shadows, pattern phase, corners and the tightest UV island. Inspect flat color first and relight separately. Confirm seams, scale, material slots, texture file paths, excluded faces and layer editability after reopening. Keep the editable project and target-ready export separate.</li>
+<li>Record the inputs, observations, inference, decisions, implementation, cost, controlled comparison, failures and next transferable rule. Run a small new example before treating a finding as general. Preserve valid study notes in the skill across sessions. Never imply model weights changed.</li>
+</ol>
+<h3 id="decide-how-to-paint">Decide how to paint</h3>
+<ul>
+<li>Name the material under each color before sampling. Check the upper and lower regions, side and rear separately. Use component boundaries and local garment landmarks to keep a prop, tail or bib from setting the color or center of a whole outfit. On a new body map the landmarks to its joints and seams.</li>
+<li>First inspect flat fills. Then add soft turns, contact shadows, seams and accents separately. Mirror shared construction only where the design supports it. Verify inner and outer planes, deliberate asymmetry and closures.</li>
+<li>Use fills, paths and generated masks for repeatable shapes. Choose a brush or a custom mask for a broken or irregular edge when it improves the result. No brush quota applies. Save a draft before changing the method. Evaluate both color placement and interior contours before applying any rule broadly.</li>
+</ul>
+<h3 id="faces-and-hair-from-a-new-reference">Faces and hair from a new reference</h3>
+<p>For an explicitly requested face or study, follow the <a href="references/face-workflow.html">face workflow</a> on R6 or another head. For a blind test, start with <a href="references/blind.html">blind evaluation</a> and keep comparisons out of the painting stage.</p>
+<ol>
+<li>Read the new artist&#39;s marks and choose the expression. Map landmarks to the target. Record hidden features and preserve asymmetry.</li>
+<li>Draw a fresh first pass. Check the gaze, visible pupil base, lid gaps and mouth at thumbnail size before detailing. Keep the skin swatch, cast shadows and ink separate.</li>
+<li>Save the draft. Inspect it alone and assembled from the same cameras. Correct the cause of a mismatch one region at a time. Keep guided refinements separate.</li>
+<li>Reopen the packed file and verify the exports. For comparable views, use <a href="../../code/skill/anitexture/scripts/face_review.py.txt">face review</a> to check each eye, mouth and shading separately. Identify fitting on the scoring reference and report any regressions.</li>
+</ol>
+<p>For hair use <a href="references/hair-styles.html">lock construction</a>. Identify part, direction, overlap order and negative spaces before choosing matte masses, broken ribbon sheen, faceted spikes, length gradients or fine strands. Rebuild the design on the receiving head&#39;s landmarks. Match the style of the face and hair while respecting the paint boundary. Both guides work with an illustration, photograph or a non-R6 mesh.</p>
+<p>For editable new masks use <a href="../../code/skill/anitexture/scripts/stroke_masks.py.txt">stroke_masks.py</a> with a copy of <a href="../../code/skill/anitexture/scripts/eye_and_lock.json.txt">rounded eye and curved locks</a> or <a href="../../code/skill/anitexture/scripts/angle_and_spike.json.txt">angular eye and spikes</a>. These are original construction examples. In hair-only work use only hair layers. For blind work draw from the current evidence and keep example imagery, catalogs, old recipes of the subject and results out of the paint session.</p>
+<h3 id="efficient-r6-face-passes">Efficient R6 face passes</h3>
+<p>For an explicitly requested standalone R6 face, use <a href="references/face-pass.html">the compact face workflow</a> and <a href="../../code/skill/anitexture/scripts/face_pass.cjs.txt">face_pass.cjs</a>. Choose one expression across all references. Draw fresh layered SVG shapes and reuse the head, cameras, export and verification setup. Inspect a thumbnail, edit against a small preview, then check the combined proof and open full-size views only where needed. Keep final maps at full resolution. With wide eyes, distinguish breaks in the ink from the underlying eye white. Check scar placement and the tooth seam after leveling the gaze. Preserve the blind boundary by disabling comparison until the drawing is frozen.</p>
+<h3 id="matching-graphic-eyes-and-flat-pink-shading">Matching graphic eyes and flat pink shading</h3>
+<p>For several views of one face, deliver one expression unless variants are requested. Compare all views for recurring marks, then choose the frame that owns the expression. Level the pupil axis once and hold the same scale for both eyes. Preserve the artist&#39;s tilt on each cross, the lower reflection, the gap below each iris and the short detached lower lid. Count the lash tips and measure how far they extend past the eye white. Separate hair strokes from lash spikes.</p>
+<p>Paint the skin and eye whites first. Where an unlined edge looks like a second contour, soften that fill boundary before drawing brows, iris rims, lash silhouettes, cheek marks and pupil symbols. Keep the ink sharp. Sample the bridge, cheek and chin within the chosen frame. A bright band in another lighting setup can change the complexion if carried over. Check at thumbnail size and on both turns.</p>
+<p>PinkCross v4 used the fifth illustration for guided fitting. On the same 512 px registration, softening the fill before inking improved the pink eye&#39;s 2 px contour F1 from 90.5% to 94.4%. Check this locally on each new subject. The result measures visible contours in that working image only.</p>
+<h3 id="linework-folds-ornaments-and-hair">Linework, folds, ornaments and hair</h3>
+<p>For blush, fine white strands, small graphic inserts or visible inner caps, use <a href="references/pressure.html">soft gradients and narrow lines</a>. The optional <a href="../../code/skill/anitexture/scripts/pressure.py.txt">pressure brush</a> fits a single pigment and flow per whole mark. Use it only for permitted numerical fitting. Check the width and value of the light between dark strands, keep cheek hatching above the soft wash and distinguish reverse faces from separate inner shells. When a shader handles the inside, report the flat image separately. Preserve rare accents even on nearly solid hair.</p>
+<p>Choose inspection regions and working and withheld views in advance. Count contour agreement separately from color. Check the shape of a buckle opening, fold direction at its anchor, line continuity around a turn and the gaps between hair locks. Keep narrow marks removable. Preserve a coarse draft and the final export so you can measure whether refinement costs color accuracy. State the measurement scale, tolerance, goal and remaining misses.</p>
+<p>Check the reach of a dab on thin fabric, two-sided ribbons and layered hair. Restrict the stroke by surface or facing when a mark can reach the reverse side. Give broad gradients and narrow contact lines separate masks. Check low-contrast folds after export at the intended viewing size. Test local corrections on the rear and an oblique view before changing every layer. Reject empty camera buffers and keep post-review edits out of the blind score.</p>
+<p>Read <a href="references/directional.html">directional painting</a> for specific construction tests and a reusable tool for fitting whole object-space marks to permitted, registered working views. This is numerical fitting. Disclose it and keep the scoring views withheld. Use visual landmark drawing instead for unaided attempts, a new body or an unregistered image. A strong match on the working views alone does not prove transfer to a new reference.</p>
+<p>Use <a href="references/facing.html">thin surfaces and low-contrast folds</a> when lining picks up exterior marks, a sharp seam breaks or a dark fold vanishes. Restrict both trial strokes and their replay to the intended side. Compare the broad roll, contact tip and filtered export at the same scale. Count missing and extra edges separately. Check small accent hues and large gradients by eye even when edge agreement is high.</p>
+<h3 id="checks-before-freezing-a-blind-pass">Checks before freezing a blind pass</h3>
+<p>Use only current working views for these checks. Choose the important regions from the new reference, including small accents that could disappear inside a large flat fill.</p>
+<table>
+<thead>
+<tr>
+<th>If the working view shows…</th>
+<th>Inspect on the receiving mesh</th>
+<th>First adjustment to try</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Rings in a requested cheek wash</td>
+<td>Hide the hatch layer and check the fade at display size</td>
+<td>Vary opacity across the wash, then restore the sharp lines and glints</td>
+</tr>
+<tr>
+<td>Pale locks turning gray</td>
+<td>Count light peaks and dark gaps across the same bend in the draft and export</td>
+<td>Widen the light plane inside the lock or increase its UV area</td>
+</tr>
+<tr>
+<td>Exterior strokes inside the fringe</td>
+<td>Inspect the reverse side, then hide the outer shell</td>
+<td>Separate the lining by facing or by island. Preserve colored inserts on their own mask</td>
+</tr>
+<tr>
+<td>A nearly flat cap with a small bright detail</td>
+<td>Check the visible exceptions before merging fills</td>
+<td>Reserve the accent and its opening. Leave protected facial regions untouched</td>
+</tr>
+</tbody></table>
+<h3 id="review-after-freezing">Review after freezing</h3>
+<p>Keep the original scoring cameras. If registration changed, run a second comparison with the earlier framing fixed. For a contour target report the frame size, tolerance, exact agreement, empty views, collection mean and number of individual subjects meeting the target. Compare color, overlap, face and hair scores separately. List declines even when the combined score rises. Keep corrections in a different version.</p>
+<p>Open <a href="references/study.html">study and tools</a> or the <a href="references/ink02.html">second blind face and hair study</a> only outside a blind attempt. Start with the summary and inspect individual views for the largest changes or ambiguous evidence.</p>
+<p>For non-blind reference work, consult <a href="references/expressions.html">expression construction</a> for drawing details and <a href="references/r6-illustration.html">illustration to R6 practice</a> for measured examples. Reuse the method and derive new marks from the current reference.</p>
+</main></html>

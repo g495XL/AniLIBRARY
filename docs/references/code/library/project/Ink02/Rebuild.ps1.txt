@@ -1,0 +1,30 @@
+param([Parameter(Mandatory=$true)][ValidatePattern('^[FBC]_[0-9]{2}$')][string]$Book)
+$ErrorActionPreference = 'Stop'
+$Book = $Book.ToUpperInvariant()
+$directory = Join-Path $PSScriptRoot "Books/$Book"
+if (!(Test-Path -LiteralPath "$directory/verified.json")) {throw 'Unknown project'}
+if (Test-Path -LiteralPath "$PSScriptRoot/Rebuilt/$Book.spp") {throw 'Rebuilt output already exists'}
+if (Get-Process -Name 'Adobe Substance 3D Painter' -ErrorAction SilentlyContinue) {throw 'Finish and save the open Painter session before launching the separate build process.'}
+$metadata = Get-Content -Raw -LiteralPath "$directory/verified.json" | ConvertFrom-Json
+foreach ($filename in @("$Book.obj",'inks.json','Study.mtl')) {
+ if ((Get-FileHash -LiteralPath "$directory/$filename").Hash -ne $metadata.files.$filename) { throw "Input mismatch $filename" }
+}
+$plan = Get-Content -Raw -LiteralPath "$directory/inks.json" | ConvertFrom-Json
+foreach ($material in $plan.materials.PSObject.Properties) {
+ foreach ($item in $material.Value) {
+  if (!$item.mask) {continue}
+  if ((Get-FileHash -LiteralPath "$directory/Inputs/$($item.mask)").Hash -ne $item.hash) {throw 'Mask mismatch'}
+  if ((Get-FileHash -LiteralPath "$directory/Inputs/$($item.source)").Hash -ne $item.source_hash) {throw 'Color mismatch'}
+ }
+}
+$previousPath=$env:SUBSTANCE_PAINTER_PLUGINS_PATH
+$previousBook=$env:INK02_RESTORE
+try {
+ $env:SUBSTANCE_PAINTER_PLUGINS_PATH=Join-Path $PSScriptRoot 'restore'
+ $env:INK02_RESTORE=$Book
+ Start-Process -FilePath 'C:/Program Files/Adobe/Adobe Substance 3D Painter/Adobe Substance 3D Painter.exe' -WindowStyle Hidden -Wait
+} finally {
+ $env:SUBSTANCE_PAINTER_PLUGINS_PATH=$previousPath
+ $env:INK02_RESTORE=$previousBook
+}
+Get-Item -LiteralPath "$PSScriptRoot/Rebuilt/$Book.spp"

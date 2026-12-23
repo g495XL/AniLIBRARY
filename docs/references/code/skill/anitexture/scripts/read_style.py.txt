@@ -1,0 +1,34 @@
+"""Survey one allowed, face-free foreground view. Python + Pillow. Never feed a source texture sheet."""
+from PIL import Image, ImageFilter
+from pathlib import Path
+import argparse,json,statistics
+def survey(im):
+ im=im.convert('RGBA');im.thumbnail((640,640))
+ box=im.getbbox()
+ if not box:raise ValueError('Empty foreground')
+ im=im.crop(box)
+ if im.width<3 or im.height<3:raise ValueError('Foreground too small')
+ mask=im.getchannel('A').point(lambda a:255 if a>=230 else 0)
+ core=mask.filter(ImageFilter.MinFilter(3))
+ if not core.getbbox():core=mask
+ def pixels(i):return list(i.get_flattened_data() if hasattr(i,'get_flattened_data') else i.getdata())
+ colors=[c for c,m in zip(pixels(im.convert('RGB')),pixels(core)) if m]
+ if not colors:raise ValueError('Need opaque subject pixels')
+ strip=Image.new('RGB',(len(colors),1));strip.putdata(colors)
+ q=strip.quantize(6,method=Image.Quantize.MEDIANCUT)
+ pal=q.getpalette();swatches=[('#%02X%02X%02X'%tuple(pal[3*i:3*i+3]),round(k/len(colors)*100,1)) for k,i in sorted(q.getcolors(),reverse=True)]
+ lum=im.convert('L');l=pixels(lum);m=pixels(core)
+ def pct(a,p):return sorted(a)[int((len(a)-1)*p)] if a else None
+ val=[x for x,w in zip(l,m) if w]
+ halves=[]
+ for i in range(3):
+  a=im.width*int(i*im.height/3);b=im.width*int((i+1)*im.height/3)
+  halves.append(pct([x for x,w in zip(l[a:b],m[a:b]) if w],.5))
+ edge=[abs(l[k]-l[k-1]) for k,w in enumerate(m) if w and k%im.width and m[k-1]]
+ return dict(swatches=swatches,values=[pct(val,p) for p in (.1,.5,.9)],thirds=halves,hard_steps=round(100*sum(x>30 for x in edge)/max(1,len(edge)),2))
+if __name__=='__main__':
+ ap=argparse.ArgumentParser(description=__doc__);ap.add_argument('image',type=Path);ap.add_argument('--crop',nargs=4,type=int,metavar=('X','Y','RIGHT','BOTTOM'))
+ args=ap.parse_args()
+ im=Image.open(args.image)
+ if args.crop:im=im.crop(args.crop)
+ print(json.dumps(survey(im),indent=2))

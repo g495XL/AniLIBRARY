@@ -1,0 +1,59 @@
+"""Fetch compact model construction evidence without loading the full atlas into chat."""
+from pathlib import Path
+import argparse,json
+base=Path(__file__).resolve().parents[1]
+p=argparse.ArgumentParser(description=__doc__)
+p.add_argument('query',nargs='+');p.add_argument('--limit',type=int,default=5)
+p.add_argument('--details',action='store_true');p.add_argument('--blind',action='store_true',help='Only return public web controls and placement data')
+o=p.parse_args()
+web=base/'catalog'
+public='https://g495xl.github.io/AniLIBRARY/reference/v2_library/study/'
+def load(path):return json.loads(path.read_bytes())
+if o.blind:
+ groups=load(web/'groups.json')
+ data={'piece/'+r['id']:{'summary':dict(role=r['role'],category=r['category'],related=' '.join(r['sets']))} for r in load(web/'catalog.json')}
+ for f in map(Path,load(web/'variants.json')):
+  original=data['piece/'+f.stem[:-2]]['summary']
+  data['piece/'+f.stem]={'summary':dict(original,related=' '.join(k for k,g in groups.items() if f.stem in g['ids']))}
+ for n,r in groups.items():data['assembly/'+n]={'summary':dict(role='assembled',category='assembly',related=' '.join(r['ids']))}
+else:data=load(base/'references/evidence.json')
+q=' '.join(o.query).lower()
+if q.removesuffix('-2').isdigit():q='meshpart'+q
+hits=[]
+for k,v in data.items():
+ name=k.split('/')[1];s=v['summary']
+ pr=0 if q in [k.lower(),name.lower()] else 1 if q==s['role'].lower() else 2 if all(w in (name+' '+s['role']+' '+s['category']+' '+s['related']).lower() for w in q.split()) else 3
+ if pr<3:hits.append((pr,k))
+if not hits:raise SystemExit('No match. Try a model ID, assembly ID, role or category.')
+latest={} if o.blind else load(base/'references/pass03.json')
+rebuilt={} if o.blind else load(base/'references/pass04.json')
+for pr,k in sorted(hits)[:max(1,o.limit)]:
+ v=data[k];s=v['summary'];name=k.split('/')[1];piece=k.startswith('piece/')
+ print(k,s['role'],'| related',s['related'] or 'none')
+ if piece:print(public+'views/'+name+'.png')
+ else:print(public+'groups/'+name+'.jpg')
+ if o.blind:
+  if piece:print(public+'detail/'+name+'.html')
+  continue
+ if piece:
+  print('XYZ',s['dims_xyz'],'triangles',s['src_tri'],'sharp edges',s['sharp_edges'],'major regions',s['regions_above_1pct'])
+  print('Contour counts at 5,17,25,33,45',[q['components']for q in v['atlas']['levels'] if q['index'] in (4,16,24,32,44)])
+ if o.details or k not in rebuilt:
+  print('Historical F1 blind / guided',s['blind_pct'],s['guided_pct'],s['check'])
+ if k in rebuilt:
+  quads,paths,before,after,note,entry,filename,gap0,gap1=rebuilt[k]
+  print('Pass 04 reference retopology',quads,'quads',('| %d paths'%paths if paths else ''))
+  print(base.parent/'Study/Pass04'/filename)
+  if piece:print('Worst-view missing pixels %.2f%% -> %.2f%%'%(gap0,gap1))
+  if before:print('Component warnings',before,'->',after)
+  if note:print(note)
+  print('https://g495xl.github.io/AniLIBRARY/catalogs/Study/Pass04/Review.html'+'#'+entry)
+  if not o.details:continue
+ if k in latest:
+  webf,fitf,angle,iou,count,flags,worst=latest[k]
+  print('Pass 03 web / fitted',webf,fitf,'| weakest web outline',angle,iou)
+  if count:print('Shared-edge components',count,'| flagged',flags,('| check area rank %d, fitted miss %.2f%%'%tuple(worst)) if worst else '')
+  print('https://g495xl.github.io/AniLIBRARY/catalogs/Study/Pass03/viewer.html'+'#'+k)
+ print('https://g495xl.github.io/AniLIBRARY/catalogs/Study/outputs/AniModel.html'+'#'+k)
+ if o.details:print(json.dumps(v['atlas'],ensure_ascii=True))
+

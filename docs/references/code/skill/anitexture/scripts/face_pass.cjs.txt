@@ -1,0 +1,46 @@
+// Usage from project root: node anitexture/scripts/face_pass.cjs Folder/v1 draft|final|preview
+const fs=require('fs'),p=require('path'), {execFileSync}=require('child_process');
+const home=require('os').homedir(),env=process.env, root=process.cwd();
+let sharp;
+try{sharp=require('sharp')}catch{sharp=require(p.join(home,'.cache/codex-runtimes/codex-primary-runtime/dependencies/node/node_modules/sharp'))}
+const dir=p.resolve(process.argv[2]),mode=process.argv[3], read=f=>fs.readFileSync(p.join(dir,f),'utf8').replace(/^\uFEFF/,'');
+const {name,head,review}=JSON.parse(read('face.json'));
+if(!/^[A-Za-z][A-Za-z0-9_-]*$/.test(name)||/^(draft|decal|front|left|right|profile|rear|icon|turn|high|low|proof|preview)$/i.test(name)||!['draft','final','preview'].includes(mode))throw Error('Choose a unique face name and a valid mode');
+const draft=mode==='draft',key=draft?'Draft':name, svg=read(key+'.svg');
+function file(f){return p.join(dir,f+'.png')}
+async function bitmap(src,k,size){
+ const image=sharp(Buffer.from(src),{density:size>1000?144:72});
+ const m=await image.metadata();if(m.width!==m.height)throw Error('Expected square SVG');
+ await image.resize(size).png().toFile(file(k))
+}
+async function sheet(out,items,w,h){
+ const layers=await Promise.all(items.map(async ([f,n,x,y])=>({input:await sharp(file(f)).resize(n).png().toBuffer(),left:x,top:y})));
+ await sharp({create:{width:w,height:h,channels:3,background:'#3f3f3f'}}).composite(layers).png().toFile(file(out))
+}
+function run(exe,args){return execFileSync(exe,args,{cwd:dir,encoding:'utf8',windowsHide:true,stdio:'pipe',maxBuffer:8e6})}
+async function main(){
+ if(mode==='preview')return bitmap(svg,'Preview',512);
+ if(!(svg.includes('id="skin"')))throw Error('Use a skin group');
+ if(!draft&&!fs.existsSync(file('DraftFront')))throw Error('Save a draft first');
+ await bitmap(svg,key,2048);
+ if(!draft)await bitmap(svg.replace('id="skin"','id="skin" display="none"'),'Decal',2048);
+ const model=p.resolve(head||'CaneR6/LeanMaster.blend');
+ const log=run(env.BLENDER_EXE||'C:/Program Files/Blender Foundation/Blender 5.0/blender.exe',['-b','--factory-startup','--disable-autoexec','-t','8','--python-exit-code','1','-P',p.join(__dirname,'face_head.py'),'--',model,key,mode]);
+ if(!log.includes('Packed image check OK'))throw Error(log.slice(-800));
+ if(!draft){
+  await sheet('Turn',[['Right',336,0,66],['Front',468,336,0],['Left',336,804,66]],1140,468);
+  await sheet('Proof',[['Front',456,0,0],['Right',152,456,0],['Left',152,608,0],['High',152,456,152],['Low',152,608,152],['Profile',152,456,304],['Rear',152,608,304],['Icon',152,760,0],['DraftIcon',152,760,152]],912,456);
+  const {data,info}=await sharp(file('Rear')).removeAlpha().raw().toBuffer({resolveWithObject:true});
+  let lo=255,hi=0;for(let y=60;y<info.height-60;y++)for(let x=60;x<info.width-60;x++){let v=data[(y*info.width+x)*3];lo=Math.min(lo,v);hi=Math.max(hi,v)}
+  console.log('Rear center red channel range',hi-lo,'/ 255');
+ }
+ if(review){
+  const spec={...review,proofs:{Draft:'DraftFront.png',...(!draft?{Final:'Front.png'}:{})}};
+  fs.writeFileSync(p.join(dir,'onhead.json'),JSON.stringify(spec,null,2));
+  const table=run(env.FACE_PYTHON||p.join(root,'.paintenv/Scripts/python.exe'),['-B',p.join(__dirname,'face_review.py'),'onhead.json']);
+  fs.writeFileSync(p.join(dir,'Review.md'),table.replace('better)','better)\n'));
+  console.log(table.split(/\r?\n/).filter(l=>l.startsWith('| '+(draft?'Draft':'Final'))).join('\n'))
+ }
+ console.log('Packed verified',key+'.blend',draft?'DraftIcon.png':'Proof.png');
+}
+main().catch(e=>{console.error(String(e.stdout||'').slice(-900),String(e.stderr||e.message).slice(-700));process.exitCode=1})

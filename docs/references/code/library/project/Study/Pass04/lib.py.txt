@@ -1,0 +1,34 @@
+from pathlib import Path
+import numpy as np,sys,os,json,time,collections,math,struct,hashlib
+import bpy,bmesh
+from mathutils import Vector
+base=Path('../Pass03').resolve()
+sys.path.insert(0,str(base))
+here=Path.cwd()
+os.chdir(base)
+from score import A,G,ref,measure,measures,read,tree,topo
+os.chdir(here)
+scope=json.loads(Path('scope.json').read_bytes())
+hair=scope['hair'];work=scope['work'];allkeys=work+scope['neighbors']
+def meshdata(m):
+ v=np.empty(3*len(m.vertices),'f');m.vertices.foreach_get('co',v)
+ f=np.empty(3*len(m.loop_triangles),'i');m.loop_triangles.foreach_get('vertices',f)
+ return v.reshape(-1,3),f.reshape(-1,3)
+def store(f,verts,t):
+ f.write(struct.pack('<ii',verts.size,t.size));f.write(verts.astype('f').tobytes());f.write(t.astype('i').tobytes())
+def dump(name,data):Path(name+'.json').write_text(json.dumps(data,ensure_ascii=False),encoding='utf8')
+def collection(name,parent=None):
+ c=bpy.data.collections.new(name);(parent or bpy.context.scene.collection).children.link(c);return c
+def view(center,distance):
+ for area in bpy.context.screen.areas:
+  if area.type=='VIEW_3D':
+   s=area.spaces.active;s.overlay.show_overlays=False
+   s.shading.type='SOLID';s.shading.color_type='SINGLE';s.shading.single_color=(.59,.65,.72)
+   s.shading.show_cavity=True;s.shading.cavity_type='BOTH'
+   r=s.region_3d;r.view_rotation=(2**-.5,2**-.5,0,0);r.view_location=center;r.view_distance=distance;r.view_perspective='ORTHO'
+def localpos(n):
+ if n in hair:
+  i=hair.index(n);return (5*(i%10),0,-6*(i//10))
+ i=allkeys.index(n)-len(hair)
+ return (70+10*(i%14),0,-10*(i//14))
+

@@ -1,0 +1,71 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>work/king/out/KingOfC-Export.md · Ani Library</title><link rel="stylesheet" href="../../../../../reader.css"><main><nav><a href="../../../../../../index.html">Ani Library</a> / <a href="../../../../../index.html">References</a></nav><h1 id="kingofc-blender-to-roblox-studio">KingOfC · Blender to Roblox Studio</h1>
+<p>Use <strong>KingOfC-Studio.fbx</strong> to try the existing export. To change the face or repeat the export, use <strong>KingOfC-Studio.blend</strong>. This lighter source has a single scene, the pose library. The denser 2K master also contains a blink demo and manual controls. Neither of those scenes belongs in this FBX.</p>
+<h2 id="try-the-fbx-in-studio">Try the FBX in Studio</h2>
+<ol>
+<li>Open a blank test place. Choose <strong>File → Import</strong> or <strong>Home → Import</strong> and pick <strong>KingOfC-Studio.fbx</strong>. Keep <strong>KingOfC-2K.png</strong> nearby as a fallback. The FBX also embeds it.</li>
+<li>In the preview, check the size, orientation, texture and skinning. The raised mask belongs on the viewer’s left when facing the head. Leave <strong>Scale Unit</strong> at <strong>Studs</strong> for this first check. Turn <strong>Upload to Roblox</strong> off for a local test.</li>
+<li>Keep rig detection enabled. For this standalone head, start with <strong>Custom</strong> if the importer needs a choice. <strong>No Rig</strong> discards the rig. This file has no R15 body. Keep automatic body setup and UGC validation off for this test. Review warnings before clicking <strong>Import</strong>.</li>
+<li>Expand the imported model in <strong>Explorer</strong>. Look under the head MeshPart for a generated <strong>FaceControls</strong>. If present, select it and use <strong>Properties</strong> to try each row below. Start from zero, raise one value to 1, then return it to zero.</li>
+</ol>
+<table>
+<thead>
+<tr>
+<th>Control</th>
+<th>What to look for</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>LeftEyeClosed</td>
+<td>The uncovered eye pair closes.</td>
+</tr>
+<tr>
+<td>RightEyeClosed</td>
+<td>Both mask eyes close together.</td>
+</tr>
+<tr>
+<td>JawDrop</td>
+<td>The mouth opens.</td>
+</tr>
+</tbody></table>
+<p>If FaceControls is missing or motion fails, check <strong>Output</strong> for the first facial import warning. Recheck the mesh name, custom properties, facial root, animation range and active action. Creating an empty FaceControls by hand cannot recover missing data. A visible model alone confirms only the mesh import. If the material is blank, check the embedded texture warning and the matching PNG before changing the UVs.</p>
+<h2 id="re-export-in-blender-50">Re-export in Blender 5.0</h2>
+<ol>
+<li>Open <strong>KingOfC-Studio.blend</strong>. In Object Mode, keep both <strong>Head_Geo</strong> and <strong>Joints</strong> selected. Press <strong>A</strong> over the 3D Viewport to reselect both in this two-object file.</li>
+<li>Keep Start <strong>0</strong>, End <strong>25</strong> and <strong>24 fps</strong>. Check frames 0, 1, 2 and 4 for neutral, left blink, right blink and jaw opening. Return to 0. The two independent mask sliders are Blender authoring controls in the master. The exported RightEyeClosed pose combines them.</li>
+<li>Choose <strong>File → Export → FBX (.fbx)</strong>. Give your revision a new name and use these settings.</li>
+</ol>
+<table>
+<thead>
+<tr>
+<th>Panel</th>
+<th>Settings used for this file</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Path Mode</td>
+<td>Copy, then enable the Embed Textures icon beside it</td>
+</tr>
+<tr>
+<td>Include</td>
+<td>Selected Objects on, Mesh and Armature, Custom Properties on</td>
+</tr>
+<tr>
+<td>Transform</td>
+<td>Scale 1.00, Apply Scalings <strong>FBX Units Scale</strong>, Apply Unit on, −Z Forward, Y Up. Keep scene Unit Scale 1.00.</td>
+</tr>
+<tr>
+<td>Armature</td>
+<td>Add Leaf Bones off. Keep Only Deform Bones off.</td>
+</tr>
+<tr>
+<td>Animation</td>
+<td>Animation and Key All Bones on. NLA Strips, All Actions and Force Start/End Keying off. Sampling Rate 1.00, Simplify 0.00.</td>
+</tr>
+</tbody></table>
+<ol start="4">
+<li>Click <strong>Export FBX</strong>. Repeat the Studio checks above. For a Blender round trip, import into a blank file with Animation Offset 0 and inspect the mesh properties and the take. The target is one mesh with 3,762 triangles, 56 bones, Head → DynamicHead, a packed 2048 × 2048 texture, and Frame0 through Frame25.</li>
+</ol>
+<h2 id="scope">Scope</h2>
+<p>This is a head-only study for import testing. It has no fitted outer cage, full body or accessory attachments. Studio facial playback and Marketplace acceptance require separate verification. No upload is necessary to inspect the local FBX.</p>
+<p>Roblox documents <a href="https://create.roblox.com/docs/avatar/character-bodies/export">Blender FBX export</a>, <a href="https://create.roblox.com/docs/studio/importer">Importer settings</a>, <a href="https://create.roblox.com/docs/avatar/dynamic-heads/test">testing dynamic heads</a> and <a href="https://create.roblox.com/docs/avatar/dynamic-heads/specifications">outer cage requirements</a>.</p>
+<h2>Study previews</h2><div class="gallery"><a href="../../../../../../catalogs/work/king/out/KingOfC-2K-Preview.png"><img src="../../../../../../catalogs/work/king/out/KingOfC-2K-Preview.png" loading="lazy" alt="KingOfC-2K-Preview"><span>KingOfC-2K-Preview</span></a><a href="../../../../../../catalogs/work/king/out/KingOfC-Gaze-Preview.png"><img src="../../../../../../catalogs/work/king/out/KingOfC-Gaze-Preview.png" loading="lazy" alt="KingOfC-Gaze-Preview"><span>KingOfC-Gaze-Preview</span></a><a href="../../../../../../catalogs/work/king/out/KingOfC-Sockets.jpg"><img src="../../../../../../catalogs/work/king/out/KingOfC-Sockets.jpg" loading="lazy" alt="KingOfC-Sockets"><span>KingOfC-Sockets</span></a></div></main></html>
