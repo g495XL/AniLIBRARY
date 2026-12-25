@@ -13,13 +13,17 @@
 <main class="wrap prompt-page">
   <a href="./">Ani Library</a>
   <h1>Codex starter prompt</h1>
-  <p>Paste this into a new Codex chat and replace the task placeholder.</p>
+  <p>Pasting this prompt authorizes Codex to install the bundled hair tools for detected apps. Leave the task blank for setup only. Remove the first two paragraphs to skip installation.</p>
   <div class="prompt-toolbar">
     <button class="button" id="copy-prompt" type="button">Copy prompt</button>
     <a href="Ani-Skills.zip" download>Download the three skills</a>
     <span id="copy-status" aria-live="polite"></span>
   </div>
-  <textarea class="prompt-text" id="starter-prompt" aria-label="Codex starter prompt" readonly spellcheck="false">Use Ani Library as the reference library for this task.
+  <textarea class="prompt-text" id="starter-prompt" aria-label="Codex starter prompt" readonly spellcheck="false">I authorize Codex to install the bundled Ani Hair Paint add-on for Blender and Hair Layers plugin for Substance 3D Painter for my user account on this computer, only for apps I have installed. Do this once before the task. Skip missing apps. Do not replace different versions or install host applications.
+
+Use the current Ani-Skills.zip from https://g495xl.github.io/AniLIBRARY/Ani-Skills.zip or my matching extracted copy. If needed, download and extract into a fresh working folder. Use the three skill folders from that copy without overwriting my installed skills. Check that the SHA-256 of anitexture/scripts/setup_hair_tools.py is 59e640600927e8ffea6b78992d2c363ecc2b2f6c03446050c2ec7258e6f2b1f3. If it differs, stop setup and obtain the matching package. Read anitexture/SETUP.md. From the extracted root use Python 3 to run anitexture/scripts/setup_hair_tools.py first for detection, then with --install for missing tools. If Python is unavailable check Blender's bundled Python. Respect permission prompts. Use the apps' controls if available to enable newly installed tools and verify activation. Leave existing projects open. Report each app's installation and activation status separately, including any pending toggle. Continue with the task if setup is unavailable. If I leave the task placeholder unchanged, perform setup only.
+
+Use Ani Library as the reference library for this task.
 
 My task: [Describe what you want to model, texture, rig, or check. Add any constraints on which evidence Codex may use.]
 
