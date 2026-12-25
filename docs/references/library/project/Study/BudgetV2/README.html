@@ -1,0 +1,200 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Study/BudgetV2/README.md · Ani Library</title><link rel="stylesheet" href="../../../../reader.css"><main><nav><a href="../../../../../index.html">Ani Library</a> / <a href="../../../../index.html">References</a> · <a href="../../../../hair.html">Hair tools and studies</a></nav><h1 id="claude-v2-geometry-audit">Claude V2 geometry audit</h1>
+<p>The recovered v2claudereferences.blend has 3,134,832 indexed vertices and 1,944,822 triangles. <a href="../../../../../catalogs/Study/BudgetV2/source.txt">Source digest</a>. The 655 material groups become 664 placements after separating nine paired placements by their atlas centers. All 588 atlas placements matched the previous triangle record individually. Another 76 source groups supply the remaining 256,697 triangles. Referenced vertex counts sum to 3,134,664. The 168 difference is excluded from placement means.</p>
+<p><a href="../../../../../catalogs/Study/BudgetV2/inventory.csv">Per placement</a> · <a href="../../../../../catalogs/Study/BudgetV2/summary.csv">Means, medians, 90th percentiles and maxima</a> · <a href="../../../../../catalogs/Study/BudgetV2/halves.csv">Split limbs</a> · <a href="../../../../../catalogs/Study/BudgetV2/assemblies.csv">Candidate group totals</a></p>
+<h2 id="counting-method">Counting method</h2>
+<p>Indexed vertices are distinct referenced Blender vertex indices per placement. Positions merge only identical XYZ values within that placement for counting. Coincident positions can belong to separate shells or shading seams. Never weld the source as an optimization shortcut. Triangle counts use Blender&#39;s tessellation. Compare both vertex metrics to production meshes, especially when the source was imported with split vertices. Counts are unweighted arithmetic means, rounded here. The working unit is a source placement, not a character.</p>
+<table>
+<thead>
+<tr>
+<th>V2 sample</th>
+<th align="right">n</th>
+<th align="right">Indexed vertices</th>
+<th align="right">Positions</th>
+<th align="right">Triangles</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Hair, all tagged</td>
+<td align="right">105</td>
+<td align="right">7542</td>
+<td align="right">1890</td>
+<td align="right">3523</td>
+</tr>
+<tr>
+<td>Hair in visual atlas</td>
+<td align="right">104</td>
+<td align="right">7578</td>
+<td align="right">1900</td>
+<td align="right">3539</td>
+</tr>
+<tr>
+<td>Short layers</td>
+<td align="right">33</td>
+<td align="right">7528</td>
+<td align="right">1783</td>
+<td align="right">3340</td>
+</tr>
+<tr>
+<td>Long hair</td>
+<td align="right">33</td>
+<td align="right">6951</td>
+<td align="right">1852</td>
+<td align="right">3466</td>
+</tr>
+<tr>
+<td>Braids and ties</td>
+<td align="right">26</td>
+<td align="right">7639</td>
+<td align="right">1974</td>
+<td align="right">3698</td>
+</tr>
+<tr>
+<td>Ornamented hair</td>
+<td align="right">12</td>
+<td align="right">9305</td>
+<td align="right">2192</td>
+<td align="right">3940</td>
+</tr>
+<tr>
+<td>Clothing in visual atlas</td>
+<td align="right">203</td>
+<td align="right">3936</td>
+<td align="right">1520</td>
+<td align="right">2816</td>
+</tr>
+<tr>
+<td>Armor</td>
+<td align="right">70</td>
+<td align="right">4040</td>
+<td align="right">1834</td>
+<td align="right">3296</td>
+</tr>
+<tr>
+<td>Anatomy</td>
+<td align="right">66</td>
+<td align="right">2989</td>
+<td align="right">1562</td>
+<td align="right">2977</td>
+</tr>
+<tr>
+<td>Fitted nonblocky</td>
+<td align="right">36</td>
+<td align="right">8766</td>
+<td align="right">1981</td>
+<td align="right">3398</td>
+</tr>
+<tr>
+<td>Cloaks</td>
+<td align="right">8</td>
+<td align="right">6963</td>
+<td align="right">2002</td>
+<td align="right">4002</td>
+</tr>
+<tr>
+<td>Head surface or minor details</td>
+<td align="right">69</td>
+<td align="right">1716</td>
+<td align="right">638</td>
+<td align="right">1221</td>
+</tr>
+<tr>
+<td>Mixed head assemblies</td>
+<td align="right">28</td>
+<td align="right">6967</td>
+<td align="right">1950</td>
+<td align="right">3732</td>
+</tr>
+<tr>
+<td>Torso anatomy</td>
+<td align="right">15</td>
+<td align="right">2423</td>
+<td align="right">1298</td>
+<td align="right">2526</td>
+</tr>
+<tr>
+<td>Torso clothing</td>
+<td align="right">29</td>
+<td align="right">4596</td>
+<td align="right">1434</td>
+<td align="right">2622</td>
+</tr>
+<tr>
+<td>Torso armor</td>
+<td align="right">21</td>
+<td align="right">3792</td>
+<td align="right">1652</td>
+<td align="right">2921</td>
+</tr>
+<tr>
+<td>Arm anatomy per side</td>
+<td align="right">7</td>
+<td align="right">1533</td>
+<td align="right">540</td>
+<td align="right">1040</td>
+</tr>
+<tr>
+<td>Sleeve/cuff X+</td>
+<td align="right">34</td>
+<td align="right">2016</td>
+<td align="right">593</td>
+<td align="right">1099</td>
+</tr>
+<tr>
+<td>Sleeve/cuff X−</td>
+<td align="right">34</td>
+<td align="right">2079</td>
+<td align="right">602</td>
+<td align="right">1118</td>
+</tr>
+<tr>
+<td>Armor arm X+</td>
+<td align="right">13</td>
+<td align="right">2500</td>
+<td align="right">942</td>
+<td align="right">1730</td>
+</tr>
+<tr>
+<td>Armor arm X−</td>
+<td align="right">13</td>
+<td align="right">2211</td>
+<td align="right">825</td>
+<td align="right">1539</td>
+</tr>
+<tr>
+<td>Pants leg X+</td>
+<td align="right">4</td>
+<td align="right">1126</td>
+<td align="right">445</td>
+<td align="right">793</td>
+</tr>
+<tr>
+<td>Pants leg X−</td>
+<td align="right">4</td>
+<td align="right">1124</td>
+<td align="right">445</td>
+<td align="right">793</td>
+</tr>
+<tr>
+<td>Lower garments</td>
+<td align="right">17</td>
+<td align="right">3284</td>
+<td align="right">1084</td>
+<td align="right">2016</td>
+</tr>
+<tr>
+<td>Accessories</td>
+<td align="right">12</td>
+<td align="right">785</td>
+<td align="right">510</td>
+<td align="right">840</td>
+</tr>
+</tbody></table>
+<h2 id="interpretation">Interpretation</h2>
+<p>Regional labels are visual estimates using the <a href="../../../../views/53de2ac130a3734c05.webp">atlas cards</a>, <a href="../../../../views/c9b32c21292b961d69.webp">armor and sleeves</a>, <a href="../../../../views/8fc6a3ec2fea9d3e0e.webp">clothing</a>, <a href="../../../../views/a565f56d169ed9eacb.webp">clothing and heads</a>, <a href="../../../../views/99ef808816a0f4a8e0.webp">heads and hair</a>, <a href="../../../../views/59b2c4ddc990a90a72.webp">hair and fitted garments</a> and <a href="../../../../views/a27f55443d18379a45.webp">extra geometry</a>. Material names alone can be misleading. The extra hair tag meshpart73 has unusual proportions and is excluded from the visual hair subset. The raw clothing category includes eight additional tags including guns. Use the atlas subset for garments. Some accessories are embedded in source meshes. Mixed outfits stay whole. The 80 candidate assemblies reuse pieces and can be partial. Do not add their totals to the mesh inventory or infer a full-body mean.</p>
+<p>For paired pieces, split triangle centroids at the placement&#39;s X midpoint, counting referenced vertices on each side. X+ is normally the wearer&#39;s left on a front-facing R6, but individual source orientations vary. The shared waistband can count vertices twice across halves. See cut_faces in the split CSV. Pants are a small proxy sample. Single arms and ambiguous parts are recorded separately. These are estimates of garment cost. The unchanged project base measured 425 vertices and 846 triangles for the head plus 24 vertices and 44 triangles for each other body part, totaling 545 and 1,066.</p>
+<h2 id="transfer-to-the-current-hair">Transfer to the current hair</h2>
+<p><a href="../../../../views/ac1a9d4b0917e8bc83.webp">Four-view references</a> show meshpart428 with its head, then 310 and 472. Observe the staggered crown shoulders, side-facing blades overlapping the rear, and alternating high and low points. Copy the approach to overlap, not the merged head geometry. The old master dropped into a nearly parallel curtain. The revised master keeps the front and carries the part through higher rear sweeps, shorter offset layers and a tapered nape.</p>
+<p><a href="../../../../../catalogs/FrostStudy/Turn03/deviation.json">Controlled reduction</a> compares the same 71-lock master at two budgets. For each evaluated master vertex measure distance to the matching reduced lock surface, in scene units. Mean falls from 0.003517 to 0.001393, about 60%. The 95th percentile falls from 0.008420 to 0.003510. This one-way compression test measures shape retention only. It does not score reference likeness or establish a universal optimum. See <a href="../../../../views/d735b98ef11898b733.webp">six views</a> and the <a href="../../../../skill/animodel/references/r6-budget.html">project policy</a>.</p>
+<h2 id="reproduction">Reproduction</h2>
+<p>Run measure.py and extras.py with Blender background mode and auto-execution disabled. Run cards.py, extraView.py and regions.py with project Python. Run halves.py in Blender and regions.py again for the side summaries. All paths start at the project root. Source coordinates and slot labels follow Study/tools/score.py. No edits to the reference file.</p>
+</main></html>

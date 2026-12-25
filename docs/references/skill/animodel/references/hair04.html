@@ -1,124 +1,1026 @@
-<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>hair04 · Ani Library</title><link rel="stylesheet" href="../../../reader.css"><main><nav><a href="../../../../index.html">Ani Library</a> / <a href="../../../index.html">References</a></nav><h1 id="hair-construction-pass-04">Hair construction · Pass 04</h1>
-<p><strong>Never make a scalp cap.</strong> No dome, hairline shell, continuous underlayer, backing sheet or hidden filler, even during development. Every hair piece must follow an identifiable lock or sweep from root through bend to tip. Fit directly on the existing head. Close accidental holes by changing neighboring root widths, tilt and overlap. Preserve deliberate gaps between tips. Inspect with hats and collars hidden as well as worn. This overrides older examples and generators. See <a href="locks-only.html">locks only</a>. Historical examples below may contain caps.</p>
-<p>Use <a href="../../../../Ani-Skills.zip">Hair.blend</a> for editing the 104 measured placements, <a href="../../../../Ani-Skills.zip">Layered05.blend</a> for an independently drawn arrangement of profiled curves on the fixed female R6, and <a href="../../../../catalogs/Study/Pass04/Review.html#meshpart293">the comparison viewer</a> for geometry inspection. All three are practice material informed by the existing library. Exclude them from restricted tests. The exercise takes its design from the 293 views. It uses fresh control paths and a fresh cap. The catalog meshes use the original surfaces for retopology.</p>
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>hair04 · Ani Library</title><link rel="stylesheet" href="../../../reader.css"><main><nav><a href="../../../../index.html">Ani Library</a> / <a href="../../../index.html">References</a> · <a href="../../../hair.html">Hair tools and studies</a></nav><h1 id="hair">Hair</h1>
+<p><strong>Works at any effort level.</strong> Do the short routine every time. Read further only when a check fails or the style needs it. No curve library file is needed: <code>scripts/hairkit.py</code> makes every lock from numbers, and the section &quot;By hand&quot; builds the same lock with menus.</p>
+<h2 id="the-short-routine">The short routine</h2>
+<ol start="0">
+<li><strong>Got a turnaround sheet or a clear front or side drawing?</strong> Do <a href="#reference-sheet-onto-the-model">Reference sheet onto the model</a> from start to end, ten steps, starting from the nearest hair in <code>scripts/sheet_recipes.py</code>. You type pixels, it gives a score per view. The rest of this routine is for designs without a sheet; checks and rules below apply to both.</li>
+<li><strong>Read the picture, then write six numbers.</strong> Use the head as the ruler: 1.2 studs wide, round from above, center at 0, eyes about z 0, chin about -0.6. Note crown height, widest point and its height, hem height at the sides and at the back, lowest center bang, and which side the part is on.</li>
+<li><strong>Pick the nearest recipe</strong> in <code>scripts/hair_recipes.py</code>: ribbed_bob, curtain_bob, center_part, swept, shaggy, bob, long_straight, layered_long, twintails, ponytail, braids, messy_short, short_cut, wavy_bob, anime_spikes, split_fringe, big_spikes, windswept, side_part, blunt_fringe_long, parted_bob, low_ponytail, layered_flick_bob, short_cut_sidelocks, wavy_lob, wavy_bob_soft. Most start with <code>body(h, form, hem)</code>, the connected surface, and <code>layer(...)</code> for shorter rows over it. <strong>Copying a reference with short or touching locks? Start from <code>ribbed_bob</code> and follow <a href="#copy-it-tip-by-tip">Copy it tip by tip</a>.</strong> It scored best of everything tested. <strong>Hair past the shoulders:</strong> <code>long_straight</code> and <a href="#long-hair">Long hair</a>. <strong>Tails:</strong> <code>twintails</code> or <code>ponytail</code> and <a href="#tails-twintails-ponytails">Tails</a>. <strong>Braids and buns:</strong> <code>braids</code> and <a href="#braids-and-buns">Braids and buns</a>. <strong>Spikes:</strong> <code>big_spikes</code> and <a href="#spikes">Spikes</a>.</li>
+<li><strong>Set the form first</strong> with <code>Env.r6(...)</code>, then the whole body with the fringe as one <code>body(...)</code> / <code>h.weave(...)</code>, then connected layers, then tails, then a few thin loose locks. One form for the whole hair, or two with the same crown when it passes the shoulders.</li>
+<li><strong>Run <code>h.check()</code></strong> and fix every FIX line. <strong>Look at <code>h.preview(&#39;x.png&#39;)</code></strong> in all five views beside the reference.</li>
+<li><strong>Hold it against the picture:</strong> <code>h.compare(&#39;face&#39;, [(z, left, right), ...])</code> with 4 to 6 widths read off the reference. Move the form, not single vertices. Repeat 4 and 5 until both are clean.</li>
+<li><code>h.to_blender()</code> for one joined mesh, <code>h.to_blender(curves=True)</code> for editable curves.</li>
+</ol>
+<pre><code class="language-python">import sys; sys.path.insert(0, r&#39;&lt;skill folder&gt;/scripts&#39;)   # works inside Blender and in plain Python
+from hair_recipes import *
+f = Env.r6(hem=-.86, flare=.1, tuck=.12)                 # one silhouette for the whole hair
+h = Hair(&#39;my_bob&#39;)
+body(h, f, [(-70,-.74),(-42,-.14),(0,-.02),(42,-.14),(70,-.74),(180,-.70),(290,-.74)])   # hem height round the head, fringe included
+h.check(); h.preview(&#39;bob.png&#39;); h.to_blender(at=&#39;Female_Head&#39;)
+</code></pre>
+<p>Azimuth: 0 face, 90 = +x, 180 nape, 270 = -x. The face looks to -Y, as on the fixed R6 rig.</p>
+<h2 id="connected-strands-come-first">Connected strands come first</h2>
+<p><strong>The body of the hair is one welded surface, not locks laid side by side.</strong> Neighbors share the same edge vertices from the crown down and separate only near the end. The user rejected hair where every lock could be counted. Use <code>h.weave</code> for the back, sides and fringe. Recipe: <code>long_straight</code>. When you copy a drawing, <code>h.contour</code> makes the same connected surface from the edge you read, fringe included.</p>
+<pre><code class="language-python">h.weave(form, edges, hem, split=[(0,.17),(90,.5),(180,.42)], ridge=.02, rings=14, uneven=.05, cyclic=True)
+</code></pre>
+<ol>
+<li><strong>Uneven widths.</strong> <code>edges</code> alternates wide panels with thin strands, 26 to 30 around the head. Even widths look like a fence.</li>
+<li><strong>Low ridge,</strong> .016 to .026. The strands should read as soft folds.</li>
+<li><strong>Split late and unevenly,</strong> the last .3 to .6 studs, with tips of clearly different lengths. Thin strands end between the wide ones.</li>
+<li><strong>Accents last:</strong> 6 to 10 thin <code>leaf</code> locks with sunk roots over the hem. Loose locks are never the body.</li>
+<li><strong>Layers and spikes</strong> are more <code>weave</code> surfaces on a slightly larger form, all from the crown, each with a shorter hem. <code>kick</code> lifts the free tips and <code>sweep</code> turns them. Starting a layer halfway down (<code>s0</code>) shows a ledge.</li>
+<li><strong>Check smooth-shaded from behind.</strong> If you can count separate pieces above the split, it is wrong.</li>
+<li><strong>Avoid even pleats.</strong> <code>mix=1</code> varies the ridge so some strands lie flat and merge, <code>drift=5</code> to <code>7</code> lets them wander sideways. <code>body(...)</code> sets both. Also vary the widths.</li>
+</ol>
+<p>This rule outranks <code>fall</code> and separate locks anywhere below. <code>ribs</code> remains fine for exact copies of ribbed bobs.</p>
+<h2 id="copy-it-tip-by-tip">Copy it tip by tip</h2>
+<p>Most short hair and most backs are one pattern: ridged locks side by side, each running from the part to its own point. So read the points, not the strands. <code>ribs</code> builds the rest.</p>
+<pre><code class="language-python">f = Env.read([1.0,.87,.72,.55,.38,.2,.05,-.1,-.27,-.42,-.57,-.75],     # heights, ONE list for all four outlines
+      right=[...], left=[...], face=[...], nape=[...],                  # x, x, y, y of the outline at those heights
+      top=1.06, part=(-.2,.05), box=2.15)                               # part: y where the face locks and the nape locks start
+h.ribs(f, {&#39;face&#39;:[(x,z), ...], &#39;right&#39;:[(y,z), ...], &#39;nape&#39;:[(x,z), ...], &#39;left&#39;:[(y,z), ...]},
+       notch={&#39;face&#39;:.18,&#39;nape&#39;:.17}, lean={&#39;nape&#39;:.6}, tier={&#39;nape&#39;:.16}, inner=.63)
+</code></pre>
+<p>Read in this order. Each line is worth more than the one after it.</p>
+<ol>
+<li><strong>Outline.</strong> Four outlines at the same 10 to 13 heights, closer together at the crown. Type what you see: the ridges are already part of it.</li>
+<li><strong>Inside wall.</strong> Look through the face opening, and from below. The wall is smooth and just outside the head: <code>inner</code> .61 to .66 is usual and drops straight. Smooth thin bobs are different: the wall sits near .75 and tapers with the hem, so type it at several heights: <code>inner=[(0,.75),(-.3,.72),(-.55,.61)]</code>.</li>
+<li><strong>Every point of the hem, once.</strong> A point near a corner shows in two views. Type it only from the view that faces it.</li>
+<li><strong>Which side the lock&#39;s body is on.</strong> Most points are knives, not triangles: one edge drops almost straight, the other sweeps in. <code>lean</code> sets it per view (+ body toward the face, - toward the neck). Per point: <code>(x, z, notch, side)</code>, side +1 when the body lies toward the larger coordinate.</li>
+<li><strong>Notch.</strong> How far the gap runs up, .12 to .2 at the nape, .25 to .55 beside a cheek opening. Deep gaps are rare and always part of the design.</li>
+<li><strong>Second row.</strong> If short points lie over longer ones at the nape, <code>tier</code> .14 to .2 lifts the outer row.</li>
+<li><strong>Part line.</strong> From the side the crown is flat only between the two starting points. If yours is flat for longer, shorten <code>part</code>.</li>
+<li><strong>Plan.</strong> From above, some hairs are squarer toward the face than the nape: <code>box=(2.7,2.7,2.05,2.05)</code> is face pair, then nape pair. 2 is a circle. <strong>Most backs are round: start the nape pair at 2.0</strong>, and give the two sides their own number when the part is off center.</li>
+</ol>
+<p>Then lay the loose pieces on top: <code>drape</code> for swept bangs and over-locks (type the center line as seen in one view), <code>strip</code> for a raked lock with two visible edges, <code>flick</code> for free tips.</p>
+<h2 id="layered-and-shaggy-hair">Layered and shaggy hair</h2>
+<p>Short locks in rows, tips standing off the head, no single hem. Side-by-side ribs alone read as a bowl.</p>
+<ol>
+<li><strong>Make a plain base first:</strong> <code>ribs</code> with <code>ridge=.02</code> and the longest hem points only.</li>
+<li><strong>Type the bangs</strong> as one jagged line with <code>zigzag</code>.</li>
+<li><strong>Lay tufts in rows, bottom row last.</strong> <code>h.tuft(form, (x,y,z), w=.27, rise=.34)</code> takes one free tip, .1 to .2 off the form, and roots it under the row above. <code>h.tufts(form, &#39;nape&#39;, [(x,z), ...], out=.12)</code> types a whole row from one view.</li>
+<li><strong>Offset each row by half a tuft</strong> and vary length and width. Rows 0.2 to 0.25 apart.</li>
+<li><strong>Type every tip that breaks the outline</strong> in all three coordinates: x and z from the face view, y from the side view. Those tips are the silhouette.</li>
+</ol>
+<p>A tuft costs about 30 triangles, so 60 to 80 is the most that fits. Recipe: <code>shaggy</code>. This is still the weakest style in the study, so check it harder than the rest.</p>
+<h2 id="long-hair">Long hair</h2>
+<p>Anything past the shoulders is <strong>two forms with the same crown</strong>, because the front hangs straight while the back slides behind the shoulders. Recipe: <code>long_straight</code>.</p>
+<pre><code class="language-python">f = Env.read(z, right_front, left_front, face, nape, box=([(.6,2.4),(-.2,5)], 2.1), **kw)          # front locks
+g = Env.read(z, right, left, face_back, nape, box=([(.6,2.4),(-.2,2)], [(.3,2.3),(-.9,1.8)]), **kw)  # back and sides
+h.panel(g, [(edge, next edge), ...], view=&#39;nape&#39;, mirror=0)     # back locks, typed from behind
+h.sides(g, [(front edge, back edge), ...])                      # side locks, (y,z) typed from the side, both sides
+h.both(f, [(edge, edge), ...])                                  # curtains and bangs, one side typed
+</code></pre>
+<ol>
+<li><strong>One height list for both forms, and end it .1 below the lowest tip.</strong> The form stops at its last height, so lower tips are pinched off.</li>
+<li><strong>Front form:</strong> below the chin carry the side and face outlines straight down, about as wide as the skull.</li>
+<li><strong>Back form:</strong> below the chin its <code>face</code> column is the front edge of the back hair in the side view. It swings back to about y 0. This one column makes the side view right.</li>
+<li><strong>The plan changes with height.</strong> A box entry may be a list of (z, value). Skull 2.2 to 2.5, front locks low down 4 to 8 (they hang in a flat row), lower back 1.7 to 2.</li>
+<li><strong>Type each lock in the view that faces it:</strong> back locks from behind, side locks from the side, curtains from the front. Neighbors share an edge down to the gap, then each runs to its own tip.</li>
+<li><strong>Look for daylight.</strong> If the side view shows a gap between the cheek lock and the back hair, start the back hair behind it. Closing it costs both quarter views.</li>
+<li><strong>Wide smooth locks:</strong> <code>round=True, lift=.008, ridge=.015</code>. Flat locks cut inside the outline between their edges.</li>
+<li><strong>The last points are thin things:</strong> hem gaps, single strands, tip positions. Copy each gap&#39;s place and length before touching the form again.</li>
+</ol>
+<h2 id="tails-twintails-ponytails">Tails: twintails, ponytails</h2>
+<p>The head under a tail is an ordinary short hair. Build and check it first.</p>
+<p><strong><code>ribs</code> and <code>fall</code> cover the back and sides, not the crown in front of the part.</strong> When the bangs hang from a hairline and not from the crown, add two pairs of locks from the crown down to that hairline with <code>h.both(form, ...)</code>. They are locks with a root and an end, not a cap.</p>
+<p><strong>Read the tail as cuts across it.</strong> <code>sleeve</code> takes 8 to 14 cuts from tie to tip. Each cut is four points: outer and inner edge in the face view, back and front edge in the side view.</p>
+<pre><code class="language-python">h.sleeve([((.60,.92),(.62,.68), (.34,.80),(.12,.80)),      # at the tie: narrow, leaving sideways
+          ((.76,1.08),(.72,.76), (.38,.93),(.10,.92)),     # over the hump
+          ((1.17,.84),(.84,.46), (.48,.68),(.11,.64)),     # turning down: the cut is slanted
+          ((1.32,0),(.83,-.1), (.60,-.05),(.19,-.05)), ...],
+         tips=[(1.02,.52,-1.9), (.78,.48,-2.05), (.56,.42,-2.0)], locks=7, lean=.14, mirror=True)
+</code></pre>
+<ol>
+<li><strong>A tail that leaves backward</strong> has side points one above the other in its first cuts. The height of a cut is taken from the side view.</li>
+<li><strong><code>lean</code> is the turn seen from above:</strong> y of the outer edge minus y of the inner edge. If one quarter view is too thin and the other too fat while front and side fit, <code>lean</code> is wrong. Check its sign from above.</li>
+<li><strong>Two lobes are two sleeves.</strong> Separate lobes and split ends read far better than one fat tube.</li>
+<li><strong>Cuts close together at the hump and at every bend.</strong> Even spacing on straight runs.</li>
+<li><strong>Loose strands</strong> beside the tail are thin <code>leaf</code> locks typed in all three coordinates.</li>
+<li><strong>Buns:</strong> see <a href="#braids-and-buns">Braids and buns</a>.</li>
+<li><strong>Accuracy counts double.</strong> A tail is thin, so .02 studs off along its length costs one to two points. Reread both edges at each cut before changing anything else.</li>
+<li><strong>Finish the bangs before the tail.</strong> In the study the tries went into the tails and the fringes stayed poor: strings hanging across the face, openings half closed. Outline and surface do not show it. Look at the face view.</li>
+<li><strong>Never end a bundle with a flat cut</strong> and start curls under it. Run every lock into its own curl.</li>
+</ol>
+<h2 id="braids-and-buns">Braids and buns</h2>
+<p>Build the short hair under it first, bangs included. Then the braid, then the tie and tassel.</p>
+<p><strong>A braid is typed like a tail:</strong> cuts across it, two edges in the face view and two in the side view. <code>plait</code> fills the cuts with lobes.</p>
+<pre><code class="language-python">h.plait([((-.22,.15),(.22,.15), (-.86,.15),(-.62,.15)),       # outer, inner edge (x,z); back, front edge (y,z)
+         ((-.20,-.4),(.20,-.4), (-.88,-.4),(-.66,-.4)),
+         ((-.12,-1.4),(.12,-1.4), (-.80,-1.4),(-.66,-1.4))], beads=12, shift=.5)
+h.tube([(0,-.72,-1.38),(0,-.72,-1.46)], .06, sides=8, n=1)     # the tie
+h.sleeve([...], tips=[(-.05,-.7,-1.75)], locks=5)              # the tassel
+</code></pre>
+<ol>
+<li><strong>Type the edges at the outside of the bumps,</strong> not through the valleys. The lobes reach the line you give.</li>
+<li><strong>Count the bumps on both sides together:</strong> that is <code>beads</code>. Bumps at the same height left and right, like stacked hearts: <code>pairs=True</code>.</li>
+<li><strong>Line the bumps up with <code>shift</code>.</strong> It slides every lobe down by that share of one lobe; <code>start=-1</code> swaps sides. If every bump sits too high in the comparison, only <code>shift</code> is wrong.</li>
+<li><strong>Leave no step at the root.</strong> Two to four flat locks gather the nape hair into the first lobes (a short blunt <code>sleeve</code> does it).</li>
+<li><strong>A braid lying on the head</strong> (crown or hairband braid) follows a center line: <code>h.braid(points, w, beads)</code>.</li>
+<li><strong>Buns</strong> are <code>h.ball</code> of radius .17 to .3, sunk about a third into the hair, with two or three locks wrapped around. A flat bun takes three radii: <code>h.ball(center, (.43,.25,.44))</code>. Give loose ends under it their own small <code>sleeve</code>.</li>
+<li><strong>Do not mirror by habit.</strong> Ear hooks, loose strands and side braids were often on one side only. Check the left view before using <code>mirror=True</code>.</li>
+<li><strong>Flat hooks beside the ear</strong> need <code>up=(1,0,0)</code>, or they stand edge-on and widen the front view.</li>
+</ol>
+<h2 id="spikes">Spikes</h2>
+<h3 id="anime-spikes">Anime spikes</h3>
+<p>Recipe: <code>anime_spikes</code>. The look the user approved after rejecting three others. Use it for an original spiky hair; use <code>thorn</code> below when copying one spike by spike.</p>
+<ol>
+<li><strong>Many slim spikes, not a few big ones.</strong> 80 to 90 pieces, .17 to .48 wide, .2 to .56 long. Wedges .60 wide were rejected, and so were spikes near 1 stud long.</li>
+<li><strong>Sizes by region:</strong> big on the crown, medium on the sides and upper back, small at the neck. Put a slim spike between two wide ones.</li>
+<li><strong>Three outlines, one family:</strong> <code>BLADE</code> (wide), <code>CLAW</code> (narrow tip), <code>LEAF</code> (slim). Mix them in every row.</li>
+<li><strong>Curve every spike.</strong> <code>h.swept_spike(form, base, direction, w, L, bend=, curl=, shape=)</code>: <code>bend</code> .2 to .5 sideways, alternating; <code>curl</code> .1 to .45 lifts the tip.</li>
+<li><strong>Hug first, leave late.</strong> <code>hug</code> .34 to .58 keeps the root on the head. Rooting all spikes at one crown point looks like a flower.</li>
+<li><strong>Split the front.</strong> At least 8 crest spikes and 8 fringe strands of mixed length.</li>
+<li><strong>Back spikes point down</strong> (z of the direction -.4 to -1.6). Pointing straight out shows blunt ends from behind.</li>
+</ol>
+<h3 id="copying-a-spike-hair">Copying a spike hair</h3>
+<p><strong>First a plain short hair on the skull</strong> (<code>ribs</code>, <code>ridge=.02</code>, hem points only), so no gap between spikes shows the head. Then each big spike with <code>thorn</code>, from three points:</p>
+<pre><code class="language-python">h.thorn((.85,-.34,1.19),            # tip
+        (.56,-.50,.73),             # middle of its center line
+        (.55,-.60,.10),             # root, inside the hair
+        w=.45, base=.6, deep=.22, mirror=True)     # width at the middle, at the root, thickness edge-on
+</code></pre>
+<ol>
+<li><strong>List every tip once with x, y and z.</strong> x and z from the face view, y from the side view. <strong>A tip has the same height in both views: that is how you pair them.</strong> Two tips at nearly one height are easy to swap.</li>
+<li><strong>Check the pairs in a quarter view.</strong> When front and side fit but both quarter views show missing and extra spikes, tips are paired wrong. Fix that before touching any width.</li>
+<li><strong>The middle lies closer to the head than it looks.</strong> Spikes leave the head flat and bend outward late. Middles typed too far out were the main fault on every first try.</li>
+<li><strong>Thickness is about half the width.</strong> <code>full</code> sets the outline from middle to tip: .5 straight, .7 a swollen petal, .35 a needle.</li>
+<li><strong>Biggest first.</strong> 10 to 20 spikes carry the outline. Add small ones only where the picture shows a tip.</li>
+<li><strong>Close the underside.</strong> Nape locks curl forward under the head. Two pairs of short flat locks there took one hair from 93.4 to 94.5.</li>
+<li><strong>Look at the roots.</strong> Good scores hide spikes that seem stuck on. Each root should be buried in the hair and overlapped by the next spike, with no flat end or root poking into the face opening.</li>
+<li><strong>Fur or feather heads</strong> (60 or more small tips) are rows of short <code>thorn</code>s on a rounder base. Let rows overlap by half a spike.</li>
+<li><strong>Hair swept from one whorl</strong> is not a spike hair. Its locks hug the form for most of their length and leave it only near the tip: use <code>flick</code> or <code>drape</code>. Arcs from whorl to tip puffed the whole hair up (80 / 64 on one look).</li>
+</ol>
+<h2 id="reference-sheet-onto-the-model">Reference sheet onto the model</h2>
+<p>Use this for every turnaround sheet or clean drawing, at any effort level. You type what you see in sheet pixels, the kit builds it, a correction picture shows where it is off, you type the difference. Do not trace outlines or run an optimizer. Seven ordinary styles were copied this way and every front, side and back view ended at 92 or more. With the steps below three hairs in a row started at 91 / 83 / 91, 92 / 92 / 93 and 94 / 93 / 94 on the first try.</p>
+<p><strong>Passing 92 is half the job.</strong> The score sees outlines only. Three hairs passed it with curls like noodles, a dark groove behind the fringe and slivers at the crown. They were rebuilt with <a href="#one-sheet-round-the-whole-head">one sheet round the whole head</a> and <a href="#read-the-lines-inside-the-hair">the lines inside the hair</a>: same scores, far better hair.</p>
+<p><strong>Start from a finished example.</strong> <code>scripts/sheet_recipes.py</code> keeps four hairs as raw pixel readings: <code>layered_flick_bob</code> (commented step by step, read it first), <code>wavy_lob</code>, <code>wavy_bob_soft</code>, <code>short_cut_sidelocks</code>. Copy the nearest one, keep its layers, replace the readings. The last one is an older build with separate layers: use its readings, not its layers. Long straight hair, center parts and tails go faster with <a href="#smooth-sheets-of-hair-weave-with-typed-edges">weave and typed edges</a>.</p>
+<h3 id="the-ten-steps">The ten steps</h3>
+<ol>
+<li><strong>Calibrate every view,</strong> the 3/4 views too. See <a href="#calibrate">Calibrate</a>.</li>
+<li><strong>Make reading pictures.</strong> <code>r.zoom(&#39;face&#39;, &#39;z.png&#39;, z=6, step=10, box=(95,70,185,260))</code> enlarges a piece with a pixel grid. Read to half a pixel: an average edge error of 2 pixels costs about 8 percent on spiky hair. Read the lines inside the hair as well as the outline.</li>
+<li><strong>Big form.</strong> <code>f = r.form(front, side, top=...)</code>: rows <code>(y, left, right)</code> from the front view and <code>(y, face edge, back edge)</code> from the side view. Smooth hair only, no flicks, curls or loose tips. Rows 3 to 8 pixels apart at the crown, 10 to 15 below. Type it about 2 pixels inside the drawn outline, the ridges of the strands add that much. A second, slightly smaller form carries the dark under layer.</li>
+<li><strong>Test the corners.</strong> <code>r.reach(f)</code> prints drawn / form for every view. Front and nape should agree within .03, if not <code>c</code> or <code>s</code> is wrong. If a 3/4 view shows .05 or more beyond the form, the front corner is fuller than an oval: <code>box=(3,3,2,2)</code>. Better still by height, full at the forehead and oval from z 0 down: front <code>[(.95,4.2),(.7,3.2),(.5,2.7),(.2,2.6),(0,2.),(-.4,1.9)]</code>, back <code>[(.95,1.7),(.7,2.1),(.5,2.3)]</code>. Front and side stay as drawn whatever <code>box</code> you choose.</li>
+<li><strong>Two connected layers.</strong> First the dark tips behind on the smaller form. Then <a href="#one-sheet-round-the-whole-head">one sheet round the whole head</a>: fringe, temples, sides and back in a single <code>h.contour</code>. Its lower edge is several <code>r.line(...)</code>. See <a href="#follow-an-outline">Follow an outline</a>.</li>
+<li><strong>Give points a depth.</strong> See <a href="#depth-find-the-same-point-in-a-second-view">Depth</a>. This decides how the hair looks from the quarter views.</li>
+<li><strong>Locks lying on the sheet.</strong> Curls, side flicks and waves are <code>h.lay(form, left, tip, right, l=, r=)</code>: two typed edges, broad root, pointed end. Loose locks, cowlicks and long sweeps over the temple are <code>h.peel(form, r.path(...), w=...)</code> along their middle line.</li>
+<li><strong>Score and correct.</strong> <code>r.score(h, &#39;over.png&#39;)</code>, then <code>r.over(h, &#39;face&#39;, &#39;o.png&#39;, z=5)</code>: green = drawn outline, red = missing, blue = too much, with sheet pixels on the edge. <code>lines=True</code> adds the lines drawn inside the hair in yellow: the valleys of the model should run along them. Read where the edge is and where it should be, type the difference, one cause at a time.</li>
+<li><strong>Look at it smooth, after the score passes too.</strong> Eight views round the head, then close-ups of crown, temple and back: <code>h.preview(&#39;near.png&#39;, views=[(0,8),(45,8),(90,8),(135,8)], at=(0,0,.05), span=2.35, px=520, smooth=True)</code> and the same with 180 to 315, then <code>at=(0,0,.95), span=.8</code>. Look for noodles, box ends, dark grooves, slivers at the crown, crumpled facets, patches that poke through. Fix them, score again.</li>
+<li><code>h.check()</code> until RESULT ready, then <code>h.to_blender(); r.to_blender()</code>.</li>
+</ol>
+<pre><code class="language-python">from hair_ref import Sheet; from hair_recipes import *
+r = Sheet(&#39;sheet.png&#39;, hair=&#39;color&#39;, level=42, ink=100)        # ink: dark outlines belong to the hair, thin tips are followed to the end
+NECK = [(184,283),(200,292),(214.5,298),(229,292),(246,283),(247,316),(253,325),(266,332),(290,341),(290,352),(139,352),(139,341),(163,333),(176,325),(182,316)]
+JAW  = [(185,279),(214.5,293),(244,279),(245,285),(214.5,301),(184,285)]
+r.view(&#39;face&#39;,  c=(214.5,205.8), s=(120,152), frame=(70,36,360,352), ignore=[NECK], lines=[JAW])
+r.view(&#39;right&#39;, c=(1109.5,205.8), s=(150,152), frame=(975,36,1285,352), turn=23, ignore=[[(1112,207),(1114,204),(1135,205),(1138,213),(1137,222),(1130,238),(1124,247),(1114,248),(1113,238),(1111.5,222)]])
+r.view(&#39;nape&#39;,  c=(538,567.2), s=(115.4,146.2), frame=(395,398,682,706))
+r.view(&#39;q34&#39;,   c=(671.5,205.8), s=(122,152), az=28.7, frame=(525,36,818,352))      # 3/4 front, viewer 28.7 degrees to the +x side
+r.zoom(&#39;face&#39;, &#39;z.png&#39;, z=6, step=10, box=(95,70,185,260))
+h = layered_flick_bob(r=r)                                     # nearest recipe on your own calibration
+r.score(h, &#39;over.png&#39;, names=[&#39;face&#39;,&#39;right&#39;,&#39;nape&#39;]); r.over(h, &#39;q34&#39;, &#39;o.png&#39;, z=5)
+</code></pre>
+<h3 id="calibrate">Calibrate</h3>
+<p>The head is the ruler. For each view note:</p>
+<ul>
+<li><code>c</code>: pixel of the head center. Front and back: middle of the face or neck, halfway between scalp and chin. Side: halfway between forehead and back of the skull. The guide lines of a sheet usually give it.</li>
+<li><code>s</code>: pixels per stud across and up, <strong>separately</strong>: head width / 1.2, head height / 1.2, in the side view head depth / 1.2. Drawn heads are narrower than the R6 head, one shared scale never fits.</li>
+<li><code>frame</code>: the part of the sheet that belongs to this view.</li>
+<li><code>ignore</code>: polygons over neck, shoulders and ears, which the R6 head does not have. <strong>Never lay one over hair</strong>, not even over far-side locks that look out of place. That once hid a real miss of 2 to 3 percent.</li>
+<li><code>lines</code>: thin polygons along face and neck LINES that touch the hair. They cut the line out of the hair mask.</li>
+<li><strong>Look at the mask once per view:</strong> <code>r.zoom(&#39;face&#39;, &#39;m.png&#39;, mask=True)</code>. Hair green, ignored areas blue. No jaw line in green, no hole in the hair. If it is wrong change <code>level</code>, <code>ink</code> or the polygons.</li>
+<li><code>turn</code>: <strong>side drawings are rarely true profiles.</strong> Find twins, a tip on the near and on the far side: <code>turn = asin(gap between them in the side view / distance between them in the front view)</code>. Measure two pairs or more and take the middle before any scoring. Fringe notches asked for 33 to 41 degrees and long side tips for 10 to 15 in the same drawing, the middle was 23. Without <code>turn</code> front and side fight each other.</li>
+<li><code>az</code> for 3/4 views: where the viewer stands, 0 face, 90 the +x side. First guess from ear, chin and nose, then <code>r.angle(&#39;b34&#39;, [((x,y), pixel x), ...])</code> with two or three hair points you already know from front and side. In four sheets the 3/4 back view had its ear drawn from 249 degrees and its hair from 229. Use the hair, and say so.</li>
+</ul>
+<h3 id="read-the-lines-inside-the-hair">Read the lines inside the hair</h3>
+<p>An outline tells where a lock ends, the lines inside tell what it is. <code>r.over(h, &#39;nape&#39;, &#39;o.png&#39;, lines=True)</code> lays them over the model, <code>r.zoom</code> shows them in the drawing. On dark hair lighten the picture first.</p>
+<ul>
+<li><strong>A curl on the outline of one view is a lock with two lines in the next view.</strong> In the red lob the C at the right edge of the front view is, in the side view, a lock 16 pixels wide that narrows to a point. Across comes from the front outline, depth from the side lines. The flick at the back of the side view is drawn in the back view as a sweep to the left. Typed from both, side, back and 3/4 back agreed within about .03 studs, only the height of the tip differed by .1.</li>
+<li><strong>Type both edges and the tip,</strong> not a middle line with a width. Read only from the outline, the same curl came out as a thick stub that looked glued on from behind.</li>
+<li><strong>Lines that start in the middle of the hair</strong> mean that the surface above them is closed. Keep it calm there, no edge up to the crown.</li>
+<li><strong>No tips that are not drawn.</strong> The older short cut has an extra ring of tips across the back to carry four flicks. The drawing shows one smooth surface with four flicks on it, and that ring is what looks crumpled.</li>
+</ul>
+<h3 id="one-sheet-round-the-whole-head">One sheet round the whole head</h3>
+<p>In all four drawings the crown runs into the fringe without a line and parts only at the temples. So the fringe is not a layer of its own.</p>
+<pre><code class="language-python">M = r.line(f, &#39;face&#39;, &#39;n120,185/558[140,108 132,126] ... n308,184[281,105 304,155]&#39;, &#39;q34&#39;)   # both temples and the fringe, picture left to right
+O = [S(1151,247), tip, S(1172,228), flick]                                                     # side view, from behind the ear to the back
+K = r.line(f, &#39;nape&#39;, &#39;n437,590 ... n643,600&#39;)                                                 # back
+h.contour(f, M + [first] + O + K + [flick2, mir(O[2]), flip(O[1]), mir(O[0]), last] + [M[0]],  # the first edge again at the end closes the sheet
+          rows=7, tip=4, ridge=[(0,0),(.3,.008),(1,.024)], thick=.05, deep=.02, mix=.6)
+h.lay(f, left, tip, right, l=[...], r=[...], n=6)                                              # a curl on top
+</code></pre>
+<ul>
+<li><strong><code>first</code> and <code>last</code></strong> are the strands behind the ears. Their front edge starts at the outer fringe notch and runs down behind the side lock: <code>l=[S(1131,191,out=-.01), S(1139,212), S(1142,255), ...]</code>, <code>n=8</code>.</li>
+<li><strong>Neighboring notches stay within about .35 studs in height.</strong> A notch at z .42 beside one at z .0 sheared the rows and folded the strand. Lower the high one, the tip can still leave where it is drawn.</li>
+<li><strong>Typed strand lines start below z .75.</strong> Higher up a pixel turns the direction by many degrees and the crown gets slivers. Above it every strand runs straight to the crown.</li>
+<li><strong><code>rows=6</code> or <code>7</code> as a number</strong> puts the rows where the surface bends. Hand-typed rows left a hard edge round the head like a lampshade.</li>
+<li><strong>Ridge low at the crown, full at the tips.</strong> The whole sheet lies on the form, no <code>lift</code>.</li>
+<li><strong>Flicks as tips of the sheet:</strong> <code>dict(at=[4 points], deep=.06 to .08, n=5 or 6)</code>. A short sweep over the temple works as the last fringe tip. A long one stuck out like a beak: put it on top with <code>peel</code>.</li>
+<li><strong>The V on the back</strong> starts at the crown (<code>s0=0</code>), so there is no root to hide. Edges flush until the end: <code>lift=[(0,.002),(.5,.003),(.8,.008),(1,.015)]</code>, ridge .016.</li>
+<li><strong>The crown point:</strong> a part line longer than the flat top folds over itself. <code>r.form</code> clips it now.</li>
+</ul>
+<p>Tested on three hairs that had been read before. A fresh sheet has not been built this way yet.</p>
+<h3 id="follow-an-outline">Follow an outline</h3>
+<p><code>r.line(form, view, text)</code> turns a finger running along the lower edge into points for <code>h.contour</code>, picture left to right:</p>
+<pre><code>n129,163[169,91 150,110] 118,177 105,190 t90,197 105,199 n134,188 130,200 t116,219 ...
+</code></pre>
+<p><code>n</code> = notch, <code>t</code> = tip, plain points = on the way. <code>[...]</code> after a notch = the strand line above it, from the top down. A contour is always edge, tip, edge, tip ... edge, so a list starts and ends with a notch or an edge.</p>
+<ul>
+<li><strong>Every notch and every tip, once.</strong> Two or three points on the way when the edge curves. Straight sides look like paper.</li>
+<li><strong>Order round the head:</strong> front edge on the right, side view, nape view, the mirrored right side (<code>mir</code> for an edge, <code>flip</code> for a tip with typed edges; write <code>from sheet_recipes import *</code> after the other imports, <code>hair_recipes</code> has a different <code>mir</code>), front edge on the left. Points you need but cannot see: <code>f.on(azimuth, z)</code>.</li>
+<li><strong>Vary the heights.</strong> Notches and tips on one line read as a ring of scales.</li>
+<li><strong>Hidden edges go under:</strong> <code>f.on(az, z, -.03)</code> to <code>-.045</code>. An edge that stops on the surface of the next layer pokes through in patches.</li>
+<li><code>deep=.018</code> for bangs and locks beside the face. Their inner wall is seen from the front and makes them 3 to 4 pixels wider than typed.</li>
+</ul>
+<h3 id="depth-find-the-same-point-in-a-second-view">Depth: find the same point in a second view</h3>
+<p>One view gives two coordinates. The third comes from finding the same tip, notch or edge in another view at the same height. Write its pixel behind a slash and name the view: <code>r.line(f, &#39;face&#39;, &#39;n129,163/569 120,178/564 t90,197/540 ...&#39;, &#39;q34&#39;)</code>. <code>r.path</code> and <code>r.p2</code> take pairs too. By hand: <code>y = (h34 - x*cos(a)) / sin(a)</code> with <code>h34</code> = studs right of the head axis in the 3/4 picture, <code>a</code> = turn of the viewer.</p>
+<table>
+<thead>
+<tr>
+<th>Where</th>
+<th>Read in</th>
+<th>Partner</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Right half of the front (+x), side locks</td>
+<td><code>face</code></td>
+<td><code>right</code></td>
+</tr>
+<tr>
+<td>Left half of the front, loose locks at the left outline</td>
+<td><code>face</code></td>
+<td><code>q34</code>, the 3/4 front</td>
+</tr>
+<tr>
+<td>Flicks and curls at the back</td>
+<td><code>right</code></td>
+<td><code>b34</code>, the 3/4 back</td>
+</tr>
+<tr>
+<td>Hem and tips behind</td>
+<td><code>nape</code></td>
+<td>none, they lie on the form</td>
+</tr>
+</tbody></table>
+<ul>
+<li><strong>The outline of the front view is not beside the ear.</strong> Outer fringe lock, flicks and loose locks on it hang in front of the temple, at y -.35 to -.5. Typed at y 0 they fit front and side and leave the 3/4 view too narrow. That was the largest miss in all four hairs of the last set: the 3/4 front view rose from 83.8 to 88.1 on average once they were read in pairs. The three sheets before it show the same gap, up to .15 studs. No 3/4 view on the sheet? Put them at y -.4.</li>
+<li><strong>Bangs nearly touch the forehead.</strong> <code>{@.63}</code> = this far from the head axis, the head itself is .60. Middle of the fringe .62 to .65, beside the temple .70, where it meets the side lock .75 to .78. A wide lock needs .68 or its straight edge cuts through the head: a red strip in the side and the 3/4 view.</li>
+<li>Other marks for the next notches and tips: <code>{.1}</code> = that much further away (tips that peep out from behind), <code>{^.03}</code> lifted off the form, <code>{0}</code> on the form.</li>
+<li><strong>Views contradict each other.</strong> When two views ask for different depths take the middle, and give front, side and back the last word.</li>
+</ul>
+<h3 id="which-layers">Which layers</h3>
+<table>
+<thead>
+<tr>
+<th>Hair</th>
+<th>Layers, inside to outside</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Bob, lob</td>
+<td>inner (dark tips behind, small form, <code>s0=(&#39;z&#39;,.16)</code>), one sheet round the whole head, the V on the back, side locks, loose locks</td>
+</tr>
+<tr>
+<td>Waves</td>
+<td>as a bob, plus <code>lay</code>: one curl each side, one behind, one or two waves on the back</td>
+</tr>
+<tr>
+<td>Short cut</td>
+<td>nape (tight form, small teeth), one sheet with the light tips, four <code>lay</code> flicks, side locks, cowlick. Planned from the drawing, not built yet: <code>short_cut_sidelocks</code> still has tier, cap, left lock and front as separate layers</td>
+</tr>
+</tbody></table>
+<ul>
+<li><strong>Side locks</strong> hang inside: <code>s0=&#39;top&#39;</code>, first point .2 above the place where they appear, so no box end shows at the ear.</li>
+<li><strong>The first point of a flick</strong> lies just below the notch row and outside the form, or the flick bumps up.</li>
+<li><strong>Budget:</strong> 3,400 to 3,990 triangles. <code>tip=4</code> in front, <code>n=3</code> for nape tips, 5 to 8 for curls and the strands behind the ears, <code>rings=2</code> for the inner layer.</li>
+</ul>
+<h3 id="what-cannot-match">What cannot match</h3>
+<p>Say it in the report, do not bend the model for it. Neck, shoulders, ears and hair behind the square R6 jaw are not counted. The back of the R6 head sticks out past a drawn neck (about 3 percent in the side view of a short cut). Without a neck the far side of the hem shows between the tips. Artists put a curl on the outline of every view, a model has it in one place. So the 3/4 views end near 85 to 90 while front, side and back pass 92. The percent is overlap of the visible hair, not surface accuracy.</p>
+<h3 id="smooth-sheets-of-hair-weave-with-typed-edges">Smooth sheets of hair: weave with typed edges</h3>
+<p>For long straight hair, center parts and low tails. Recipes <code>blunt_fringe_long</code>, <code>parted_bob</code>, <code>low_ponytail</code> (94.4 / 93.2 / 96.3, 92.5 / 92.1 / 94.0, 92.9 / 92.1 / 95.3 in front, side, back). Same calibration, then:</p>
+<ol>
+<li><strong>Two outline tables in studs</strong> (<code>r.ruled(&#39;face&#39;,&#39;read.png&#39;)</code> draws a stud grid). For z = .95, .9, .8 ... down to the hem: half width, face y, nape y. Two forms with the same crown: front sheet (azimuth -103 to 103) and back sheet (98 to 262).</li>
+<li><strong>Edges as points, not angles.</strong> x from the front view, y from the side view at the same z, 3 to 6 points: <code>sweep={50: [(.6,.46,-.40), (.2,.485,-.36), (-.3,.50,-.36)]}</code>. In a side view with <code>turn</code> a point shows at <code>a = y*cos(turn) + x*sin(turn)</code>, far side <code>- |x|*sin(turn)</code>. <code>Env.face_through(x, y, half, nape)</code> gives the face depth for such a point. This took the bob from 87.0 to 91.8 and the ponytail from 88.5 to 92.6.</li>
+<li><strong>Head rule.</strong> A point with x and y both small lies inside the head. Split the difference between the views.</li>
+<li><strong>Order:</strong> outline tables, front opening, lock tips, hem, inner detail. Ten to fifteen rounds are normal.</li>
+</ol>
+<h3 id="details-that-recur-in-drawings">Details that recur in drawings</h3>
+<ul>
+<li><strong>Straight bangs</strong> are 7 to 9 strands with <code>blunt</code> .6 to .88, uneven widths, thin slits of .12 to .26. The last strand before the side lock is less blunt and a little lower, which rounds the corner of the face opening.</li>
+<li><strong>Center part:</strong> an edge on the middle (<code>e[0]=0</code>), one strand each side that leans to the middle (<code>ln=-.95</code>, <code>pt=.75</code>) for the V tuft, then one forelock strand each side with its own tip. Behind the arch sits <code>hairline(...)</code>, a short row close to the head. The reference shows it, so it is not filler. It also sets <code>h.hairline</code>, so <code>h.check()</code> accepts the open forehead.</li>
+<li><strong>Side curtains</strong> end in 3 to 4 tips of clearly different length, the longest about a third of the way back from the face. <code>lean=-.9</code> puts the tip on the face side and keeps the opening straight.</li>
+<li><strong>Bob hem:</strong> widest at z -.1 to -.2, then in toward the neck. Longest at the middle of the back, shortest at the sides.</li>
+<li><strong>Low tail:</strong> back strands end inside the tie with <code>blunt=.75</code> and no visible split, the tail is a <code>sleeve</code> read from side and back.</li>
+<li><strong>Backs need uneven widths that are not mirrored.</strong> A strand centered on 180 gives a hard line down the middle.</li>
+</ul>
+<h2 id="short-spiky-mop-from-a-turnaround-sheet">Short spiky mop from a turnaround sheet</h2>
+<p>Recipe: <code>split_fringe</code>. Learned from a seven-view drawing of short spiky hair.</p>
+<ol>
+<li><strong>Give each axis its own scale.</strong> An R6 head is as wide as it is tall and a drawn head is not. Face width = 1.2 across, crown to chin = 1.2 down, forehead to back of head = 1.2 deep. Lay the drawing&#39;s outline over the render with those scales in front, side and back view.</li>
+<li><strong>Two forms.</strong> A tight nape layer (.07 off the head) with a toothed hem, and a fuller top whose hem is high over the ears and drops to a V at the back. The step between them is part of the look.</li>
+<li><strong>The top is smooth.</strong> Spikes show mainly at the edge of the outline. First a connected surface from the whorl (<code>tips</code>), then spikes on it.</li>
+<li><strong>Scatter spikes, never ring them.</strong> Rows at one height look like umbrellas or roof tiles, and layers of strips from one point look like a star. Step the azimuth by 137.5 degrees while the height falls: <code>a = 30 + 137.5*i</code>, <code>z</code> from .80 to 0. About 35 spikes.</li>
+<li><strong>Direction follows height:</strong> up 1.15 at the crown, .30 at z .65, -.42 at z .45, -1.0 at z .2, -1.35 at the hem. Small <code>curl</code> (.14 to .26). Strong curl or level spikes show blunt ends from behind.</li>
+<li><strong>Most bend the same way,</strong> about two of three. That gives the turn round the whorl.</li>
+<li><strong>Split fringe:</strong> type each lock with <code>drape</code> in the face view. All roots sit close together at the split, tips fan away from it. Locks beside the split are shorter, and the body hem behind it stays above the opening.</li>
+<li><strong>Place 3 or 4 crown spikes by hand,</strong> leaning, with unequal lengths. Two equal upright ones read as horns.</li>
+<li><strong>Short teeth need rings near the hem.</strong> <code>rings=[0,.35,.55,.68,.78,.86,.93,1]</code> in <code>weave</code> or <code>tips</code>. Evenly spaced rings make the teeth far longer than typed.</li>
+</ol>
+<h2 id="transitions">Transitions</h2>
+<p><strong>No section may jump straight to the next.</strong> A falling fringe directly under a tall crest looks sudden. Fix it with <strong>one more row of spikes between them</strong>, not by changing the fringe.</p>
+<ol>
+<li><strong>Fringe to top: a step row.</strong> 7 to 9 spikes rooted just above the fringe roots (form z .74 to .85, azimuth -52 to 50), about 70% as long as the crest behind them (.30 to .40 against .34 to .56).</li>
+<li><strong>Same flow as the crest:</strong> same sideways fan, leaning back a little (<code>y</code> .34, up .82). Upright spikes leave a gap behind them from the side.</li>
+<li><strong>Leave the fringe where it is.</strong> It still starts at the hairline. The user rejected long strands that ran from the top, over the hairline, into the bangs: &quot;the bangs start from way too far&quot;.</li>
+<li><strong>Uneven roots and sizes.</strong> Alternate wide <code>BLADE</code>s with slim <code>LEAF</code> or <code>CLAW</code> ones, root heights .05 to .10 apart. A row of roots in one line reads as a seam.</li>
+<li><strong>Steps in size:</strong> fringe, short row, tall row. Each row covers the roots of the one behind or below it.</li>
+<li><strong>Top to sides:</strong> two or three <code>temple</code> spikes, each lower and flatter than the one above.</li>
+<li><strong>Look from face, quarter, side and above.</strong> Spikes that cross at random to hide a seam look worse than the seam.</li>
+</ol>
+<h2 id="short-cuts">Short cuts</h2>
+<p>Studied: 8 short men&#39;s cuts and 2 more in one look. Recipe: <code>short_cut</code>. Helper: <code>tips(h, form, [(azimuth, z, out, up, sideways), ...], split=, lift=0)</code>.</p>
+<ol>
+<li><strong>The body is one smooth surface.</strong> In 4 of the 8 originals every tuft belongs to the same welded piece. Keep the back smooth and let tips lift off the sides, front and crown. Stacking full layers from the crown made every first try too thick.</li>
+<li><strong>Layers share the body&#39;s form with <code>lift=0</code>.</strong> Only the free tip leaves it: <code>out</code> .03 to .06 at the back, .10 to .20 at the sides, .15 to .30 near the crown.</li>
+<li><strong>Shallow back hem.</strong> Split .08 to .10 at the nape, .12 to .15 at the sides, .16 to .24 in the fringe. <code>SHORT</code> holds these. Deeper notches cost more outline than any other mistake here.</li>
+<li><strong>The side hem arches over the ear.</strong> High near azimuth 95, long at the temple (75 to 85), then a quick drop to the nape by 115.</li>
+<li><strong>Different corners.</strong> Seen from above the front is rounder (<code>box</code> 1.85 to 2.0) and the back squarer (2.3 to 2.45).</li>
+<li><strong>Swept back or up:</strong> hairline at the brow with almost no split (.05), tips typed with <code>up</code>, two or three big crown locks.</li>
+<li><strong>Undercut:</strong> a smooth blunt <code>ribs</code> skull to the nape, then short tuft rings above it with <code>up</code> rising toward the crown.</li>
+</ol>
+<p><strong>Wall depth.</strong> <code>thick</code> takes a pair <code>(fringe, back)</code>. Fringes are thin (.05 to .10). The back reaches in to the head (.13 to .20) and thins at the hem: <code>thick=(.05,[(-.8,.08),(-.4,.15),(0,.17),(.6,.12)])</code>. This raised one surface score from 89.6 to 93.1. Never close the face opening or the hem with a plate, even when a studied hair does.</p>
+<h2 id="wavy-and-curly">Wavy and curly</h2>
+<p>Studied: 4 wavy bobs, 4 long waves and 2 more in one look. Recipe: <code>wavy_bob</code>.</p>
+<ol>
+<li><strong>Bend the surface, not single locks.</strong> <code>wave=(degrees, count, depth, start)</code> in <code>weave</code> moves neighbors together so they stay joined: about 4 to 7 degrees, 1.5 to 2.5 waves, depth .02, starting below the crown.</li>
+<li><strong>Or put the wave in the form.</strong> For long hair type the waist and the flare into <code>Env.read</code>. A waist at the neck and a wide place at half length reads as a wave on its own.</li>
+<li><strong>Tips turn sideways,</strong> alternating, with the fifth number in <code>tips</code> (.05 to .10, up to .3 for flicked ends).</li>
+<li><strong>Curls are accents.</strong> Two S-shaped <code>hook</code> locks beside the face and flicks at shoulder and hem height. Alternate the points left and right by .05 to .08.</li>
+<li><strong>Fat curls</strong> use 16 to 20 wide strands with ridge .08 or more and hooks that turn out and then up.</li>
+<li><strong>Center part:</strong> <code>f.dip=(.05,.09)</code> cuts the valley. The hem beside the part ends high.</li>
+<li>The two sides often differ. Check each before mirroring.</li>
+</ol>
+<p>Weakest so far: thick hooked curls (80 outline, 71 surface) and thin flyaway loops.</p>
+<h2 id="bangs">Bangs</h2>
+<p>Bangs are the part people look at, and a hair can score 94 with bad ones. Build them last, on a form that already fits, and leave the opening for them with <code>ribs(..., wrap=False)</code>.</p>
+<p><strong>Read each bang as a shape: two edges and one point.</strong></p>
+<pre><code class="language-python">h.bangs(f, [ ([(0,.8),(.12,.55),(.2,.2),(.1,-.2)],       # left edge, root to tip, (x, z) as seen in the face view
+              [(0,.8),(.25,.6),(.33,.25),(.1,-.2)]),     # right edge, ends on the SAME tip
+             ... ], ridge=.035)
+</code></pre>
+<ol>
+<li><strong>Find the root.</strong> One point for a fan, several stacked up the part line for curtains (<code>snap=False</code> keeps each where you typed it).</li>
+<li><strong>Read the outer locks from above.</strong> The front view cannot show the back half of the crown. Give those points their own view: <code>[(&#39;top&#39;,0,.02), (&#39;top&#39;,.3,.08), (.5,.4), (.55,0), ...]</code>. The lock then climbs over the crown to the part and no hole opens. Leaving this out was the most common fault in batch 5.</li>
+<li><strong>Trace the notches first.</strong> The notch is where two neighbors stop sharing an edge. Type the shared edge once and reuse it, down to the notch.</li>
+<li><strong>Then the tips.</strong> Below the notch each edge runs to its own tip. Four to seven points per edge.</li>
+<li><strong>Let edges curve.</strong> Most bangs leave the root sideways, fall, then hook back at the tip. Straight edges are what makes bangs look like paper.</li>
+<li><strong>Overlap by depth.</strong> <code>step=.012</code> lifts every second lock. A big swept lock goes over its neighbors with <code>lift=.02</code>.</li>
+<li><strong>Leave the opening clear.</strong> When typed curtains frame the face, pull the side ribs back behind them with <code>edge=-6</code> to <code>-14</code>. Compare the width of the opening at eye height before anything else.</li>
+</ol>
+<p><strong>A row of points with one shared root is faster as a line.</strong> <code>h.zigzag(form, root, [notch, tip, notch, tip, ..., notch])</code> takes the jagged edge exactly as you see it, left to right. <code>swing</code> hooks the tips sideways. It also closes the temples.</p>
+<p><code>round=True</code> gives soft round locks with half again as many triangles. It did not raise any score, so use it only when the reference is clearly round.</p>
+<p><code>h.panel(form, locks, view=&#39;right&#39;)</code> is the same tool for raked side locks. <code>h.bang_row(form, root, [(x, z), ...])</code> makes quick bangs from the tips alone, for a new design rather than a copy.</p>
+<p><strong>The form around the bangs</strong></p>
+<table>
+<thead>
+<tr>
+<th>You see</th>
+<th>Set</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Long center part. From above, locks leave it at right angles</td>
+<td><code>comb=True</code>, and <code>part=(front y, back y)</code> for its two ends</td>
+</tr>
+<tr>
+<td>Two humps with a valley at the part in the face view</td>
+<td><code>dip=(depth, half width)</code>, usually .03 to .07 deep. <code>top</code> is the hump, not the valley</td>
+</tr>
+<tr>
+<td>Flat front from above, face hair as wide as the back</td>
+<td><code>box=(3.8,3.8,2.5,2.5)</code>. Read it off the top view before anything else</td>
+</tr>
+<tr>
+<td>Bangs end high and the side hair hangs lower</td>
+<td>Below the bangs carry the <code>face</code> outline straight down. Do not curve it back to the hem, or cheek locks sink behind the head</td>
+</tr>
+<tr>
+<td>Side part</td>
+<td><code>x=</code> moves the part itself, so bangs and back grow from one line. Stack the roots along the part with <code>(&#39;top&#39;, x, y)</code> points</td>
+</tr>
+</tbody></table>
+<h2 id="rules-that-do-not-bend">Rules that do not bend</h2>
+<ul>
+<li><strong>Never make a scalp cap.</strong> No dome, hairline shell, backing sheet or hidden filler. Every piece is a lock with a root, a bend and a tip. A second row of locks behind the first (<code>under=</code>) is hair, not a cap.</li>
+<li><strong>One silhouette at the crown.</strong> Draw face, nape and side outlines down to the lowest hem, then cut shorter parts with <code>hem=</code>. Front and back built on different crowns leave a wedge hole. Long hair uses two forms, but their numbers are identical down to the ears.</li>
+<li><strong>Finish under 4,000 triangles as one closed mesh.</strong> That is Roblox&#39;s limit for a hair accessory. Backfaces are not drawn, so every lock is closed. <code>weave</code> and <code>contour</code> clean themselves at the crown: no flat triangles, no faces lying back to back.</li>
+<li><strong>Never decimate.</strong> Lower rings, dissolve loops on flat stretches, then remove hidden locks.</li>
+<li><strong>The front gets the detail.</strong> Back: 9 to 13 broad locks. Many thin strands on the back cost triangles and look noisy.</li>
+</ul>
+<h2 id="fit-on-the-r6-head">Fit on the R6 head</h2>
+<p>Measured on 57 hairs that carried a head. Values in studs for a 1.2 head.</p>
+<table>
+<thead>
+<tr>
+<th>Distance</th>
+<th align="right">Typical</th>
+<th align="right">Middle half of hairs</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Crown above head top</td>
+<td align="right">.48</td>
+<td align="right">.37 to .68</td>
+</tr>
+<tr>
+<td>Side off the head</td>
+<td align="right">.16</td>
+<td align="right">.10 to .23</td>
+</tr>
+<tr>
+<td>Nape off the head</td>
+<td align="right">.15</td>
+<td align="right">.09 to .26</td>
+</tr>
+<tr>
+<td>Bangs in front of the face</td>
+<td align="right">.11</td>
+<td align="right">.05 to .16</td>
+</tr>
+<tr>
+<td>Lowest center bang, z</td>
+<td align="right">-.03</td>
+<td align="right">-.14 to +.10</td>
+</tr>
+</tbody></table>
+<p>The head top is flat. Roots lying on it look pasted on, so keep the crown gap. Leave the bang gap for face accessories. These are <code>Env.r6</code> defaults or close to them; the picture overrides them.</p>
+<h2 id="budget">Budget</h2>
+<p>From 940 finished hairs: median <strong>3,712 triangles and 1,881 welded vertices</strong>, none above 4,000, 58% between 3,500 and 4,000, 3% under 1,000.</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>Aim for</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Whole hair</td>
+<td>2,000 to 3,900 triangles, 1,000 to 2,100 welded vertices</td>
+</tr>
+<tr>
+<td>One lock</td>
+<td>about 25 vertices and 42 triangles (middle half: 17 to 37, 24 to 63)</td>
+</tr>
+<tr>
+<td>Lock size</td>
+<td>.9 long, .25 wide, about half as thick as wide</td>
+</tr>
+<tr>
+<td>Rings per lock</td>
+<td>6 to 9 on loose locks, 10 on ribs. Even spacing, a little closer at the crown, only 2 for closing the point</td>
+</tr>
+<tr>
+<td>Huge spikes</td>
+<td>5 to 7 rings, 20 to 50 vertices, few and fat</td>
+</tr>
+</tbody></table>
+<p>Count welded vertices. The raw count triples or more once normals and UVs split.</p>
+<h2 id="which-tool-for-which-hair">Which tool for which hair</h2>
+<table>
+<thead>
+<tr>
+<th>You see</th>
+<th>Use</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Any new hair: back, sides and fringe</strong></td>
+<td><code>body(h, form, hem)</code> or <code>h.weave(form, edges, hem, split=...)</code></td>
+<td>First choice. One connected surface, 28 to 32 uneven strands, tips split late. See <a href="#connected-strands-come-first">Connected strands</a></td>
+</tr>
+<tr>
+<td>Any connected piece whose tips you read from a picture</td>
+<td><code>tips(h, form, [(az, z, out, up, sideways), ...])</code></td>
+<td>Edges are placed for you. See <a href="#short-cuts">Short cuts</a></td>
+</tr>
+<tr>
+<td>A reference sheet to copy</td>
+<td><code>Sheet(...)</code>, then <code>h.contour(form, r.line(form, view, &#39;n x,y t x,y ...&#39;, other view))</code></td>
+<td>One connected layer whose lower edge you follow with a finger. See <a href="#reference-sheet-onto-the-model">Reference sheet onto the model</a></td>
+</tr>
+<tr>
+<td>Curl, side flick, wave that lies on the hair and makes the outline of a view</td>
+<td><code>h.lay(form, left, tip, right, l=[...], r=[...], n=6)</code></td>
+<td>Both edges and the tip in the view that faces it, depth from the view where it is the outline</td>
+</tr>
+<tr>
+<td>Cowlick, loose lock, long sweep over the temple: stands off the hair or turns sideways</td>
+<td><code>h.peel(form, r.path(form, view, &#39;x,y/x2 ...&#39;, other view), w=...)</code></td>
+<td>Along its middle line, from inside the hair to the tip</td>
+</tr>
+<tr>
+<td>Straight sheets of hair from a reference</td>
+<td><code>h.weave(..., sweep={edge: [(z, x, y), ...]})</code></td>
+<td>See <a href="#smooth-sheets-of-hair-weave-with-typed-edges">weave with typed edges</a></td>
+</tr>
+<tr>
+<td>Bangs cut straight across</td>
+<td><code>h.weave(..., blunt=.85)</code></td>
+<td>One value per strand works too</td>
+</tr>
+<tr>
+<td>Centre part with a V tuft</td>
+<td><code>halves(...)</code> with <code>e[0]=0</code>, plus <code>hairline(...)</code></td>
+<td>See recipe <code>parted_bob</code></td>
+</tr>
+<tr>
+<td>Anime spikes</td>
+<td><code>h.swept_spike(...)</code>, <code>h.spike_clump(...)</code></td>
+<td>See <a href="#spikes">Spikes</a></td>
+</tr>
+<tr>
+<td>Upright top meeting a falling fringe</td>
+<td>a step row of <code>h.swept_spike(...)</code></td>
+<td>See <a href="#transitions">Transitions</a></td>
+</tr>
+<tr>
+<td>Waves</td>
+<td><code>h.weave(..., wave=(degrees, count, depth, start))</code></td>
+<td>See <a href="#wavy-and-curly">Wavy and curly</a></td>
+</tr>
+<tr>
+<td>Shorter rows, layers, spikes over the body</td>
+<td><code>layer(h, form, a, b, hem, kick=...)</code></td>
+<td>Also connected and grown from the crown. <code>kick</code> pushes the tips out. Give the form a rounded crown (<code>crown=.5, box=2</code>) or the top reads flat</td>
+</tr>
+<tr>
+<td>A few separate locks where strands should not touch</td>
+<td><code>h.fall(form, borders, hem=...)</code></td>
+<td>Neighbors share a border until <code>split</code>. Split late (.86). <code>under=.03</code> adds the second row</td>
+</tr>
+<tr>
+<td>Bangs you are copying</td>
+<td><code>h.bangs(form, [(left edge, right edge), ...])</code></td>
+<td>Best match. See <a href="#bangs">Bangs</a></td>
+</tr>
+<tr>
+<td>Bangs that read as one jagged edge</td>
+<td><code>h.zigzag(form, root, contour)</code></td>
+<td>Notch, tip, notch, tip. Fastest exact copy</td>
+</tr>
+<tr>
+<td>Short locks in overlapping rows</td>
+<td><code>h.tuft(form, tip)</code>, <code>h.tufts(form, view, tips)</code></td>
+<td>See <a href="#layered-and-shaggy-hair">Layered and shaggy hair</a></td>
+</tr>
+<tr>
+<td>Bangs for a new design</td>
+<td><code>h.bang_row(form, root, tips)</code> or <code>h.fringe(form, tips)</code></td>
+<td>From the tips alone. <code>fringe</code> also closes the temples</td>
+</tr>
+<tr>
+<td>Whole hair of touching locks, copied from a picture</td>
+<td><code>h.ribs(form, tips, ...)</code></td>
+<td>Type every point. See <a href="#copy-it-tip-by-tip">Copy it tip by tip</a></td>
+</tr>
+<tr>
+<td>Swept bang or a lock lying over others</td>
+<td><code>h.drape(form, &#39;face&#39;, points, w=...)</code></td>
+<td>Type its center line as seen in that view. <code>lift</code> raises it</td>
+</tr>
+<tr>
+<td>One lock whose two edges you can see in a view</td>
+<td><code>h.strip(form, &#39;right&#39;, edgeA, edgeB)</code></td>
+<td>Best for one raked lock with a gap beside it. For several side by side use <code>h.panel</code></td>
+</tr>
+<tr>
+<td>Side hair raked backward</td>
+<td><code>h.fall(..., sweep=[...])</code></td>
+<td>Degrees each border drifts from root to tip</td>
+</tr>
+<tr>
+<td>Cheek strands, hooks, curtains</td>
+<td><code>h.lock(points, w=...)</code></td>
+<td>Points pass exactly through what you type</td>
+</tr>
+<tr>
+<td>Flyaways, messy tips</td>
+<td><code>h.flick(form, tip)</code></td>
+<td>Give only the tip. It starts at the crown and rides the form first</td>
+</tr>
+<tr>
+<td>Ponytail, twintail</td>
+<td><code>h.sleeve(cuts, tips)</code></td>
+<td>Read from two views. See <a href="#tails-twintails-ponytails">Tails</a>. Add <code>h.tube</code> as the tie</td>
+</tr>
+<tr>
+<td>Quick tail for a new design</td>
+<td><code>h.tail(points, w, d)</code></td>
+<td>First points inside the tie, narrow, then swell</td>
+</tr>
+<tr>
+<td>Long side locks</td>
+<td><code>h.sides(form, [(front edge, back edge), ...])</code></td>
+<td>Typed in the side view, roots go to the part line</td>
+</tr>
+<tr>
+<td>Anything symmetric</td>
+<td><code>h.both(form, [(edge, edge), ...])</code></td>
+<td>Type the +x side only</td>
+</tr>
+<tr>
+<td>Hanging braid</td>
+<td><code>h.plait(cuts, beads)</code></td>
+<td>Read from two views. See <a href="#braids-and-buns">Braids and buns</a>. Then a tie and a tassel</td>
+</tr>
+<tr>
+<td>Braid lying on the head</td>
+<td><code>h.braid(points, w, beads)</code></td>
+<td>Follows a center line</td>
+</tr>
+<tr>
+<td>Fat anime spikes</td>
+<td><code>h.thorn(tip, mid, root, w)</code></td>
+<td>See <a href="#spikes">Spikes</a>. Lay short hair on the head first so no skull shows</td>
+</tr>
+<tr>
+<td>Needle or sea-urchin spikes</td>
+<td><code>h.spike(tip, root, r)</code></td>
+<td>Bases touch each other on the head form</td>
+</tr>
+<tr>
+<td>Buns, clips</td>
+<td><code>h.ball</code>, <code>h.tube</code></td>
+<td>Wrap two or three locks around a bun</td>
+</tr>
+</tbody></table>
+<p>Lock shapes: <code>blade</code> wide root and pointed tip, <code>hook</code> swells then points (bangs), <code>strap</code> stays wide, <code>leaf</code> pointed at both ends (flyaways), <code>fang</code> cone.</p>
+<p><code>vary=.4</code> to <code>.7</code> makes lengths and widths uneven for a new design. Use 0 when copying one.</p>
+<h2 id="reading-a-reference-that-is-not-roblox">Reading a reference that is not Roblox</h2>
+<p>Drawing, photo or other 3D model, the steps are the same.</p>
+<ol>
+<li><strong>Scale.</strong> Match cheek-to-cheek width to 1.2 and eyes to z 0. Anime skulls are taller than a block head: keep the outline widths and squeeze the height into the crown gap.</li>
+<li><strong>Name the layers from front to back:</strong> center fringe, inner curtain, outer curtain, side hair, back. Give each its own depth, about .05 to .1 studs apart. Flat hair comes from putting them all at one depth.</li>
+<li><strong>Mark the notches.</strong> The gaps between fringe tips and where each lock leaves the part matter more than strand lines. Strand lines are paint. Ignore them.</li>
+<li><strong>Merge.</strong> Reduce the drawing to 25 to 55 locks. A clump of drawn strands is one lock.</li>
+<li><strong>Invent the back plainly</strong> when it is not shown: the same crown, 9 to 11 locks, hem as in the front view. Say that it is inferred.</li>
+<li><strong>Compare outline widths at 4 to 6 heights</strong> with <code>h.compare</code>. For a photo read the hair mass, not stray hairs.</li>
+</ol>
+<h2 id="when-it-looks-wrong">When it looks wrong</h2>
+<p>Each row was a real mistake in this study. Gains are before and after scores of that attempt; several fixes often landed together, so read them as rough.</p>
+<table>
+<thead>
+<tr>
+<th>Looks like</th>
+<th>Cause</th>
+<th>Fix</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Wedge hole on top</td>
+<td>Front and back built as two forms</td>
+<td>One form. For long parts give <code>part=(front,back)</code>: locks start along a line, not one point (outline 81 to 87)</td>
+</tr>
+<tr>
+<td>Comb teeth at the hem</td>
+<td>Splits too deep and too even</td>
+<td><code>split</code> .86 or later, <code>under=.03</code>, <code>vary</code> (outline 86 to 90)</td>
+</tr>
+<tr>
+<td>Fringe looks like a zigzag</td>
+<td>Bangs cut from one flat row</td>
+<td><code>fringe</code>: overlapping locks that bow and swing to a side. A straight fringe scored 98 on surface and still looked wrong</td>
+</tr>
+<tr>
+<td>Skin gap at the temple in side view</td>
+<td>Bangs and side hair never meet</td>
+<td>Sideburn locks at 45 to 90 degrees. <code>fringe</code> adds them, <code>check()</code> tests the temples</td>
+</tr>
+<tr>
+<td>Inside looks hollow, or a thick shelf shows at the neck</td>
+<td>Inside wall copies the outer bulge, or steps in at the hem</td>
+<td>One straight wall just outside the head: <code>inner=.63</code> (surface 92.3 to 94.5 across eight bobs, the largest single gain)</td>
+</tr>
+<tr>
+<td>Hem points look like a paper crown</td>
+<td>Every point centered under its lock</td>
+<td>Give each its body side: <code>lean</code>, or the fourth number of a tip</td>
+</tr>
+<tr>
+<td>A wide flat edge between two points</td>
+<td>A short lock hangs down to its longer neighbor, or one point was typed from two views</td>
+<td><code>ribs</code> now stops both. Delete doubled tips in your own list too</td>
+</tr>
+<tr>
+<td>Thin dark slits between touching locks</td>
+<td>Neighbors meet exactly but their rings do not</td>
+<td>Overlap neighbors by a degree. <code>ribs</code> does it</td>
+</tr>
+<tr>
+<td>Hole at the crown behind the bangs</td>
+<td>The outer bangs start too low on the part</td>
+<td>Start them at the crown, or run temple locks from the part. <code>check()</code> now looks for it</td>
+</tr>
+<tr>
+<td>Hole or dark wedge at the crown, bangs look right from the front</td>
+<td>Crown part of the outer locks was guessed from the front view</td>
+<td>Type those points from above with <code>(&#39;top&#39;, x, y)</code> (one bob went from 81 to 97 on surface with this, a wider outline and a thinner wall)</td>
+</tr>
+<tr>
+<td>Face opening too narrow</td>
+<td>Side ribs reach in front of the curtains</td>
+<td><code>edge=-6</code> to <code>-14</code> (bang shape 54 to 89 and 57 to 77 on two hairs)</td>
+</tr>
+<tr>
+<td>Front, side and top all fit but the surface score stalls</td>
+<td>Back bulges at the diagonals, or the inside wall is too deep</td>
+<td>Nape pair of <code>box</code> near 2.0 and a tapered <code>inner</code> (surface 92 to 96, 90 to 95, 89 to 96 on three bobs)</td>
+</tr>
+<tr>
+<td>Cheek locks vanish or sit too far back</td>
+<td>Face outline curved in below the bangs</td>
+<td>Carry it straight down (bang shape 65 to 87 on one hair, 68 to 81 on another)</td>
+</tr>
+<tr>
+<td>Whole front too far back, face view fine</td>
+<td>Plan is squarer than you set</td>
+<td>Raise the face pair of <code>box</code> (surface 85 to 94 on one hair)</td>
+</tr>
+<tr>
+<td>Crown is a cone or too flat for too long</td>
+<td>Too few heights near the top, or the part line is too long</td>
+<td>Add heights at the crown, shorten <code>part</code> (outline 93.8 to 94.2)</td>
+</tr>
+<tr>
+<td>Quarter view too wide or too thin, front and side fine</td>
+<td>Plan is rounder or squarer than the original</td>
+<td>Change <code>box</code> for that half only (outline 92.4 to 92.8)</td>
+</tr>
+<tr>
+<td>Flicks look like pebbles</td>
+<td>They start next to their tip</td>
+<td>Start near the crown, ride the form, leave it late: <code>flick</code> (surface 85 to 91)</td>
+</tr>
+<tr>
+<td>Long hair fits from the front, side view is a slab</td>
+<td>One form for front and back</td>
+<td>Two forms with the same crown. See <a href="#long-hair">Long hair</a></td>
+</tr>
+<tr>
+<td>Quarter views too full beside the cheek</td>
+<td>Back ribs reach into an opening that should show daylight</td>
+<td>Start them behind the gap (outline 93.9 to 94.2 on one hair)</td>
+</tr>
+<tr>
+<td>Top view has a hole behind the hairline</td>
+<td>No locks between crown and hairline</td>
+<td>Two pairs with <code>h.both</code> (top outline 86 to 92 on one hair)</td>
+</tr>
+<tr>
+<td>Tail fits in front and side, not in the quarter views</td>
+<td>Flat tail standing diagonally</td>
+<td><code>lean</code> (outline 86 to 89 and surface 84 to 90 on one hair, together with a cleaner hem)</td>
+</tr>
+<tr>
+<td>Tips or hem cut short</td>
+<td>The form ends above them</td>
+<td>End the height list .1 below the lowest tip</td>
+</tr>
+<tr>
+<td>Spikes fit in front and side, quarter views show missing and extra ones</td>
+<td>Tips from two views paired wrongly</td>
+<td>Match tips by height, check in a quarter view</td>
+</tr>
+<tr>
+<td>Spiky hair looks inflated</td>
+<td>Middles of the spikes too far out</td>
+<td>Pull them toward the head (surface 79 to 84 on average over eight hairs, together with a thinner inside wall)</td>
+</tr>
+<tr>
+<td>Braid bumps all sit too high or too low</td>
+<td>Lobes out of step</td>
+<td><code>shift</code></td>
+</tr>
+<tr>
+<td>Front view too wide at the ears</td>
+<td>Flat hooks standing edge-on</td>
+<td><code>up=(1,0,0)</code></td>
+</tr>
+<tr>
+<td>Ponytail has a square top</td>
+<td>Full width at the root</td>
+<td>Root points inside the tie, width .2 there, full width by 20% of the length</td>
+</tr>
+<tr>
+<td>Side view is wrong, front is fine</td>
+<td>Side lock guessed from the front</td>
+<td>Read its two borders in the side view: <code>strip</code> (side outline 82 to 90)</td>
+</tr>
+<tr>
+<td>Slit from the crown down between front and back hair</td>
+<td>The outer edges of an open sheet taper from the crown</td>
+<td><code>hold=True</code> on both sheets and 5 to 10 degrees of overlap. <code>lift=.012</code> on the front sheet keeps the seam clean</td>
+</tr>
+<tr>
+<td>Curtains cover the cheek in the side view but fit in the front view</td>
+<td>Edge typed as an azimuth, or the drawing is turned</td>
+<td>Type the edge as points <code>(z, x, y)</code> and set <code>turn</code></td>
+</tr>
+<tr>
+<td>Hem folds under with a hard line</td>
+<td>Two rings across the fold</td>
+<td>Four or five rings between the widest point and the hem</td>
+</tr>
+<tr>
+<td>3/4 view too narrow on the far side, front and side fit</td>
+<td>Outer fringe lock and loose locks typed at the depth of the outline, y about 0</td>
+<td>They hang in front of the temple, y -.35 to -.5. Read them in two views and set the front pair of <code>box</code> to 2.5 to 3 (3/4 front 83.8 to 88.1 on average of four hairs)</td>
+</tr>
+<tr>
+<td>Crumpled light and dark facets on a tip</td>
+<td>The tip turns sideways inside a contour, or one very wide last lock ends in it</td>
+<td><code>peel</code> along its middle line, or split the wide lock into two or three tips</td>
+</tr>
+<tr>
+<td>A flick bumps up before it leaves</td>
+<td>Its first point lies above the notch row or inside the form</td>
+<td>First point just below the notch row and outside the form</td>
+</tr>
+<tr>
+<td>Tips look like a ring of scales or tiles</td>
+<td>Notches and tips at one height, all equally wide</td>
+<td>Vary heights by .1 to .2, keep lifted tips narrow, 15 to 22 degrees between notches</td>
+</tr>
+<tr>
+<td>The layer below shows in patches</td>
+<td>The edge of a layer ends on the surface of the next one</td>
+<td>Sink hidden edges <code>-.03</code> to <code>-.05</code></td>
+</tr>
+<tr>
+<td>A flat box end shows at the ear</td>
+<td>A lock starts below the hair that should cover it</td>
+<td>Start it .2 higher, or give its root a narrow shape <code>((0,.1),(.25,.8), ...)</code></td>
+</tr>
+<tr>
+<td>A shelf across a lock above its tip</td>
+<td>Depth changes within one row</td>
+<td>Type the points between with their own partner pixel, spread the rows: <code>[0,.12,.36,.6,.81,1]</code></td>
+</tr>
+<tr>
+<td>Bangs 3 to 4 pixels wider than typed</td>
+<td>Their inner wall is seen from the front</td>
+<td><code>deep=.018</code></td>
+</tr>
+<tr>
+<td>Curls look like noodles or stubs from behind</td>
+<td>A <code>peel</code> of even width, read from the outline alone</td>
+<td><code>lay</code>: two typed edges, broad root, pointed end, depth from the lines inside the next view</td>
+</tr>
+<tr>
+<td>Dark groove or ledge from the crown to the temple</td>
+<td>Fringe and back are two sheets that meet there</td>
+<td>One sheet round the whole head</td>
+</tr>
+<tr>
+<td>Slivers or a small plate at the crown point</td>
+<td>Part line longer than the flat top, or strand lines typed above z .75</td>
+<td>Shorter <code>part</code>, start the lines lower</td>
+</tr>
+<tr>
+<td>A strand beside the temple folds or crumples</td>
+<td>Its two notches are far apart in height, so the rows shear</td>
+<td>Bring them within .35 studs</td>
+</tr>
+<tr>
+<td>Hard edge round the head at one height</td>
+<td>Too few rows where the head bends</td>
+<td><code>rows=7</code> as a number</td>
+</tr>
+<tr>
+<td>A sweep over the temple sticks out like a beak</td>
+<td>Long sideways lock typed as a tip of the sheet</td>
+<td><code>peel</code> on top of it</td>
+</tr>
+<tr>
+<td>A lock on the back pokes through in patches</td>
+<td>Its root is sunk in the middle of the surface</td>
+<td>Start it at the crown with flush edges, or raise it (<code>mid=.01, up=.016</code>)</td>
+</tr>
+<tr>
+<td>Back looks busy or crumpled although it scores</td>
+<td>Tips that are not in the drawing</td>
+<td>Compare with <code>lines=True</code>, take them out</td>
+</tr>
+<tr>
+<td>Dark slit behind the temple from the side</td>
+<td>A lock stands off at the front corner and the layer under it stops short</td>
+<td>Carry the sunk front edge of that layer 10 degrees further under the fringe</td>
+</tr>
+<tr>
+<td>Curls look like strings stuck on</td>
+<td>They start outside the hair</td>
+<td>First four points sunk in the hair, then out, back, flick</td>
+</tr>
+<tr>
+<td>Skull shows</td>
+<td>Locks too narrow or aimed past the corner</td>
+<td>Widen or re-aim. <code>check()</code> names the side. No cap</td>
+</tr>
+<tr>
+<td>Corrugated tube look</td>
+<td>Ridge too tall on many thin locks</td>
+<td>Fewer, wider locks. Ridge .03 to .05</td>
+</tr>
+<tr>
+<td>Got worse after a fix</td>
+<td>Several numbers moved at once</td>
+<td>Change one cause, compare again, keep the better version. Late fine-tuning dropped one hair&#39;s strict score from 92 to 82</td>
+</tr>
+</tbody></table>
+<h2 id="by-hand">By hand</h2>
+<p>The same lock with menus, as in the studied tutorials. Use it when a person will edit the result.</p>
+<ol>
+<li>Shift+A, Mesh, Circle, 3 vertices. Move one vertex in to flatten it to about a third. Object, Convert, Curve. This is the profile.</li>
+<li>Shift+A, Curve, Path. Curve properties: Resolution Preview 4 to 6. Geometry, Bevel, Object: pick the profile. Shade flat while shaping.</li>
+<li>Edit Mode: <strong>G</strong> moves a point, <strong>Alt+S</strong> sets width, <strong>Alt+S 0</strong> closes a tip, <strong>Ctrl+T</strong> tilts. The ridge faces away from the head.</li>
+<li>Shift+D to duplicate a finished lock and bend it. Mirror modifier around an empty at the head center for matching sides.</li>
+<li>Order: center back, side backs, sides, face frame, bangs, details. Starting at the front also works when the fringe is the design.</li>
+<li>Keep neighbor edges touching. Large gaps are slow to close later.</li>
+<li>Copy the curves to a backup collection. Convert the copy to mesh. Join, then merge edge vertices with <strong>M, At Center</strong>. Where counts differ add a loop with <strong>Ctrl+R</strong> in curved areas or dissolve one in flat areas.</li>
+<li>Over budget: Alt+click loops on flat stretches, <strong>Ctrl+X</strong>, every second loop, never two neighbors.</li>
+<li>Delete faces only where another lock or the head covers them from every angle, including from below.</li>
+<li>Overlays, Face Orientation: all blue outside. Shift+N recalculates. Shade Auto Smooth. Join to one object.</li>
+</ol>
+<p><code>curve_lock(path, width, height, facing)</code> in the kit makes this curve in one call and solves the tilt so the ridge faces outward.</p>
+<h2 id="finish">Finish</h2>
+<ul>
+<li><code>h.check()</code> prints RESULT ready. A NOTE about a hair-thin slit means look, not fail.</li>
+<li>The picture decides, not the score. Compare fringe direction, notch rhythm and lock overlap by eye.</li>
+<li>Views looked at: face, both quarters, side, nape, top and from below. Judge the worst one.</li>
+<li>Turn the head ±15° and ±30° against torso and shoulders when the hair passes the chin.</li>
+<li>Report the triangle count, welded vertices, what was inferred and any view that still differs. Do not report a similarity percentage unless it was measured.</li>
+</ul>
+<hr>
+<h1 id="older-studies-and-guided-work">Older studies and guided work</h1>
+<p>Everything above is self-contained. Open the following only for guided repairs where the source files are allowed. Evidence for this guide is in <a href="hair-study.html">the hair study</a>.</p>
 <h2 id="hairstudynew">HairStudyNew</h2>
 <h3 id="layered-rebuild">Layered rebuild</h3>
-<p>Use the <a href="../../../library/project/HairNew/Locks/README.html">218 revised studies</a>, <a href="../../../../catalogs/HairNew/Locks/Review.html">viewer</a>, <a href="../../../../catalogs/HairNew/Locks/Wire.jpg">wireframe examples</a> and <a href="../../../../Ani-Skills.zip">controls</a> only where source access is allowed. The guide paths and section meshes are derived from inspected reference surfaces. For an image-only job, draw new guides from the supplied views.</p>
+<p>Use the <a href="../../../library/project/HairNew/Locks/README.html">218 revised studies</a>, <a href="../../../../catalogs/HairNew/Locks/Review.html">viewer</a> and controls only where source access is allowed.</p>
 <ol>
-<li>Place the face opening and lower skull against the actual head. Check the seat in profile and from behind. The rear spikes of A033 emerged as disconnected tips when the skull hid their roots. B097 needed a substantial depth change. When the head pokes through, check the seat and individual lock roots before making larger spikes.</li>
-<li>Preserve separate layers through the entire build. Find the root, main crest, bend, return and tip of each visible clump. On A020, foreground spikes overlap a second tier. On A032 the braid lobes cross under each other and the tassels split again. Protect these intervals when shading, relaxing or reducing geometry. Inspect a temporarily separated copy and then restore the actual seated geometry.</li>
-<li>For a guided repair, follow the ridges of each independent shell and use the valleys as split candidates. The .278 triangular profile can drive irregular sections using pairs of evaluated bevel rings. A ring-based binding requires stable spline order, point counts, profile topology and resolution. Perturb one point on the largest lock, check neighboring groups, restore and check again after reopening. Keep rotations and radius edits small near tight bends.</li>
-<li>When repairing old work, remove the cap and check long triangle chords on individual locks. A long edge can cross the head even when its endpoints clear. Preserve shallow inner returns and remove deep buried patches on a separate fitted copy. Keep the uncut study for comparison. Check triangle intersections against the actual head again after reduction and seam repair. B066 exceeded its budget when shared edges were split.</li>
-<li>Record the full reference, the exposed surface, nearby scalp gaps and body contacts separately. An opening can match a deeply embedded reference yet cut through the head. On C006 and C008, cutting away the buried cap reduced whole-surface F1 below 92% while retaining at least 99.91% exposed F1. Check the torso, shoulder corners and low tails during turns before carrying head-only work into an outfit.</li>
+<li>Seat the hair on the actual head in profile and from behind before enlarging any spike. On A033 the rear tips looked detached because the skull hid their roots.</li>
+<li>Keep layers separate to the end. On A032 braid lobes cross under each other and the tassels split again. Protect those gaps when shading or reducing. A020 shows a second tier under a foreground spike, B097 a depth correction.</li>
+<li>When repairing old work, remove any cap and check long triangle edges. An edge can cross the head when both ends clear it.</li>
+<li>Follow the ridges of each shell and use the valleys as split candidates. After moving one control point, check its neighbors and restore.</li>
+<li>Record the full surface, the exposed surface and head contacts separately. Cutting a buried cap lowers the full score without changing what is seen.</li>
 </ol>
-<h3 id="earlier-blind-study">Earlier blind study</h3>
-<p>Use the <a href="../../../library/project/HairNew/README.html">full study</a> and <a href="../../../../catalogs/HairNew/Review.html">matched views</a> for ordinary work. Keep them out of blind attempts. The 218 image-based sculpts preserve broad silhouettes more reliably than surface layers. The paired-head experiment showed that correcting the head center alone leaves much of the fit problem unresolved.</p>
-<ol>
-<li>Fix the head orientation and width first. With an existing reference head, anchor the visible lower rim, temple width and underside center before interpreting the crown. With standalone hair, estimate the opening from multiple views. Record scale and offset. Avoid using a hat, braid end or high spike as the main scalp landmark.</li>
-<li>Seat individual roots directly against the head. Compare hair-to-head distance around the forehead, both temples, crown and nape. Record gaps alongside penetrations. An oversized cavity can clear every triangle and still fit poorly.</li>
-<li>Separate the dominant sweeps, nested spike tiers, ribbon tips and braid lobes. Block the broad shape with the dominant locks. Preserve overlapping shells and their gaps with independent paths or panels. In A001 the 87-island source became a single connected sculpt even with 93.47% outline overlap.</li>
-<li>Before reducing, assess the worst view and inspect hidden edges inside the cavity. After reduction, check for pinched bridges, over-shared edges, floating pieces and changes in fit. Keep controlled refits in a separate file and separate their scores from blind results.</li>
-</ol>
+<h2 id="curve-paths-from-a-point-list">Curve paths from a point list</h2>
+<p><code>scripts/hair_paths.py</code> is the earlier builder from the project folder. Use it to open old point lists such as <a href="../../../../catalogs/ExtremeStudy/Paths.json">Paths.json</a>, or when a person wants native Bezier curves with a shared profile to edit by hand. New hair starts with the short routine: single curves next to each other give locks that can be counted. It needs Blender 5 and no library file.</p>
+<pre><code>blender -b --factory-startup --disable-autoexec --python-exit-code 1 -P animodel/scripts/hair_paths.py -- Paths.json NewHair.blend
+</code></pre>
+<p>The output file must not exist yet. One lock as an example:</p>
+<pre><code class="language-json">[{&quot;name&quot;:&quot;Fringe&quot;,&quot;locks&quot;:[{&quot;zone&quot;:&quot;Brow&quot;,&quot;section&quot;:&quot;ridge&quot;,&quot;points&quot;:[[-0.12,-0.20,0.59,0.086],[-0.17,-0.49,0.62,0.153],[-0.04,-0.70,0.42,0.115],[0.10,-0.73,0.09,0.001]]}]}]
+</code></pre>
+<p>A point is x, y, z and half width, measured from the head center: x to the viewer&#39;s right, the face at negative y, z up, head 1.2 wide. Add an outward direction nx, ny, nz when a ridge points the wrong way, then a tilt in radians if needed. <code>location</code> moves the whole hair.</p>
+<table>
+<thead>
+<tr>
+<th>Section</th>
+<th>Use</th>
+<th>Check</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>ridge</code></td>
+<td>Strong crest, cel planes, kicked spikes</td>
+<td>The raised seam follows the long axis</td>
+</tr>
+<tr>
+<td><code>blade</code></td>
+<td>Slim forehead notches, leaf tips, fine loose pieces</td>
+<td>Thickness seen edge-on. Rotate instead of stacking copies</td>
+</tr>
+<tr>
+<td><code>round</code></td>
+<td>Bound falls, soft clumps, round side turns</td>
+<td>Room for the next ridge, no tube-like ends</td>
+</tr>
+</tbody></table>
+<p>In Edit Mode L over a lock selects its curve, G moves a bend, Alt+S changes width, Ctrl+T tilt. Each zone shares one profile, duplicate the profile data before changing it for one group.</p>
+<h2 id="numbers-from-the-940-comparisons">Numbers from the 940 comparisons</h2>
+<p>From the <a href="../../../../catalogs/ExtremeStudy/Index.html">curve study</a> and its <a href="../../../../catalogs/ExtremeStudy/Study.csv">table</a>, for guided work. The 500 curated hairs are part of the 940.</p>
+<ul>
+<li>One separate lock is at its thickest about one fifth of its length, the middle half of them one tenth to one third. The numbers are for a single clump, not for how wide a character&#39;s bangs are.</li>
+<li>The widest place comes before the last half, at about 35 to 45% of the way. Let neighbors have it at different heights.</li>
+<li>From end to end a lock measures about 89% of its path. A straight spike comes near 100%, a deep hook or a tied return needs more path.</li>
+<li>Neither split points nor connected pieces tell the number of strands.</li>
+<li>H0004 shows a raised crest beside a lower ear fan, H0116 a kicked silhouette with broad planes, H0455 a close wrap with ties and long curved tails. H0787 is a warning: several peaks forced through one tube. H0582 needs a look edge-on.</li>
+</ul>
+<p>For a guided review take one near silhouette and one difficult region. The user&#39;s own picture stays the target. To move a studied hair by hand open Guided.blend, find the H code, reveal collection 33 and edit the matching Guide object in Edit Mode. Keep the order and number of points.</p>
 <h2 id="short-bob-and-fringe">Short bob and fringe</h2>
-<p>The <a href="../../../views/c9502c69beced5d3.webp">Chain R6 turnaround</a> shows a rounded bob with an offset part, overlapping diagonal bangs and short, staggered nape tips. In the <a href="../../../views/d7fe50d0e0514503.webp">master views</a>, the grooves extend high toward the crown and the tips form a more regular row. These are possible reasons for the user&#39;s feedback that the hair looks slightly off. No specific cause was confirmed.</p>
-<ol>
-<li>Align the head at the chin and intended eye line. Compare crown rise, widest point, temple taper and the gap above the collar. Check the part from above. Use the ear and earring as profile landmarks.</li>
-<li>On a duplicate, group neighboring locks into a few broader sweeps. Overlap the upper sections so the crown reads as a continuous mass. Vary where the locks separate, their widths and their tip heights. Keep the largest diagonal bang distinct and preserve the open space around the eyes.</li>
-<li>Turn the lower back layers inward toward the neck. Stagger a few short points over the collar. Inspect the side and rear for gaps, repetitive spikes and clearance around the earring.</li>
-<li>Compare before and after at head scale in silhouette and neutral shading. If both master and delivery show the same mismatch, revise the master first. If only the delivery looks angular, restore samples around those bends.</li>
-</ol>
+<p>Let the heavier side pass over the lighter one at the part. Compare crown rise above the ears, cheek opening and nape in both profiles. Vary depth and turn between neighboring locks. Start from the <code>bob</code> recipe. Do not use the ChainR6 bob as a reference.</p>
 <h2 id="crown-height-and-long-layers">Crown height and long layers</h2>
-<p>In <a href="../../../../Ani-Skills.zip">Academy revision 05</a>, the user felt the hair lacked some height. Use the <a href="../../../views/dc861398d3f8752b.webp">turnaround guides</a> to distinguish the main hair mass from the single arched strand.</p>
-<ol>
-<li>Align the front and side views at eye level and chin. On a blank R6 head, mark the intended eye line temporarily. Compare eye-to-crown and crown-to-ahoge distances in units of eye-to-chin height. The topmost point alone can hide a flat crown.</li>
-<li>Check the outline in flat silhouette, then inspect the central part and root overlap in neutral solid shading. If the main mass sits low, lift the upper bends of the crown locks on a copy. Blend the lift down toward the temples. Preserve fringe endpoints, shoulder clearance and back length. Adjust the arch independently if only its peak is low.</li>
-<li>Spread long back roots across the skull and overlap them with shorter crown locks. Inspect the rear for a pinched fan and the profile for excessive space behind the neck. Adjust the depth of the outer sweeps locally, then repeat the turn checks. On Academy this cleared the body at ±15° while ±30° still produced intersections.</li>
-</ol>
+<p>In Academy revision 05 the user felt the hair lacked height. Measure eye to crown and crown to ahoge separately, because one arched strand hides a flat crown. If the mass is low, raise <code>crown</code> in the form and leave fringe ends and back length alone. On Academy the long back cleared the body at ±15° and still touched at ±30°.</p>
 <h2 id="edit-a-catalog-placement">Edit a catalog placement</h2>
-<ol>
-<li>Search an ID in the Outliner, select the mesh and press Numpad period to frame it. The selection in the saved file starts on 293. The 104 entries include six alternate placements. Use the ID with its suffix.</li>
-<li>Under <strong>02 • Flow controls</strong> reveal the eye for <strong>Flow • meshpart293</strong> or the relevant ID. Turn on overlays using the Show Overlays icon. Select the curve and enter Edit Mode. Select one point on the end of an outer sweep. Start with a move around 2% of the overall width. Check the root and the underside of the next layer.</li>
-<li>Each curve object holds 14–20 five-point NURBS paths. They follow sampled sectors from the upper mass to outer and lower endpoints. A Geometry Nodes modifier uses up to four nearby controls per vertex. The stored rest position cancels the initial offset. <strong>Move the curve points in Edit Mode.</strong> Keep order and count unchanged. Moving the whole curve object does not change its local samples. For a whole placement transform the mesh and guides together. A path is an editing handle and may influence nearby ornaments or another tier.</li>
-<li>Use the mesh&#39;s area-ranked vertex groups to isolate a small shell. Do precise work directly on a duplicate when the control also pulls a neighboring feature. If changing topology, first apply the modifier on the duplicate, then edit. Keep the original curve setup intact.</li>
-<li>The guide curves have no bevel to keep them invisible as geometry. Templates in collection 90 retain the supplied profiles. To build actual profiled hair, follow the next exercise.</li>
-</ol>
-<h2 id="build-from-a-drawing">Build from a drawing</h2>
-<p>Use the head&#39;s measured width as the common unit. Place the part, high point, temple opening, brow line, lowest face tip, nape and any tie or ornament. Decide what must remain visible below the bangs and from which side the large sweep separates. If only one view is provided record which depths and rear breaks are inferred. Verify the actual R6 head and shoulder corners. Never use a silhouette score against a front image to claim depth accuracy.</p>
-<p><strong>Root coverage.</strong> Overlap adjacent lock shoulders near the part. Rotate the profiles where the skull turns. Follow each visible edge to a tapered tip. A smooth line across several gaps means the construction needs revision.</p>
-<p><strong>Locks.</strong> Duplicate a supplied path and give the duplicate independent curve data. Keep the linked bevel profile. The .278 closed triangular section makes a ridged lock. The .282 four-sided profile makes a fuller cross-section, and the .310 open section needs a concealed underside. Read the actual radius direction. The .278 path starts at its tip. Reversing the path without changing its radii puts the taper at the root. Rotate tilt so the ridge faces away from the scalp. Inspect near both ends and along the middle for sudden flips. In the exercise the triangular section is measured midway along the evaluated curve, aligned to the outward direction and then given a small tip twist.</p>
-<p><strong>Tier order.</strong> Draw a broad crown sweep, choose the dominant bang and place a higher break on either side. Use cheek hooks to frame the opening. Stagger lateral flicks at different heights and carry their direction into the back. Add the lower fan behind the first rear row. A lifted tuft needs a visible change in slope at its base. Tilt through the bend instead of rolling the entire strand flat. Split a lock only when the split survives in profile or at normal viewing size.</p>
-<p><strong>Clearance.</strong> After changing a path, evaluate the profile geometry with modifiers. Inspect against the actual head and torso. Check the root for support, exposed edges, eye opening, the low nape and both shoulders. On temporary copies rotate around the intended center and restore rest. An intersection with another hair volume can be a supported root. A floating tip or a lock piercing the head needs inspection.</p>
-<h3 id="what-changed-in-the-293-exercise">What changed in the 293 exercise</h3>
-<table>
-<thead>
-<tr>
-<th>Revision</th>
-<th>Observation</th>
-<th>Action</th>
-</tr>
-</thead>
-<tbody><tr>
-<td>01</td>
-<td>18 locks intersected the fixed head, mostly at the nape. The outline read as evenly spaced strips.</td>
-<td>Move nape roots outward. Offset the fringe sweep and add two higher back flicks.</td>
-</tr>
-<tr>
-<td>02</td>
-<td>Four temple paths still intersected the head.</td>
-<td>Add a control before the downward turn and push the turn out.</td>
-</tr>
-<tr>
-<td>03</td>
-<td>Head clear. One low outer tip caught the torso.</td>
-<td>Lift the outer row and test head yaw.</td>
-</tr>
-<tr>
-<td>04</td>
-<td>Even after lifting the edge, turning brought tips through the upper torso.</td>
-<td>Narrow the long center fan. Stop the outer nape locks above the shoulder.</td>
-</tr>
-<tr>
-<td>05</td>
-<td>58 editable paths and one cap, 5,110 evaluated hair triangles. No isolated hair object in the contact test.</td>
-<td>Retain the low central tips. In rest and at ±15° and ±30° yaw the tests found no body intersections.</td>
-</tr>
-</tbody></table>
-<p><a href="../../../../catalogs/Study/Pass04/demo05.png">Six views of the last revision</a> · <a href="../../../code/library/project/Study/Pass04/practice05.py.txt">Construction script</a></p>
-<p>The separate exercise is a shape interpretation. The top part, temple hooks and nape lengths differ from 293. The head lacks eye geometry, so judge eye clearance visually with an actual face reference when available. Shoulder motion, head pitch, roll and other bodies remain untested. The 104 catalog placements keep their own dimensions. The clearance results belong only to this exercise.</p>
-<h2 id="choose-comparable-studies-by-problem">Choose comparable studies by problem</h2>
-<table>
-<thead>
-<tr>
-<th>Task</th>
-<th>Examples</th>
-<th>Look for</th>
-</tr>
-</thead>
-<tbody><tr>
-<td>Broad fringe and nape</td>
-<td>293, 336, 472</td>
-<td>Separate crown sweep, overhanging leaf, then split tips. Check the transition behind the ear.</td>
-</tr>
-<tr>
-<td>Smooth curtain</td>
-<td>168, 514, 552</td>
-<td>Keep the upper mass continuous. Carry the large curve through a side section before dividing the low edge.</td>
-</tr>
-<tr>
-<td>Drill curls and ringlets</td>
-<td>323, 338, 345, 347</td>
-<td>Keep a gap through each loop and vary the return in depth. Achieve curl pitch before taper.</td>
-</tr>
-<tr>
-<td>Braids and ties</td>
-<td>167, 295, 308, 84</td>
-<td>Match anchor height and center path. Alternate crossings, reduce the last arc and separate the tail ends.</td>
-</tr>
-<tr>
-<td>Ornaments</td>
-<td>315, 318, 328, 331, 341</td>
-<td>Build attachment surfaces before ornament detail. Protect hat rims, hanging pieces and openings when moving hair.</td>
-</tr>
-</tbody></table>
-<p>Use <code>python animodel/scripts/lookup.py 293 --limit 1</code> for the note and viewer link for one ID. All 104 placements have a note. The role labels are from the library and do not always describe the dominant visible form. Mixed heads in other categories are not included in the 104 count.</p>
-</main></html>
+<p>For old Pass 04 files only. Open the hair catalog, reveal the matching Flow curve in collection 02 and move its points in Edit Mode. Keep point order and count. Apply the modifier on a duplicate before changing topology. <code>python animodel/scripts/lookup.py 293 --limit 1</code> prints the note for one ID.</p>
+<p><a href="../../../../index.html#study-packages">Search optional project downloads</a>. Some historical files require a separate local project.</p></main></html>

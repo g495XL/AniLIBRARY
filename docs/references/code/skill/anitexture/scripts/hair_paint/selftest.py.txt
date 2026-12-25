@@ -1,0 +1,35 @@
+"""selftest.py - runs every brush and every ready style once on a small hair made here. use it after installing or after changing hairpaint.py.
+
+    python selftest.py            or   blender -b -P selftest.py
+"""
+import inspect, os, sys, tempfile, time
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import numpy as np
+import hairpaint as hp, hair_styles as hs
+def test_hair():
+    'a shell with a fringe, its inner side and 14 loose locks'
+    V, T = [], []; n = 0
+    a = np.linspace(-np.pi, np.pi, 41); b = np.linspace(.06, 1.75, 16)
+    for z in b:
+        for q in a: r = .82 + .05 * np.sin(q * 9) * z; V.append((r * np.sin(z) * np.sin(q), -r * np.sin(z) * np.cos(q), .85 * np.cos(z)))
+    for i in range(15):
+        for j in range(40):
+            if i > 10 and abs(a[j]) < .8: continue
+            p = i * 41 + j; T += [(p, p + 41, p + 1), (p + 1, p + 41, p + 42)]
+    n = len(V); V += [tuple(.96 * x for x in p) for p in V[:n]]; T += [(a_ + n, c_ + n, b_ + n) for a_, b_, c_ in list(T)]; n = len(V)
+    for i, q in enumerate(np.linspace(-np.pi, np.pi, 15)[:-1]):
+        for k in range(7): s = k / 6; w = .13 * (1 - s) + .004; r = .885 + .12 * s; z = .55 - (.45 if i % 2 else 1.2) * s; V += [(r * np.sin(q) - w * np.cos(q), -r * np.cos(q) - w * np.sin(q), z), (r * np.sin(q) + w * np.cos(q), -r * np.cos(q) + w * np.sin(q), z)]
+        for k in range(6): p = n + 2 * k; T += [(p, p + 2, p + 1), (p + 1, p + 2, p + 3)]
+        n += 14
+    return np.array(V, float), np.array(T, int)
+v, t = test_hair(); t0 = time.time(); h = hp.Hair(v, t, size=512, crown=(0, .1)); print('read %.1fs' % (time.time() - t0)); print(h.report(3))
+C = {}
+def go(name, fn):
+    h.reset('#A07050'); h.f('u'); C0 = h.C.copy(); n = len(h.layers); t0 = time.time(); r = fn(); d = np.abs(h.C - C0).mean() * 255 if not isinstance(r, np.ndarray) else float(r.mean()) * 255; C[name] = d; print('%-14s %6.1f  %.2fs%s' % (name, d, time.time() - t0, '' if d > .02 else '   <<< paints nothing'))
+B = dict(fill=lambda: h.fill('#334455'), gradient=lambda: h.gradient([(0, '#000000'), (1, '#FFFFFF')], jag=.03), shade=lambda: h.shade(.7), shade_spikes=lambda: h.shade(.7, start={0: .5, 180: .6}, spikes=(.3, .3)), shade_ring=lambda: h.shade(.7, spikes=(.3, .3), follow=False), under=lambda: h.under(.6), under_soft=lambda: h.under(.6, soft=.8), cast=lambda: h.cast(.6), planes=lambda: h.planes(.6), planes_flat=lambda: h.planes(.6, flat=True), relief=lambda: h.relief('#201008', '#FFDDBB'), strands=lambda: h.strands(.8, 1.2), gloss=lambda: h.gloss('#FFFFFF'), gloss_ring=lambda: h.gloss('#FFFFFF', {0: .3, 180: .2}, .06, 'height', sharp=1.), ring=lambda: h.ring('#FFFFFF'), fang=lambda: h.ring('#FFFFFF', shape='fang'), oval=lambda: h.ring('#FFFFFF', shape='oval'), tick=lambda: h.ring('#FFFFFF', shape='tick'), bars=lambda: h.ring('#FFFFFF', shape='bars'), zig=lambda: h.zig('#FFFFFF', [(0, .3, 2), (90, .25, 1)]), edges=lambda: h.edges('#000000', .02, 0.), edges_shade=lambda: h.edges('#000000', .05, 0., 'shade'), half=lambda: h.half(.7), streaks=lambda: h.streaks(1.3), tufts=lambda: h.tufts(), tufts_ink=lambda: h.tufts(ink='#000000'), lining=lambda: h.lining('#000000'), lining_factor=lambda: h.lining(.5), vary=lambda: h.vary(.1), level=lambda: h.level('#403020'), ink=lambda: h.ink('#000000', 40), ink_any=lambda: h.ink('#000000', 60, start='any'), ink_root=lambda: h.ink('#000000', 40, start='root'), wedges=lambda: h.wedges('#000000'), hairs=lambda: h.hairs(['#FFFFFF', '#000000'], 200), stroke=lambda: h.stroke('#FFFFFF', 'face', [(-.3, .3), (.3, .3)]), stroke_ring=lambda: h.stroke('#FFFFFF', 'ring', [(-30, .3), (30, .3)]), lines=lambda: h.lines('#000000', [(0, .2, .4), (90, .3, -.2)]), dabs=lambda: h.dabs('#FFFFFF', [(0, .3), (90, .3, .2, .06)]), across=lambda: h.across('face', [(-.4, .4), (.4, .4)]), across_ring=lambda: h.across('ring', [(-60, .5), (60, .5)]), across_root=lambda: h.across('ring', [(-60, .5), (60, .5)], to='root'), box=lambda: h.box('face', -.2, 0, .2, .4), facet=lambda: h.facet('nape', [(0, .4)]), locks=lambda: h.locks('ring', [(30, .6)]), locks_main=lambda: h.locks('face', [(0, .2)], main=True), sector=lambda: h.sector(-40, 40), zone=lambda: h.zone('height', .5, jag=.05), merged=lambda: h.merged(.7, lambda: (h.under(0.), h.edges(0., .04, 0.))))
+for k, f in B.items(): go(k, f)
+S = dict(gloss=lambda: hs.gloss(h, '#221814', '#8A6248'), sheen=lambda: hs.sheen(h, '#CDB18E', '#74624B', '#DFC6A4'), flat=lambda: hs.flat(h, '#E9C46A'), fade=lambda: hs.fade(h, '#FFFFFF', '#000000'), dye=lambda: hs.dye(h, '#E0559A'), dye_strand=lambda: hs.dye(h, '#E0559A', .4, .7, 'strand', streaky=.05), split=lambda: hs.split(h, '#FF0000'), split_fn=lambda: hs.split(h, lambda: hs.gloss(h, '#000000', '#FFFFFF')), cel_shadow=lambda: hs.cel_shadow(h), flat_planes=lambda: hs.flat_planes(h), ink=lambda: hs.ink(h, outline=.012), relief=lambda: hs.relief(h), relief_plain=lambda: hs.relief(h, painted=False), streaks=lambda: hs.streaks(h, 1.3), shine_marks=lambda: hs.shine_marks(h, '#FFFFFF'), shine_band=lambda: hs.shine_band(h, '#FFFFFF'), glints=lambda: hs.glints(h, '#FFFFFF'), glints_plain=lambda: hs.glints(h, '#FFFFFF', .25, corners=None), chevron=lambda: hs.chevron(h, '#000000'), whorl=lambda: hs.whorl(h, '#000000'), anime=lambda: hs.anime(h, '#906147'))
+for k, f in S.items(): go('style ' + k, f)
+have = {n for n, f in inspect.getmembers(hs, inspect.isfunction) if f.__module__ == 'hair_styles' and not n.startswith('_')}; miss = sorted(have - {k.split('_fn')[0].split('_plain')[0].split('_strand')[0] for k in S} - {'lum', 'line_factors'}); assert not miss, miss
+out = tempfile.mkdtemp(); h.reset(); hs.anime(h, '#906147'); im = h.sheet(os.path.join(out, 'sheet.png'), px=240, squint=True); h.save(out, 'test', blend='srgb'); s = hp.strip(256); hs.gloss(s, '#221814', '#8A6248'); h.wear(s.texture(), h.stacked()); a = h.at_size(256).fine(); hs.anime(a, '#906147'); assert a.size == 512 and a.texture().shape == (256, 256, 3) and sorted(os.listdir(out)) == ['layers', 'maps', 'sheet.png', 'test.obj', 'test_color.png']
+bad = [k for k, d in C.items() if d <= .004]; print('look at', os.path.join(out, 'sheet.png')); print('ALL %d BRUSHES AND STYLES WORK' % len(C) if not bad else 'THESE PAINT NOTHING: %s' % bad)

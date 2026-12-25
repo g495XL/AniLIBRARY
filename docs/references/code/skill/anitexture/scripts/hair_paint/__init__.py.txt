@@ -1,0 +1,451 @@
+"""Hair Paint - Blender panel for hairpaint.py (3D View > Sidebar > Hair Paint).
+
+Install: zip this folder, then Edit > Preferences > Add-ons > Install from Disk. Works from Blender 3.6 on.
+Every setting becomes a line of a typed recipe, so a hair started here can be finished as text and the other way round.
+"""
+bl_info = {'name': 'Hair Paint', 'author': 'AniTexture', 'version': (1, 0, 0), 'blender': (3, 6, 0), 'location': '3D View > Sidebar > Hair Paint', 'category': 'Paint',
+           'description': 'Turns a hair mesh into straight strips and paints it from a few colors and sliders. Exports layers for Substance Painter'}
+import importlib, json, math, os, sys, time
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import bpy
+import numpy as np
+import hairpaint as hp
+import hair_styles as hs
+from bpy.props import BoolProperty, CollectionProperty, EnumProperty, FloatProperty, FloatVectorProperty, IntProperty, PointerProperty, StringProperty
+
+HAIRS = {}   # object name -> (settings it was read with, Hair)
+UV = 'Hair strips'
+
+# ------------------------------------------------------------------ settings
+STYLES = {
+    'ANIME': ('Anime sheet', 'The look of current anime character sheets: flat color, one pointed shadow, slanted highlights, thin lines', dict(lines=0., shadow='NONE', shine='GLINTS', shine_size=.27, shine_strength=.6, shine_front=.29, shine_side=.27, shine_back=.27, ink=False, ink_lines=50, ink_width=.014, streaks=0.)),
+    'GLOSS': ('Soft gloss', 'Dark roots and tips, one soft light band at two thirds of every lock. Black, brown, blue, ginger', dict(lines=1., shadow='SOFT', shadow_amount=.2, shine='NONE', ink=False, streaks=0.)),
+    'SHEEN': ('Ring sheen', 'Strands with one thin light ring round the head', dict(lines=1.4, shadow='SOFT', shadow_amount=.25, shine='SOFT', shine_size=.04, shine_strength=.7, shine_front=.24, shine_side=.18, shine_back=.17, ink=False, streaks=0.)),
+    'CEL': ('Anime cel', 'One flat color, one crisp shadow, drawn shine and thin lines', dict(lines=0., shadow='CRISP', shadow_amount=.55, spikes=True, spikes_at=.55, shine='MANGA', shine_size=.19, shine_strength=.75, shine_front=.27, shine_side=.24, shine_back=.31, ink=True, ink_lines=40, ink_width=.011, ink_outline=0., streaks=0.)),
+    'PAINTED': ('Hand painted', 'Painted tufts with a lit and a shaded side on every lock', dict(lines=.5, shadow='PAINTED', shadow_amount=.55, shine='NONE', ink=False, streaks=.4)),
+    'PLANES': ('Cut paper', 'Whole faces in light or shadow. Big spikes', dict(lines=0., shadow='PLANES', shadow_amount=.6, shine='NONE', ink=True, ink_lines=20, ink_width=.014, ink_outline=0., streaks=0.)),
+    'FADE': ('Plain fade', 'Light on top, dark below, nothing else', dict(lines=.4, shadow='SOFT', shadow_amount=.2, shine='NONE', ink=False, streaks=0.))}
+
+
+def hexa(c): return hp.hexa(tuple(min(max(x, 0.), 1.) for x in c[:3]))
+def rgb(h): return tuple(float(x) for x in hp.rgb(h))
+def num(x, n=3): t = '%.*f' % (n, x); return (t.rstrip('0').rstrip('.') if '.' in t else t).replace('-0', '0') if abs(x) < .5 * 10 ** -n else t.rstrip('0').rstrip('.') if '.' in t else t
+
+
+def changed(self, context):
+    if self.id_data.hair_paint.live and self.id_data.name in HAIRS: later(self.id_data.name)
+
+
+def style_picked(self, context):
+    was, self.live = self.live, False
+    for k, v in STYLES[self.style][2].items(): setattr(self, k, v)
+    self.live = was; changed(self, context)
+
+
+def color(name, default, tip=''): return FloatVectorProperty(name=name, description=tip, subtype='COLOR_GAMMA', size=3, min=0, max=1, default=rgb(default), update=changed)
+def amount(name, default, lo=0., hi=1., tip=''): return FloatProperty(name=name, description=tip, default=default, min=lo, max=hi, update=changed)
+def switch(name, default=False, tip=''): return BoolProperty(name=name, description=tip, default=default, update=changed)
+def choice(name, items, tip='', update=changed): return EnumProperty(name=name, description=tip, items=items, update=update)
+
+
+class HairPaintMark(bpy.types.PropertyGroup):
+    kind: EnumProperty(name='Kind', items=[('FILL', 'Line to the tips', 'Fills every strand from the drawn line down to its tip'), ('STROKE', 'Brush stroke', 'One tapered brush stroke along the drawn line'), ('LOCK', 'Whole locks', 'Colors the picked locks')], update=changed)
+    points: StringProperty(name='Points', description='degrees round the head, height 0 top .. 1 bottom; next point', update=changed)
+    use_color: BoolProperty(name='Color', description='Off: the mark darkens or lightens what is there', default=True, update=changed)
+    color: FloatVectorProperty(name='Color', subtype='COLOR_GAMMA', size=3, min=0, max=1, default=(.88, .33, .6), update=changed)
+    factor: FloatProperty(name='Brightness', description='Below 1 darkens, above 1 lightens', default=.75, min=.1, max=2.5, update=changed)
+    width: FloatProperty(name='Width', description='Stroke width in studs', default=.05, min=.004, max=.5, update=changed)
+
+
+class HairPaintSettings(bpy.types.PropertyGroup):
+    source: StringProperty()
+    # reading
+    face: EnumProperty(name='Face looks to', items=[('-y', 'Front view (-Y)', ''), ('+y', 'Back view (+Y)', ''), ('+x', '+X', ''), ('-x', '-X', '')])
+    crown: FloatVectorProperty(name='Crown', description='Where the hair grows from, seen from above, in studs from the middle of the head (right, back)', size=2, default=(0., .15), step=5, precision=2)
+    swept: BoolProperty(name='Swept back', description='Hair that grows back from the hairline: the roots start at a height, not at the top')
+    swept_height: FloatProperty(name='Hairline height', description='0 top .. 1 bottom of the hair', default=.4, min=0, max=1)
+    part: BoolProperty(name='Parting line', description='Strands start square to a line instead of from one point')
+    part_x: FloatProperty(name='Side', description='Studs from the middle, + = right of the picture when looking at the face', default=0., min=-1, max=1)
+    part_front: FloatProperty(name='Front end', description='Studs in front of the head middle. Stop a little before the hairline', default=.45, min=-.5, max=1.5)
+    part_back: FloatProperty(name='Back end', description='Studs behind the head middle', default=.15, min=-.5, max=1.5)
+    size: EnumProperty(name='Texture', items=[('512', '512', ''), ('1024', '1024', ''), ('2048', '2048', '')], default='1024')
+    shared: BoolProperty(name='All locks share one strip', description='Every lock uses the same small texture. Very sharp at 512, but all locks look alike and nothing can sit at one place of the head')
+    # look
+    style: choice('Style', [(k, a, b) for k, (a, b, _) in STYLES.items()], update=style_picked)
+    points: amount('Shadow points', .30, .05, .6, 'How far the pointed shadow under every layer reaches, in studs'); hem: amount('Dark hem', .86, .6, 1., 'Height where dark points rise from between the tips. 1 = none'); vmark: switch('V on the back', True, 'The V-shaped shadow on the back of the head'); vmark_at: amount('V height', .68, .3, .95); whorl: switch('Marks at the crown', True)
+    light: color('Light', '#906147', 'Color of the lit hair'); dark: color('Dark', '#6A4331', 'Color of the shadow, or between the lights')
+    ends: switch('Own root and tip color'); root: color('Root', '#241A15'); tip: color('Tip', '#2E211B')
+    first: amount('First light', .14, .02, .5, 'Place of the small light near the crown, along every lock'); main: amount('Main light', .68, .3, .95, 'Place of the main light, along every lock. Game hair keeps it between .63 and .75')
+    lines: amount('Hair lines', 1., 0, 2.5, 'Strength of the fine lines. The color decides how much 1 is'); line_width: FloatProperty(name='Line width', default=.012, min=.004, max=.06, precision=3, step=.1, update=changed)
+    streaks: amount('Streaks', 0., tip='Drawn light streaks with a dark line beside them'); vary: amount('Locks differ', 0., 0, .4, 'Every lock a little lighter or darker')
+    shine: choice('Shine', [('NONE', 'None', ''), ('SOFT', 'Soft ring', 'Broken band of light'), ('GLINTS', 'Slanted strokes', 'Lens shapes along the strands: a cluster at every corner of the head, thin ones between'), ('MANGA', 'Manga strokes', 'Thick pointed strokes, some joined to an N'), ('zigzag', 'Zigzag', ''), ('fang', 'Fangs', ''), ('oval', 'Ovals', ''), ('tick', 'Ticks', ''), ('bars', 'Bars', '')])
+    own_shine: switch('Own shine color', False, 'Off: a lighter version of the hair color'); shine_color: color('Shine color', '#FFF4E2'); shine_front: amount('Front', .28, tip='Height at the face, 0 top .. 1 bottom'); shine_side: amount('Sides', .22); shine_back: amount('Back', .2)
+    shine_size: FloatProperty(name='Size', description='Height of the marks in studs, or thickness of the soft ring', default=.12, min=.01, max=.6, update=changed); shine_strength: amount('Strength', .7, tip='Soft ring: how bright. Drawn marks: how much of the ring is filled')
+    shadow: choice('Shadow', [('NONE', 'None', ''), ('SOFT', 'Soft', 'Dark roots and gaps'), ('PAINTED', 'Painted', 'Tufts painted on the big surfaces'), ('CRISP', 'Crisp', 'One flat anime shadow'), ('PLANES', 'Planes', 'Whole faces turn dark')])
+    shadow_amount: amount('Shadow strength', .2); spikes: switch('Pointed edge', False, 'Shadow ends in teeth round the lower half'); spikes_at: amount('Edge height', .55, tip='0 top .. 1 bottom. It runs a little higher at the sides')
+    own_ink: switch('Own line color', False, 'Off: a very dark version of the shadow'); ink: switch('Ink lines'); ink_color: color('Ink', '#1A1210'); ink_width: FloatProperty(name='Ink width', default=.012, min=.004, max=.05, precision=3, step=.1, update=changed); ink_lines: IntProperty(name='Drawn lines', description='Lines drawn up from between the tips', default=30, min=0, max=300, update=changed)
+    ink_outline: FloatProperty(name='Outline', description='Width of a line round every lock, 0 = none. .010 is thin', default=0, min=0, max=.05, precision=3, step=.1, update=changed)
+    own_lining: switch('Own lining color'); lining: color('Lining', '#241A15', 'The inner side of the hair')
+    dye: switch('Dyed ends'); dye_color: color('Dye', '#E0559A'); dye_start: amount('Starts', .5); dye_end: amount('Full at', .75); dye_along: choice('Dye line', [('height', 'At one height', 'All locks change color at the same height'), ('strand', 'At one place of every lock', 'Short locks change color higher up')]); streaky: amount('Brushed edge', 0., 0, .15); dye_drop: amount('Lower at the nape', 0., -.2, .3)
+    split: switch('Two halves'); light2: color('Light', '#D8D2D6'); dark2: color('Dark', '#8C8488'); split_front: FloatProperty(name='Border at the face', description='Degrees, 0 = middle of the face, + = viewer right', default=0, min=-90, max=90, update=changed); split_back: FloatProperty(name='Border at the nape', default=180, min=90, max=270, update=changed)
+    seed: IntProperty(name='Seed', description='Another roll of the dice for lines, tufts and marks', default=0, min=0, max=999, update=changed)
+    live: BoolProperty(name='Live', description='Repaint at half size while you move the sliders', default=True)
+    marks: CollectionProperty(type=HairPaintMark); mark: IntProperty()
+    reference: StringProperty(name='Reference', subtype='FILE_PATH'); folder: StringProperty(name='Folder', description='Empty: a folder called hair beside the .blend file', subtype='DIR_PATH'); text: StringProperty(name='Recipe')
+    note: StringProperty()
+
+
+# ------------------------------------------------------------------ settings -> typed recipe
+def recipe_text(p):
+    'the panel as a recipe that paint_hair.py, this panel and any person can read and change'
+    ring = '{0: %s, 90: %s, 180: %s, -90: %s}' % tuple(num(x) for x in (p.shine_front, p.shine_side, p.shine_back, p.shine_side)); H = ["face='%s'" % p.face]
+    if p.part: H.append('part=[(%s, %s), (%s, %s)]' % (num(p.part_x), num(-p.part_front), num(p.part_x), num(p.part_back)))
+    H.append('crown=(%s, %s%s)' % (num(p.crown[0]), num(p.crown[1]), ', ' + num(p.swept_height) if p.swept else '')); H.append('size=%s' % p.size); L = []; q = lambda c: "'%s'" % hexa(c)
+    base = {'GLOSS': 'gloss(h, dark, light, root, tip, first=%s, main=%s, lines=%s, width=%s)' % (num(p.first), num(p.main), num(p.lines), num(p.line_width, 4)),
+            'ANIME': 'anime(h, light, dark, %s, %s, %s, reach=%s, hem=%s, lines=%d, width=%s, back=%s, glint=False, crown=%s)' % (q(p.shine_color) if p.own_shine else None, q(p.ink_color) if p.own_ink else None, q(p.lining) if p.own_lining else None, num(p.points), num(p.hem) if p.hem < 1 else None, p.ink_lines, num(p.ink_width, 4), num(p.vmark_at) if p.vmark else None, p.whorl),
+            'SHEEN': "h.gradient([(0, root or light), (.35, mix(light, dark, .4)), (.88, dark), (1, tip or dark)], 'height')", 'CEL': 'flat(h, light)', 'PLANES': 'flat(h, light)',
+            'PAINTED': "h.gradient([(0, root or mix(light, dark, .5)), (.3, light), (.75, mix(light, dark, .25)), (1, tip or mix(light, dark, .5))], 'strand', jag=.04)",
+            'FADE': "h.gradient([(0, root or light), (.3, mix(light, dark, .22)), (.65, mix(light, dark, .7)), (1, tip or dark)], 'height')"}[p.style]
+    B = [base]
+    if p.style != 'GLOSS' and p.lines > 0: B += ['lo, hi = line_factors(mix(light, dark, .4), %s)' % num(p.lines), 'h.strands(lo, hi, %s, 1., clump=.3, crisp=.6)' % num(p.line_width, 4)]
+    if p.style in ('CEL', 'PLANES', 'ANIME') and p.ends: B.append("h.gradient([(0, root or light), (.25, light), (.75, light), (1, tip or light)], 'strand')")
+    ends = ', %s, %s' % (q(p.root), q(p.tip)) if p.ends else ''; L.append('def base(light, dark, root=None, tip=None):'); L += ['    ' + x for x in B]; L.append('base(%s, %s%s)' % (q(p.light), q(p.dark), ends))
+    if p.split: L.append('split(h, lambda: base(%s, %s), front=%s, back=%s)' % (q(p.light2), q(p.dark2), num(p.split_front, 0), num(p.split_back, 0)))
+    if p.dye: L.append("dye(h, %s, %s, %s, '%s'%s%s)" % (q(p.dye_color), num(p.dye_start), num(max(p.dye_end, p.dye_start + .01)), p.dye_along, ', streaky=' + num(p.streaky) if p.streaky else '', ', drop=' + num(p.dye_drop) if p.dye_drop else ''))
+    a = p.shadow_amount
+    if p.shadow in ('SOFT', 'PAINTED') and a > 0: L.append('relief(h, None, %s%s)' % (num(a), '' if p.shadow == 'PAINTED' else ', painted=False'))
+    if p.shadow == 'CRISP' and a > 0: e = p.spikes_at; L.append('cel_shadow(h, %s, %s)' % (num(1 - .55 * a), 'start={0: %s, 90: %s, 180: %s, -90: %s}' % tuple(num(x) for x in (e + .05, e - .05, e + .05, e - .05)) if p.spikes else 'spikes=None'))
+    if p.shadow == 'PLANES' and a > 0: L.append('flat_planes(h, %s)' % num(1 - .6 * a))
+    if p.streaks > 0: L.append('streaks(h, %s, %s, chance=%s)' % (num(1 + .3 * p.streaks), num(1 - .25 * p.streaks), num(.45 + .55 * p.streaks)))
+    if p.vary > 0: L.append('h.vary(%s)' % num(p.vary))
+    sc = q(p.shine_color) if p.own_shine else "mix(%s, '#FFFFFF', %s)" % (q(p.light), '.45' if p.shine in ('SOFT', 'GLINTS') else '.8')
+    if p.shine == 'SOFT': L.append("h.gloss(%s, %s, %s, 'height', %s, .5, jag=.012)" % (sc, ring, num(p.shine_size), num(p.shine_strength)))
+    elif p.shine == 'GLINTS': a, b, e = p.shine_front, p.shine_side, p.shine_back; L.append('glints(h, %s, {%s}, length=%s, width=%s)' % (sc, ', '.join('%d: %s' % (d, num(y)) for d, y in ((0, a), (50, (a + b) / 2 - .05), (90, b), (135, (b + e) / 2 - .04), (180, e), (-135, (b + e) / 2 - .04), (-90, b), (-50, (a + b) / 2 - .05))), num(p.shine_size), num(p.shine_size * (.14 + .15 * p.shine_strength))))
+    elif p.shine == 'MANGA': L.append('shine_marks(h, %s, %s, every=%s, height=%s)' % (sc, ring, num(11 / max(p.shine_strength, .15), 0), num(p.shine_size)))
+    elif p.shine != 'NONE': L.append("h.ring(%s, %s, shape='%s', height=%s, tooth=%s, coverage=%s)" % (sc, ring, p.shine, num(p.shine_size), num(max(.03, p.shine_size * .45)), num(p.shine_strength)))
+    if p.ink: L.append('ink(h, %s, %s, %d%s)' % (q(p.ink_color), num(p.ink_width, 4), p.ink_lines, ', outline=' + num(p.ink_outline, 4) if p.ink_outline > 0 else ''))
+    if p.own_lining: L.append('h.lining(%s)' % q(p.lining))
+    elif p.style == 'ANIME': pass
+    elif p.shadow != 'CRISP' or a <= 0: L.append('h.lining(%s)' % ('.6' if p.style in ('CEL', 'PLANES') else "mix(%s, '#000000', .35)" % q(p.dark)))
+    for m in p.marks:
+        try: pts = [tuple(float(x) for x in a.split(',')) for a in m.points.split(';') if a.strip()]
+        except ValueError: continue
+        if not pts: continue
+        t = '[%s]' % ', '.join('(%s, %s)' % (num(a, 1), num(b)) for a, b in pts); c = q(m.color) if m.use_color else num(m.factor)
+        L.append({'FILL': "h.lay(%s, h.across('ring', %s, jag=.02))", 'LOCK': "h.lay(%s, h.locks('ring', %s))"}[m.kind] % (c, t) if m.kind != 'STROKE' else "h.stroke(%s, 'ring', %s, %s)" % (c, t, num(m.width)))
+    if p.seed: L.insert(0, 'h.seed = %d' % p.seed)
+    return 'from hairpaint import *\nfrom hair_styles import *\n\nHAIR = dict(%s)\n\ndef paint(h):\n    %s\n' % (', '.join(H), '\n    '.join(L))
+
+
+# ------------------------------------------------------------------ mesh, texture, material
+def load(text, name='recipe'):
+    d = {}; exec(compile(text, name, 'exec'), d); return d
+def key(hair): return json.dumps({k: v for k, v in sorted(hair.items()) if k not in ('size', 'shared')}, default=float)
+
+
+def triangles(me):
+    v = np.empty(len(me.vertices) * 3, np.float32); me.vertices.foreach_get('co', v); t = np.empty(len(me.polygons) * 3, np.int32); me.polygons.foreach_get('vertices', t); return v.reshape(-1, 3), t.reshape(-1, 3)
+
+
+def read(ob, hair):
+    'the Hair of a painted copy, from memory or read again (about 10 seconds)'
+    k = key(hair); size = int(hair.get('size', 1024))
+    if ob.name in HAIRS and HAIRS[ob.name][0] == k: h = HAIRS[ob.name][1]
+    else:
+        v, t = triangles(ob.data); M = np.array(ob.matrix_world); w = v @ M[:3, :3].T + M[:3, 3]; o = {a: b for a, b in hair.items() if a not in ('size', 'face', 'scale', 'head')}; p, how = hp.place(w, hair.get('face', '-y'), hair.get('scale'), hair.get('head')); t2 = t[:, ::-1] if np.linalg.det(M[:3, :3]) < 0 else t; h = hp.Hair(p, t2, size=size, how=how, **o); h.turned = t2 is not t; HAIRS[ob.name] = (k, h)
+    return h if h.size == size else h.at_size(size)
+
+
+def write_uv(ob, uv, turned):
+    me = ob.data; l = me.uv_layers.get(UV) or me.uv_layers.new(name=UV); l.data.foreach_set('uv', np.ascontiguousarray(uv[:, ::-1] if turned else uv, np.float32).ravel()); me.uv_layers.active = l
+    try: l.active_render = True
+    except Exception: pass
+    me.update()
+
+
+def show(ob, tex):
+    'texture onto the object'
+    name = ob.name + ' color'; i = bpy.data.images.get(name) or bpy.data.images.new(name, tex.shape[1], tex.shape[0])
+    if i.size[0] != tex.shape[1] or i.size[1] != tex.shape[0]: i.scale(tex.shape[1], tex.shape[0])
+    a = np.ones(tex.shape[:2] + (4,), np.float32); a[..., :3] = tex[::-1] / 255.; i.pixels.foreach_set(a.ravel()); i.update(); i.pack()
+    m = bpy.data.materials.get(ob.name + ' paint')
+    if m is None:
+        m = bpy.data.materials.new(ob.name + ' paint'); m.use_nodes = True; n = m.node_tree.nodes; b = next((x for x in n if x.type == 'BSDF_PRINCIPLED'), None) or n.new('ShaderNodeBsdfPrincipled'); x = n.new('ShaderNodeTexImage'); x.location = (-320, 300); x.name = 'Hair'; m.node_tree.links.new(x.outputs['Color'], b.inputs['Base Color'])
+        for s, v in (('Roughness', .9), ('Specular IOR Level', 0.), ('Specular', 0.)):
+            if s in b.inputs: b.inputs[s].default_value = v
+        n.active = x
+    x = m.node_tree.nodes.get('Hair')
+    if x: x.image = i
+    if len(ob.data.materials) != 1 or ob.data.materials[0] != m: ob.data.materials.clear(); ob.data.materials.append(m)
+    return i
+
+
+def paint(ob, text=None, draft=False):
+    p = ob.hair_paint; d = load(text or recipe_text(p), ob.name + ' recipe'); hair = dict(d.get('HAIR', {})); full = int(hair.get('size', 1024)); hair['size'] = max(256, full // 2) if draft else full; h = read(ob, hair)
+    if p.shared: s = hp.strip(min(hair['size'], 1024)); d['paint'](s); tex = s.texture(); uv = h.stacked()
+    else: h = h if draft else h.fine(); h.seed = 0; h.reset(); d['paint'](h); tex = h.texture(); uv = h.uv
+    if ob.get('hair_uv') != p.shared or UV not in ob.data.uv_layers: write_uv(ob, uv, getattr(h, 'turned', False)); ob['hair_uv'] = p.shared
+    show(ob, tex); return h
+
+
+_wait = {'name': None, 'at': 0.}
+def later(name):
+    'repaint a moment after the last change'
+    _wait.update(name=name, at=time.time())
+    if not bpy.app.timers.is_registered(_tick): bpy.app.timers.register(_tick, first_interval=.25)
+def _tick():
+    if time.time() - _wait['at'] < .2: return .15
+    ob = bpy.data.objects.get(_wait['name'] or ''); _wait['name'] = None
+    if ob:
+        try: paint(ob, draft=True); ob.hair_paint.note = ''
+        except Exception as e: ob.hair_paint.note = str(e)[:200]
+        for w in bpy.context.window_manager.windows:
+            for a in w.screen.areas: a.tag_redraw()
+    return None if _wait['name'] is None else .15
+
+
+# ------------------------------------------------------------------ buttons
+class Busy:
+    def __init__(s, context, text): s.w, s.c, s.t = context.workspace, context, text
+    def __enter__(s):
+        if s.w: s.w.status_text_set(s.t)
+        if s.c.window: s.c.window.cursor_set('WAIT')
+    def __exit__(s, *a):
+        if s.w: s.w.status_text_set(None)
+        if s.c.window: s.c.window.cursor_set('DEFAULT')
+
+
+class HAIRPAINT_OT_prepare(bpy.types.Operator):
+    bl_idname = 'hairpaint.prepare'; bl_label = 'Copy and unwrap'; bl_options = {'REGISTER', 'UNDO'}
+    bl_description = 'Makes a painted copy of the selected meshes: every lock becomes a straight strip, root up. The originals are only hidden. Takes about 10 seconds'
+    @classmethod
+    def poll(cls, c): return c.object is not None and c.object.type == 'MESH' and c.mode == 'OBJECT'
+    def execute(self, c):
+        import bmesh; src = [o for o in c.selected_objects if o.type == 'MESH'] or [c.object]; a = c.object if c.object in src else src[0]; dg = c.evaluated_depsgraph_get(); b = bmesh.new()
+        for o in src: m = bpy.data.meshes.new_from_object(o.evaluated_get(dg), depsgraph=dg); m.transform(o.matrix_world); m.flip_normals() if o.matrix_world.determinant() < 0 else None; b.from_mesh(m); bpy.data.meshes.remove(m)
+        bmesh.ops.triangulate(b, faces=b.faces[:]); me = bpy.data.meshes.new(a.name + ' painted'); b.to_mesh(me); b.free(); me.transform(a.matrix_world.inverted()); new = bpy.data.objects.new(a.name + ' painted', me); new.matrix_world = a.matrix_world
+        for l in [l for l in me.uv_layers if l.name == UV]: me.uv_layers.remove(l)
+        (a.users_collection[0] if a.users_collection else c.collection).objects.link(new); q, p = a.hair_paint, new.hair_paint
+        for k in HairPaintSettings.__annotations__:
+            if k not in ('marks', 'live', 'note', 'source'): setattr(p, k, getattr(q, k))
+        p.source = a.name
+        with Busy(c, 'Hair Paint is reading the hair, about 10 seconds ...'):
+            try: h = paint(new, draft=True)
+            except Exception as e: bpy.data.objects.remove(new); self.report({'ERROR'}, 'Could not read this mesh: %s' % e); return {'CANCELLED'}
+        for o in src: o.select_set(False); o.hide_set(True)
+        new.select_set(True); c.view_layer.objects.active = new; self.report({'INFO'}, h.report().split('\n')[0]); return {'FINISHED'}
+
+
+class HAIRPAINT_OT_crown(bpy.types.Operator):
+    bl_idname = 'hairpaint.crown'; bl_label = 'Crown from 3D cursor'; bl_options = {'REGISTER', 'UNDO'}
+    bl_description = 'Put the 3D cursor on the whorl (Shift + right click on the hair), then press this'
+    @classmethod
+    def poll(cls, c): return c.object is not None and c.object.type == 'MESH'
+    def execute(self, c):
+        ob = c.object; p = ob.hair_paint; v = np.empty(len(ob.data.vertices) * 3, np.float32); ob.data.vertices.foreach_get('co', v); M = np.array(ob.matrix_world); w = v.reshape(-1, 3) @ M[:3, :3].T + M[:3, 3]; q, how = hp.place(w, p.face); x = np.array(c.scene.cursor.location) @ how['R'].T * how['k'] - how['o']; p.crown = (float(x[0]), float(x[1]))
+        if p.swept: p.swept_height = float(np.clip((q[:, 2].max() - x[2]) / max(np.ptp(q[:, 2]), 1e-6), 0, 1))
+        return {'FINISHED'}
+
+
+class HAIRPAINT_OT_paint(bpy.types.Operator):
+    bl_idname = 'hairpaint.paint'; bl_label = 'Paint at full size'; bl_options = {'REGISTER', 'UNDO'}; bl_description = 'Final texture. Reads the hair again first if the crown, the parting line or the face direction changed'
+    @classmethod
+    def poll(cls, c): return c.object is not None and bool(c.object.hair_paint.source)
+    def execute(self, c):
+        p = c.object.hair_paint
+        with Busy(c, 'Hair Paint is painting ...'):
+            try: paint(c.object); p.note = ''
+            except Exception as e: self.report({'ERROR'}, str(e)); return {'CANCELLED'}
+        return {'FINISHED'}
+
+
+class HAIRPAINT_OT_recipe(bpy.types.Operator):
+    bl_idname = 'hairpaint.recipe'; bl_label = 'Write as text'; bl_description = 'Writes the settings as a recipe into the Text Editor. More brushes and single locks can be typed there'
+    @classmethod
+    def poll(cls, c): return c.object is not None and c.object.type == 'MESH'
+    def execute(self, c):
+        p = c.object.hair_paint; n = c.object.name + ' recipe.py'; t = bpy.data.texts.get(n) or bpy.data.texts.new(n); t.clear(); t.write(recipe_text(p)); p.text = n; self.report({'INFO'}, 'Text "%s" is in the Text Editor' % n); return {'FINISHED'}
+
+
+class HAIRPAINT_OT_run(bpy.types.Operator):
+    bl_idname = 'hairpaint.run'; bl_label = 'Paint from the text'; bl_options = {'REGISTER', 'UNDO'}; bl_description = 'Runs the chosen recipe text on this hair. A recipe is Python code: run only recipes you or your assistant wrote'
+    @classmethod
+    def poll(cls, c): return c.object is not None and bool(c.object.hair_paint.source) and c.object.hair_paint.text in bpy.data.texts
+    def execute(self, c):
+        with Busy(c, 'Hair Paint is painting the recipe ...'):
+            try: paint(c.object, bpy.data.texts[c.object.hair_paint.text].as_string())
+            except Exception as e:
+                import traceback; l = [x for x in traceback.extract_tb(e.__traceback__) if x.filename.endswith(' recipe')]; self.report({'ERROR'}, ('Line %d: ' % l[-1].lineno if l else '') + str(e)); return {'CANCELLED'}
+        return {'FINISHED'}
+
+
+class HAIRPAINT_OT_mark(bpy.types.Operator):
+    bl_idname = 'hairpaint.mark'; bl_label = 'Add mark'; bl_options = {'REGISTER', 'UNDO'}
+    bl_description = 'Selected curves (Curve > Draw on the hair surface) become a line or a stroke. Faces selected in Edit Mode become whole locks. With nothing selected an example is added'
+    @classmethod
+    def poll(cls, c): return c.object is not None and any(o.type == 'MESH' and o.hair_paint.source for o in [c.object] + list(c.selected_objects))
+    def execute(self, c):
+        ob = next(o for o in [c.object] + list(c.selected_objects) if o.type == 'MESH' and o.hair_paint.source); p = ob.hair_paint; h = read(ob, dict(load(recipe_text(p))['HAIR'])); R = []; back = lambda w: np.asarray(w, float) @ h.how['R'].T * h.how['k'] - h.how['o']; live, p.live = p.live, False
+        def ring(q): d = q[:, :2] - h.axis[:2]; return np.degrees(np.arctan2(d[:, 0], -d[:, 1])), (h.hi[2] - q[:, 2]) / (h.hi[2] - h.lo[2])
+        def text(a, z): a = np.degrees(np.unwrap(np.radians(a))); return '; '.join('%.1f, %.3f' % x for x in zip(a, z))
+        for o in c.selected_objects:
+            if o.type != 'CURVE': continue
+            for s in o.data.splines:
+                q = [b.co for b in s.bezier_points] if s.type == 'BEZIER' else [b.co.to_3d() for b in s.points]
+                if len(q) > 1: q = np.array([o.matrix_world @ x for x in q]); q = q[np.unique(np.linspace(0, len(q) - 1, min(len(q), 12)).astype(int))]; R.append(('FILL' if p.marks_kind_line else 'STROKE', text(*ring(back(q)))))
+        if ob.mode == 'EDIT':
+            import bmesh; b = bmesh.from_edit_mesh(ob.data); f = [x for x in b.faces if x.select]
+            if f: a, z = ring(back(np.array([ob.matrix_world @ x.calc_center_median() for x in f]))); k = [int(h.pt[h.spot(x, y)]) for x, y in zip(a[:200], z[:200])]; one = sorted({x: i for i, x in enumerate(k)}.values()); R.append(('LOCK', '; '.join('%.1f, %.3f' % (a[i], z[i]) for i in one)))
+        for kind, t in R or [('FILL', '-60, 0.5; 0, 0.45; 60, 0.5')]: m = p.marks.add(); m.kind = kind; m.points = t
+        p.mark = len(p.marks) - 1; p.live = live; later(ob.name) if live else None; return {'FINISHED'}
+
+
+class HAIRPAINT_OT_unmark(bpy.types.Operator):
+    bl_idname = 'hairpaint.unmark'; bl_label = 'Remove mark'; bl_options = {'REGISTER', 'UNDO'}; index: IntProperty()
+    def execute(self, c): c.object.hair_paint.marks.remove(self.index); changed(c.object.hair_paint, c); return {'FINISHED'}
+
+
+class HAIRPAINT_OT_sheet(bpy.types.Operator):
+    bl_idname = 'hairpaint.sheet'; bl_label = 'Compare with the reference'; bl_description = 'One picture: the reference, your paint from four sides and a map of light and dark. Opens in an Image Editor if one is visible'
+    @classmethod
+    def poll(cls, c): return c.object is not None and c.object.name in HAIRS
+    def execute(self, c):
+        import tempfile; ob = c.object; p = ob.hair_paint; r = bpy.path.abspath(p.reference); h = HAIRS[ob.name][1]; f = os.path.join(bpy.app.tempdir or tempfile.gettempdir(), 'hair_sheet.png'); i = bpy.data.images.get(ob.name + ' color'); a = np.empty(i.size[0] * i.size[1] * 4, np.float32); i.pixels.foreach_get(a); h.wear((a.reshape(i.size[1], i.size[0], 4)[::-1, :, :3] * 255 + .5).astype(np.uint8), h.stacked() if p.shared else h.uv); h.sheet(f, r if r and os.path.exists(r) else None, squint=True, head=True)
+        s = bpy.data.images.get('Hair sheet')
+        if s: bpy.data.images.remove(s)
+        s = bpy.data.images.load(f); s.name = 'Hair sheet'; s.pack()
+        for a in (c.screen.areas if c.screen else []):
+            if a.type == 'IMAGE_EDITOR': a.spaces.active.image = s
+        self.report({'INFO'}, 'Picture "Hair sheet" is ready for the Image Editor'); return {'FINISHED'}
+
+
+class HAIRPAINT_OT_save(bpy.types.Operator):
+    bl_idname = 'hairpaint.save'; bl_label = 'Save for Painter and Roblox'; bl_description = 'Color texture, mesh, recipe, one mask per layer and the masks for Substance Painter (open the folder there with the Hair Layers plugin)'
+    @classmethod
+    def poll(cls, c): return c.object is not None and bool(c.object.hair_paint.source)
+    def execute(self, c):
+        ob = c.object; p = ob.hair_paint; d = bpy.path.abspath(p.folder or '//hair/')
+        if d.startswith('//') or (not p.folder and not bpy.data.filepath): self.report({'ERROR'}, 'Pick a folder, or save the .blend file first'); return {'CANCELLED'}
+        n = ''.join(x if x.isalnum() or x in '._-' else '_' for x in p.source); t = recipe_text(p)
+        with Busy(c, 'Hair Paint is saving ...'):
+            try:
+                h = paint(ob, t)
+                if p.shared: os.makedirs(d, exist_ok=True); i = bpy.data.images[ob.name + ' color']; a = np.empty(i.size[0] * i.size[1] * 4, np.float32); i.pixels.foreach_get(a); hp.write_png(os.path.join(d, n + '_strip.png'), (a.reshape(i.size[1], i.size[0], 4)[::-1, :, :3] * 255 + .5).astype(np.uint8)); h.obj(os.path.join(d, n + '.obj'), h.stacked())
+                else: h.save(d, n, recipe=t)
+            except Exception as e: self.report({'ERROR'}, str(e)); return {'CANCELLED'}
+        self.report({'INFO'}, 'Saved in ' + d); return {'FINISHED'}
+
+
+class HAIRPAINT_OT_flat(bpy.types.Operator):
+    bl_idname = 'hairpaint.flat'; bl_label = 'Flat view'; bl_description = 'Shows the bare texture without any light, the way it has to match the reference'
+    def execute(self, c):
+        s = c.space_data
+        if s and s.type == 'VIEW_3D': s.shading.type = 'SOLID'; s.shading.color_type = 'TEXTURE'; s.shading.light = 'FLAT'
+        return {'FINISHED'}
+
+
+# ------------------------------------------------------------------ panels
+class Tab: bl_space_type = 'VIEW_3D'; bl_region_type = 'UI'; bl_category = 'Hair Paint'
+class Sub(Tab):
+    bl_parent_id = 'HAIRPAINT_PT_main'; bl_options = {'DEFAULT_CLOSED'}
+    @classmethod
+    def poll(cls, c): return c.object is not None and c.object.type == 'MESH' and bool(c.object.hair_paint.source)
+def rows(l, p, *names):
+    for n in names: l.prop(p, n)
+
+
+class HAIRPAINT_PT_main(Tab, bpy.types.Panel):
+    bl_label = 'Hair Paint'; bl_idname = 'HAIRPAINT_PT_main'
+    def draw(self, c):
+        l = self.layout; ob = c.object
+        if ob is None or ob.type != 'MESH': l.label(text='Select the hair mesh', icon='INFO'); return
+        p = ob.hair_paint; b = l.box().column(); b.prop(p, 'face'); r = b.row(align=True); r.prop(p, 'crown'); b.operator('hairpaint.crown', icon='PIVOT_CURSOR'); b.prop(p, 'swept')
+        if p.swept: b.prop(p, 'swept_height', slider=True)
+        b.prop(p, 'part')
+        if p.part: rows(b, p, 'part_x', 'part_front', 'part_back')
+        b.prop(p, 'size'); b.prop(p, 'shared')
+        if not p.source: l.operator('hairpaint.prepare', icon='UV'); return
+        l.prop(p, 'style'); r = l.row(align=True); r.prop(p, 'live', toggle=True); r.prop(p, 'seed'); r = l.row(align=True); r.scale_y = 1.4; r.operator('hairpaint.paint', icon='BRUSH_DATA'); l.operator('hairpaint.flat', icon='SHADING_TEXTURE')
+        if ob.name in HAIRS and HAIRS[ob.name][0] != key(load(recipe_text(p))['HAIR']): l.label(text='Crown or face changed: press Paint', icon='ERROR')
+        if p.note: l.label(text=p.note, icon='ERROR')
+
+
+class HAIRPAINT_PT_color(Sub, bpy.types.Panel):
+    bl_label = 'Color'; bl_options = set()
+    def draw(self, c):
+        l, p = self.layout, c.object.hair_paint; rows(l, p, 'light', 'dark', 'ends')
+        if p.ends: rows(l, p, 'root', 'tip')
+        if p.style == 'GLOSS': l.prop(p, 'main', slider=True); l.prop(p, 'first', slider=True)
+        if p.style == 'ANIME':
+            l.prop(p, 'points', slider=True); l.prop(p, 'hem', slider=True); l.prop(p, 'vmark')
+            if p.vmark: l.prop(p, 'vmark_at', slider=True)
+            l.prop(p, 'whorl'); l.prop(p, 'own_ink')
+            if p.own_ink: l.prop(p, 'ink_color')
+            l.prop(p, 'ink_width'); l.prop(p, 'ink_lines')
+        l.prop(p, 'vary', slider=True); l.prop(p, 'own_lining')
+        if p.own_lining: l.prop(p, 'lining')
+
+
+class HAIRPAINT_PT_dye(Sub, bpy.types.Panel):
+    bl_label = 'Dye and two halves'
+    def draw(self, c):
+        l, p = self.layout, c.object.hair_paint; l.prop(p, 'dye')
+        if p.dye: rows(l, p, 'dye_color', 'dye_along'); [l.prop(p, n, slider=True) for n in ('dye_start', 'dye_end', 'streaky', 'dye_drop')]
+        l.prop(p, 'split')
+        if p.split: rows(l, p, 'light2', 'dark2', 'split_front', 'split_back')
+
+
+class HAIRPAINT_PT_lines(Sub, bpy.types.Panel):
+    bl_label = 'Lines and streaks'
+    def draw(self, c):
+        l, p = self.layout, c.object.hair_paint; l.prop(p, 'lines', slider=True); l.prop(p, 'line_width'); l.prop(p, 'streaks', slider=True); l.prop(p, 'ink')
+        if p.ink: rows(l, p, 'ink_color', 'ink_width', 'ink_lines', 'ink_outline')
+
+
+class HAIRPAINT_PT_shine(Sub, bpy.types.Panel):
+    bl_label = 'Shine and shadow'
+    def draw(self, c):
+        l, p = self.layout, c.object.hair_paint; l.prop(p, 'shine')
+        if p.shine != 'NONE':
+            l.prop(p, 'own_shine')
+            if p.own_shine: l.prop(p, 'shine_color')
+            k = l.column(align=True); k.label(text='Height, 0 top to 1 bottom'); [k.prop(p, n, slider=True) for n in ('shine_front', 'shine_side', 'shine_back')]; l.prop(p, 'shine_size'); l.prop(p, 'shine_strength', slider=True)
+        l.separator(); l.prop(p, 'shadow')
+        if p.shadow != 'NONE': l.prop(p, 'shadow_amount', slider=True)
+        if p.shadow == 'CRISP':
+            l.prop(p, 'spikes')
+            if p.spikes: l.prop(p, 'spikes_at', slider=True)
+
+
+class HAIRPAINT_PT_marks(Sub, bpy.types.Panel):
+    bl_label = 'Marks by hand'
+    def draw(self, c):
+        l, p = self.layout, c.object.hair_paint; l.prop(p, 'marks_kind_line'); l.operator('hairpaint.mark', icon='GREASEPENCIL')
+        for i, m in enumerate(p.marks):
+            b = l.box().column(); r = b.row(); r.prop(m, 'kind', text=''); r.operator('hairpaint.unmark', text='', icon='X').index = i; r = b.row(); r.prop(m, 'use_color'); r.prop(m, 'color' if m.use_color else 'factor', text=''); b.prop(m, 'points', text='')
+            if m.kind == 'STROKE': b.prop(m, 'width')
+
+
+class HAIRPAINT_PT_out(Sub, bpy.types.Panel):
+    bl_label = 'Check and save'
+    def draw(self, c):
+        l, p = self.layout, c.object.hair_paint; rows(l, p, 'reference'); l.operator('hairpaint.sheet', icon='IMAGE_REFERENCE'); l.separator(); l.operator('hairpaint.recipe', icon='TEXT'); l.prop_search(p, 'text', bpy.data, 'texts'); l.operator('hairpaint.run', icon='PLAY'); l.separator(); l.prop(p, 'folder'); l.operator('hairpaint.save', icon='EXPORT')
+
+
+HairPaintSettings.__annotations__['marks_kind_line'] = BoolProperty(name='Drawn curves fill down to the tips', description='Off: a drawn curve becomes one brush stroke', default=True)
+CLASSES = [HairPaintMark, HairPaintSettings, HAIRPAINT_OT_prepare, HAIRPAINT_OT_crown, HAIRPAINT_OT_paint, HAIRPAINT_OT_recipe, HAIRPAINT_OT_run, HAIRPAINT_OT_mark, HAIRPAINT_OT_unmark, HAIRPAINT_OT_sheet, HAIRPAINT_OT_save, HAIRPAINT_OT_flat, HAIRPAINT_PT_main, HAIRPAINT_PT_color, HAIRPAINT_PT_dye, HAIRPAINT_PT_lines, HAIRPAINT_PT_shine, HAIRPAINT_PT_marks, HAIRPAINT_PT_out]
+
+
+def register():
+    for m in (hp, hs): importlib.reload(m)
+    for c in CLASSES: bpy.utils.register_class(c)
+    bpy.types.Object.hair_paint = PointerProperty(type=HairPaintSettings)
+
+
+def unregister():
+    if bpy.app.timers.is_registered(_tick): bpy.app.timers.unregister(_tick)
+    HAIRS.clear(); del bpy.types.Object.hair_paint
+    for c in reversed(CLASSES): bpy.utils.unregister_class(c)
+
+
+if __name__ == '__main__': register()

@@ -1,0 +1,665 @@
+id,category,role,indexed,positions,tri,index,region
+circle.002,accessory,accessory,534,234,430,0,accessory mixed
+r6_male_006.001,accessory,accessory,256,96,144,1,accessory mixed
+r6_male_006,accessory,accessory_belt,2820,1420,2388,2,accessory mixed
+torso_belt,accessory,accessory_belt,192,156,228,3,accessory mixed
+torso_belt_2,accessory,accessory_belt,360,290,452,4,accessory mixed
+torso_tie,accessory,accessory_cravat,228,213,292,5,accessory mixed
+circle.003,accessory,accessory_flowers,1711,1511,1898,6,accessory mixed
+nurbspath_001,accessory,accessory_furCollar,1316,818,1628,7,accessory mixed
+nurbspath_001.002,accessory,accessory_furCollar,1084,658,1312,8,accessory mixed
+head_goggles,accessory,accessory_goggles,340,256,460,9,accessory mixed
+cube.003,accessory,accessory_hat,142,129,224,10,accessory mixed
+head_hat,accessory,accessory_hat,441,341,620,11,accessory mixed
+handle,anatomy,Dressed anatomy,3949,2059,3994,12,anatomy mixed
+handle1,anatomy,Dressed anatomy,889,459,884,13,Torso anatomy
+handle2,anatomy,Dressed anatomy,2928,2069,3999,14,anatomy mixed
+handle5,anatomy,Dressed anatomy,7057,2528,3978,15,anatomy mixed
+handle6,anatomy,Dressed anatomy,3701,2085,3993,16,anatomy mixed
+handle_11,anatomy,Dressed anatomy,3102,1157,2204,17,anatomy mixed
+handle_3,anatomy,Dressed anatomy,3956,2010,3883,18,anatomy mixed
+handle_4,anatomy,Dressed anatomy,2784,1650,3174,19,anatomy mixed
+handle_41,anatomy,Dressed anatomy,3587,2001,3938,20,anatomy mixed
+handle_42,anatomy,Dressed anatomy,3159,2177,3757,21,anatomy mixed
+handle_5,anatomy,Dressed anatomy,2798,1712,3308,22,anatomy mixed
+handle_6,anatomy,Dressed anatomy,2850,1456,2727,23,anatomy mixed
+handle_7,anatomy,Dressed anatomy,2634,2013,3986,24,anatomy mixed
+handle_8,anatomy,Dressed anatomy,3173,1560,3014,25,anatomy mixed
+handle_9,anatomy,Dressed anatomy,2268,1650,3282,26,anatomy mixed
+meshpart175,anatomy,Dressed anatomy,3637,1974,3799,27,anatomy mixed
+meshpart176,anatomy,Dressed anatomy,3985,1850,3522,28,anatomy mixed
+meshpart194,anatomy,Dressed anatomy,3740,1889,3710,29,anatomy mixed
+meshpart200,anatomy,Dressed anatomy,3782,2145,3995,30,anatomy mixed
+meshpart201,anatomy,Dressed anatomy,2334,1614,3130,31,anatomy mixed
+meshpart210,anatomy,Dressed anatomy,4357,2246,3958,32,anatomy mixed
+meshpart213,anatomy,Dressed anatomy,3469,2005,3530,33,anatomy mixed
+meshpart217,anatomy,Dressed anatomy,1620,1082,1956,34,anatomy mixed
+meshpart397,anatomy,Dressed anatomy,2928,2092,3682,35,anatomy mixed
+meshpart431,anatomy,Dressed anatomy,3159,2087,4000,36,anatomy mixed
+meshpart432,anatomy,Dressed anatomy,3262,1956,3652,37,anatomy mixed
+meshpart439,anatomy,Dressed anatomy,3568,2050,3992,38,anatomy mixed
+meshpart440,anatomy,Dressed anatomy,3591,2048,3998,39,anatomy mixed
+meshpart448,anatomy,Dressed anatomy,7077,1945,3790,40,Torso anatomy
+meshpart598,anatomy,Dressed anatomy,1438,892,1772,41,anatomy mixed
+meshpart604,anatomy,Dressed anatomy,1710,961,1870,42,anatomy mixed
+meshpart605,anatomy,Dressed anatomy,2882,1994,3972,43,anatomy mixed
+meshpart606,anatomy,Dressed anatomy,3008,1511,2833,44,anatomy mixed
+meshpart608,anatomy,Dressed anatomy,3433,1789,3122,45,anatomy mixed
+meshpart623,anatomy,Dressed anatomy,3106,2007,4000,46,anatomy mixed
+meshpart624,anatomy,Dressed anatomy,2760,1717,3332,47,anatomy mixed
+meshpart625,anatomy,Dressed anatomy,2908,1726,3298,48,anatomy mixed
+meshpart626,anatomy,Dressed anatomy,3751,2043,3942,49,anatomy mixed
+meshpart627,anatomy,Dressed anatomy,3761,1899,3449,50,anatomy mixed
+meshpart631,anatomy,Dressed anatomy,3919,2064,3967,51,anatomy mixed
+meshpart632,anatomy,Dressed anatomy,3417,2061,3928,52,anatomy mixed
+meshpart110,anatomy,Limb detail,4371,767,1530,53,Single limb anatomy
+meshpart111,anatomy,Limb detail,688,375,738,54,Single limb anatomy
+meshpart112,anatomy,Limb detail,2382,502,1000,55,Single limb anatomy
+meshpart113,anatomy,Limb detail,1973,551,1098,56,Single limb anatomy
+meshpart115,anatomy,Limb detail,1534,956,1896,57,Arm anatomy pair
+meshpart390,anatomy,Limb detail,2684,704,1364,58,Arm anatomy pair
+meshpart396,anatomy,Limb detail,1584,1330,2462,59,Arm anatomy pair
+meshpart402,anatomy,Limb detail,3792,1128,2008,60,Arm anatomy pair
+meshpart443,anatomy,Limb detail,606,442,876,61,Arm anatomy pair
+meshpart446,anatomy,Limb detail,1756,466,924,62,Arm anatomy pair
+meshpart449,anatomy,Limb detail,9504,2540,5036,63,Arm anatomy pair
+handle_16,anatomy,Torso planes,2574,2003,3988,64,anatomy mixed
+meshpart100,anatomy,Torso planes,1315,797,1544,65,Torso anatomy
+meshpart101,anatomy,Torso planes,1754,1270,2508,66,Torso anatomy
+meshpart102,anatomy,Torso planes,2746,1297,2444,67,Torso anatomy
+meshpart103,anatomy,Torso planes,2999,2018,3988,68,Torso anatomy
+meshpart104,anatomy,Torso planes,2803,2006,4000,69,Torso anatomy
+meshpart388,anatomy,Torso planes,2269,2047,3900,70,Torso anatomy
+meshpart395,anatomy,Torso planes,2084,1688,3348,71,Torso anatomy
+meshpart400,anatomy,Torso planes,3640,924,1824,72,Torso anatomy
+meshpart430,anatomy,Torso planes,1554,944,1704,73,Torso anatomy
+meshpart442,anatomy,Torso planes,2385,1941,3858,74,Torso anatomy
+meshpart444,anatomy,Torso planes,1370,348,673,75,Torso anatomy
+meshpart98,anatomy,Torso planes,2730,1325,2502,76,Torso anatomy
+meshpart99,anatomy,Torso planes,724,467,930,77,Torso anatomy
+handle13,armor,Cuffs and trims,2612,846,1528,78,Paired arm armor
+handle16,armor,Cuffs and trims,2764,1556,3048,79,Paired arm armor
+handle19,armor,Cuffs and trims,10090,2254,3728,80,Paired arm armor
+handle23,armor,Cuffs and trims,7088,2226,4320,81,Paired arm armor
+handle26,armor,Cuffs and trims,4422,1620,2808,82,Paired arm armor
+handle3,armor,Cuffs and trims,10108,2098,4036,83,Paired arm armor
+handle32,armor,Cuffs and trims,5092,2504,4952,84,Paired arm armor
+handle6_2,armor,Cuffs and trims,2628,558,944,85,Paired arm armor
+meshpart208,armor,Cuffs and trims,2236,1234,2300,86,Paired arm armor
+meshpart640,armor,Cuffs and trims,1830,898,1784,87,Paired arm armor
+meshpart643,armor,Cuffs and trims,4626,2748,5376,88,Paired arm armor
+meshpart646,armor,Cuffs and trims,5498,2651,4454,89,Paired arm armor
+meshpart651,armor,Cuffs and trims,2252,1788,3220,90,Paired arm armor
+handle10,armor,Layered armor,6446,3044,3997,91,Chest armor
+handle17,armor,Layered armor,10452,2458,3956,92,armor mixed
+handle1_2,armor,Layered armor,10517,2213,3998,93,Chest armor
+handle20,armor,Layered armor,2171,1670,3031,94,armor mixed
+handle21,armor,Layered armor,3997,1424,2332,95,Chest armor
+handle24,armor,Layered armor,3722,1276,2144,96,Chest armor
+handle27,armor,Layered armor,6831,2127,3973,97,Chest armor
+handle28,armor,Layered armor,5544,1074,2021,98,Chest armor
+handle4,armor,Layered armor,2188,686,848,99,Chest armor
+handle9,armor,Layered armor,2982,970,1702,100,armor mixed
+handle_10,armor,Layered armor,6824,2590,3986,101,armor mixed
+handle_12,armor,Layered armor,4544,2204,3944,102,armor mixed
+handle_13,armor,Layered armor,3785,2435,3999,103,armor mixed
+handle_14,armor,Layered armor,3992,2472,4000,104,armor mixed
+handle_17,armor,Layered armor,1942,1466,2480,105,Chest armor
+handle_18,armor,Layered armor,3602,2130,3894,106,Chest armor
+handle_19,armor,Layered armor,1954,1310,2604,107,Chest armor
+handle_20,armor,Layered armor,3188,2041,3956,108,armor mixed
+handle_21,armor,Layered armor,3552,2297,3584,109,armor mixed
+handle_22,armor,Layered armor,4247,2184,4000,110,armor mixed
+handle_23,armor,Layered armor,2144,1732,2952,111,Chest armor
+handle_24,armor,Layered armor,3818,2161,3904,112,armor mixed
+handle_25,armor,Layered armor,3286,1968,3792,113,Chest armor
+handle_26,armor,Layered armor,2670,1556,3005,114,Chest armor
+handle_27,armor,Layered armor,3772,2164,3999,115,Chest armor
+handle_28,armor,Layered armor,1922,964,1872,116,Chest armor
+handle_30,armor,Layered armor,4142,2109,3998,117,armor mixed
+handle_31,armor,Layered armor,4413,2236,3964,118,armor mixed
+handle_32,armor,Layered armor,3602,2130,3894,119,armor mixed
+handle_33,armor,Layered armor,1942,1466,2480,120,armor mixed
+handle_34,armor,Layered armor,3098,2080,3511,121,armor mixed
+meshpart209,armor,Layered armor,3523,1875,3678,122,armor mixed
+meshpart599,armor,Layered armor,5108,2005,3993,123,armor mixed
+meshpart641,armor,Layered armor,2925,2370,3999,124,armor mixed
+meshpart644,armor,Layered armor,3290,2035,3602,125,Chest armor
+meshpart647,armor,Layered armor,3100,2072,3968,126,Chest armor
+meshpart75,armor,Layered armor,4646,2187,4000,127,armor mixed
+handle11,armor,Plate and helmet,1524,350,704,128,Chest armor
+handle14,armor,Plate and helmet,3685,2212,3900,129,Chest armor
+handle29,armor,Plate and helmet,6291,2190,3942,130,Chest armor
+handle30,armor,Plate and helmet,3762,1974,3840,131,armor mixed
+handle_15,armor,Plate and helmet,2940,1712,3062,132,armor mixed
+handle_29,armor,Plate and helmet,3847,2269,3912,133,armor mixed
+meshpart116,armor,Plate and helmet,2454,1711,3180,134,Helmet
+meshpart140,armor,Plate and helmet,2974,1229,2269,135,armor mixed
+meshpart142,armor,Plate and helmet,4928,2070,3954,136,armor mixed
+meshpart143,armor,Plate and helmet,5486,2129,3996,137,armor mixed
+meshpart144,armor,Plate and helmet,6326,1229,2316,138,Helmet
+meshpart145,armor,Plate and helmet,1269,894,1782,139,Helmet
+meshpart198,armor,Plate and helmet,3569,2008,4000,140,armor mixed
+meshpart202,armor,Plate and helmet,4545,2221,3996,141,armor mixed
+meshpart204,armor,Plate and helmet,3309,1839,2757,142,armor mixed
+meshpart205,armor,Plate and helmet,4232,2243,3990,143,armor mixed
+meshpart206,armor,Plate and helmet,2452,1303,2578,144,armor mixed
+meshpart466,armor,Plate and helmet,3011,2008,3862,145,Helmet
+meshpart607,armor,Plate and helmet,3890,1915,3828,146,armor mixed
+meshpart638,armor,Plate and helmet,1204,705,1312,147,Chest armor
+meshpart364,clothing,Fitted panel,5025,1084,2005,148,Lower clothing
+meshpart364-2,clothing,Fitted panel,5025,1084,2005,149,Lower clothing
+meshpart540,clothing,Tail,2742,711,1498,150,clothing mixed
+handle_54,clothing,adventurer,4543,1964,3833,151,clothing mixed
+meshpart157,clothing,adventurer,2982,2044,3988,152,clothing mixed
+meshpart187,clothing,adventurer,4764,2148,3971,153,clothing mixed
+meshpart188,clothing,adventurer,4764,2148,3971,154,clothing mixed
+meshpart212,clothing,adventurer,3183,2199,3827,155,clothing mixed
+meshpart375,clothing,adventurer,3683,1430,2489,156,clothing mixed
+meshpart506,clothing,adventurer,5795,1329,2353,157,clothing mixed
+meshpart546,clothing,adventurer,3648,2047,3947,158,clothing mixed
+meshpart655,clothing,adventurer,2859,2099,3818,159,Torso clothing
+meshpart68,clothing,adventurer,10424,2227,3973,160,Torso clothing
+armright,clothing,armwear,908,602,1196,161,Paired sleeves or cuffs
+meshpart350,clothing,armwear_cuffs,752,564,1020,162,Paired sleeves or cuffs
+meshpart352,clothing,armwear_cuffs,746,528,980,163,Paired sleeves or cuffs
+meshpart368,clothing,armwear_cuffs,5430,1628,2772,164,Paired sleeves or cuffs
+meshpart378,clothing,armwear_cuffs,758,224,432,165,Paired sleeves or cuffs
+meshpart387,clothing,armwear_cuffs,3302,726,1324,166,Paired sleeves or cuffs
+meshpart399,clothing,armwear_cuffs,9484,1810,3392,167,Paired sleeves or cuffs
+meshpart457,clothing,armwear_cuffs,1554,510,984,168,Paired sleeves or cuffs
+meshpart462,clothing,armwear_cuffs,1350,484,960,169,Paired sleeves or cuffs
+meshpart478,clothing,armwear_cuffs,1914,1568,3016,170,Paired sleeves or cuffs
+meshpart483,clothing,armwear_cuffs,4476,1440,2276,171,Paired sleeves or cuffs
+meshpart498,clothing,armwear_cuffs,13786,3932,7028,172,Paired sleeves or cuffs
+meshpart501,clothing,armwear_cuffs,6538,1718,2962,173,Paired sleeves or cuffs
+meshpart505,clothing,armwear_cuffs,5714,1574,2496,174,Paired sleeves or cuffs
+meshpart508,clothing,armwear_cuffs,7158,1702,3284,175,Paired sleeves or cuffs
+meshpart549,clothing,armwear_cuffs,522,378,640,176,Paired sleeves or cuffs
+meshpart657,clothing,armwear_cuffs,1048,496,1424,177,Paired sleeves or cuffs
+meshpart71,clothing,armwear_cuffs,3390,1016,1816,178,Paired sleeves or cuffs
+rig.004,clothing,armwear_cuffs,1436,1078,1920,179,Paired sleeves or cuffs
+meshpart384,clothing,armwear_darkFantasy,866,232,436,180,Paired sleeves or cuffs
+w1,clothing,armwear_darkFantasy,18794,3992,7552,181,Paired sleeves or cuffs
+meshpart357,clothing,armwear_sleeves,7090,1808,3608,182,Paired sleeves or cuffs
+meshpart360,clothing,armwear_sleeves,1098,250,492,183,Paired sleeves or cuffs
+meshpart365,clothing,armwear_sleeves,1107,241,472,184,Single sleeve
+meshpart366,clothing,armwear_sleeves,626,153,268,185,Single sleeve
+meshpart469,clothing,armwear_sleeves,2510,786,1536,186,Paired sleeves or cuffs
+meshpart487,clothing,armwear_sleeves,3364,978,1836,187,Paired sleeves or cuffs
+meshpart489,clothing,armwear_sleeves,13510,2820,5516,188,Paired sleeves or cuffs
+meshpart592,clothing,armwear_sleeves,1124,550,1048,189,Paired sleeves or cuffs
+meshpart171,clothing,armwear_wraps,6526,1426,2744,190,Paired sleeves or cuffs
+meshpart287,clothing,armwear_wraps,2648,1100,2000,191,Paired sleeves or cuffs
+meshpart488,clothing,armwear_wraps,3486,2422,4310,192,Paired sleeves or cuffs
+meshpart542,clothing,armwear_wraps,1506,512,952,193,Paired sleeves or cuffs
+meshpart77,clothing,armwear_wraps,5647,1286,2496,194,Paired sleeves or cuffs
+r6_male_009.001,clothing,armwear_wraps,660,414,800,195,Paired sleeves or cuffs
+meshpart437,clothing,basicPlain,3609,2014,3993,196,clothing mixed
+meshpart459,clothing,basicPlain,1184,258,480,197,clothing mixed
+r6_male.002,clothing,basicPlain,109,64,132,198,Paired sleeves or cuffs
+meshpart177,clothing,battleArmor,3522,2038,3940,199,clothing mixed
+meshpart179,clothing,battleArmor,3612,2052,3981,200,clothing mixed
+meshpart452,clothing,bodysuit,3550,2077,3996,201,clothing mixed
+meshpart509,clothing,bodysuit,3131,789,1407,202,Torso clothing
+meshpart158,clothing,casual,2157,1363,2940,203,Lower clothing
+meshpart191,clothing,casual,3595,1756,3346,204,clothing mixed
+meshpart355,clothing,casual,7513,1634,2998,205,clothing mixed
+meshpart376,clothing,casual,2170,572,1094,206,Torso clothing
+meshpart530,clothing,casual,3378,417,1251,207,clothing mixed
+meshpart543,clothing,casual,2436,1070,1918,208,clothing mixed
+meshpart74,clothing,casual,1323,807,1640,209,Torso clothing
+handle1_3,clothing,combatCoat,4014,2245,3986,210,clothing mixed
+meshpart634,clothing,combatCoat,4121,2153,3996,211,clothing mixed
+meshpart476,clothing,combatVest,4170,2246,3992,212,clothing mixed
+meshpart190,clothing,cowboy,5907,2123,3945,213,clothing mixed
+meshpart184,clothing,darkCoat,3197,1676,3060,214,clothing mixed
+meshpart373,clothing,darkCoat,3886,996,1604,215,Torso clothing
+meshpart453,clothing,darkCoat,5324,1754,3104,216,clothing mixed
+meshpart196,clothing,darkFantasy,4316,2079,3982,217,clothing mixed
+meshpart381,clothing,darkFantasy,3892,1144,2194,218,Lower clothing
+meshpart382,clothing,darkFantasy,1927,430,810,219,Torso clothing
+meshpart585,clothing,darkFantasy,10941,2038,3981,220,Torso clothing
+meshpart603,clothing,darkFantasy,3483,1500,2940,221,clothing mixed
+meshpart630,clothing,darkFantasy,2590,2001,3942,222,Torso clothing
+meshpart189,clothing,fantasyDress,2141,1000,1974,223,clothing mixed
+meshpart385,clothing,fantasyDress,2716,626,993,224,clothing mixed
+meshpart467,clothing,fantasyDress,6051,2134,3680,225,Lower clothing
+meshpart531,clothing,fantasyDress,3042,1655,3133,226,Lower clothing
+meshpart619,clothing,fantasyDress,5670,1807,3228,227,Lower clothing
+meshpart214,clothing,fantasyPeasant,3354,2129,3999,228,clothing mixed
+meshpart594,clothing,fantasyPeasant,5441,1441,2846,229,clothing mixed
+meshpart595,clothing,fantasyPeasant,1881,1577,2976,230,Torso clothing
+handle_50,clothing,fantasyRobe,3016,2071,3958,231,clothing mixed
+meshpart181,clothing,fantasyRobe,3964,2188,3927,232,clothing mixed
+meshpart195,clothing,fantasyRobe,4627,1976,3836,233,clothing mixed
+meshpart108,clothing,fantasyVest,4782,1013,1932,234,Lower clothing
+rig.001,clothing,fantasyVest,1384,1009,1554,235,clothing mixed
+handle_49,clothing,gothic,2769,2393,3984,236,clothing mixed
+meshpart285,clothing,gothic,3480,1289,2410,237,Lower clothing
+meshpart354,clothing,gothic,6515,1436,2791,238,clothing mixed
+meshpart406,clothing,gothic,2732,2093,3993,239,clothing mixed
+meshpart454,clothing,gothic,3424,821,1382,240,clothing mixed
+meshpart593,clothing,gothic,9180,2602,3769,241,clothing mixed
+meshpart192,clothing,heroCostume,5089,2148,3901,242,clothing mixed
+handle_52,clothing,hunter,3533,2456,3964,243,clothing mixed
+meshpart169,clothing,hunter,9195,1933,3666,244,clothing mixed
+meshpart358,clothing,idol,8864,2027,3986,245,clothing mixed
+meshpart491,clothing,idol,3194,2156,3730,246,clothing mixed
+meshpart652,clothing,idol,2952,963,1626,247,Torso clothing
+meshpart654,clothing,idol,7994,2252,3920,248,clothing mixed
+handle4_2,clothing,jumpsuit,3389,1981,3997,249,clothing mixed
+handle3_2,clothing,kimono,2174,1015,1848,250,clothing mixed
+handle_37,clothing,kimono,3096,2127,3996,251,clothing mixed
+meshpart118,clothing,kimono,2619,2021,3695,252,clothing mixed
+meshpart173,clothing,kimono,3861,1265,2348,253,Paired pants
+meshpart363,clothing,kimono,8528,2124,3884,254,clothing mixed
+meshpart403,clothing,kimono,6118,1782,3468,255,Lower clothing
+meshpart482,clothing,kimono,2850,650,1236,256,Torso clothing
+meshpart571,clothing,kimono,2077,1098,2042,257,clothing mixed
+meshpart633,clothing,kimono,3049,1729,3264,258,clothing mixed
+meshpart211,clothing,longCoat,5630,2133,3976,259,clothing mixed
+meshpart600,clothing,longCoat,2427,1358,2524,260,clothing mixed
+rig.005,clothing,longCoat,1750,1066,2180,261,clothing mixed
+torso_coat,clothing,longCoat,1707,1336,2628,262,clothing mixed
+meshpart117,clothing,maid,3162,1946,3995,263,clothing mixed
+meshpart351,clothing,maid,2097,1385,2474,264,clothing mixed
+meshpart468,clothing,maid,4963,1596,2860,265,Torso clothing
+meshpart620,clothing,maid,5653,1880,3408,266,clothing mixed
+meshpart628,clothing,maid,3605,2304,3999,267,clothing mixed
+meshpart159,clothing,martialArts,4172,1480,2860,268,Paired pants
+meshpart178,clothing,martialArts,3005,1994,3894,269,clothing mixed
+meshpart180,clothing,martialArts,3105,1986,3942,270,clothing mixed
+meshpart438,clothing,martialArts,3026,1949,3866,271,clothing mixed
+meshpart617,clothing,martialArts,2829,1313,2616,272,clothing mixed
+meshpart621,clothing,martialArts,3497,2136,4000,273,clothing mixed
+meshpart193,clothing,military,3903,2094,3972,274,clothing mixed
+meshpart203,clothing,military,3460,2133,3984,275,clothing mixed
+meshpart219,clothing,military,901,655,1214,276,clothing mixed
+meshpart367,clothing,militaryDress,4117,1141,2072,277,clothing mixed
+meshpart503,clothing,militaryDress,7570,2167,3951,278,clothing mixed
+handle_36,clothing,ninja,2822,1379,2612,279,clothing mixed
+meshpart141,clothing,ninja,1737,1117,2124,280,clothing mixed
+meshpart629,clothing,ninja,2854,1753,3284,281,Torso clothing
+handle_53,clothing,noble,3508,2132,3971,282,clothing mixed
+meshpart218,clothing,noble,2608,1668,3224,283,clothing mixed
+meshpart348,clothing,noble,2469,1364,2487,284,clothing mixed
+meshpart455,clothing,noble,5714,1360,2202,285,Torso clothing
+torso,clothing,noble,734,359,714,286,Torso clothing
+meshpart393,clothing,officerDress,9017,1863,3358,287,Torso clothing
+meshpart67,clothing,officerDress,6719,1928,3563,288,Torso clothing
+legright,clothing,pants,526,380,752,289,Paired pants
+meshpart529,clothing,pants,696,153,271,290,Lower clothing
+r6_male.003,clothing,pants,308,218,384,291,Paired pants
+meshpart545,clothing,pirate,20796,4729,7486,292,clothing mixed
+handle_44,clothing,priestRobe,4025,2440,3962,293,clothing mixed
+meshpart637,clothing,priestRobe,1492,1128,2212,294,clothing mixed
+meshpart392,clothing,princessDress,9390,1987,3862,295,Torso clothing
+meshpart458,clothing,qipao,3714,1137,2116,296,Lower clothing
+meshpart502,clothing,qipao,2631,611,1172,297,Lower clothing
+meshpart596,clothing,qipao,2688,1805,3086,298,Lower clothing
+meshpart404,clothing,robe,3461,1049,1994,299,Single sleeve
+meshpart405,clothing,robe,2170,599,1194,300,Single sleeve
+r6_male_001,clothing,robe,292,181,306,301,Torso clothing
+rig.002,clothing,robe,1036,726,1416,302,Torso clothing
+meshpart185,clothing,royal,3981,1969,3810,303,clothing mixed
+meshpart372,clothing,sailorUniform,3200,1422,2398,304,clothing mixed
+handle_56,clothing,samurai,2942,1992,3522,305,clothing mixed
+handle_57,clothing,schoolUniform,2897,1997,3968,306,clothing mixed
+meshpart433,clothing,schoolUniform,3544,1668,3456,307,clothing mixed
+meshpart434,clothing,schoolUniform,3700,2087,3976,308,clothing mixed
+meshpart435,clothing,schoolUniform,3534,2012,4000,309,clothing mixed
+meshpart568,clothing,schoolUniform,7931,1524,3016,310,Torso clothing
+meshpart618,clothing,schoolUniform,817,522,1008,311,clothing mixed
+meshpart658,clothing,schoolUniform,3557,2148,3940,312,Torso clothing
+meshpart69,clothing,schoolUniform,3335,2024,3922,313,Torso clothing
+meshpart241,clothing,sciFi,10520,2462,3889,314,clothing mixed
+meshpart569,clothing,sciFi,4749,1072,2128,315,Torso clothing
+meshpart602,clothing,sciFi,2189,1093,2132,316,clothing mixed
+meshpart460,clothing,shrineMaiden,6634,2080,3892,317,Torso clothing
+meshpart484,clothing,shrineMaiden,8798,2099,3979,318,clothing mixed
+meshpart463,clothing,skirt,339,105,192,319,Lower clothing
+meshpart464,clothing,skirt,339,105,192,320,Lower clothing
+r6_male.005,clothing,skirt,188,155,250,321,Lower clothing
+handle_38,clothing,streetwear,2417,1989,3894,322,clothing mixed
+handle_39,clothing,streetwear,2634,2229,3988,323,clothing mixed
+handle_43,clothing,streetwear,3898,2195,3878,324,clothing mixed
+handle_46,clothing,streetwear,1724,1092,2128,325,clothing mixed
+handle_55,clothing,streetwear,3042,1822,3443,326,clothing mixed
+meshpart139,clothing,streetwear,4878,1302,2484,327,Torso clothing
+meshpart186,clothing,streetwear,4194,1618,3118,328,clothing mixed
+meshpart436,clothing,streetwear,2758,2070,3999,329,clothing mixed
+meshpart547,clothing,streetwear,3489,2071,3576,330,clothing mixed
+meshpart609,clothing,streetwear,2037,1107,2055,331,clothing mixed
+meshpart610,clothing,streetwear,2313,1034,2002,332,clothing mixed
+meshpart616,clothing,streetwear,3206,1511,2941,333,clothing mixed
+meshpart636,clothing,streetwear,2256,1417,2711,334,clothing mixed
+meshpart648,clothing,streetwear,9675,2037,3956,335,clothing mixed
+handle_51,clothing,suit,2896,2163,3999,336,clothing mixed
+meshpart215,clothing,suit,4034,1895,3668,337,clothing mixed
+meshpart570,clothing,suit,2068,1516,2650,338,clothing mixed
+meshpart586,clothing,suit,4094,1818,3530,339,clothing mixed
+meshpart622,clothing,suit,3304,2011,3999,340,clothing mixed
+meshpart635,clothing,suit,2319,1250,2440,341,clothing mixed
+meshpart495,clothing,techwear,8091,2530,3830,342,Torso clothing
+meshpart499,clothing,techwear,6458,1991,3143,343,Torso clothing
+handle_45,clothing,tribal,3350,1975,3468,344,clothing mixed
+handle_48,clothing,uniformCoat,2874,1352,2538,345,clothing mixed
+meshpart182,clothing,uniformCoat,10584,2296,3991,346,clothing mixed
+meshpart590,clothing,uniformCoat,2579,996,1876,347,clothing mixed
+meshpart601,clothing,uniformCoat,2998,1537,2930,348,clothing mixed
+handle_47,clothing,winterCoat,2922,1336,2508,349,clothing mixed
+handle_40,clothing,workwear,2610,2032,3878,350,clothing mixed
+head,face,Face surface,477,425,846,351,Head surface
+meshpart119,face,Face surface,1402,360,716,352,Head surface
+meshpart120,face,Face surface,1469,503,916,353,Head surface
+meshpart121,face,Face surface,2297,544,1019,354,Head surface
+meshpart122,face,Face surface,971,425,846,355,Head surface
+meshpart123,face,Face surface,610,425,846,356,Head surface
+meshpart147,face,Face surface,971,425,846,357,Head surface
+meshpart148,face,Face surface,2278,501,946,358,Head surface
+meshpart150,face,Face surface,2221,490,935,359,Head surface
+meshpart151,face,Face surface,531,486,931,360,Head surface
+meshpart152,face,Face surface,1021,453,870,361,Head surface
+meshpart153,face,Face surface,795,346,658,362,Head surface
+meshpart155,face,Face surface,2124,726,1448,363,Head surface
+meshpart156,face,Face surface,601,482,928,364,Head surface
+meshpart220,face,Face surface,1645,425,846,365,Head surface
+meshpart228,face,Face surface,1114,468,820,366,Head surface
+meshpart229,face,Face surface,1188,509,861,367,Head surface
+meshpart230,face,Face surface,1458,666,1011,368,Head surface
+meshpart231,face,Face surface,1146,478,830,369,Head surface
+meshpart232,face,Face surface,1091,447,799,370,Head surface
+meshpart233,face,Face surface,1324,422,832,371,Head surface
+meshpart234,face,Face surface,966,360,716,372,Head surface
+meshpart391,face,Face surface,739,425,846,373,Head surface
+meshpart407,face,Face surface,1298,408,804,374,Head surface
+meshpart408,face,Face surface,890,362,720,375,Head surface
+meshpart409,face,Face surface,3841,817,1584,376,Head surface
+meshpart410,face,Face surface,3841,817,1584,377,Head surface
+meshpart411,face,Face surface,4714,1484,2903,378,Head surface
+meshpart412,face,Face surface,1775,776,1584,379,Head surface
+meshpart413,face,Face surface,894,332,660,380,Head surface
+meshpart414,face,Face surface,2129,935,1713,381,Head surface
+meshpart415,face,Face surface,1324,421,832,382,Head surface
+meshpart416,face,Face surface,1854,762,1520,383,Head surface
+meshpart418,face,Face surface,1536,504,992,384,Head surface
+meshpart475,face,Face surface,1136,480,832,385,Head surface
+meshpart555,face,Face surface,664,545,991,386,Head surface
+meshpart556,face,Face surface,1349,430,848,387,Head surface
+meshpart557,face,Face surface,1854,762,1520,388,Head surface
+meshpart558,face,Face surface,2582,1006,1979,389,Head surface
+meshpart559,face,Face surface,1185,459,811,390,Head surface
+meshpart561,face,Face surface,529,360,716,391,Head surface
+meshpart562,face,Face surface,1671,883,1677,392,Head surface
+meshpart563,face,Face surface,560,515,960,393,Head surface
+meshpart564,face,Face surface,875,425,846,394,Head surface
+meshpart565,face,Face surface,1542,520,1012,395,Head surface
+meshpart566,face,Face surface,556,511,956,396,Head surface
+meshpart566-2,face,Face surface,556,511,956,397,Head surface
+meshpart567,face,Face surface,1570,522,1028,398,Head surface
+meshpart575,face,Face surface,971,425,846,399,Head surface
+meshpart589,face,Face surface,1263,433,785,400,Head surface
+meshpart59,face,Face surface,1506,486,952,401,Head surface
+meshpart613,face,Face surface,953,425,846,402,Head surface
+meshpart63,face,Face surface,1956,722,1440,403,Head surface
+meshpart82,face,Face surface,2045,722,1440,404,Head surface
+meshpart83,face,Face surface,1601,532,1064,405,Head surface
+meshpart91,face,Face surface,1452,722,1440,406,Head surface
+meshpart92,face,Face surface,1708,777,1584,407,Head surface
+meshpart93,face,Face surface,1708,777,1584,408,Head surface
+meshpart94,face,Face surface,1708,777,1584,409,Head surface
+meshpart95,face,Face surface,1708,777,1584,410,Head surface
+r6_male.001,face,Face surface,855,441,1008,411,Head surface
+rig.003,face,Face surface,464,425,846,412,Head surface
+meshpart149,face,Head with extras,5159,1906,3707,413,Head surface
+meshpart154,face,Head with extras,2547,1057,2047,414,Head surface
+meshpart174,face,Head with extras,4688,1976,3937,415,Head assembly
+meshpart221,face,Head with extras,5408,1702,3273,416,Head assembly
+meshpart222,face,Head with extras,3898,2049,3998,417,Head assembly
+meshpart223,face,Head with extras,7780,1837,3612,418,Head assembly
+meshpart224,face,Head with extras,7211,1962,3840,419,Head assembly
+meshpart225,face,Head with extras,7150,2069,3981,420,Head assembly
+meshpart226,face,Head with extras,8032,1764,3319,421,Head assembly
+meshpart227,face,Head with extras,9608,1825,3644,422,Head assembly
+meshpart253,face,Head with extras,8676,1962,3844,423,Head assembly
+meshpart419,face,Head with extras,8148,2070,3991,424,Head assembly
+meshpart420,face,Head with extras,7444,1986,3833,425,Head assembly
+meshpart421,face,Head with extras,6561,2240,3228,426,Head assembly
+meshpart422,face,Head with extras,8980,2048,3961,427,Head assembly
+meshpart423,face,Head with extras,9003,1933,3769,428,Head assembly
+meshpart424,face,Head with extras,6560,1916,3743,429,Head assembly
+meshpart425,face,Head with extras,8439,2055,3992,430,Head assembly
+meshpart426,face,Head with extras,7009,2039,3998,431,Head assembly
+meshpart427,face,Head with extras,7006,2039,3998,432,Head assembly
+meshpart428,face,Head with extras,4661,2073,3999,433,Head assembly
+meshpart429,face,Head with extras,3316,1808,3608,434,Head assembly
+meshpart450,face,Head with extras,2865,1805,3402,435,Head assembly
+meshpart451,face,Head with extras,3384,1271,1569,436,Head surface
+meshpart479,face,Head with extras,2006,1399,2527,437,Head assembly
+meshpart480,face,Head with extras,9380,2067,3884,438,Head assembly
+meshpart60,face,Head with extras,8060,2026,3935,439,Head assembly
+meshpart61,face,Head with extras,9095,1788,3461,440,Head assembly
+meshpart614,face,Head with extras,8270,1939,3778,441,Head assembly
+meshpart62,face,Head with extras,10900,2184,3994,442,Head assembly
+meshpart64,face,Head with extras,4911,2040,3954,443,Head assembly
+meshpart65,face,Head with extras,2611,1083,2053,444,Head surface
+meshpart81,face,Head with extras,3166,788,1526,445,Head surface
+meshpart96,face,Head with extras,3652,1079,2186,446,Head surface
+meshpart97,face,Head with extras,8816,2091,3846,447,Head surface
+head_hair,hair,Long fall,1425,682,1208,448,Hair
+meshpart161,hair,Long fall,3608,1946,3980,449,Hair
+meshpart162,hair,Long fall,11059,2539,3997,450,Hair
+meshpart165,hair,Long fall,5382,1050,2309,451,Hair
+meshpart168,hair,Long fall,3979,2053,3968,452,Hair
+meshpart245,hair,Long fall,9749,2169,3995,453,Hair
+meshpart250,hair,Long fall,2726,2060,3900,454,Hair
+meshpart251,hair,Long fall,3901,2197,3999,455,Hair
+meshpart252,hair,Long fall,2033,1175,2447,456,Hair
+meshpart296,hair,Long fall,11586,1879,3995,457,Hair
+meshpart297,hair,Long fall,6651,1280,2510,458,Hair
+meshpart300,hair,Long fall,9281,2035,3977,459,Hair
+meshpart317,hair,Long fall,11064,2093,3987,460,Hair
+meshpart323,hair,Long fall,8890,2215,3936,461,Hair
+meshpart324,hair,Long fall,9875,2135,3997,462,Hair
+meshpart326,hair,Long fall,11336,2072,3980,463,Hair
+meshpart338,hair,Long fall,7693,1812,3958,464,Hair
+meshpart342,hair,Long fall,11177,2059,4000,465,Hair
+meshpart345,hair,Long fall,3825,1945,3958,466,Hair
+meshpart347,hair,Long fall,4284,3522,3999,467,Hair
+meshpart471,hair,Long fall,8313,2138,3966,468,Hair
+meshpart514,hair,Long fall,11424,2363,3995,469,Hair
+meshpart525,hair,Long fall,10453,2020,3758,470,Hair
+meshpart552,hair,Long fall,7101,2078,3701,471,Hair
+meshpart611,hair,Long fall,4059,2031,3807,472,Hair
+meshpart612,hair,Long fall,8576,2315,3958,473,Hair
+meshpart615,hair,Long fall,9164,1753,3500,474,Hair
+meshpart79,hair,Long fall,1185,868,1722,475,Hair
+meshpart80,hair,Long fall,6820,1473,2858,476,Hair
+meshpart85,hair,Long fall,9990,1568,3990,477,Hair
+meshpart87,hair,Long fall,4630,1064,2112,478,Hair
+meshpart88,hair,Long fall,6882,2052,3943,479,Hair
+nurbspath_001.001,hair,Long fall,1262,476,970,480,Hair
+meshpart315,hair,Ornamented hair,11092,3436,3962,481,Hair
+meshpart318,hair,Ornamented hair,6976,1899,3941,482,Hair
+meshpart319,hair,Ornamented hair,11311,2040,3997,483,Hair
+meshpart319-2,hair,Ornamented hair,11311,2040,3997,484,Hair
+meshpart328,hair,Ornamented hair,2800,1931,3794,485,Hair
+meshpart329,hair,Ornamented hair,11064,2045,3999,486,Hair
+meshpart331,hair,Ornamented hair,9907,1685,3965,487,Hair
+meshpart331-2,hair,Ornamented hair,9907,1685,3965,488,Hair
+meshpart333,hair,Ornamented hair,11215,2028,3945,489,Hair
+meshpart333-2,hair,Ornamented hair,11215,2028,3945,490,Hair
+meshpart339,hair,Ornamented hair,6034,3563,3999,491,Hair
+meshpart341,hair,Ornamented hair,8827,1919,3776,492,Hair
+meshpart160,hair,Short layers,3996,1960,3977,493,Hair
+meshpart163,hair,Short layers,6811,1275,2411,494,Hair
+meshpart164,hair,Short layers,2986,1791,3481,495,Hair
+meshpart249,hair,Short layers,10011,2001,3803,496,Hair
+meshpart254,hair,Short layers,8522,1548,3085,497,Hair
+meshpart255,hair,Short layers,7090,2252,3960,498,Hair
+meshpart288,hair,Short layers,4552,888,1626,499,Hair
+meshpart289,hair,Short layers,6750,2015,3995,500,Hair
+meshpart290,hair,Short layers,8537,1501,2994,501,Hair
+meshpart291,hair,Short layers,7126,1538,3056,502,Hair
+meshpart291-2,hair,Short layers,7126,1538,3056,503,Hair
+meshpart292,hair,Short layers,2830,549,1094,504,Hair
+meshpart293,hair,Short layers,4994,937,1844,505,Hair
+meshpart298,hair,Short layers,584,412,820,506,Hair
+meshpart299,hair,Short layers,8290,2325,3994,507,Hair
+meshpart302,hair,Short layers,6924,1312,2557,508,Hair
+meshpart303,hair,Short layers,10733,2052,3995,509,Hair
+meshpart305,hair,Short layers,3206,1984,3877,510,Hair
+meshpart306,hair,Short layers,7386,1605,3013,511,Hair
+meshpart307,hair,Short layers,11122,2046,3993,512,Hair
+meshpart310,hair,Short layers,11027,2026,3959,513,Hair
+meshpart311,hair,Short layers,10072,1997,3961,514,Hair
+meshpart322,hair,Short layers,10983,2070,3996,515,Hair
+meshpart325,hair,Short layers,10962,2070,3998,516,Hair
+meshpart335,hair,Short layers,11437,2174,3999,517,Hair
+meshpart336,hair,Short layers,10815,2970,3948,518,Hair
+meshpart472,hair,Short layers,8544,2379,3998,519,Hair
+meshpart474,hair,Short layers,8764,2369,3964,520,Hair
+meshpart515,hair,Short layers,10421,2198,3997,521,Hair
+meshpart520,hair,Short layers,9263,1702,3328,522,Hair
+meshpart521,hair,Short layers,5017,1289,2524,523,Hair
+meshpart551,hair,Short layers,7143,2029,3916,524,Hair
+meshpart90,hair,Short layers,4413,2023,3989,525,Hair
+meshpart167,hair,Ties and braids,7111,1826,3665,526,Hair
+meshpart294,hair,Ties and braids,6803,1615,3214,527,Hair
+meshpart295,hair,Ties and braids,6948,1829,3647,528,Hair
+meshpart301,hair,Ties and braids,2312,1237,2220,529,Hair
+meshpart308,hair,Ties and braids,10021,2070,3976,530,Hair
+meshpart309,hair,Ties and braids,11017,2048,4000,531,Hair
+meshpart316,hair,Ties and braids,3361,2139,3999,532,Hair
+meshpart320,hair,Ties and braids,10717,2060,3956,533,Hair
+meshpart321,hair,Ties and braids,10471,2536,3999,534,Hair
+meshpart327,hair,Ties and braids,11078,3556,3959,535,Hair
+meshpart330,hair,Ties and braids,11195,1970,3999,536,Hair
+meshpart332,hair,Ties and braids,8453,1822,3544,537,Hair
+meshpart334,hair,Ties and braids,7574,1851,3762,538,Hair
+meshpart334-2,hair,Ties and braids,7574,1851,3762,539,Hair
+meshpart337,hair,Ties and braids,4942,2211,3998,540,Hair
+meshpart340,hair,Ties and braids,10945,2122,3991,541,Hair
+meshpart343,hair,Ties and braids,11217,2033,3992,542,Hair
+meshpart344,hair,Ties and braids,10946,2071,3989,543,Hair
+meshpart346,hair,Ties and braids,3822,1894,3920,544,Hair
+meshpart346-2,hair,Ties and braids,3822,1894,3920,545,Hair
+meshpart473,hair,Ties and braids,8549,2139,3976,546,Hair
+meshpart550,hair,Ties and braids,4909,1999,3884,547,Hair
+meshpart66,hair,Ties and braids,7595,1968,3937,548,Hair
+meshpart84,hair,Ties and braids,1670,1343,2544,549,Hair
+meshpart86,hair,Ties and braids,10073,2054,3985,550,Hair
+meshpart89,hair,Ties and braids,5495,1190,2320,551,Hair
+meshpart492,nonblocky,Fitted garment,10647,2370,3999,552,nonblocky mixed
+meshpart494,nonblocky,Fitted garment,8074,1758,2915,553,nonblocky mixed
+meshpart497,nonblocky,Fitted garment,9853,2596,3980,554,nonblocky mixed
+meshpart510,nonblocky,Fitted garment,6263,1302,2287,555,nonblocky mixed
+meshpart511,nonblocky,Fitted garment,3655,494,1827,556,nonblocky mixed
+meshpart512,nonblocky,Fitted garment,5014,1060,1879,557,nonblocky mixed
+meshpart513,nonblocky,Fitted garment,10836,3034,3977,558,nonblocky mixed
+meshpart516,nonblocky,Fitted garment,7476,1699,3025,559,nonblocky mixed
+meshpart517,nonblocky,Fitted garment,9922,2067,3998,560,nonblocky mixed
+meshpart518,nonblocky,Fitted garment,7077,1441,2787,561,nonblocky mixed
+meshpart519,nonblocky,Fitted garment,10870,2812,3996,562,nonblocky mixed
+meshpart522,nonblocky,Fitted garment,10792,2059,3995,563,nonblocky mixed
+meshpart523,nonblocky,Fitted garment,9920,2393,3978,564,nonblocky mixed
+meshpart524,nonblocky,Fitted garment,10806,2282,4000,565,nonblocky mixed
+meshpart526,nonblocky,Fitted garment,4892,553,1980,566,nonblocky mixed
+meshpart527,nonblocky,Fitted garment,7283,1405,2574,567,nonblocky mixed
+meshpart528,nonblocky,Fitted garment,9356,1888,3205,568,nonblocky mixed
+meshpart532,nonblocky,Fitted garment,10304,2179,3932,569,nonblocky mixed
+meshpart532-2,nonblocky,Fitted garment,10304,2179,3932,570,nonblocky mixed
+meshpart533,nonblocky,Fitted garment,8358,1820,3336,571,nonblocky mixed
+meshpart534,nonblocky,Fitted garment,9225,2106,3741,572,nonblocky mixed
+meshpart537,nonblocky,Fitted garment,5953,1234,2325,573,nonblocky mixed
+meshpart539,nonblocky,Fitted garment,11630,2605,3984,574,nonblocky mixed
+meshpart581,nonblocky,Fitted garment,10856,2091,3923,575,nonblocky mixed
+meshpart582,nonblocky,Fitted garment,8947,1617,3078,576,nonblocky mixed
+handle_35,nonblocky,bodysuit,9444,2133,3998,577,nonblocky mixed
+meshpart109,nonblocky,fantasyDress,10967,2263,3973,578,nonblocky mixed
+meshpart535,nonblocky,fantasyDress,11227,2967,3998,579,nonblocky mixed
+meshpart107,nonblocky,fantasyVest,10046,2199,3886,580,nonblocky mixed
+meshpart583,nonblocky,fantasyVest,10512,2177,3837,581,nonblocky mixed
+meshpart106,nonblocky,gothic,10412,2159,3654,582,nonblocky mixed
+meshpart597,nonblocky,longCoat,11083,3462,4000,583,nonblocky mixed
+meshpart199,nonblocky,officerDress,3236,2397,3934,584,nonblocky mixed
+meshpart584,nonblocky,shorts,3937,848,1600,585,nonblocky mixed
+meshpart536,nonblocky,skirt,8605,1775,3188,586,nonblocky mixed
+meshpart538,nonblocky,skirt,7804,1892,3604,587,nonblocky mixed
+meshpart580,weapon,outside atlas,4608,4226,4000,588,weapon mixed
+meshpart578,weapon,outside atlas,4551,4279,3997,589,weapon mixed
+meshpart579,weapon,outside atlas,10511,2230,3995,590,weapon mixed
+meshpart577,weapon,outside atlas,3151,1829,3258,591,weapon mixed
+meshpart576,weapon,outside atlas,9359,2059,3884,592,weapon mixed
+meshpart574,weapon,outside atlas,3232,1429,2808,593,weapon mixed
+meshpart573,weapon,outside atlas,2124,1166,2217,594,weapon mixed
+meshpart572,weapon,outside atlas,1064,462,668,595,weapon mixed
+meshpart554,weapon,outside atlas,3414,2771,3984,596,weapon mixed
+meshpart553,weapon,outside atlas,4300,1854,3508,597,weapon mixed
+meshpart105,weapon,outside atlas,4076,1156,2068,598,weapon mixed
+meshpart465,weapon,outside atlas,3241,2061,3754,599,weapon mixed
+meshpart417,cloak,outside atlas,3487,746,1488,600,Cloak
+meshpart284,cloak,outside atlas,5842,3796,7568,601,Cloak
+meshpart283,weapon,outside atlas,7053,2048,3960,602,weapon mixed
+meshpart282,weapon,outside atlas,2914,1772,3542,603,weapon mixed
+meshpart281,weapon,outside atlas,11014,3160,3956,604,weapon mixed
+meshpart280,weapon,outside atlas,4368,2318,3812,605,weapon mixed
+meshpart279,weapon,outside atlas,7173,1723,3416,606,weapon mixed
+meshpart278,weapon,outside atlas,3140,1864,3720,607,weapon mixed
+meshpart277,weapon,outside atlas,8533,2349,3983,608,weapon mixed
+meshpart276,weapon,outside atlas,5766,2423,3947,609,weapon mixed
+meshpart275,weapon,outside atlas,3014,1162,1890,610,weapon mixed
+meshpart274,weapon,outside atlas,10595,2180,3982,611,weapon mixed
+meshpart273,weapon,outside atlas,4041,1955,3848,612,weapon mixed
+meshpart272,weapon,outside atlas,2612,556,1016,613,weapon mixed
+meshpart271,weapon,outside atlas,5334,2212,3905,614,weapon mixed
+meshpart270,weapon,outside atlas,7501,2067,3999,615,weapon mixed
+meshpart269,weapon,outside atlas,10834,4356,7908,616,weapon mixed
+meshpart268,weapon,outside atlas,17602,4466,7886,617,weapon mixed
+meshpart267,weapon,outside atlas,4510,1419,2704,618,weapon mixed
+meshpart266,weapon,outside atlas,4003,1592,2934,619,weapon mixed
+meshpart265,weapon,outside atlas,3591,2184,3968,620,weapon mixed
+meshpart264,weapon,outside atlas,3550,2423,3803,621,weapon mixed
+meshpart263,weapon,outside atlas,10692,2160,3786,622,weapon mixed
+meshpart262,weapon,outside atlas,3221,1558,2817,623,weapon mixed
+meshpart261,weapon,outside atlas,4546,1928,3608,624,weapon mixed
+meshpart260,weapon,outside atlas,1194,384,762,625,weapon mixed
+meshpart259,weapon,outside atlas,3836,2004,4000,626,weapon mixed
+meshpart258,weapon,outside atlas,2334,890,1610,627,weapon mixed
+meshpart257,weapon,outside atlas,3490,970,1578,628,weapon mixed
+meshpart256,weapon,outside atlas,6116,1817,3244,629,weapon mixed
+meshpart248,weapon,outside atlas,3139,923,1816,630,weapon mixed
+meshpart247,weapon,outside atlas,9815,2288,3999,631,weapon mixed
+meshpart246,weapon,outside atlas,21114,4004,7760,632,weapon mixed
+meshpart244,weapon,outside atlas,17318,4316,7984,633,weapon mixed
+meshpart242,weapon,outside atlas,9159,2159,3999,634,weapon mixed
+meshpart240,cloak,outside atlas,10914,2045,3832,635,Cloak
+meshpart239,cloak,outside atlas,10259,1449,3999,636,Cloak
+meshpart238,cloak,outside atlas,10264,2004,3994,637,Cloak
+meshpart237,cloak,outside atlas,1503,1019,2034,638,Cloak
+meshpart236,cloak,outside atlas,9123,2024,3996,639,Cloak
+meshpart216,cloak,outside atlas,4310,2933,5106,640,Cloak
+meshpart197,clothing,outside atlas,5443,2239,3995,641,clothing mixed
+meshpart183,clothing,outside atlas,2988,2442,3999,642,clothing mixed
+meshpart138,weapon,outside atlas,1538,802,1604,643,weapon mixed
+meshpart137,weapon,outside atlas,2926,788,1300,644,weapon mixed
+meshpart136,weapon,outside atlas,2199,626,1137,645,weapon mixed
+meshpart135,weapon,outside atlas,9690,2142,3906,646,weapon mixed
+meshpart134,weapon,outside atlas,4424,1990,3738,647,weapon mixed
+meshpart133,weapon,outside atlas,5422,1319,2370,648,weapon mixed
+meshpart132,weapon,outside atlas,2882,1138,2188,649,weapon mixed
+meshpart131,weapon,outside atlas,4882,1453,2520,650,weapon mixed
+meshpart130,weapon,outside atlas,8930,2225,3930,651,weapon mixed
+meshpart129,weapon,outside atlas,9657,3650,4000,652,weapon mixed
+meshpart126,weapon,outside atlas,5579,1625,2968,653,weapon mixed
+meshpart124,weapon,outside atlas,6853,3132,3942,654,weapon mixed
+meshpart73,hair,outside atlas,3818,910,1840,655,Hair tag outside atlas
+greygun,clothing,outside atlas,1612,835,1690,656,Prop
+whitegun,clothing,outside atlas,1620,835,1690,657,Prop
+torso_shoulder_pads,clothing,outside atlas,482,470,748,658,Shoulder pads
+plane.002,clothing,outside atlas,1020,754,1504,659,Other or ambiguous
+rightpistol,clothing,outside atlas,3994,1748,3512,660,Prop
+nurbspath,clothing,outside atlas,4290,2698,4648,661,Other or ambiguous
+meshpart588,weapon,outside atlas,1340,472,844,662,weapon mixed
+meshpart587,weapon,outside atlas,5011,1765,3324,663,weapon mixed

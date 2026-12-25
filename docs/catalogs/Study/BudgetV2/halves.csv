@@ -1,0 +1,117 @@
+part,id,indexed,positions,tri,cut_faces
+Anatomy arm X+,meshpart115,767,478,948,0
+Anatomy arm X-,meshpart115,767,478,948,0
+Anatomy arm X+,meshpart390,1342,352,682,0
+Anatomy arm X-,meshpart390,1342,352,682,0
+Anatomy arm X+,meshpart396,792,665,1231,0
+Anatomy arm X-,meshpart396,792,665,1231,0
+Anatomy arm X+,meshpart402,1896,564,1004,0
+Anatomy arm X-,meshpart402,1896,564,1004,0
+Anatomy arm X+,meshpart443,303,221,438,0
+Anatomy arm X-,meshpart443,303,221,438,0
+Anatomy arm X+,meshpart446,878,233,462,0
+Anatomy arm X-,meshpart446,878,233,462,0
+Anatomy arm X+,meshpart449,4752,1270,2518,0
+Anatomy arm X-,meshpart449,4752,1270,2518,0
+Armor arm X+,handle13,1306,423,764,0
+Armor arm X-,handle13,1306,423,764,0
+Armor arm X+,handle16,1382,778,1524,0
+Armor arm X-,handle16,1382,778,1524,0
+Armor arm X+,handle19,5045,1127,1864,0
+Armor arm X-,handle19,5045,1127,1864,0
+Armor arm X+,handle23,3544,1113,2160,0
+Armor arm X-,handle23,3544,1113,2160,0
+Armor arm X+,handle26,2211,810,1404,0
+Armor arm X-,handle26,2211,810,1404,0
+Armor arm X+,handle3,5054,1049,2018,0
+Armor arm X-,handle3,5054,1049,2018,0
+Armor arm X+,handle32,2546,1252,2476,0
+Armor arm X-,handle32,2546,1252,2476,0
+Armor arm X+,handle6_2,1314,279,472,0
+Armor arm X-,handle6_2,1314,279,472,0
+Armor arm X+,meshpart208,1118,617,1150,0
+Armor arm X-,meshpart208,1118,617,1150,0
+Armor arm X+,meshpart640,915,449,892,0
+Armor arm X-,meshpart640,915,449,892,0
+Armor arm X+,meshpart643,2313,1374,2688,0
+Armor arm X-,meshpart643,2313,1374,2688,0
+Armor arm X+,meshpart646,4624,2088,3464,0
+Armor arm X-,meshpart646,874,563,990,0
+Armor arm X+,meshpart651,1126,894,1610,0
+Armor arm X-,meshpart651,1126,894,1610,0
+Sleeve X+,armright,454,301,598,0
+Sleeve X-,armright,454,301,598,0
+Sleeve X+,meshpart350,376,282,510,0
+Sleeve X-,meshpart350,376,282,510,0
+Sleeve X+,meshpart352,373,264,490,0
+Sleeve X-,meshpart352,373,264,490,0
+Sleeve X+,meshpart368,2715,814,1386,0
+Sleeve X-,meshpart368,2715,814,1386,0
+Sleeve X+,meshpart378,379,112,216,0
+Sleeve X-,meshpart378,379,112,216,0
+Sleeve X+,meshpart387,1651,363,662,0
+Sleeve X-,meshpart387,1651,363,662,0
+Sleeve X+,meshpart399,4742,905,1696,0
+Sleeve X-,meshpart399,4742,905,1696,0
+Sleeve X+,meshpart457,777,255,492,0
+Sleeve X-,meshpart457,777,255,492,0
+Sleeve X+,meshpart462,675,242,480,0
+Sleeve X-,meshpart462,675,242,480,0
+Sleeve X+,meshpart478,957,784,1508,0
+Sleeve X-,meshpart478,957,784,1508,0
+Sleeve X+,meshpart483,2238,720,1138,0
+Sleeve X-,meshpart483,2238,720,1138,0
+Sleeve X+,meshpart498,6893,1966,3514,0
+Sleeve X-,meshpart498,6893,1966,3514,0
+Sleeve X+,meshpart501,3269,859,1481,0
+Sleeve X-,meshpart501,3269,859,1481,0
+Sleeve X+,meshpart505,2857,787,1248,0
+Sleeve X-,meshpart505,2857,787,1248,0
+Sleeve X+,meshpart508,3579,851,1642,0
+Sleeve X-,meshpart508,3579,851,1642,0
+Sleeve X+,meshpart549,261,189,320,0
+Sleeve X-,meshpart549,261,189,320,0
+Sleeve X+,meshpart657,524,248,712,0
+Sleeve X-,meshpart657,524,248,712,0
+Sleeve X+,meshpart71,1936,584,1051,0
+Sleeve X-,meshpart71,1454,432,765,0
+Sleeve X+,rig.004,718,539,960,0
+Sleeve X-,rig.004,718,539,960,0
+Sleeve X+,meshpart384,433,116,218,0
+Sleeve X-,meshpart384,433,116,218,0
+Sleeve X+,w1,9397,1996,3776,0
+Sleeve X-,w1,9397,1996,3776,0
+Sleeve X+,meshpart357,3545,904,1804,0
+Sleeve X-,meshpart357,3545,904,1804,0
+Sleeve X+,meshpart360,549,125,246,0
+Sleeve X-,meshpart360,549,125,246,0
+Sleeve X+,meshpart469,1255,393,768,0
+Sleeve X-,meshpart469,1255,393,768,0
+Sleeve X+,meshpart487,1682,489,918,0
+Sleeve X-,meshpart487,1682,489,918,0
+Sleeve X+,meshpart489,6755,1410,2758,0
+Sleeve X-,meshpart489,6755,1410,2758,0
+Sleeve X+,meshpart592,562,275,524,0
+Sleeve X-,meshpart592,562,275,524,0
+Sleeve X+,meshpart171,3263,713,1372,0
+Sleeve X-,meshpart171,3263,713,1372,0
+Sleeve X+,meshpart287,1324,550,1000,0
+Sleeve X-,meshpart287,1324,550,1000,0
+Sleeve X+,meshpart488,1743,1211,2155,0
+Sleeve X-,meshpart488,1743,1211,2155,0
+Sleeve X+,meshpart542,753,256,476,0
+Sleeve X-,meshpart542,753,256,476,0
+Sleeve X+,meshpart77,1517,413,792,0
+Sleeve X-,meshpart77,4130,873,1704,0
+Sleeve X+,r6_male_009.001,330,207,400,0
+Sleeve X-,r6_male_009.001,330,207,400,0
+Sleeve X+,r6_male.002,55,37,66,16
+Sleeve X-,r6_male.002,65,37,66,16
+Pants leg X+,meshpart173,1932,654,1174,116
+Pants leg X-,meshpart173,1932,654,1174,116
+Pants leg X+,meshpart159,2093,771,1430,138
+Pants leg X-,meshpart159,2086,771,1430,138
+Pants leg X+,legright,299,222,376,132
+Pants leg X-,legright,299,222,376,132
+Pants leg X+,r6_male.003,180,132,192,78
+Pants leg X-,r6_male.003,180,132,192,78

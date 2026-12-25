@@ -1,0 +1,240 @@
+"""Put a reference drawing onto the model: calibrate each view with the head as the ruler, read points in studs, overlay, score, and place the views in Blender.
+    from hair_ref import Sheet
+    r = Sheet('sheet.png', hair='dark')                       # 'dark', 'light', 'color' (hair is the only strong colour) or a list of (r,g,b); level moves the threshold
+    r.view('face',  c=(192,221), s=(105,115), frame=(70,85,320,378), ignore=[[(x,y),...]])   # c: pixel of head centre, s: pixels per stud across and up
+    r.view('right', ...); r.view('nape', ...)
+    r.ruled('face','read.png')      picture with a stud grid: type every point from this one
+    r.score(h, 'over.png')          overlap per view, red = missing, blue = too much
+    r.to_blender()                  the views as packed pictures round the model at true scale, plus one flat camera per view with the drawing laid over it
+Views: face looks at -Y (picture right = +x), right shows the +x side with the face to the left (picture right = +y), left has the face to the right, nape is the back (picture right = -x).
+turn: side drawings are rarely a true profile. If a lock on the far side shows in front of its twin on the near side, the drawing is turned toward the face: turn = asin(gap between the twins / distance between them across), measured on two pairs, usually 10 to 20 degrees.
+Head = 1.2 cube, centre at z 0. Needs numpy, and one of PIL, cv2 or Blender to open the picture."""
+import numpy as np
+from hairkit import Hair, _raster, _png, A
+AX={'face':(0,1),'nape':(0,-1),'right':(1,1),'left':(1,-1)}
+def _open(p):
+    try:
+        from PIL import Image; return np.asarray(Image.open(p).convert('RGB')).copy()
+    except ImportError: pass
+    try:
+        import cv2; return cv2.imread(p)[...,::-1].copy()
+    except ImportError: pass
+    import bpy; i=bpy.data.images.load(p); w,h=i.size; return (np.array(i.pixels[:]).reshape(h,w,-1)[::-1,:,:3]*255+.5).astype(np.uint8)
+def _grow(m,n):
+    for _ in range(n):
+        q=m.copy(); q[1:]|=m[:-1]; q[:-1]|=m[1:]; q[:,1:]|=m[:,:-1]; q[:,:-1]|=m[:,1:]; m=q
+    return m
+_shrink=lambda m,n: ~_grow(~m,n)
+def _poly(P,X,Y):
+    P=A(P); o=np.zeros(X.shape,bool)
+    for (x0,y0),(x1,y1) in zip(P,np.roll(P,-1,0)):
+        c=(y0>Y)!=(y1>Y); o^=c&(X<(x1-x0)*(Y-y0)/((y1-y0) if y1!=y0 else 1e-9)+x0)
+    return o
+class Sheet:
+    def __init__(s,path,hair='dark',tol=45,px=150,level=None,ink=None,reach=None):
+        """ink: for clean line art, brightness below which a pixel is outline (75 works). Outlines then belong to the hair, thin tips are followed to their very end and narrow notches stay open. Face and neck lines that touch the hair are followed too: cut them off with view(..., lines=[polygons]). reach: how many pixels a thin tip may stick out of the solid mass (26 with ink). path None: calibration only, no picture (see scripts/sheet_recipes.py)."""
+        if path is None:   # no picture: only the calibration, so that a recipe can rebuild itself from its stored pixel readings
+            s.im=np.full((4,4,3),255,np.uint8); s.mask=np.zeros((4,4),bool); s.px=px; s.V={}; return
+        s.im=_open(path); s.px=px; s.V={}; f=s.im.astype(int); lum=f.mean(2)
+        if isinstance(hair,str): m={'dark':lambda:lum<(level or 150),'light':lambda:lum>(level or 185),'color':lambda:(np.ptp(f,axis=2)>(level or 24))|((lum<ink) if ink else False)}[hair]()
+        else: m=np.min([np.abs(f-A(c)).max(2) for c in hair],0)<=tol
+        core=_grow(_shrink(m,2),2)                      # thin outlines and grid lines go, tips come back below
+        for _ in range(reach or (26 if ink else 8)): core=_grow(core,1)&m
+        if ink: s.mask=core; return
+        core=_grow(_shrink(core,1),1)                   # drops brows and strand lines that touch the hair
+        s.mask=_shrink(_grow(core,2),2)|core            # strand lines inside the hair are filled
+    def view(self,name,c,s,frame=None,ignore=(),turn=0,az=None,lines=()):
+        """name: face, right, left, nape, or any other name with az= the place of the viewer (0 face, 90 the +x side, 180 back), 35 for a 3/4 front view. lines: polygons round face and neck LINES that touch the hair, they are taken out of the hair mask. Never put one over hair."""
+        for P in lines: P=A(P); x0,y0=np.maximum(np.floor(P.min(0)).astype(int)-1,0); x1,y1=np.ceil(P.max(0)).astype(int)+1; X,Y=np.meshgrid(np.arange(x0,x1)+.5,np.arange(y0,y1)+.5); self.mask[y0:y1,x0:x1]&=~_poly(P,X,Y)
+        h,w=self.im.shape[:2]; phi=az if az is not None else {'face':0,'right':90-turn,'left':-90+turn,'nape':180}[name]; self.V[name]=dict(c=c,s=(s,s) if np.isscalar(s) else s,frame=frame or (0,0,w,h),ignore=[list(p) for p in ignore],turn=turn,az=phi); return self
+    def p(s,form,name,x,y,out=0,push=0,hug=None):
+        """a sheet pixel -> the point of the form you see there, as (azimuth, s, dx, dy, dz) for contour and peel. Outside the outline it stays where it was drawn.
+        push: studs away from the viewer along the line of sight. This view does not change, the others do: read a tip in the face view, then push it until the side view fits too. out: studs off the surface. hug: forget the depth of the form and lie this far from the axis of the head (bangs that rest on the forehead: .64)."""
+        v=s.V[name]; q=form.find(v['az'],(x-v['c'][0])/v['s'][0],(v['c'][1]-y)/v['s'][1])
+        if hug:
+            f=np.radians(v['az']); P=form.xyz(q)[0]; h=P[0]*np.cos(f)+P[1]*np.sin(f); d=np.sqrt(max(hug**2-h**2,0)); q=q.copy(); q[2]+=h*np.cos(f)+d*np.sin(f)-P[0]; q[3]+=h*np.sin(f)-d*np.cos(f)-P[1]
+        if push: f=np.radians(v['az']); q=q.copy(); q[2]-=push*np.sin(f); q[3]+=push*np.cos(f)
+        if out: q=q.copy(); a=A([q[0]]); t=np.clip(A([q[1]]),0,1); q[2:5]+=(form(a,t,out)-form(a,t))[0]
+        return q
+    def _two(s,form,name,x,y,other,x2):   # one point, seen at x,y here and at x2 in another view at the same height
+        return s.p2(form,(name,x,y),(other,x2,s.V[other]['c'][1]-(s.V[name]['c'][1]-y)/s.V[name]['s'][1]*s.V[other]['s'][1]))
+    def path(s,form,name,text,other=None):
+        """'x,y x,y x,y ...' in sheet pixels -> points for Hair.peel. x,y/x2 = the same point is at x2 in the view `other` (same height there), so its depth is known; without /x2 it lies on the form.
+            h.peel(f,r.path(f,'face','137,90/590 119,123/566 104,152/549 97,178/543 99,201/547','q34'),w=.1)"""
+        o=[]
+        for q in text.split(): p_,_,t=q.partition('/'); x,y=[float(v) for v in p_.split(',')]; o.append(s._two(form,name,x,y,other,float(t)) if t else s.p(form,name,x,y))
+        return o
+    def line(s,form,name,text,other=None):
+        """Follow the lower outline of the hair with your finger, picture left to right, and type what you pass, in sheet pixels: n x,y = notch, t x,y = tip, plain x,y = a point on the way. Returns the list for Hair.contour.
+        n x,y[x,y x,y] = the strand line above that notch, from the top down.
+        Depth, best way: x,y/x2 = you find the same point at x2 in the view `other`, at the same height (every point may have it, also those in brackets).
+        Depth, else by a mark for the next n and t until changed: {.1} = .1 studs away from the viewer, {-.1} toward him, {@.64} = resting on the head that far from its axis, {^.04} = lifted .04 off the form (flicks that pass over other hair), {0} = on the form. Points on the way blend between their notch and tip, a strand line starts on the form.
+            r.line(f,'face','n129,163[169,91 150,110] 118,177 t90,197 103,198 n134,188 130,200 t116,219 ...')
+            r.line(f,'face','n120,185/555[161,90 135,125/566 122,160/556] 121,200/557 t133,231/576 ...','q34')"""
+        import re
+        f=np.radians(s.V[name]['az']); ax=A([-np.sin(f),np.cos(f)]); k=0.; H=None; O=0.; K=[]; num=r'-?[\d.]+,-?[\d.]+(?:/-?[\d.]+)?'
+        def xy(q): p_,_,t=q.partition('/'); return [float(v) for v in p_.split(',')]+[float(t) if t else None]
+        def hug(x,y,R): P=form.xyz(s.p(form,name,x,y))[0]; Q=form.xyz(s.p(form,name,x,y,hug=R))[0]; return float((Q-P)[:2]@ax)   # how far this point sits behind the form, seen from here
+        def two(q): return s._two(form,name,q[0],q[1],other,q[2])
+        for m in re.finditer(r'\{([^}]*)\}|([nt]?)\s*('+num+r')(?:\[([^\]]*)\])?',text):
+            if m[1] is not None: d=m[1]; k,H,O=(0.,float(d[1:]),0.) if d[0]=='@' else (0.,None,float(d[1:])) if d[0]=='^' else (float(d),None,0.); continue
+            q=xy(m[3]); far=(form.xyz(two(q))[0]-form.xyz(s.p(form,name,*q[:2]))[0])[:2]@ax if q[2] is not None else hug(*q[:2],H) if H is not None else k
+            K.append([m[2],q,float(far) if m[2] else None,[xy(v) for v in m[4].split()] if m[4] else [],O if q[2] is None else 0.,H if q[2] is None else None])
+        o=[]; way=[]
+        for i,(t,q,d,up,ou,_) in enumerate(K):
+            if not t:   # blend by the way along the outline
+                a=max((j for j in range(i) if K[j][0]),default=None); b=min((j for j in range(i+1,len(K)) if K[j][0]),default=None); a,b=(b if a is None else a),(a if b is None else b)
+                if a==b: w=0
+                else: P=A([z[1][:2] for z in K[a:b+1]]); L=np.r_[0,np.cumsum(np.linalg.norm(np.diff(P,axis=0),axis=1))]; w=L[i-a]/max(L[-1],1e-6)
+                way.append(two(q) if q[2] is not None else s.p(form,name,*q[:2],push=hug(*q[:2],K[a][5]*(1-w)+K[b][5]*w) if K[a][5] and K[b][5] else K[a][2]*(1-w)+K[b][2]*w,out=K[a][4]*(1-w)+K[b][4]*w)); continue
+            z=two(q) if q[2] is not None else s.p(form,name,*q[:2],push=d,out=ou)
+            if t=='n':
+                if way: o[-1]['r']=way[::-1]
+                o.append([two(v) if v[2] is not None else s.p(form,name,*v[:2],push=d*(e+.5)/(len(up)+.5),out=ou*(e+.5)/(len(up)+.5)) for e,v in enumerate(up)]+[z] if up else z)
+            else:
+                o.append(dict(at=z))
+                if way: o[-1]['l']=way
+            way=[]
+        return o
+    def angle(s,name,pts):
+        """Where does the viewer of this picture stand? pts: [((x, y), pixel x), ...], points of the HAIR whose place you know in studs (from front and side: a loose tip, a side-lock tip, a notch). Prints the azimuth each one asks for and returns the middle one. Ear, chin and nose are often drawn from another angle than the hair: trust the hair, and say so."""
+        v=s.V[name]; o=[]
+        for (x,y),q in pts:
+            h=(q-v['c'][0])/v['s'][0]; r=np.hypot(x,y); a=np.degrees(np.arctan2(y,x)); d=np.degrees(np.arccos(np.clip(h/max(r,1e-6),-1,1))); c=[(a+e*d-v['az']+180)%360-180+v['az'] for e in(1,-1)]; o.append(min(c,key=lambda t:abs(t-v['az'])))
+        print(name,'asks for',' '.join(f'{t:.0f}' for t in o)); return float(np.median(o))
+    def reach(s,form=None,zs=(.9,.7,.5,.3,.1,-.1,-.3,-.5)):
+        """How far the drawn hair reaches from the axis of the head, picture left and right, in every view, and what the form reaches in the same direction (drawn/form). Read it like this: front and side agree but a 3/4 view shows .05 or more beyond the form = the plan is fuller at that corner (box=(3,3,2,2)) or a loose lock hangs there (type its points with a partner pixel, x,y/x2)."""
+        print('   z  '+''.join(f'{n:>8s} left   right ' for n in s.V))
+        for z in zs:
+            t=f'{z:5.2f} '
+            for n,v in s.V.items():
+                x0,y0,x1,y1=[int(q) for q in v['frame']]; i=int(round(v['c'][1]-z*v['s'][1])); w=np.flatnonzero(s.mask[max(i,0),x0:x1]) if y0<=i<y1 else []
+                for sg in(-1,1):
+                    d=f"{sg*((w[0 if sg<0 else -1]+x0+(sg>0))-v['c'][0])/v['s'][0]:.2f}" if len(w) else '  - '
+                    if form is not None:
+                        a=np.arange(0,360,3.); ss=form.s_at(a,z); P=form(a,ss); u=np.radians(v['az']); ok=np.abs(P[:,2]-z)<.03; d+=f'/{(sg*(P[ok,0]*np.cos(u)+P[ok,1]*np.sin(u))).max():.2f}' if ok.any() else '/ -  '
+                    t+=f'{d:>10s}'
+                t+=' '
+            print(t)
+    def xyz(s,one,two):
+        """one point seen in two views -> (x, y, z). one, two: (view, pixel x, pixel y). Height is the mean of both."""
+        R=[];H=[];Z=[]
+        for n,x,y in(one,two): v=s.V[n]; a=np.radians(v['az']); R.append([np.cos(a),np.sin(a)]); H.append((x-v['c'][0])/v['s'][0]); Z.append((v['c'][1]-y)/v['s'][1])
+        return (*np.linalg.solve(A(R),A(H)).round(4),round(float(np.mean(Z)),4))
+    def p2(s,form,one,two):
+        """like p, for a point you can find in two views"""
+        return form.at(*s.xyz(one,two))
+    def form(s,front,side,top,zs=None,part=(-.05,.15),x=0,box=2.1,view='right',**k):
+        """The big form from two outlines typed in sheet pixels, top to bottom, without flicks and loose tips. front: [(y, x left, x right), ...] in the face view. side: [(y, x front, x back), ...] in the side view. top: pixel y of the crown in the face view. The turn of the side drawing is taken out.
+        box: how full the plan is at the corners, 2 = oval, 3 = full. (3,3,2,2) = full front corners (+x, -x), oval back. Front and side stay as drawn whatever you choose, only the 3/4 views show the difference: see reach.
+        part: (y front end, y back end) of the part line, x: where it sits. Both are clipped to the first row of the outlines, a part line longer than the flat top folds the crown."""
+        from hairkit import Env
+        v,w=s.V['face'],s.V[view]; f,g=A(sorted(front)),A(sorted(side)); zf,zg=(v['c'][1]-f[:,0])/v['s'][1],(w['c'][1]-g[:,0])/w['s'][1]; lo=min(zf.min(),zg.min())-.02; tz=(v['c'][1]-top)/v['s'][1]; zs=zs or [tz-q for q in(.008,.025,.05,.09,.14,.2,.27,.35,.45,.55,.65,.75,.85,.95,1.1,1.25,1.4,1.5,1.6,1.7,1.8,1.95,2.1,2.3,2.5,2.8,3.1)]; zs=[z for z in zs if z>=lo]; I=lambda z,zz,a:np.interp(z,zz[::-1],a[::-1]); t=np.radians(w['turn']); R=[];L=[];F=[];N=[]
+        b4=(box,)*4 if np.isscalar(box) or isinstance(box,list) else tuple(box) if len(box)==4 else (box[0],box[0],box[1],box[1]); full=any(isinstance(b,list) or b>2.2 for b in b4); b4=[b4[i] for i in((1,2) if view=='right' else (0,3))]; e_=lambda b,z:float(b) if np.isscalar(b) else float(np.interp(z,*zip(*sorted(b))))
+        for z in zs:
+            l,r=[(I(z,zf,f[:,i])-v['c'][0])/v['s'][0] for i in(1,2)]; a,b=[(I(z,zg,g[:,i])-w['c'][0])/w['s'][0] for i in(1,2)]
+            if view=='left': a,b=-b,-a
+            h=(r-l)/2; cy=(a+b)/2/np.cos(t); d=np.sqrt(max(((b-a)/2)**2-(h*np.sin(t))**2,.01))/np.cos(t)
+            if full:   # a fuller corner reaches further in the turned side view: solve the depth again so that its outline stays where it was read
+                S=lambda d,e:((h*np.sin(t))**(e/(e-1))+(d*np.cos(t))**(e/(e-1)))**(1-1/e); e1,e2=e_(b4[0],z),e_(b4[1],z); u,o_=.02,2.
+                for _ in range(40): d=(u+o_)/2; u,o_=(d,o_) if S(d,e1)+S(d,e2)<b-a else (u,d)
+                cy=(a+S(d,e1))/np.cos(t)
+            R.append(r); L.append(l); F.append(cy-d); N.append(cy+d)
+        k0=lambda a,b,q:float(np.clip(q,a+.15*(b-a),b-.15*(b-a))); part=(k0(F[0],N[0],part[0]),k0(F[0],N[0],part[1])); x=k0(L[0],R[0],x)   # the part line has to fit inside the first row, or the crown folds over itself
+        s.table=[tuple(np.round(q,3)) for q in zip(zs,L,R,F,N)]; return Env.read(zs,R,L,F,N,tz,x=x,part=part,box=box,**k)
+    def ink(s,name,depth=11):
+        """the lines drawn INSIDE the hair of this view, as a mask: they show where the locks part and how a lock looks that sits on the outline of another view"""
+        x0,y0,x1,y1=[int(q) for q in s.V[name]['frame']]; g=s.im[y0:y1,x0:x1].astype(int).mean(2); f=lambda a,op:(lambda b:op.reduce([np.roll(b,(i),1) for i in(-2,-1,0,1,2)]))(op.reduce([np.roll(a,i,0) for i in(-2,-1,0,1,2)]))
+        o=np.zeros(s.mask.shape,bool); o[y0:y1,x0:x1]=(f(f(g,np.maximum),np.minimum)-g>depth)&_shrink(s.mask[y0:y1,x0:x1],3); return o
+    def over(s,h,name,path,z=5,step=20,box=None,lines=False):
+        """the correction picture: drawing and model on top of each other in SHEET PIXELS. red = hair missing, blue = too much, green line = the drawn outline, dark = not counted. Read where an edge is and where it should be, type the difference.
+        lines=True: also the lines drawn inside the hair, in yellow. The valleys of the model should run along them."""
+        v=s.V[name]; x0,y0,x1,y1=[int(q) for q in(box or v['frame'])]; n,sp,ca,cz,*_=s._grid(name,int(v['s'][0]*z*.8)); hair,head,g=s._model(h,name,n,sp,ca,cz); X,Y=np.meshgrid(x0+(np.arange((x1-x0)*z)+.5)/z,y0+(np.arange((y1-y0)*z)+.5)/z)
+        i=(((X-v['c'][0])/v['s'][0]-ca)/sp*n+n/2).astype(int); j=(n/2-((v['c'][1]-Y)/v['s'][1]-cz)/sp*n).astype(int); ok=(i>=0)&(i<n)&(j>=0)&(j<n); i,j=np.clip(i,0,n-1),np.clip(j,0,n-1); M=hair[j,i]&ok; K=head[j,i]&ok; im=np.where(ok,g[j,i],38).astype(float); ref=s._take(s.mask,X,Y,False); zz=(v['c'][1]-Y)/v['s'][1]
+        fx0,fy0,fx1,fy1=v['frame']; skip=(X<fx0)|(X>=fx1)|(Y<fy0)|(Y>=fy1)|(K&ref&(zz<-.1))
+        for P in v['ignore']: skip|=_poly(P,X,Y)
+        o=np.stack([im]*3,-1); a,b=ref&~M&~skip,M&~ref&~skip; o[a]=o[a]*.3+A([235,50,50])*.7; o[b]=o[b]*.3+A([60,130,255])*.7; o[skip]*=.5; e=ref&~_shrink(ref,1); o[e]=A([60,220,90])
+        if lines: e=s._take(s.ink(name),X,Y,False); o[e]=o[e]*.35+A([255,215,40])*.65
+        for q,ax,t1 in((x0,1,x1),(y0,0,y1)):
+            for t in range(q-q%step+step,t1,step): k=(t-q)*z; w=(slice(None),slice(k,k+1)) if ax else (slice(k,k+1),slice(None)); o[w]=o[w]*.75+A([255,190,60])*.25
+        o=o.clip(0,255).astype(np.uint8)
+        try:
+            from PIL import Image,ImageDraw; I=Image.fromarray(o); d=ImageDraw.Draw(I)
+            for t in range(x0-x0%step+step,x1,step): d.text(((t-x0)*z+2,2),str(t),fill=(255,220,120))
+            for t in range(y0-y0%step+step,y1,step): d.text((2,(t-y0)*z+2),str(t),fill=(255,220,120))
+            o=np.asarray(I)
+        except ImportError: pass
+        _png(path,o); return s
+    def zoom(s,name,path,z=5,step=20,box=None,mask=False):
+        """the view enlarged with a grid in SHEET PIXELS: read points here and type them into line, path, p, p2 and form.
+        mask=True: what counts as hair is green, ignored areas are blue. Look at it once per view before scoring: no face line, no neck in green, no hole in the hair."""
+        x0,y0,x1,y1=[int(q) for q in(box or s.V[name]['frame'])]; im=np.repeat(np.repeat(s.im[y0:y1,x0:x1],z,0),z,1).astype(float)
+        if mask:
+            m=np.repeat(np.repeat(s.mask[y0:y1,x0:x1],z,0),z,1); X,Y=np.meshgrid(x0+(np.arange(im.shape[1])+.5)/z,y0+(np.arange(im.shape[0])+.5)/z); g=np.zeros(m.shape,bool)
+            for P in s.V[name]['ignore']: g|=_poly(P,X,Y)
+            im[m]=im[m]*.5+A([0,130,0]); im[g]=im[g]*.5+A([0,0,130])
+        for q,ax,o in((x0,1,x1),(y0,0,y1)):
+            for t in range(q-q%step+step,o,step): j=(t-q)*z; k=(slice(None),slice(j,j+1)) if ax else (slice(j,j+1),slice(None)); im[k]=im[k]*.55+A([230,60,60] if t%100==0 else [70,130,230])*.45
+        im=im.clip(0,255).astype(np.uint8)
+        try:
+            from PIL import Image,ImageDraw; I=Image.fromarray(im); d=ImageDraw.Draw(I)
+            for t in range(x0-x0%step+step,x1,step): d.text(((t-x0)*z+2,2),str(t),fill=(200,0,0))
+            for t in range(y0-y0%step+step,y1,step): d.text((2,(t-y0)*z+2),str(t),fill=(200,0,0))
+            im=np.asarray(I)
+        except ImportError: pass
+        _png(path,im); return s
+    def stud(s,name,pts):
+        """sheet pixels -> (across, z) in studs, across = x in face/nape and y in the side views"""
+        v=s.V[name]; q=A(pts); return np.stack([AX[name][1]*(q[...,0]-v['c'][0])/v['s'][0],(v['c'][1]-q[...,1])/v['s'][1]],-1).round(3)
+    def _grid(s,name,px=None):   # square picture grid in studs that covers the frame; returns sheet coordinates of every grid pixel
+        v=s.V[name]; px=px or s.px; x0,y0,x1,y1=v['frame']; a0,a1=(x0-v['c'][0])/v['s'][0],(x1-v['c'][0])/v['s'][0]; z0,z1=(v['c'][1]-y1)/v['s'][1],(v['c'][1]-y0)/v['s'][1]; sp=max(a1-a0,z1-z0)+.1; n=int(sp*px); ca,cz=(a0+a1)/2,(z0+z1)/2
+        X,Y=np.meshgrid(np.arange(n)+.5,np.arange(n)+.5); a=ca+(X-n/2)*sp/n; z=cz-(Y-n/2)*sp/n; sx=v['c'][0]+a*v['s'][0]; sy=v['c'][1]-z*v['s'][1]; return n,sp,ca,cz,a,z,sx,sy
+    def _take(s,arr,sx,sy,fill):
+        h,w=arr.shape[:2]; i=np.clip(sx.astype(int),0,w-1); j=np.clip(sy.astype(int),0,h-1); o=arr[j,i].copy(); o[(sx<0)|(sx>=w)|(sy<0)|(sy>=h)]=fill; return o
+    def ruled(s,name,path,px=420):
+        """the view with a grid every .1 stud, thick lines every .5, labels in studs"""
+        n,sp,ca,cz,a,z,sx,sy=s._grid(name,px); im=s._take(s.im,sx,sy,240).astype(float); sg=AX.get(name,(0,1))[1]
+        for g,(b,al) in((a*sg,(None,1)),(z,(None,1))):
+            for st,col,wd in((.1,(120,190,120),.6),(.5,(230,70,60),1.3)): e=np.abs((g+st/2)%st-st/2)*px; m=e<wd; im[m]=im[m]*.35+A(col)*.65
+        im=im.astype(np.uint8)
+        try:
+            from PIL import Image,ImageDraw; I=Image.fromarray(im); d=ImageDraw.Draw(I)
+            for k in range(-8,9):
+                x=n/2+(k*.5*sg-ca)*n/sp; y=n/2-(k*.5-cz)*n/sp
+                if 0<x<n: [d.text((x+3,t),f'{k*.5:g}',fill=(200,0,0)) for t in(3,n-14)]
+                if 0<y<n: [d.text((t,y+2),f'{k*.5:g}',fill=(0,0,200)) for t in(3,n-28)]
+            im=np.asarray(I)
+        except ImportError: pass
+        _png(path,im); return s
+    def _model(s,h,name,n,sp,ca,cz):
+        q=Hair('x',h.center); q.parts=[p for p,g in zip(h.parts,h.groups) if g!='head']; q.groups=[g for g in h.groups if g!='head']; nh=len(q.tris()[1]); q.head(); v,t=q.tris(); v=v.astype(float); f=np.radians(s.V[name]['az']); ctr=q.center+A([np.cos(f)*ca,np.sin(f)*ca,cz])
+        Z,I,R=_raster(v,t,(s.V[name]['az'],0),n,sp,ctr); hair=(I>=0)&(I<nh); head=I>=nh; fn=np.cross(v[t[:,1]]-v[t[:,0]],v[t[:,2]]-v[t[:,0]]); fn=fn/np.maximum(np.linalg.norm(fn,axis=1,keepdims=True),1e-9)@R.T; sh=np.clip(np.abs(fn@A([-.4,.5,.77])),0,1); g=np.where(I>=0,60+170*sh[np.maximum(I,0)],38); return hair,head,g
+    def score(s,h,path=None,names=None,quiet=False):
+        """Overlap of the hair you can see, per view, in percent. Not counted: outside the frame, the ignore polygons (neck, shoulders, ears) and hair the square R6 jaw covers although the drawn jaw does not."""
+        out={}; pics=[]
+        for name in names or s.V:
+            n,sp,ca,cz,a,z,sx,sy=s._grid(name); v=s.V[name]; x0,y0,x1,y1=v['frame']; ref=s._take(s.mask,sx,sy,False); hair,head,g=s._model(h,name,n,sp,ca,cz)
+            skip=(sx<x0)|(sx>=x1)|(sy<y0)|(sy>=y1)
+            for P in v['ignore']: skip|=_poly(P,sx,sy)
+            skip|=head&ref&(z<-.1); r_,m_=ref&~skip,hair&~skip; out[name]=round(100*(r_&m_).sum()/max((r_|m_).sum(),1),1)
+            mi,ex=r_&~m_,m_&~r_; o=np.stack([g]*3,-1); o[mi]=o[mi]*.3+A([235,50,50])*.7; o[ex]=o[ex]*.3+A([60,130,255])*.7; o[skip&(hair|head)]*=.45
+            pics.append(np.vstack([s._take(s.im,sx,sy,240),o.astype(np.uint8)]))
+            if not quiet:
+                big=[]
+                for w,m in(('missing',mi),('extra',ex)):
+                    k=n//10+1; bl=[(m[i:i+k,j:j+k].sum(),z[i:i+k,j:j+k].mean(),AX.get(name,(0,1))[1]*a[i:i+k,j:j+k].mean()) for i in range(0,n,k) for j in range(0,n,k)]; bl.sort(reverse=True); big+=[f'{w} {100*c/max((r_|m_).sum(),1):.1f}% at ({x_:+.2f},{z_:+.2f})' for c,z_,x_ in bl[:3] if c>.004*(r_|m_).sum()]
+                print(f'{name:6s}{out[name]:5.1f}   '+'; '.join(big))
+        if path:
+            H=max(p.shape[0]//2 for p in pics); pad=lambda p: np.vstack([np.pad(q,((0,H-q.shape[0]),(0,6),(0,0)),constant_values=60) for q in(p[:p.shape[0]//2],p[p.shape[0]//2:])]); _png(path,np.hstack([pad(p) for p in pics]))
+        return out
+    def to_blender(s,collection='Reference',away=2.4,alpha=.6,cameras=True,px=300):
+        """Every view as a packed picture at true scale, standing behind the model as seen in that view (a turned side drawing stands turned). cameras: one flat camera per view, 'look face' and so on, with the drawing laid over the model at half strength: make it the active camera, press numpad 0 and compare or sculpt against it."""
+        import bpy; S=bpy.context.scene; c=bpy.data.collections.get(collection) or bpy.data.collections.new(collection); c.name in S.collection.children or S.collection.children.link(c); O=[]
+        for name,v in s.V.items():
+            n,sp,ca,cz,a,z,sx,sy=s._grid(name,px); p=s._take(s.im,sx,sy,240); q=np.ones((n,n,4),np.float32); q[...,:3]=p[::-1]/255.; im=bpy.data.images.new('ref '+name,n,n); im.pixels.foreach_set(q.ravel()); im.update(); im.pack()
+            f=np.radians(v['az']-90); d=A([np.cos(f),np.sin(f),0]); r=A([-np.sin(f),np.cos(f),0]); m=r*ca+A([0,0,cz]); rot=(np.pi/2,0,f+np.pi/2)   # d: from the head to the viewer, r: picture right
+            o=bpy.data.objects.new('reference '+name,None); o.empty_display_type='IMAGE'; o.data=im; o.empty_display_size=sp; o.empty_image_offset=(-.5,-.5); o.location=m-d*away; o.rotation_euler=rot; o.use_empty_image_alpha=True; o.color[3]=alpha; o.hide_select=True; c.objects.link(o); O.append(o)
+            if cameras:
+                k=bpy.data.cameras.new('look '+name); k.type='ORTHO'; k.ortho_scale=sp; k.show_background_images=True; b=k.background_images.new(); b.image=im; b.alpha=.5; b.display_depth='FRONT'; w=bpy.data.objects.new('look '+name,k); w.location=m+d*6; w.rotation_euler=rot; c.objects.link(w); O.append(w)
+        if cameras: S.render.resolution_x=S.render.resolution_y=1000; S.camera=S.camera or bpy.data.objects.get('look face')
+        return O

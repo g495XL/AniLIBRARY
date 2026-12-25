@@ -1,30 +1,8 @@
-<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>AniModel · Ani Library</title><link rel="stylesheet" href="../../reader.css"><main><nav><a href="../../../index.html">Ani Library</a> / <a href="../../index.html">References</a></nav><h1 id="animodel">AniModel</h1>
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>AniModel · Ani Library</title><link rel="stylesheet" href="../../reader.css"><main><nav><a href="../../../index.html">Ani Library</a> / <a href="../../index.html">References</a> · <a href="../../hair.html">Hair tools and studies</a></nav><h1 id="animodel">AniModel</h1>
 <p>Keep the work focused on form, construction, and mesh quality. For mixed requests, separate the geometry work from other tasks. Preserve existing UVs, materials, bindings, and animation. Use neutral viewport shading for shape checks.</p>
-<h2 id="read-before-starting-and-verify-before-delivery">Read before starting and verify before delivery</h2>
-<p>First identify the requested scope, permitted evidence and target style. The current brief takes precedence. For blind, image-only or restricted tasks exclude forbidden examples, measurements, previous results and source assets, including through companion skills. Freeze the independent version before any permitted guided review. Keep revisions separate.</p>
-<p>For ordinary work open the files in every applicable row below, relative to this SKILL.md. Read the relevant sections before making decisions. For a critique use the same evidence without editing. If no row fits, use the closest applicable method below. A catalog listing or URL alone does not count. Record a specific observation from each relevant study, the decision it informs and the check that could disprove it. Inspect a matching visual example when available and permitted. Use the bundled text offline or the linked original. If both are unavailable, identify the gap and limit claims to what was actually checked.</p>
-<ul>
-<li>Construction or reconstruction → references/construction03.md and studies/Study/Pass03/workflow.md. For paired photos add references/paired-photos.md. For clothing add references/outfits.md. For anatomy, faces or props add references/forms.md.</li>
-<li>Repair or retopology → references/repair04.md and studies/Study/Pass04/README.md. For mesh reduction add references/r6-budget.md.</li>
-<li>Hair → references/hair04.md, studies/HairNew/README.md and studies/HairNew/Locks/README.md. For Lite work add studies/HairNew/Locks/Lite/README.md.</li>
-</ul>
-<p>Compare neutral solid silhouettes before adding detail. Establish crown volume, part and nape in profile before laying separate overlapping locks. Compare brow opening, rear thickness, side tips and negative spaces in head-only crops. For clothing check sleeve direction, shoulder closure, collar thickness and openings from above and below. Keep relief that changes silhouette. Identify paint-only detail separately.</p>
-<p>Show matched front, profile, rear and weakest oblique side by side where evidence permits. Inspect top and underside too. Check wireframe, normals, gaps, intersections, fit and applicable motion. Compare the master against the brief and the optimized copy against both. Reopen the delivery copy and recount evaluated vertices and triangles. A strong whole-body overlap cannot clear a visibly wrong hair profile.</p>
-<p>Preserve the original. Compare at fixed camera, scale and lighting. Label inferred views. Inspect every item in a batch, correct the worst visible mismatch within scope, then repeat the failed check and a previously good view. Stop when the brief is met or report the remaining obstacle. Keep editable masters separate from delivery copies. Put logs and helper scripts in a separate source folder when delivering files.</p>
-<p>In the handoff name the notes and specific lessons used, show the comparison or link its local file, identify the tested revision, give actual results and flag skipped checks with reasons. Distinguish observed, inferred and untested details. Never substitute historical scores for this asset&#39;s results.</p>
-<p>For hair read <a href="references/locks-only.html">locks only</a> first. The current rule against scalp caps supersedes older examples. For lightweight hair add <a href="references/egghead-lite.html">Egghead Lite</a> and <a href="../../library/project/EggR6/guide.html">the guide</a>. For permitted examples consult the <a href="../../library/reference/INDEX.html">style index</a>. Use scripts/lookup_portable.py for lookup commands without the original project folders.</p>
-<p>Use <a href="LIBRARY.html">Library links</a> for web versions of project-relative references and comparisons when local files are absent.</p>
-<h3 id="study-notes">Study notes</h3>
-<p>Use earlier studies only when the current task permits that evidence.</p>
-<ul>
-<li><a href="https://g495xl.github.io/AniLIBRARY/references/library/project/Study/Pass03/workflow.html">Pass 03 reconstruction workflow</a></li>
-<li><a href="https://g495xl.github.io/AniLIBRARY/references/library/project/Study/Pass04/README.html">Pass 04 retopology and repair notes</a></li>
-<li><a href="https://g495xl.github.io/AniLIBRARY/references/library/project/HairNew/README.html">Hair construction study</a></li>
-<li><a href="https://g495xl.github.io/AniLIBRARY/references/library/project/HairNew/Locks/README.html">Hair lock study</a></li>
-</ul>
-<h2 id="web-library">Web library</h2>
-<p>See <a href="LIBRARY.html">Library links</a> for the public study catalogs and source downloads.
-Follow the current task&#39;s evidence limits before opening earlier studies.</p>
+<h2 id="using-the-companion-library">Using the companion library</h2>
+<p>Use the folder containing CLAUDE.md and Desktop/ClaudeRefs as the library root. The kit contains Desktop/ClaudeRefs/INDEX.md, Desktop/ClaudeRefs/v2_library/study/index.html and PaintStudy/Index.html. Study paths are relative to that root. Work on independent copies in Work. Preserve the library. In restricted tests follow the evidence rules below before opening any catalog. If only the skill ZIP is present, request just the missing files required by the task. Check the available tools before claiming any application work.</p>
+<p>The project folder on the user&#39;s PC is <code>&lt;project&gt;</code>. ChainR6, EggR6, HairNew, ExtremeStudy, Photo15, PhotoBuild, Study and the other studies named in this skill are folders in it. ClaudeKit inside it is the kit. <a href="LIBRARY.html">Library links</a> lists the public study catalogs and source downloads.</p>
 <h2 id="intended-shading-style-before-blockout">Intended shading style before blockout</h2>
 <p>Use the user&#39;s stated style first. Otherwise infer it from permitted references and label the inference. If unclear, keep the form versatile and note the uncertainty. Allow a mix by region, such as cel hair with soft cloth. In blind work use only the brief and permitted views, excluding prior handoffs that reveal answers.</p>
 <table>
@@ -57,10 +35,11 @@ Follow the current task&#39;s evidence limits before opening earlier studies.</p
 <ul>
 <li><strong>New design or image adaptation.</strong> Use the supplied image for identity. Derive the geometry from its landmarks. Study examples can inform how to build a feature when allowed. Do not substitute a catalog mesh for a requested original build.</li>
 <li><strong>Existing mesh or guided repair.</strong> Start from the latest approved version. Inspect the damaged region and its neighbors. Preserve the original, work on a new revision and compare from matched cameras. Clearly identify source-derived geometry.</li>
-<li><strong>Restricted reconstruction.</strong> Honor the brief before any lookup. For image-only work use only the permitted images and fit targets. If the V2 web library is allowed, use <code>python animodel/scripts/lookup_portable.py 293 --blind --limit 1</code>. Keep earlier comparisons, guides containing answers, caches and original geometry out of the build. Save, hash, reopen and verify the independent version before any permitted comparison. Keep later fits separate. See <a href="references/method.html">measurement protocol</a> when permitted.</li>
+<li><strong>Restricted reconstruction.</strong> Honor the brief before any lookup. For image-only work use only the permitted images and fit targets. If the V2 web library is allowed, use <code>python animodel/scripts/lookup.py 293 --blind --limit 1</code>. Keep earlier comparisons, guides containing answers, caches and original geometry out of the build. Save, hash, reopen and verify the independent version before any permitted comparison. Keep later fits separate. See <a href="references/method.html">measurement protocol</a> when permitted.</li>
+<li><strong>Approved examples.</strong> <a href="references/approved-lessons.html">What the user liked</a> names the one component of each study that may be reused. Match the supplied drawing first. Keep the list closed during blind work.</li>
 </ul>
 <h2 id="find-the-smallest-useful-example">Find the smallest useful example</h2>
-<p>For ordinary library work run <code>python animodel/scripts/lookup_portable.py 293 --limit 1</code> from the project root with the relevant ID or role. Check the isolated piece and its assembly if present. Use <code>assembly/w1</code> or <code>piece/w1</code> for ambiguous names. Keep suffixes such as <code>319-2</code>. Add <code>--details</code> for historical scores or section data. Skip unrelated catalog searches.</p>
+<p>For ordinary library work run <code>python animodel/scripts/lookup.py 293 --limit 1</code> from the project root with the relevant ID or role. Check the isolated piece and its assembly if present. Use <code>assembly/w1</code> or <code>piece/w1</code> for ambiguous names. Keep suffixes such as <code>319-2</code>. Add <code>--details</code> for historical scores or section data. Skip unrelated catalog searches.</p>
 <table>
 <thead>
 <tr>
@@ -69,8 +48,24 @@ Follow the current task&#39;s evidence limits before opening earlier studies.</p
 </tr>
 </thead>
 <tbody><tr>
-<td>New hair, existing hair controls or head clearance</td>
-<td><a href="references/hair04.html">Hair construction</a> and <a href="references/forms.html">profile measurements</a></td>
+<td>New hair from any reference, hair fit or hair budget</td>
+<td><a href="references/hair04.html">Hair</a>, <code>scripts/hairkit.py</code>, <code>scripts/hair_recipes.py</code>, <code>scripts/hair_ref.py</code> (puts a drawing onto the model and scores it) and <code>scripts/sheet_recipes.py</code> (four finished copies of drawn sheets, kept as pixel readings)</td>
+</tr>
+<tr>
+<td>A hair drawing that is hard to read</td>
+<td><a href="references/locks-only.html">Reading hair from a drawing</a></td>
+</tr>
+<tr>
+<td>Muscular body, puff sleeves, layered armor</td>
+<td><a href="references/continuous-form.html">Continuous form</a></td>
+</tr>
+<tr>
+<td>Only photographs, front and back</td>
+<td><a href="references/paired-photos.html">Paired photos</a></td>
+</tr>
+<tr>
+<td>Collar, yoke, flared panel, double cuff</td>
+<td><a href="references/egghead-lite.html">EggR6 outfit</a></td>
 </tr>
 <tr>
 <td>Outfit from a drawing, R6 body fit, cuffs or groups</td>
@@ -93,15 +88,13 @@ Follow the current task&#39;s evidence limits before opening earlier studies.</p
 <ul>
 <li>Identify the subject, requested change, style, scale, intended use, and parts to preserve. For a critique or study, inspect without editing.</li>
 <li>Use supplied references for identity and proportions. Compare landmarks, negative spaces, and silhouette against a consistent unit such as head height. Identify inferred depth when only one view exists.</li>
-<li>For relevant examples, optionally consult the local ClaudeRefs web library at <a href="https://g495xl.github.io/AniLIBRARY/reference/v2_library/study/index.html">https://g495xl.github.io/AniLIBRARY/reference/v2_library/study/index.html</a>. Respect reference restrictions. No AniMaker files or benchmarks are required.</li>
+<li>For relevant examples, optionally consult the local ClaudeRefs web library at ~/Desktop/ClaudeRefs/v2_library/study/index.html. Respect reference restrictions. No AniMaker files or benchmarks are required.</li>
 <li>Inspect the selection, dimensions, transforms, modifiers, and connected parts. Work on a versioned copy for major changes. Preserve approved areas and editable inputs.</li>
 </ul>
 <h2 id="default-r6-delivery-budget">Default R6 delivery budget</h2>
-<p><strong>Development has no vertex or triangle cap.</strong> Use as much geometry as needed for modeling, sculpting, hair curves, fitting and revisions. When building a complete character, keep every part at working resolution until the whole model is finished.</p>
-<p><strong>Compress only after the model is finished.</strong> Check the shape, detail and fit, then save the full-resolution editable master. Reduce a separate delivery copy to the applicable targets. Reopen it, verify the counts and compare it with the master from matching views. For later revisions, edit the master and repeat the final reduction.</p>
-<p>Keep the complete delivered R6 model <strong>under 8,000 vertices and under 20,000 triangles</strong> unless the user sets a different limit. Both caps apply independently. Count all six body parts, hair, clothing, trim and accessories together after evaluating curves, modifiers and instances. Preserve a separate editable source when baking.</p>
-<p>For Roblox hair, target <strong>1,000–2,000 vertices</strong> and roughly <strong>2,000–4,000 triangles</strong> on the finished accessory copy. Leave headroom below the requested 4,000-triangle ceiling. Include attached details and exclude the reference head for this subtotal. Keep the hair in the complete character count. Follow the <a href="references/r6-budget.html#roblox-hair">hair compression checks</a> after finishing the full-resolution master.</p>
-<p>Check both counts on the finished delivery copy and verify them again after reopening it. Use the available budget to preserve silhouette, crown height, folds, shading and fit. Reduce repeated trim before thinning visible hair or changing the body. Compare matched views and inspect seams up close. Report both totals and any remaining differences. Follow the <a href="references/r6-budget.html">R6 optimization workflow</a>.</p>
+<p>Finish and inspect an unrestricted master. Compress a delivery copy only at the end. A complete R6 character stays within 16,000 vertices and 30,000 triangles, hair for Roblox within 4,000 triangles. A detailed hair copy that stays in Blender may use about 5,800. See <a href="references/r6-budget.html">current limits</a>.</p>
+<p><strong>Check likeness before reducing.</strong> Compare a flat silhouette with the supplied views at the same head width and eye level. Look at the part, forehead openings, main tip directions and rear outline at thumbnail size. Correct the largest mismatch on the master first. Judge likeness, head clearance and loss from reducing separately.</p>
+<p>Use the current reference first. For hair start with <a href="references/hair04.html">the hair guide</a>; HairNew/Locks/Models and Lite are for guided repairs. Exclude EggR6 and ChainR6 hair, FrostStudy hair as a finished example, CaneR6 as a visual target and Photo15B anatomy. Review one model at a time.</p>
 <h2 id="fit-r6-from-an-unfamiliar-image">Fit R6 from an unfamiliar image</h2>
 <ol>
 <li>When available, use a working copy of <code>~/Documents/r6 blender rigs FIXED.blend</code>. Inspect the requested torso and keep all six body meshes, origins and bindings intact. These fixed bodies have no armature.</li>
@@ -109,14 +102,8 @@ Follow the current task&#39;s evidence limits before opening earlier studies.</p
 <li>Preserve negative spaces and layer order. Decide which body part owns each piece. For paired sleeves measure one sleeve and its offset independently. Restore assembly offsets together. A whole-group bounding box includes empty space.</li>
 <li>When depth is unclear, compare two profile blockouts. Choose the one that retains the silhouette and clears the body. State which depths or rear shapes were inferred.</li>
 </ol>
-<h3 id="egghead-lite-hair-still-in-progress">Egghead Lite · hair still in progress</h3>
-<p>Keep the <a href="references/egghead-lite.html">current build and checks</a> as a comparison point. The user liked the overall result and wants further hair work. Check the shape of the crown, the space between tips and the opening around the eyes against the drawing before reducing the mesh. A high overlap with a previous mesh only measures how much of that mesh survived.</p>
-<h3 id="short-hair-and-raised-trim-chain-r6model-sculptmdchain-r6">Short hair and raised trim · <a href="../../library/project/Model-Sculpt.html#chain-r6">Chain R6</a></h3>
-<ul>
-<li>Match the overall bob, part, brow opening and nape before adding small locks. Compare head-only views with the drawing before compression and with the master afterward. See <a href="references/hair04.html#short-bob-and-fringe">short bob and fringe</a>.</li>
-<li>Follow the tabard surface with raised strips. Check the corners of the crest, the over-under crossing of the loop emblem and the hem in profile. Preserve enough thickness for the borders to catch light.</li>
-<li>Fit the drop earring from the hairline to the shoulder in front and profile views. On a block hand, anchor separate chain runs to a wrist band and space their terminal fittings across the hand. Inspect link openings at close range after reduction.</li>
-</ul>
+<h3 id="garments-and-raised-trim">Garments and raised trim</h3>
+<p>Use <a href="references/egghead-lite.html">EggR6</a> for the collar, yoke, flared panel and double cuff. Use <a href="../../library/project/Model-Sculpt.html#chain-r6">ChainR6</a> for the tabard, sash overlap, borders and chain openings. Fit tabard and sash first. Inspect the corners of the crest, the crossing of the loop emblem, the hem return and the openings of the links. Reserve broad sleeve turns for the intended paint. Match hair to the new drawing independently.</p>
 <h3 id="turnaround-example-academy-r6model-sculptmdacademy-r6">Turnaround example · <a href="../../library/project/Model-Sculpt.html#academy-r6">Academy R6</a></h3>
 <ul>
 <li>Compare crown height above the brow and the height of the ahoge above the crown separately. Check the solid silhouette before attributing a low crown to missing texture. See <a href="references/hair04.html#crown-height-and-long-layers">crown height and long layers</a>.</li>
@@ -130,6 +117,10 @@ Follow the current task&#39;s evidence limits before opening earlier studies.</p
 <li><strong>Uniform</strong> — Fit the puff sleeve and turned cuff before tracing raised seams over the folds. Form the waistcoat opening and pointed tails over the pleat roots. Derive both hem tapes from the skirt cross-sections so they follow each pleat. Check the pocket welt and piping edge-on for floating or buried sections.</li>
 <li><strong>Fit</strong> — Check hair against all six body parts separately from clothing contacts. Inspect the inner cuffs, skirt near the hands and shoe edges with the body visible. A clean rest check for hair leaves head turns and garment clearance unverified.</li>
 </ul>
+<h3 id="paired-photos">Paired photos</h3>
+<p>When only photographs are available, first verify which side each one shows and that both show the same subject. Register each view to fixed anchors, keep the first pass and review the rear separately. Model the broad connected volume first. Separate folds from printed shadows and test hair against both the head and clothing. Keep visual estimates apart from measured fit. See <a href="references/paired-photos.html">paired photo methods</a>. In blind work leave past examples closed until the independent pass is frozen.</p>
+<h3 id="continuous-anatomy-sleeves-and-armor">Continuous anatomy, sleeves and armor</h3>
+<p>For muscular R6 bodies, puff sleeves, layered armor or relief that competes with paint, use <a href="references/continuous-form.html">continuous form</a>. Start with the receiving limb and shape one envelope. Check the cross section through the inner elbow, widest arm point and cuff. Avoid detached muscle lobes and folds that look like rigid piping. When the user reserves muscle marks or emblems for painting, keep those surfaces clear. Recheck the neutral and the turned pose after fitting accessories, also in the saved delivery file, and the silhouette after any automated clearance correction.</p>
 <h2 id="construct-the-form">Construct the form</h2>
 <p>Block out the largest masses. Compare the front, profile, and three-quarter silhouettes before refining secondary planes, thickness, and contacts. Inspect the back and top for depth and overlaps. Add fine details only when proportions read at the intended viewing size.</p>
 <ul>
@@ -140,17 +131,16 @@ Follow the current task&#39;s evidence limits before opening earlier studies.</p
 <li><strong>Retopology and repair</strong> — Follow curvature and deformation paths. Concentrate edges where contours change. Preserve intentional openings, separate shells, and sharp boundaries. Avoid blanket welding or decimation. Compare the reduced silhouette with the source.</li>
 </ul>
 <h2 id="hair-and-repair-decisions">Hair and repair decisions</h2>
-<p><strong>Never make a scalp cap.</strong> No dome, hairline shell, continuous underlayer, backing sheet or hidden filler, even during development. Every hair piece must follow an identifiable lock or sweep from root through bend to tip. Fit directly on the existing head. Close accidental holes by changing neighboring root widths, tilt and overlap. Preserve deliberate gaps between tips. Inspect with hats and collars hidden as well as worn. This overrides older examples and generators. Read <a href="references/locks-only.html">hair from a reference</a> before building or adapting hair.</p>
 <ul>
 <li><p><strong>Layer separation.</strong> Trace the dominant locks from root to tip. Keep neighboring sweeps, braids and return edges independently editable. Verify separation at the temple, rear and underside with a temporary offset view and a one-lock movement test. Avoid smoothing across the part or merging overlapping tips during reduction. See <a href="references/hair04.html#layered-rebuild">the layered rebuild</a> for guided repairs, fit checks and limitations.</p>
 </li>
 <li><p><strong>Head fit.</strong> Establish the seat on the existing head before sculpting. Distinguish a supplied anchor from an inferred one. Check the brow, temples, ear openings, nape and underside in addition to the outer silhouette. Score nearby scalp gaps and report intersections separately. See <a href="references/hair04.html#hairstudynew">the 218-placement study</a> when previous results are permitted.</p>
 </li>
-<li><p><strong>New hair.</strong> Mark the part and build overlapping dominant locks first. Stagger the temple hooks, lower tiers and nape fan. Check the face opening, root support and rear silhouette before small tufts. For braids and curls establish the center path and crossing order before tapering.</p>
+<li><p><strong>New hair.</strong> Follow <a href="references/hair04.html#the-short-routine">the short routine</a> at every effort level: one form (two with the same crown past the shoulders), the body as one connected surface with <code>h.weave</code> (shared edges from the crown, uneven widths, late uneven splits; loose locks only as accents, see <a href="references/hair04.html#connected-strands-come-first">connected strands</a>), nearest recipe (<code>ribbed_bob</code> and tip-by-tip reading when copying short or touching locks, bangs typed as two edges and a point, crown locks read from above, <code>shaggy</code> for layered hair, <code>short_cut</code> for men&#39;s cuts, <code>wavy_bob</code> for waves, <code>anime_spikes</code> for spiky anime hair, <code>split_fringe</code> for short spiky mops, <code>blunt_fringe_long</code>, <code>parted_bob</code> and <code>low_ponytail</code> for those styles, <code>long_straight</code> with each lock typed in the view that faces it, <code>sleeve</code> cuts for tails), <code>h.check()</code>, five-view preview, outline compare. For a turnaround sheet or drawing follow the ten steps in <a href="references/hair04.html#reference-sheet-onto-the-model">reference sheet onto the model</a>: calibrate all views with <code>scripts/hair_ref.py</code>, copy the nearest hair in <code>scripts/sheet_recipes.py</code>, build fringe, temples, sides and back as one closed sheet, type outline, notches, tips and the lines inside the hair in sheet pixels, find loose tips in a second view for their depth, lay curls and flicks on top with <code>h.lay</code>, score, correct by hand; aim for 92 or more in front, side and back. Then judge the smooth-shaded model from eight sides and up close: the score sees outlines only. Blend every section into the next, above all fringe into top, with an extra in-between row (<a href="references/hair04.html#transitions">transitions</a>). Never build the body from locks laid side by side: the user rejected hair whose locks can be counted. Fit it to the existing R6 head. Never add a scalp cap, continuous filler or shell.</p>
 </li>
-<li><p><strong>Profiled locks.</strong> When available, duplicate independent path data from <code>~/Downloads/Hair curves.blend</code> and retain the linked profile. Confirm tip direction, tilt and radius on the evaluated geometry. Use .278 for a triangular ridge, .282 for a fuller section and .310 only where an open underside is concealed. See <a href="../../../Ani-Skills.zip">the R6 exercise</a>.</p>
+<li><p><strong>Lock construction.</strong> <code>scripts/hairkit.py</code> builds every lock from numbers and <code>curve_lock</code> makes an editable Blender curve with its own profile. <code>Hair curves.blend</code> is not required. Confirm tip direction and that the ridge faces outward on the evaluated geometry. Old point lists open with <code>scripts/hair_paths.py</code>, see <a href="references/hair04.html#curve-paths-from-a-point-list">curve paths</a>.</p>
 </li>
-<li><p><strong>Existing Pass 04 hair.</strong> In <a href="../../../Ani-Skills.zip">Hair.blend</a> enable overlays, reveal the matching Flow curve under collection 02 and move its points in Edit Mode. Preserve their order and count. Check adjacent locks and ornaments. Apply the modifier on a duplicate before changing topology. These paths deform the mesh and are distinct from profiled locks.</p>
+<li><p><strong>Existing Pass 04 hair.</strong> In Hair.blend enable overlays, reveal the matching Flow curve under collection 02 and move its points in Edit Mode. Preserve their order and count. Check adjacent locks and ornaments. Apply the modifier on a duplicate before changing topology. These paths deform the mesh and are distinct from profiled locks.</p>
 </li>
 <li><p><strong>Repair.</strong> Inspect both sides of the boundary. Keep deliberate apertures and sheet edges. Reconstruct missing rims, folds and narrow connections as separate features. Protect sharp edges and existing contacts during relaxation. Compare against the untreated version and roll back local changes that create new crossings.</p>
 </li>
@@ -158,13 +148,32 @@ Follow the current task&#39;s evidence limits before opening earlier studies.</p
 </li>
 </ul>
 <h2 id="verify-and-deliver">Verify and deliver</h2>
-<p>Compare front, side, rear, top, underside and oblique views at matched scale. Inspect the worst view even if component checks pass. Check the crown between roots from above and below. Inspect individual trims as well as the full assembly.</p>
+<p>Compare front, side, rear, top, underside and oblique views at matched scale. Inspect the worst view even if component checks pass. A continuous crown can hide a large slit from the front. Inspect individual trims as well as the full assembly.</p>
 <p>For fitted work test relevant joints on temporary copies and restore rest. For hair check head, torso and shoulders at rest and during representative turns. The 293 exercise used ±15° and ±30° yaw. Test other motion when relevant. For deformable controls move a point, verify the evaluated surface changes and restore it. Report which tests actually ran.</p>
 <p>Distinguish independent reconstruction, guided fitting and source-derived retopology. Report surface F1 with its tolerance and silhouette overlap separately when measured. Record remaining defects even when metrics are high. Never infer accuracy on a new drawing from retention of a known surface.</p>
 <p>Inspect the evaluated mesh in solid and wireframe views. Check for unintended intersections, reversed normals, duplicate faces, collapsed edges, pinching, and gaps. Require a closed volume only when the intended use needs one. For a polygon budget, report evaluated triangle counts and what was included.</p>
 <p>Correct visible problems and recheck affected views. Keep editable source geometry and provide requested exports separately. Reopen saved work or reimport exports when possible to verify scale, orientation, and completeness. Report actual changes, checks, inferred details, and remaining limitations. Never claim visual inspection or manual sculpting that did not occur.</p>
-<h3 id="paired-photo-reconstruction">Paired photo reconstruction</h3>
-<p>When only photographs are available, verify view direction and subject identity before selection. Register each view to fixed anchors, preserve the initial pass and review the rear separately. Model the broad connected volume first. Separate folds from printed shadows and test hair against both the head and clothing. Keep visual estimates distinct from measured fit. See <a href="references/paired-photos.html">paired photo methods</a> for cross-subject checks. In blind work defer past examples and results until the independent pass is frozen.</p>
-<h3 id="continuous-anatomy-sleeves-and-armor">Continuous anatomy, sleeves and armor</h3>
-<p>For muscular R6 bodies, puff sleeves, layered armor or competing paint and relief, use <a href="references/continuous-form.html">continuous form</a>. Start with the receiving limb and shape one envelope. Check the cross section through the inner elbow, widest arm point and cuff. Avoid detached muscle lobes and folds that resemble rigid piping. When the user reserves muscle marks or emblems for painting, keep those surfaces clear. Recheck neutral and turned geometry after fitting accessories, including in the saved delivery file. Inspect the silhouette again after any automated clearance correction.</p>
-</main></html>
+<h2 id="portable-library">Portable library</h2>
+<p>Follow the current brief and evidence limits first. Use <a href="LIBRARY.html">the study links</a> when a desktop path is unavailable. Treat the project placeholder as the original study root. Use <a href="https://g495xl.github.io/AniLIBRARY/references/hair.html">Hair tools and studies</a> for downloads and comparisons.</p>
+<p>Use scripts/lookup.py with a local library or <a href="../../code/skill/animodel/scripts/lookup_portable.py.txt">lookup_portable.py</a> with the bundled catalog and online views. Older results are for permitted review only. Follow the current hair guide for new builds.</p>
+<h2 id="read-before-starting-and-verify-before-delivery">Read before starting and verify before delivery</h2>
+<p>First identify the requested scope, permitted evidence and target style. The current brief takes precedence. For blind, image-only or restricted tasks exclude forbidden examples, measurements, previous results and source assets, including through companion skills. Freeze the independent version before any permitted guided review. Keep revisions separate.</p>
+<p>For ordinary work open the files in every applicable row below, relative to this SKILL.md. Read the relevant sections before making decisions. For a critique use the same evidence without editing. If no row fits, use the closest applicable method below. A catalog listing or URL alone does not count. Record a specific observation from each relevant study, the decision it informs and the check that could disprove it. Inspect a matching visual example when available and permitted. Use the bundled text offline or the linked original. If both are unavailable, identify the gap and limit claims to what was actually checked.</p>
+<ul>
+<li>Construction or reconstruction → references/construction03.md and studies/Study/Pass03/workflow.md. For paired photos add references/paired-photos.md. For clothing add references/outfits.md. For anatomy, faces or props add references/forms.md.</li>
+<li>Repair or retopology → references/repair04.md and studies/Study/Pass04/README.md. For mesh reduction add references/r6-budget.md.</li>
+<li>For hair start with <a href="references/hair04.html">Hair</a>. Use <a href="references/locks-only.html">drawing guidance</a> when needed. Keep past examples and scores closed for restricted work.</li>
+</ul>
+<p>Compare neutral solid silhouettes before adding detail. Establish crown volume, part and nape in profile before laying separate overlapping locks. Compare brow opening, rear thickness, side tips and negative spaces in head-only crops. For clothing check sleeve direction, shoulder closure, collar thickness and openings from above and below. Keep relief that changes silhouette. Identify paint-only detail separately.</p>
+<p>Show matched front, profile, rear and weakest oblique side by side where evidence permits. Inspect top and underside too. Check wireframe, normals, gaps, intersections, fit and applicable motion. Compare the master against the brief and the optimized copy against both. Reopen the delivery copy and recount evaluated vertices and triangles. A strong whole-body overlap cannot clear a visibly wrong hair profile.</p>
+<p>Preserve the original. Compare at fixed camera, scale and lighting. Label inferred views. Inspect every item in a batch, correct the worst visible mismatch within scope, then repeat the failed check and a previously good view. Stop when the brief is met or report the remaining obstacle. Keep editable masters separate from delivery copies. Put logs and helper scripts in a separate source folder when delivering files.</p>
+<p>In the handoff name the notes and specific lessons used, show the comparison or link its local file, identify the tested revision, give actual results and flag skipped checks with reasons. Distinguish observed, inferred and untested details. Never substitute historical scores for this asset&#39;s results.</p>
+<h3 id="study-notes">Study notes</h3>
+<p>Use earlier studies only when the current task permits that evidence.</p>
+<ul>
+<li><a href="https://g495xl.github.io/AniLIBRARY/references/library/project/Study/Pass03/workflow.html">Pass 03 reconstruction workflow</a></li>
+<li><a href="https://g495xl.github.io/AniLIBRARY/references/library/project/Study/Pass04/README.html">Pass 04 retopology and repair notes</a></li>
+<li><a href="https://g495xl.github.io/AniLIBRARY/references/library/project/HairNew/README.html">Hair construction study</a></li>
+<li><a href="https://g495xl.github.io/AniLIBRARY/references/library/project/HairNew/Locks/README.html">Hair lock study</a></li>
+</ul>
+<p><a href="../../../index.html#study-packages">Search optional project downloads</a>. Some historical files require a separate local project.</p></main></html>

@@ -1,7 +1,64 @@
 <!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>r6 budget · Ani Library</title><link rel="stylesheet" href="../../../reader.css"><main><nav><a href="../../../../index.html">Ani Library</a> / <a href="../../../index.html">References</a></nav><h1 id="r6-optimization-workflow">R6 optimization workflow</h1>
 <p><strong>Development has no vertex or triangle cap.</strong> Use as much geometry as needed for modeling, sculpting, hair curves, fitting and revisions. When building a complete character, keep every part at working resolution until the whole model is finished.</p>
 <p><strong>Compress only after the model is finished.</strong> Check the shape, detail and fit, then save the full-resolution editable master. Reduce a separate delivery copy to the applicable targets. Reopen it, verify the counts and compare it with the master from matching views. For later revisions, edit the master and repeat the final reduction.</p>
-<p>Keep the full delivered model <strong>under 8,000 vertices and under 20,000 triangles</strong>. The primary limit is 7,999 vertices. Check triangles separately. Favor lower counts when the model still looks as good.</p>
+<p>Use <strong>16,000 vertices and 30,000 triangles</strong> as the complete R6 Blender delivery ceilings unless the user specifies another budget. Count every evaluated placement including body, clothing, trim and accessories. Keep simpler work lighter. These are project quality budgets, not platform upload limits. See <a href="../../../library/project/Study/BudgetV2/README.html">V2 measurements and allocations</a>.</p>
+<h2 id="v2-allocation-guide">V2 allocation guide</h2>
+<p><a href="../../../library/project/Study/BudgetV2/README.html">Measured reference means, percentiles and exclusions</a>. These allowances are design choices. V2 hair averages 1,900 distinct positions and 3,539 triangles in the 104 visual placements. The 90th percentile is 2,322 and 3,998. Hair for Roblox is capped by the 4,000-triangle accessory limit, see the <a href="hair-study.html">hair study</a>. A detailed copy that stays in Blender may use more, see <a href="#detailed-copy-for-blender">below</a>. The overall ceiling allows several high-detail components together. No full-character average can be recovered reliably from the partial sets.</p>
+<table>
+<thead>
+<tr>
+<th>Component</th>
+<th align="right">Planning allowance in vertices</th>
+<th align="right">Triangles</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Fixed six-part base, preserve exactly</td>
+<td align="right">545</td>
+<td align="right">1066</td>
+</tr>
+<tr>
+<td>Hair including attached trim, for Roblox</td>
+<td align="right">2100</td>
+<td align="right">4000</td>
+</tr>
+<tr>
+<td>Hair, detailed copy that stays in Blender</td>
+<td align="right">3000</td>
+<td align="right">5800</td>
+</tr>
+<tr>
+<td>Torso clothing or chest armor</td>
+<td align="right">2400</td>
+<td align="right">4500</td>
+</tr>
+<tr>
+<td>Each sleeve or armored arm</td>
+<td align="right">1400</td>
+<td align="right">2700</td>
+</tr>
+<tr>
+<td>Each dressed leg</td>
+<td align="right">900</td>
+<td align="right">1700</td>
+</tr>
+<tr>
+<td>Skirt or lower overlay</td>
+<td align="right">1800</td>
+<td align="right">3400</td>
+</tr>
+<tr>
+<td>Cape or cloak</td>
+<td align="right">3200</td>
+<td align="right">6000</td>
+</tr>
+<tr>
+<td>Separate accessory</td>
+<td align="right">1400</td>
+<td align="right">2600</td>
+</tr>
+</tbody></table>
+<p>Reallocate unused room within both character ceilings. The rows are alternatives or optional layers and cannot all be maxed out together. Count a combined mesh once. Prefer the measured category and the actual reference over a fixed quota. For paired assets inspect each side, especially the busier side. Record evaluated Blender counts separately from any exporter splits.</p>
 <h2 id="optimize-the-finished-copy">Optimize the finished copy</h2>
 <ol>
 <li>Preserve the six body meshes, origins and bindings. Save editable curves and detailed work separately. Capture neutral front, profile, rear and three-quarter views before reducing an existing model.</li>
@@ -17,7 +74,34 @@
 <h2 id="verify">Verify</h2>
 <p>Reopen the delivery and recount. If exporting, also check the exported version for extra vertices from splits. Compare matched views at full size. Inspect shading, seams, clipping and missing parts. Repeat fit tests. Silhouette overlap measures the outline alone.</p>
 <h2 id="roblox-hair">Roblox hair</h2>
-<p>For the finished accessory copy, aim for 1,000–2,000 vertices and approximately 2,000–4,000 triangles. Keep the final triangle count comfortably below 4,000. The Lite study used 3,520 triangles as its final reduction target. A ribbon-heavy mesh may need fewer triangles for its vertex count. Count hats and attached ornaments. Exclude the reference head only from this accessory subtotal.</p>
+<p>Deliver hair as one closed mesh of <strong>at most 4,000 triangles</strong>, the Roblox limit for a rigid accessory. Aim for 2,000 to 3,900 triangles and 1,000 to 2,100 welded vertices including attached details, without the reference head. In the 940-hair study the median was 3,712 triangles and 1,881 welded vertices and no hair exceeded 4,000 triangles. The working master has no limit. Never trade away the crown, sides or nape to meet a front-only check.</p>
+<p>Compare the front, profile, rear, both rear quarters, overhead and underneath before reducing. Check that the rear tips visible in the front drawing still project past the side locks. Check crown height at the part, above the ears and behind them. Stagger the back rows and retain distinct roots, exposed bends and tapered ends. Preserve the reference&#39;s rhythm and intentional gaps. Keep the body one connected surface with loose locks as accents. Never use a scalp cap. If rear volume is low in the master, fix the paths first. If it falls only after reduction, restore samples around those bends and compare shading per lock.</p>
+<h3 id="detailed-copy-for-blender">Detailed copy for Blender</h3>
+<p>For renders and close-ups, not for upload. Plan <strong>3,000 vertices and 5,800 triangles</strong> with attached details, without the reference head. Go up to 4,000 vertices and 7,800 triangles only where a comparison shows a visible gain. Keep the whole character inside its total budget. Any stricter limit of the destination wins.</p>
+<p><a href="../../../../catalogs/ExtremeStudy/Density.csv">Three curve exercises</a> show what the extra geometry buys, measured in the weakest outline view:</p>
+<table>
+<thead>
+<tr>
+<th align="right">Vertices</th>
+<th>Outline kept</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="right">1,949</td>
+<td>94.81 to 98.01%</td>
+</tr>
+<tr>
+<td align="right">2,995 to 2,996</td>
+<td>96.89 to 98.81%</td>
+</tr>
+<tr>
+<td align="right">3,994 to 3,999</td>
+<td>97.59 to 99.00%</td>
+</tr>
+</tbody></table>
+<p>The narrow upper face and the creases between tips can change without affecting the outline, so check the face opening, side return, ridge and nape by eye.</p>
+<p>UV and normal splits raise import counts a lot: in the <a href="../../../library/project/ExtremeStudy/README.html">940 placements</a> the median hair had 7,088.5 imported vertices for 1,882 distinct positions. Do not weld a textured asset to force it into a range. Count the evaluated delivery copy and report splits separately.</p>
+<h3 id="reducing-a-finished-hair">Reducing a finished hair</h3>
 <p>Use <a href="../../../library/project/HairNew/Locks/Lite/README.html">the 218-style Lite study</a> and <a href="../../../../catalogs/HairNew/Locks/Lite/Review.html">comparison viewer</a> for permitted guided work. The approved Wear meshes averaged 7,107 vertices. Lite averaged 1,896 with 3,380 triangles. The 99.64% mean outline overlap measures compression of known geometry.</p>
 <ol>
 <li>Capture the finished source, visible and underside views, evaluated normals and section labels. Keep the high-resolution controls intact.</li>
@@ -26,12 +110,7 @@
 <li>Reject flipped collapses. Use the actual head for a final triangle test, including long chords. Repair crossings locally and check all views again. Compare both six-view averages and the weakest angle. Check the reopened meshes against the body at rest and on turns.</li>
 </ol>
 <h2 id="chain-r6-example">Chain R6 example</h2>
-<p>The <a href="../../../../Ani-Skills.zip">master</a> had 57,700 evaluated triangles. The first reduction reached 6,212 vertices and 11,543 triangles, with visible faceting at the crown and loop emblem. The <a href="../../../../Ani-Skills.zip">final delivery</a> used 7,848 vertices and 15,071 triangles. The additional geometry improved those contours and restored thickness to the yoke, sash and long tabard.</p>
-<ul>
-<li>The <a href="../../../code/library/project/ChainR6/reduce.py.txt">reduction script</a> kept all 66 locks. It sampled 16 cross-sections on the crown and fringe and 12 on temple and nape locks. Choose counts by curvature for each new design.</li>
-<li>Keep the full path around tight emblem bends while reducing the number of points across the strip. Simplify repeated chain links while preserving their openings and alternating orientation.</li>
-<li>Review the <a href="../../../views/1c66c3f52b23ebda.webp">matched comparison</a> and inspect the head and jewelry separately. Mean whole-body silhouette overlap was 99.82% across four views, yet the user still noticed a hair mismatch. Check the master against the reference independently.</li>
-</ul>
+<p>Use the master and <a href="../../../views/1c66c3f52b23ebda.webp">comparison</a> for clothing. Retain the full path through tight emblem bends and reduce the cross-section first. Preserve link openings and alternating orientation. The whole-body comparison missed the hair mismatch. Review each silhouette independently.</p>
 <h2 id="academy-example">Academy example</h2>
 <table>
 <thead>
@@ -42,16 +121,16 @@
 </tr>
 </thead>
 <tbody><tr>
-<td><a href="../../../../Ani-Skills.zip">Editable source</a></td>
+<td>Editable source</td>
 <td align="right">42,259</td>
 <td align="right">83,000</td>
 </tr>
 <tr>
-<td><a href="../../../../Ani-Skills.zip">Optimized mesh</a></td>
+<td>Optimized mesh</td>
 <td align="right">7,981</td>
 <td align="right">13,345</td>
 </tr>
 </tbody></table>
 <p>The skirt and trim fell from 13,170 to 1,349 vertices while retaining the pleats and frill. All 68 hair locks remained. The <a href="../../../views/7e211481b6b0d867.webp">comparison</a> and <a href="../../../views/e6083fb49b707d70.webp">multiple views</a> show small edge and shading differences. Mean silhouette intersection over union was 99.34% across four views. The profile scored lowest at 98.66%.</p>
 <p>The <a href="../../../code/library/project/AhogeR6/reduce.py.txt">reduction script</a> assumes Academy object names, ring order and topology. Adapt its methods to each new build.</p>
-</main></html>
+<p><a href="../../../../index.html#study-packages">Search optional project downloads</a>. Some historical files require a separate local project.</p></main></html>

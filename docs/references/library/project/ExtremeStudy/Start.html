@@ -1,0 +1,16 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>ExtremeStudy/Start.md · Ani Library</title><link rel="stylesheet" href="../../../reader.css"><main><nav><a href="../../../../index.html">Ani Library</a> / <a href="../../../index.html">References</a> · <a href="../../../hair.html">Hair tools and studies</a></nav><h1 id="animodel-portable-hair-kit">AniModel portable hair kit</h1>
+<p>Open Practice.blend in Blender 5.0. The gray head objects are fit references. Select a zone, enter Edit Mode and move individual points. The curves use three locally generated cross sections. Reduced.blend contains simplified test copies. The files require no downloaded curve library.</p>
+<h2 id="build-new-hair">Build new hair</h2>
+<ol>
+<li><p>Use the user&#39;s own reference. On the existing head, mark eye clearance, part, crown, widest tips, rear drop and chin. Keep every region as separate, supported locks. No scalp cap.</p>
+</li>
+<li><p>Make a new JSON file in the format in <a href="../../../skill/animodel/references/hair04.html">Hair.md</a>. Give every lock four or more points with coordinates and half widths. Negative Y is forward. Coordinates in the examples use a head width near 1.20 units. A template is in <a href="../../../../catalogs/ExtremeStudy/Paths.json">Paths.json</a>. The first style has 74 locks. Start with the large openings and a few important clumps.</p>
+</li>
+<li><p>Run the command below from this folder with Blender on the command path. Supply an output name that does not exist. Replace Paths.json with your point lists for a new hairstyle. This creates standalone curves, leaving the head separate.</p>
+</li>
+<li><p>Fit over the existing head and inspect both temples, the part, the rear quarters, underside and exposed tips. For a tied style mark each tail&#39;s forward or backward sweep in profile before adding fine pieces. Save a full editable master before reduction. <a href="../../../../catalogs/ExtremeStudy/Density.csv">Density.csv</a> measures three reduction levels.</p>
+<p> blender -b --factory-startup --disable-autoexec --python-exit-code 1 -P hair_paths.py -- Paths.json NewHair.blend</p>
+</li>
+</ol>
+<p>Use 3,000 vertices and 5,800 triangles as a detailed Blender starting target on a duplicate. For a lightweight copy, evaluate 1,900–2,200 vertices and 3,500–4,000 triangles. Count attached pieces and check the target&#39;s specific requirements. Keep the same shape checks at any effort setting. A lower setting can use the same program and point lists. It can still make different artistic decisions when interpreting a new image.</p>
+</main></html>

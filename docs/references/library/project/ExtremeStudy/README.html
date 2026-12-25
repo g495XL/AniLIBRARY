@@ -1,0 +1,90 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>ExtremeStudy/README.md · Ani Library</title><link rel="stylesheet" href="../../../reader.css"><main><nav><a href="../../../../index.html">Ani Library</a> / <a href="../../../index.html">References</a> · <a href="../../../hair.html">Hair tools and studies</a></nav><h1 id="extreme-hair-study">Extreme hair study</h1>
+<p>Use <a href="../../../../catalogs/ExtremeStudy/Index.html">the comparison gallery</a> to pick a code. The searchable <a href="../../../../catalogs/Anime500/Index.html">500 original references</a> use the same codes and a separate grid. The two collections overlap. The supplied extremehairstudy.blend and its lotsofhairstudy source folder remain unchanged.</p>
+<h2 id="choose-a-file">Choose a file</h2>
+<table>
+<thead>
+<tr>
+<th>File</th>
+<th>Use</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Practice.blend</td>
+<td>Three hairstyles made from new editable Bézier paths with the existing HairNew R6 reference head. Every lock has a profile. No backing dome.</td>
+</tr>
+<tr>
+<td>Reduced.blend</td>
+<td>Separate closed mesh copies near 3,000 vertices per hair. Each head is a separate object.</td>
+</tr>
+<tr>
+<td>Guided.blend</td>
+<td>Source-derived reconstruction studies at working density on a 30-column grid. Includes all 940 placements, including variants, small pieces, attached props and head-like assets.</td>
+</tr>
+<tr>
+<td>AnimeHair.blend</td>
+<td>Curated 500 original Marketplace meshes with packed textures and IDs. The exports include mixed cel, gradient and painted treatments.</td>
+</tr>
+<tr>
+<td><a href="../../../../catalogs/ExtremeStudy/Study.csv">Study.csv</a></td>
+<td>Per-item source counts, study counts, IDs, guide types, shape measurements and agreement.</td>
+</tr>
+<tr>
+<td><a href="../../../skill/animodel/references/hair04.html">Hair guide</a></td>
+<td>Reusable steps for new art, profile directions, head placement and failure checks.</td>
+</tr>
+</tbody></table>
+<p>In Guided select an H code in the Outliner and press Numpad period. Reveal collection 33 and select Guide with that code. Enable overlays. Move a point in Edit Mode and keep the count and order of the points. Hide the guides again for solid inspection. Geometry Nodes samples the guide positions and applies changes relative to rest. When editing a patch, check nearby branches for unintended movement. A curve in Practice generates an actual section sweep and can be reshaped freely. These are different tools.</p>
+<h2 id="scope-and-scoring">Scope and scoring</h2>
+<p>The inspected blend contained one joined object with 934 material slots, one UV layer, custom normals, no construction modifiers, 6,380,297 vertices and 3,095,749 triangles. The original artists&#39; curve histories were unavailable. The matching Studio OBJ separated into 940 objects. All 940 vertex sets matched in the transformed local frame within 0.002 units. Every triangle belonged to one placement. Six material assignments were shared, so the split uses grid position and source groups.</p>
+<p>The 940 placements average 6,788 imported vertices, 1,754 distinct positions and 3,293 triangles. The 500 selected references average 6,771 imported vertices, 1,727 distinct positions and 3,249 triangles. Distinct positions count exact coordinates once within each placement. This count can collapse hard edges, UV seams and intentional coincident pieces in a diagnostic copy. Preserve the actual source attributes and report exported counts separately.</p>
+<p>The guided pass recovered <strong>8,927 section lofts</strong>. It followed distances along connected surfaces, sampled cross sections, aligned the order of each ring, and generated new sections between the ends. It used the fitted surface for the remaining areas and added <strong>36,195 deformation paths</strong>. Of 940 items, 61 had lofts covering at least 65% of source triangles, 583 mixed smaller lofts with patches, and 296 used patches alone. Patches use source triangles as support for new tangent-interpolated samples. They retain much of the original structure, including any combined elements. They are for analysis. Building a new hair always starts with independent locks.</p>
+<p><a href="../../../../catalogs/ExtremeStudy/Initial.csv">First outlines</a> and <a href="../../../../catalogs/ExtremeStudy/BeforeRepair.csv">before local repairs</a> record early results. The H0787 test had several peaks on one large component. Treating them as one tapered tube folded the peaks. The final study retains those planes as a patch. Reducing displacement in narrow grooves helped the near-parallel panels of H0672. For the thin H0580 and H0582 pieces, using denser sections only on clean strands and retaining branching areas improved the edge-on silhouette.</p>
+<ul>
+<li><a href="../../../../catalogs/ExtremeStudy/Guided.csv">Guided outlines</a> compare binary masks at 144 pixels square from eight directions in the original frame. Mean overlap across all items was 99.20%. The lowest individual view was 94.37%. Opposite orthographic masks repeat an outline, so these are correlated views. Front means the grid&#39;s negative Y view. Some individual items face another direction.</li>
+<li><a href="../../../../catalogs/ExtremeStudy/Surface.csv">Surface agreement</a> uses 1,800 points per direction sampled by triangle area, with distance measured to the other triangle surface. Precision and recall use 1% of the longest source dimension as tolerance. The mean F1 was 98.86% and the minimum was 92.06%. Scores are sampled, and thin gaps or local folds may still be wrong. These numbers describe guided agreement only.</li>
+<li><a href="../../../../catalogs/ExtremeStudy/Transfer.csv">New path trials</a> compare the three newly authored curve sets against source silhouettes, after centering each bounding box and matching longest span. H0116 and H0455 face the opposite way in the grid and are yawed 180°. The mask comparison is hair only for the exercises. The originals include all their accessories. H0004 includes a face covering which the new hair omits. Teal indicates extra silhouette, coral indicates missing silhouette and pale gray indicates overlap in <a href="../../../views/ef2e5785e6b6f651d1.webp">the overlay</a>. Columns show front, side, rear and overhead. <a href="../../../../catalogs/ExtremeStudy/InitialTransfer.csv">Earlier measurements</a> record the baseline before retuning. References were visible for this work. No blind generalization test was performed.</li>
+<li><a href="../../../../catalogs/ExtremeStudy/Density.csv">Reduction trials</a> measure each finished exercise against its own master at 384 pixels square. A whole outline can survive while the ridge shading changes. Check the <a href="../../../views/41841e30b23961253f.webp">front</a>, <a href="../../../views/d932a2426fd8a9059d.webp">rear quarter</a>, <a href="../../../views/e3ecfdd2debcc662ba.webp">top</a> and <a href="../../../views/6eb02514c4a431d5df.webp">reduced front</a> directly. No new textures were made.</li>
+</ul>
+<h2 id="repeating-the-study">Repeating the study</h2>
+<p>The supplied meshes, geodesic patch files and old hair libraries are unnecessary for new work. Use the portable kit. For an audit, the scripts here are the study code, with large transient arrays and previous Blender backups omitted to conserve space. Study calculations used the project Python environment, Blender 5.0.1 and the existing HairNew studio rasterizer on Windows. The portable builder uses only Blender. Do not run the entire study as part of an ordinary character build.</p>
+<h2 id="what-changed-on-the-r6-head">What changed on the R6 head</h2>
+<table>
+<thead>
+<tr>
+<th>Reference exercise</th>
+<th align="right">Locks</th>
+<th align="right">First outline</th>
+<th align="right">Revised outline</th>
+<th align="right">Detailed copy</th>
+<th align="right">Copy to master mean</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>H0004 swept crest</td>
+<td align="right">74</td>
+<td align="right">74.54%</td>
+<td align="right">74.54%</td>
+<td align="right">2,996 vertices / 5,696 triangles</td>
+<td align="right">98.99%</td>
+</tr>
+<tr>
+<td>H0116 layered kicks</td>
+<td align="right">79</td>
+<td align="right">75.42%</td>
+<td align="right">80.45%</td>
+<td align="right">2,995 vertices / 5,674 triangles</td>
+<td align="right">98.76%</td>
+</tr>
+<tr>
+<td>H0455 tied falls</td>
+<td align="right">79</td>
+<td align="right">50.52%</td>
+<td align="right">74.03%</td>
+<td align="right">2,995 vertices / 5,674 triangles</td>
+<td align="right">97.96%</td>
+</tr>
+</tbody></table>
+<p>The crest lost outline agreement when the front was shortened and the sides widened. The earlier design was restored. The layered cut needed length behind the ears and a separate upward break. The tails needed a lower tie, more backward travel, slimmer twisting pieces near the cheeks and a second row at the nape. These are new path interpretations with visible differences from the targets. They are not exact copies. The front and rear of the crest and the gap around the ties need further likeness work.</p>
+<p>The saved practice scenes were reopened. One handle per style was moved and restored, with zero residual displacement. No spline endpoint was inside the reference head under a nearest-surface normal test. The hair does intersect the head at the seat and other areas. Triangle-pair contacts for the three masters were 1,813, 1,321 and 1,210. The reduced versions had 1,418, 946 and 765. These counts depend on tessellation. They do not measure penetration depth. The reduced locks passed a closed-edge test before saving. Shoulder, outfit and animated clearance were not tested.</p>
+<p>For new drawings check which edge of the side view a tail approaches before adding secondary curls. Overlay the longest span and compare several cross sections relative to the eye line. Keep the original target and the result of any budget reduction as two distinct comparisons.</p>
+</main></html>

@@ -1,0 +1,41 @@
+"""compare_look.py - puts a reference and your own render side by side and shows the biggest difference first. Any subject: hair, cloth, armor, props.
+
+    python scripts/compare_look.py reference.png mine.png out.png [--without '#F3E9E2,#FFFFFF']
+
+out.png: top row both pictures cropped to the subject, bottom row a blurred map of light and dark (yellow = light, blue = dark).
+printed: average color of both and what to change, share of dark, middle and light areas, the main colors.
+The background is found by its transparency or by the color of the picture corners. Use the same camera side and an unlit render.
+--without: colors that do not count in either picture, for example skin, a blank head or white paper.
+"""
+import os, sys
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), 'hair_paint'))
+import numpy as np
+import hairpaint as hp
+
+
+def subject(path, skip=()):
+    a = hp.read_image(path); m = hp.subject(a)
+    for c in skip: m = m & (np.abs(a[..., :3].astype(int) - np.round(hp.rgb(c) * 255)).max(2) > 26)
+    y, x = np.flatnonzero(m.any(1)), np.flatnonzero(m.any(0)); s = (slice(y[0], y[-1] + 1), slice(x[0], x[-1] + 1)); return a[..., :3][s].astype(np.float32), m[s]
+
+
+def main_colors(px, n=4):
+    q = (px // 24).astype(int); k = q[:, 0] * 256 + q[:, 1] * 16 + q[:, 2]; u, i, c = np.unique(k, return_inverse=True, return_counts=True); o = np.argsort(-c)[:n]; return ', '.join('%s %d%%' % (hp.hexa(px[i == j].mean(0) / 255), round(100 * c[j] / len(k))) for j in o)
+
+
+def main(ref, mine, out, h=480, skip=()):
+    S = [subject(ref, skip), subject(mine, skip)]; rows = [[], []]; avg = []; lo = hi = None; rng = hp.tones(*S[0])
+    for name, (a, m) in zip(('reference', 'mine'), S):
+        px = a[m]; L = px @ np.array([.3, .59, .11]); avg.append(px.mean(0))
+        if lo is None: d = np.quantile(L, .95) - np.quantile(L, .05); lo, hi = np.quantile(L, .05) + d / 3, np.quantile(L, .05) + 2 * d / 3
+        print('%-10s average %s   dark %d%%  middle %d%%  light %d%%   main colors %s' % (name, hp.hexa(px.mean(0) / 255), round(100 * (L < lo).mean()), round(100 * ((L >= lo) & (L < hi)).mean()), round(100 * (L >= hi).mean()), main_colors(px)))
+        w = max(1, int(a.shape[1] * h / a.shape[0])); b = np.where(m[..., None], a, 56.); rows[0].append(np.clip(hp.resize(b, w, h), 0, 255).astype(np.uint8)); k = hp.resize(m[..., None].astype(np.float32), w, h)[..., 0]; rows[1].append(np.asarray(hp.squint_map(hp.resize(b, w, h) / 255, k, rng=rng))[..., :3].astype(np.uint8))
+    d = avg[0] - avg[1]; print('change mine by  red %+d  green %+d  blue %+d  (of 255)%s' % (*np.round(d), '' if np.abs(d).max() > 6 else '   average color is right'))
+    hp.write_png(out, np.vstack([np.hstack(r) for r in rows])); print('picture: ' + out)
+
+
+if __name__ == '__main__':
+    a = sys.argv[1:]; skip = []
+    if '--without' in a: i = a.index('--without'); skip = [c.strip() for c in a[i + 1].split(',')]; del a[i:i + 2]
+    if len(a) < 3: sys.exit(__doc__)
+    main(*a[:3], skip=skip)

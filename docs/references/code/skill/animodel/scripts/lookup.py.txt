@@ -6,7 +6,13 @@ p=argparse.ArgumentParser(description=__doc__)
 p.add_argument('query',nargs='+');p.add_argument('--limit',type=int,default=5)
 p.add_argument('--details',action='store_true');p.add_argument('--blind',action='store_true',help='Only return public web controls and placement data')
 o=p.parse_args()
-web=Path.home()/'Desktop/ClaudeRefs/v2_library/study'
+import os
+roots=[Path(os.environ['ANI_ROOT'])] if os.environ.get('ANI_ROOT') else []
+roots.extend([base.parent, *base.parents[1:3], Path.cwd(), Path.home()])
+# the reference library and the study folders can lie in different places: both in the kit, or the library on the Desktop and the studies beside this skill
+web=next((r for r in roots if (r/'Desktop/ClaudeRefs/v2_library/study/catalog.json').exists()),base.parent)/'Desktop/ClaudeRefs/v2_library/study'
+root=next((r for r in roots if (r/'Study').is_dir()),base.parent)
+if o.blind and not (web/'catalog.json').is_file():raise SystemExit('Attach the ClaudeKit library and set ANI_ROOT to its folder before a blind lookup.')
 def load(path):return json.loads(path.read_bytes())
 if o.blind:
  groups=load(web/'groups.json')
@@ -42,17 +48,17 @@ for pr,k in sorted(hits)[:max(1,o.limit)]:
  if k in rebuilt:
   quads,paths,before,after,note,entry,filename,gap0,gap1=rebuilt[k]
   print('Pass 04 reference retopology',quads,'quads',('| %d paths'%paths if paths else ''))
-  print(base.parent/'Study/Pass04'/filename)
+  print(root/'Study/Pass04'/filename)
   if piece:print('Worst-view missing pixels %.2f%% -> %.2f%%'%(gap0,gap1))
   if before:print('Component warnings',before,'->',after)
   if note:print(note)
-  print((base.parent/'Study/Pass04/Review.html').as_uri()+'#'+entry)
+  print((root/'Study/Pass04/Review.html').as_uri()+'#'+entry)
   if not o.details:continue
  if k in latest:
   webf,fitf,angle,iou,count,flags,worst=latest[k]
   print('Pass 03 web / fitted',webf,fitf,'| weakest web outline',angle,iou)
   if count:print('Shared-edge components',count,'| flagged',flags,('| check area rank %d, fitted miss %.2f%%'%tuple(worst)) if worst else '')
-  print((base.parent/'Study/Pass03/viewer.html').as_uri()+'#'+k)
- print((base.parent/'Study/outputs/AniModel.html').as_uri()+'#'+k)
+  print((root/'Study/Pass03/viewer.html').as_uri()+'#'+k)
+ print((root/'Study/outputs/AniModel.html').as_uri()+'#'+k)
  if o.details:print(json.dumps(v['atlas'],ensure_ascii=True))
 

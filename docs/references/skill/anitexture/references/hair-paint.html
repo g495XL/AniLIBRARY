@@ -1,0 +1,164 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>hair paint · Ani Library</title><link rel="stylesheet" href="../../../reader.css"><main><nav><a href="../../../../index.html">Ani Library</a> / <a href="../../../index.html">References</a> · <a href="../../../hair.html">Hair tools and studies</a></nav><h1 id="painting-hair-from-any-reference">Painting hair from any reference</h1>
+<p>Start here for every hair texture. The routine is the same for a drawing, a photo, a screenshot or a finished model, at every effort level: read seven things, type a short recipe, look, correct, save. It was learned by repainting 42 finished game hairs blind and by painting four hairs from character sheets (<a href="hair-paint-study.html">evidence and lessons</a>).</p>
+<ul>
+<li>Tool: <code>scripts/hair_paint/</code> (Python with <code>pip install bpy numpy</code>, or Blender 3.6 or newer). Test it once with <code>python scripts/hair_paint/selftest.py</code>.</li>
+<li>Every brush and its settings: <a href="hair-paint-brushes.html">brush list</a>. Without the tool: <a href="#without-the-tool">by hand</a>.</li>
+<li>In Blender the same thing is a panel, in Substance Painter a plugin: <a href="#4-finish">finishing</a>.</li>
+</ul>
+<p><strong>Rules.</strong> Look, read colors with the eyedropper, type numbers. Never project the reference onto the mesh, copy a finished texture or its UVs, or let an optimiser choose colors. The mesh is not changed. Heads, faces, hats and clips are left out.</p>
+<h2 id="1-read-the-reference">1. Read the reference</h2>
+<p>Answer these before painting. Numbers are heights, 0 = top of the hair, 1 = lowest tip. Places round the head are degrees: 0 = face, 90 = right side of the picture when you look at the face, 180 = nape, -90 = left.</p>
+<ol>
+<li><strong>Style.</strong> Which picture on the <a href="hair-style-chart.jpg">style chart</a> is closest? That gives the function.</li>
+<li><strong>Colors.</strong> Base (covers most of the lit hair), shadow (a flat dark area, not a line), light, line, lining (inside, seen past the face). Read them, do not guess: <code>ref_colors(&#39;ref.png&#39;, [(.31, .22), (.4, .6)])</code>, positions 0..1 from left and top. Average color matters more than any detail.</li>
+<li><strong>Roots.</strong> One whorl on top: <code>crown=(0, .15)</code> (studs right and back of the head middle). A parting: <code>part=[(x, -.45), (x, .15)]</code>, front end a little behind the hairline. Combed back from the forehead: <code>crown=(0, -.8, .42)</code>, third number = height of the hairline. Wrong roots spoil everything after them.</li>
+<li><strong>Light.</strong> Does it sit at one height all round the head (a ring: note the height at face, sides, nape) or at the same place of every lock, so that a fringe shows a zigzag of lights? Most soft game hair is the second kind.</li>
+<li><strong>Dye.</strong> Compare a short lock with a long one. Color changes at the same height: <code>along=&#39;height&#39;</code>. At the same share of each lock: <code>along=&#39;strand&#39;</code>.</li>
+<li><strong>Shadow.</strong> One hard tone, soft, or whole faces dark?</li>
+<li><strong>Exceptions.</strong> One lock in another color, a dark nape, a V on the back, streaks, two halves. They are typed after the style.</li>
+</ol>
+<h2 id="2-type-the-recipe">2. Type the recipe</h2>
+<pre><code class="language-python">from hair_styles import *
+HAIR = dict(face=&#39;-y&#39;, crown=(0, .15))      # face = the way the face looks in the file
+def paint(h):
+    anime(h, &#39;#906147&#39;, &#39;#6A4331&#39;, &#39;#C98F66&#39;, &#39;#2A1610&#39;)
+</code></pre>
+<pre><code>python scripts/hair_paint/paint_hair.py hair.obj recipe.py out --ref ref.png --draft
+</code></pre>
+<p><code>out/hair_sheet.png</code> shows the reference on top, the paint on a blank head from face, right, nape and left, and a map of light and dark for both. <code>--report</code> prints size, tip heights and a point to type for the largest locks. A draft takes about 12 seconds the first time and 6 after that, the final run 15 to 30.</p>
+<table>
+<thead>
+<tr>
+<th>The reference shows</th>
+<th>Complete recipe line</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Current anime character sheet: flat color, pointed shadows, slanted lights, thin lines</td>
+<td><code>anime(h, base, shadow, light, line, lining)</code></td>
+<td>Four colors are enough, one color works too. <code>back=None</code> removes the V, <code>hem=None</code> the dark points at the hem, <code>crown=False</code> the marks on top, <code>glint=False</code> the lights</td>
+</tr>
+<tr>
+<td>Older or bolder cel: a hard shadow edge across the hair, white N strokes</td>
+<td><code>flat(h, &#39;#ED7432&#39;); cel_shadow(h, .68); shine_marks(h, &#39;#FFF0DC&#39;, {0: .27, 90: .24, 180: .31}); ink(h)</code></td>
+<td>The edge sits lower at face and nape (.6) than at the sides (.5)</td>
+</tr>
+<tr>
+<td>Black, glossy</td>
+<td><code>gloss(h, &#39;#181818&#39;, &#39;#292929&#39;, &#39;#080808&#39;, &#39;#070707&#39;, first=.17, main=.64)</code></td>
+<td>Black needs strong lines: they are set by the color</td>
+</tr>
+<tr>
+<td>Blue, brown, ginger, soft shine</td>
+<td><code>gloss(h, &#39;#262935&#39;, &#39;#444A5C&#39;, first=.15, main=.70)</code></td>
+<td>dark color, light color. Main light at .63 to .75 of every lock</td>
+</tr>
+<tr>
+<td>Strands with one thin light ring</td>
+<td><code>sheen(h, &#39;#75554B&#39;, &#39;#33211C&#39;, &#39;#C08E7E&#39;, {0: .19, 90: .135, 180: .165, -90: .19})</code></td>
+<td>top, bottom, shine, ring heights</td>
+</tr>
+<tr>
+<td>Painted, sculpted locks</td>
+<td><code>fade(h, top, bottom); h.strands(.86, 1.13, .018, 1.); relief(h, darkest, .5)</code></td>
+<td>depth .3 soft, .7 sculpted. On white hair the shadow is tinted blue-gray, never neutral</td>
+</tr>
+<tr>
+<td>Drawn streaks</td>
+<td><code>streaks(h, &#39;#FF70B4&#39;, .76)</code> after a fade</td>
+<td>a light streak with its dark line beside it</td>
+</tr>
+<tr>
+<td>Big spikes like cut paper</td>
+<td><code>flat(h, light); flat_planes(h, dark)</code></td>
+<td>correct single faces with <code>h.facet</code></td>
+</tr>
+<tr>
+<td>Dyed ends, one height</td>
+<td><code>dye(h, &#39;#DB5B89&#39;, .44, .68, middle=&#39;#E39885&#39;, drop=.08)</code></td>
+<td>the middle color is more saturated, never gray. The line drops toward the nape</td>
+</tr>
+<tr>
+<td>Dyed ends, per lock</td>
+<td><code>dye(h, &#39;#000000&#39;, .50, .84, &#39;strand&#39;, streaky=.05)</code></td>
+<td>paint the dye first, then shadow as a factor</td>
+</tr>
+<tr>
+<td>Two halves</td>
+<td><code>split(h, lambda: gloss(h, dark2, light2))</code> after the first half</td>
+<td></td>
+</tr>
+<tr>
+<td>Almost one color</td>
+<td><code>fade(h, &#39;#F6D0B2&#39;, &#39;#DDB297&#39;); h.strands(.87, 1.09, .014, 1.)</code></td>
+<td></td>
+</tr>
+</tbody></table>
+<p>A plain number instead of a color is a brightness factor: <code>.75</code> darkens what is there by a quarter, <code>1.2</code> lightens it. Use factors for shadows and lines on dyed or two-colored hair.</p>
+<h2 id="3-look-and-correct">3. Look and correct</h2>
+<p>Compare at normal size first, then the light and dark map, then details. Fix <strong>one</strong> thing per draft, in this order. Two to four drafts are normal.</p>
+<table>
+<thead>
+<tr>
+<th>Wrong</th>
+<th>Fix</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Lines run the wrong way, a swirl in the wrong place</td>
+<td><code>crown</code>, <code>part</code>, or <code>arrows=[(&#39;nape&#39;, [(-.6, .28), (-.6, .6), (-.6, .97)], .22)]</code> in <code>HAIR</code></td>
+</tr>
+<tr>
+<td>Overall too light, dark, warm</td>
+<td>Change base colors by the difference: put <code>h.read([(0, .3), (180, .5)])</code> next to <code>ref_colors</code>. After many shadow layers finish with <code>h.level(&#39;#average&#39;)</code></td>
+</tr>
+<tr>
+<td>Light band in the wrong place</td>
+<td><code>first</code>, <code>main</code>, or the ring heights. Read them at 0, 90, 180 and -90 again</td>
+</tr>
+<tr>
+<td>Soft hair looks flat or the bands differ</td>
+<td>Read the real gradient: <code>ref_line(&#39;ref.png&#39;, [(.52, .10), (.55, .45)])</code> along one long open lock, root to tip, then <code>h.gradient([...], &#39;strand&#39;, jag=.01)</code> and <code>h.strands(...)</code>. This gave the largest gain in the study</td>
+</tr>
+<tr>
+<td>Lines too weak or too strong</td>
+<td><code>lines=</code> in <code>gloss</code> and <code>sheen</code>. Dark and light factor: black .65 / 1.55, middle .84 / 1.16, white .95 / 1.03</td>
+</tr>
+<tr>
+<td>Shadow in the wrong amount</td>
+<td>Cel: the factor (.68 to .8) or <code>start</code> heights. Soft: <code>depth</code></td>
+</tr>
+<tr>
+<td>One lock, zone or side is different</td>
+<td><code>h.lay(&#39;#D04A5B&#39;, h.locks(&#39;ring&#39;, [(30, .6)]))</code>, <code>h.sector(95, -95)</code>, <code>h.zone(&#39;height&#39;, .6)</code>, or draw a line that fills down to the tips: <code>h.lay(.75, h.across(&#39;ring&#39;, [(-60, .5), (0, .42), (60, .5)]))</code></td>
+</tr>
+<tr>
+<td>Too busy</td>
+<td>Remove lines before shadows, shadows before lights</td>
+</tr>
+</tbody></table>
+<p>Typed corrections stay short. The dark short cut from a sheet needed one line after its style, because the drawing keeps the nape in shadow:</p>
+<pre><code class="language-python">def paint(h):
+    anime(h, &#39;#403F44&#39;, &#39;#2A2A30&#39;, &#39;#77777E&#39;, &#39;#0E0E12&#39;, &#39;#242429&#39;, back=None)
+    h.shade(&#39;#2A2A30&#39;, &#39;height&#39;, {180: .60, 130: .62, 95: .72}, spikes=(.4, .30), where=h.sector(95, -95) * h.outside())
+</code></pre>
+<p>Stop when the average color, the big light and dark areas and the direction of the lines agree at display size. Random painted locks never match one to one: a different, equally good painting is the goal.</p>
+<h2 id="4-finish">4. Finish</h2>
+<p>Run the recipe without <code>--draft</code>, with <code>--zip</code>. It is painted at twice the size and averaged, so lines come out clean. You get <code>hair.obj</code> (same mesh, new UVs), <code>hair_color.png</code> (1024), <code>layers/</code>, <code>maps/</code>, the recipe and one <code>hair.zip</code>.</p>
+<p><strong>Texture layout.</strong> Default: every lock has its own straight strip, root up. Choose it when marks sit at places of the head. <code>--strip</code>: all locks share one small swatch, 256 or 512, sharper than a unique 1024 sheet. Choose it for <code>gloss</code>, strands and dye per lock. Many finished game hairs are made this way.</p>
+<p><strong>Blender panel.</strong> <code>python scripts/hair_paint/paint_hair.py --addon hair_paint_addon.zip</code>, then Preferences, Add-ons, Install from Disk. Sidebar tab <em>Hair Paint</em>: pick the face direction, put the 3D cursor on the whorl and press <em>Crown from 3D cursor</em>, <em>Copy and unwrap</em> (the original is only hidden), choose a style, colors and sliders with <em>Live</em> on, <em>Paint at full size</em>, <em>Save</em>. <em>Write as text</em> turns the sliders into a recipe, <em>Paint from the text</em> runs a typed one. Drawn curves become shadow edges or strokes, selected faces become recolored locks.</p>
+<p><strong>Substance Painter.</strong> The plugin <code>scripts/hair_layers.py</code> builds the project with editable layers from the zip. Setup, automatic jobs and painting by hand on top: <a href="painter.html#hair-packs-and-the-hair-layers-plugin">Painter</a>.</p>
+<p><strong>Roblox.</strong> Import the <code>.obj</code> with the color picture as its texture. One picture, at most 1024. Check the hair in Studio with the target lighting: painted shadows and strong lights add up.</p>
+<h2 id="without-the-tool">Without the tool</h2>
+<p>The same order works in Painter, Photoshop, Krita or Blender&#39;s texture paint.</p>
+<ol>
+<li>Unwrap every lock as a straight strip, root up, tips down. Identical or similar locks may share one strip.</li>
+<li><strong>Soft hair:</strong> one vertical gradient over all strips: dark root, first light at .12 to .27, darker around .45, main light at .63 to .75, dark tip. Add fine vertical lines, dark and light, as Multiply and Color dodge, about .012 studs wide (1 to 2 pixels at 150 pixels per stud).</li>
+<li><strong>Cel hair:</strong> flat base. One shadow tone at 60 to 75 percent of the base, a bit more saturated: under every overlapping lock in long points of about .3 studs, on the side of the lock away from a light above and slightly in front, across the lower half with uneven teeth about .3 wide and .3 long, and the whole inside. Every gap between two tips gets a dark wedge that rises from it and one line that carries it on upwards: this makes a smooth shell read as locks. Then a few lights at .23 to .29: a ragged cluster of three lens shapes (about .27 by .06 studs) at each corner of the head, 50 and 135 degrees left and right, thin short ones between them. Older style: thick N strokes about .19 high in a loose ring. Lines are .010 to .014 studs wide and taper out. Shadow outlines are smooth curves with points, without crumbs.</li>
+<li><strong>Painted hair:</strong> from the tips up to the root lay overlapping tufts. Each has a dark root that fades in, one lit and one darker half and a thin crease of shadow on the tuft below.</li>
+<li>Dye goes under the shadows. Shadows on white hair are blue-gray.</li>
+<li>Look at it unlit, from face, side and nape, with half-closed eyes, and correct in the order of section 3.</li>
+</ol>
+<p>More on reading a difficult drawing: <a href="hair-styles.html">lock construction</a>.</p>
+</main></html>

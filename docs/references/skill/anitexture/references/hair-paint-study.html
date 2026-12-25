@@ -1,0 +1,83 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>hair paint study · Ani Library</title><link rel="stylesheet" href="../../../reader.css"><main><nav><a href="../../../../index.html">Ani Library</a> / <a href="../../../index.html">References</a> · <a href="../../../hair.html">Hair tools and studies</a></nav><h1 id="how-the-hair-painting-routine-was-learned">How the hair painting routine was learned</h1>
+<p>Closed study, December 2026. Read it for the reasons behind <a href="hair-paint.html">the routine</a>, not during a blind test.</p>
+<h2 id="the-test">The test</h2>
+<p>42 finished Roblox hairs were stripped to the bare mesh and painted again from flat pictures (face, right, nape, left) and eyedropper readings. The original texture, its UVs and its materials stayed closed until the last try was frozen. No projection, no copying, no optimiser, no automatic color fitting. Three numbers per hair, on the hair pixels only:</p>
+<ul>
+<li><strong>Color</strong>: 100 minus the average color difference, pixel by pixel.</li>
+<li><strong>Shapes</strong>: share of the hair whose tone (dark, middle, light) is right.</li>
+<li><strong>Strands</strong>: same amount and direction of fine detail in small windows.</li>
+</ul>
+<p>The pass line fixed before the first try was 94 / 85 / 70 in all three at once. An original compared with its own mirror image, an equally good but different drawing, scores 97.6 / 86 / 80 at the median and 89 / 67 / 64 in the weakest tenth.</p>
+<table>
+<thead>
+<tr>
+<th>Group</th>
+<th>Hairs</th>
+<th>Color</th>
+<th>Shapes</th>
+<th>Strands</th>
+<th>Color 94 or more</th>
+<th>All three</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Trained in four batches, up to ten tries</td>
+<td>24</td>
+<td>94.7</td>
+<td>82.4</td>
+<td>71.2</td>
+<td>18</td>
+<td>6</td>
+</tr>
+<tr>
+<td>Not seen before, one or two tries</td>
+<td>18</td>
+<td>94.0</td>
+<td>77.9</td>
+<td>67.2</td>
+<td>11</td>
+<td>3</td>
+</tr>
+</tbody></table>
+<p>Views that were never looked at while painting scored the same as the working views, so nothing was fitted to a camera. Color and big shapes transfer well. Randomly painted locks cannot match stroke by stroke without tracing: on the five heavy relief hairs the repaint reached about what the original reaches against its own mirror image. The tool was improved during the study. The 24 best recipes were run again with the final version, not counted as tries: color stays within 1.3 points, shapes and strands are equal or a little better on 13 hairs and lower on 11, most on the relief hairs (up to 5 points of shapes, 9 of strands).</p>
+<p>Afterwards four hairs modeled from character sheets were painted with one <code>anime(...)</code> line each, the dark short cut with a second line for its nape. Measured on the hair pixels of the three matching views, their average color differs from the sheets by 0 to 5 of 255. Shapes and strokes were judged by eye, side by side: the strokes are not the same, the look is close.</p>
+<h2 id="what-moved-the-scores-largest-first">What moved the scores, largest first</h2>
+<ol>
+<li><strong>Strand direction from straight strips.</strong> Every lock is laid out as a straight strip. Lines run straight down it and the lock edge simply cuts them. Lines that chase every tip curl at the hem.</li>
+<li><strong>One gradient along the strand for all locks.</strong> Dark root, first light at .12 to .27, dark at .45, main light at .63 to .75, dark tip. Short and long locks carry the same rhythm, which draws the zigzag of light over a fringe. Bands at one height never got there (shapes 61 against 82).</li>
+<li><strong>Lines and shadows as factors, not colors.</strong> Dark lines .65 and light lines 1.55 on black, .85 and 1.15 on middle browns, .95 and 1.03 on white. Fixed line colors turn shadows gray.</li>
+<li><strong>The right root.</strong> Swept-back hair starts at the hairline. A parting is a line, and strands leave it square.</li>
+<li><strong>Light and dark map.</strong> Blurring the reference and the paint and comparing them shows the main error at once.</li>
+<li><strong>Reading a real gradient</strong> of 10 to 14 colors along one open lock instead of two typed colors: 15 to 20 points of shapes on glossy hair.</li>
+</ol>
+<h2 id="what-made-the-sheet-look-right">What made the sheet look right</h2>
+<p>The first version of <code>anime</code> had the right colors and still looked empty. In this order it improved:</p>
+<ol>
+<li><strong>Wedges and lines from every gap.</strong> Modeled anime hair is one thick shell whose tips fold over at the rim. The gaps between those tips are folds, not cut edges, and were missed. With a dark wedge and a thin line rising from each of them the shell reads as locks.</li>
+<li><strong>Clean shadow outlines.</strong> One flat tone, crumbs below .018 studs removed, outlines smoothed. Speckles come from rays between surfaces that almost touch.</li>
+<li><strong>Lights in clusters</strong> at the four corners of the head, thin strokes between. An even ring looks printed.</li>
+<li><strong>Painting at twice the size</strong> and averaging. A line of .014 studs is only two pixels wide on a 1024 sheet and turns into beads without it.</li>
+<li><strong>Looking at it on a head.</strong> Without one the dark lining fills the face opening and pulls the eye.</li>
+</ol>
+<h2 id="by-kind-of-hair">By kind of hair</h2>
+<p><strong>Cel and ink.</strong> One light tone, one shadow tone, thin ink, a few shine marks, nothing else. The shadow is 60 to 75 percent of the base and a little more saturated. Its edge has uneven points and sits lower at face and nape than at the sides. Overlapping shadow parts must not get darker twice (<code>merged</code>). The inside has the same flat shadow tone. Light comes from nearly straight above, slightly in front. Ink .010 to .014 studs, .3 to 1.3 long.</p>
+<p><strong>Ring sheen.</strong> Follows the height on the head, with different heights round it: read every 45 degrees.</p>
+<p><strong>Painted relief.</strong> Overlapping tufts from the tips up to the root, each with a fading dark root, one lit half and a thin crease on the tuft below, only on big smooth shells. Streaks belong to locks: one every .15 to .2 studs, .45 to .8 long, a darker line right beside the light one. Shadows on white hair are blue-gray.</p>
+<p><strong>Dye.</strong> Decide height or strand by comparing a short and a long lock. The line drops toward the nape by about .08 to .15. The two colors pass through a more saturated third one. Brushed edges: jag .05 to .075 of the strand.</p>
+<h2 id="how-the-finished-textures-were-built-seen-after-the-last-try">How the finished textures were built (seen after the last try)</h2>
+<ul>
+<li>Glossy hair, dark tips and rainbow hair: one strip swatch of 256 to 1024 pixels with fine streaks and soft bands. All locks lie on top of each other on it, 20 to 57 times, root up. A 256 swatch gives more pixels per stud than any unique 1024 sheet.</li>
+<li>Sheen hair with occlusion: unique layout, about 180 pixels per stud.</li>
+<li>Painted hair: one island per lock, the same recipe on each, background filled with the base color so nothing bleeds.</li>
+<li>Cel hair: three or four flat areas with every face placed on one of them, or drawings over the front, side and back view with inked hems.</li>
+<li>Outlined white hair: a dark background peeks in at each island edge and becomes the outline.</li>
+</ul>
+<h2 id="mistakes-worth-remembering">Mistakes worth remembering</h2>
+<ul>
+<li>One typed point beside a lock hit the main shell and repainted the whole hair. The tool now skips the shell.</li>
+<li>Shadow on shadow on shadow ends too dark: finish with <code>level</code>.</li>
+<li>Outlines of a fixed width turn thin locks black. They now thin out by themselves.</li>
+<li>A preview that is too small hides thin lines and shows false jaggies. Judge at 360 pixels per view or more.</li>
+<li>Painter mixes layers in linear light. Masks made for Photoshop come out up to 4 levels lighter there. The packs are solved for Painter by default.</li>
+</ul>
+</main></html>

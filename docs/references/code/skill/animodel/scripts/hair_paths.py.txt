@@ -1,0 +1,75 @@
+"""Portable AniModel curve builder, Blender 5. Run in an empty scene. No asset library needed."""
+import bpy as b, math, json,sys
+from pathlib import Path
+from mathutils import Vector
+import numpy as np
+from math import sin,cos,pi
+PROFILES={
+ 'ridge': [(-1,0),(-.61,.31),(.07,.62),(.69,.28),(1,0),(.49,-.29),(-.04,-.36),(-.61,-.25)],
+ 'blade': [(-1,0),(-.55,.18),(.15,.34),(.77,.12),(1,0),(.33,-.18),(-.13,-.21),(-.62,-.13)],
+ 'round': [(-1,0),(-.70,.53),(0,.72),(.72,.49),(1,0),(.7,-.47),(0,-.64),(-.73,-.48)]}
+def curve(name,group,dim='3D'):
+ d=b.data.curves.new(name,'CURVE');d.dimensions=dim;d.twist_mode='MINIMUM'
+ o=b.data.objects.new(name,d);group.objects.link(o)
+ return o
+def create_profiles(group):
+ out={}
+ for key,verts in PROFILES.items():
+  o=curve('Section • '+key,group,'2D')
+  sp=o.data.splines.new('POLY');sp.points.add(len(verts)-1);sp.use_cyclic_u=True
+  for p,(x,y)in zip(sp.points,verts):p.co=(x,y,0,1)
+  o.hide_render=True;o.hide_set(True);out[key]=o
+ return out
+def add_locks(spec,group,profiles,res=5):
+ obs=[];items={}
+ for L in spec['locks']:
+  section=L.get('section','ridge');label=L['zone']+' • '+section
+  if label not in items:
+   o=curve(spec['name']+' / '+label,group);d=o.data
+   d.resolution_u=res;d.render_resolution_u=res;d.bevel_mode='OBJECT';d.bevel_object=profiles[section];d.use_fill_caps=False
+   o.location=spec.get('location',[0,0,0]);items[label]=(o,[]);obs.append(o)
+  o,locks=items[label];locks.append(L)
+  s=o.data.splines.new('BEZIER');s.bezier_points.add(len(L['points'])-1)
+  s.resolution_u=res;s.radius_interpolation='LINEAR';s.tilt_interpolation='LINEAR'
+  ps=[Vector(k[:3]) for k in L['points']]
+  for i,(p,key) in enumerate(zip(s.bezier_points,L['points'])):
+   p.co=ps[i];p.radius=max(.0006,key[3]);p.handle_left_type=p.handle_right_type='FREE'
+   u=ps[i]-ps[max(0,i-1)];v=ps[min(len(ps)-1,i+1)]-ps[i];t=(u.normalized()+v.normalized()).normalized()
+   p.handle_left=p.co-t*(u.length/3);p.handle_right=p.co+t*(v.length/3)
+ # Measure actual untwisted section orientation at every control, then rotate ridge toward the requested normal.
+ b.context.view_layer.update();deps=b.context.evaluated_depsgraph_get()
+ for o,locks in items.values():
+  ev=o.evaluated_get(deps);me=ev.to_mesh()
+  v=np.empty((len(me.vertices),3),'f');me.vertices.foreach_get('co',v.ravel());ev.to_mesh_clear()
+  total=sum((len(s.bezier_points)-1)*res+1 for s in o.data.splines)
+  if len(v)!=total*8:raise RuntimeError((o.name,'unexpected cross-section sampling',len(v),total*8))
+  v=v.reshape(-1,8,3);offset=0
+  for s,L in zip(o.data.splines,locks):
+   last=None
+   for i,(p,key) in enumerate(zip(s.bezier_points,L['points'])):
+    ring=v[offset+i*res]
+    axis=(p.handle_right-p.handle_left).normalized()
+    outward=Vector(key[4:7]) if len(key)>=7 else p.co-Vector(spec.get('center',[0,0,0]))
+    outward-=axis*axis.dot(outward)
+    initial=Vector(ring[2]-ring[6]).normalized()
+    a=math.atan2(axis.dot(initial.cross(outward)),initial.dot(outward)) if outward.length>.01 else (last or 0)
+    if last!=None:
+     a=last+(a-last+pi)%(2*pi)-pi
+     a=last+max(-.72,min(.72,a-last))
+    p.tilt=a+(key[7] if len(key)>7 else 0);last=a
+   offset+=(len(s.bezier_points)-1)*res+1
+  o.data.use_fill_caps=True
+ return obs
+def collection(name):
+ g=b.data.collections.new(name);b.context.scene.collection.children.link(g);return g
+def main(args):
+ src,dest=map(Path,args[:2]);specs=json.loads(src.read_text(encoding='utf-8-sig'))
+ assert dest.suffix=='.blend' and not dest.exists(),'Choose an unused output path'
+ assert not b.data.filepath,'Start in a new Blender process'
+ b.ops.wm.read_factory_settings(use_empty=True)
+ profiles=create_profiles(collection('00 • Sections'))
+ for spec in specs:
+  group=collection(spec['name']);add_locks(spec,group,profiles,spec.get('resolution',5))
+ b.context.view_layer.update();b.ops.wm.save_as_mainfile(filepath=str(dest.resolve()),compress=True)
+if __name__=='__main__':main(sys.argv[sys.argv.index('--')+1:])
+

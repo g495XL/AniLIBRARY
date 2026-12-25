@@ -1,0 +1,287 @@
+"""Starting points, one per hair family. Head = 1.2 wide at the origin, face to -Y.
+Pick the nearest, run it, compare with the reference, then change numbers. Do not ship a recipe unchanged.
+azimuths: 0 = face, 90 = +x, 180 = nape, 270 = -x."""
+import numpy as np
+from hairkit import *
+def bangs(h,f,lo=-.02,side=-.32,reach=.62,n=9,part=0,swing=15,w=None,seed=3):
+    """Fringe: overlapping curved locks, eye level in the middle, longer toward the temples, small opening under the part."""
+    g=np.random.default_rng(seed); x=np.linspace(-reach,reach,n)+g.uniform(-.025,.025,n); d=np.abs(x-part)
+    z=lo+(side-lo)*(np.abs(x)/reach)**2.4+.07*np.exp(-(d/.1)**2)+g.uniform(-.045,.045,n); w=w or 2*reach/n*2.1
+    return h.fringe(f,[(a,b,w*g.uniform(.82,1.18),swing*g.uniform(.7,1.3)) for a,b in zip(x,z)],part=part)
+def edges(a,b,pat): w=np.cumsum([0]+pat); return a+(b-a)*w/w[-1]
+def body(h,f,hem,split=None,ridge=.021,rings=12,seed=3,front=None,sweep=0,**k):
+    k={**dict(mix=1,drift=5),**k}
+    """The whole head as ONE connected surface (weave): 30 strands of uneven width that share edges from the crown and split into uneven tips. hem: [(azimuth, z), ...] all round, -70..290, fringe included."""
+    e=np.r_[edges(-70,70,[2.0,.9,1.6,.8,1.8,1.1,1.5,.8,1.7,1.0,1.9])[:-1],edges(70,290,[1.6,.8,1.9,1.2,.7,1.9,1.4,.8,2.0,1.3,2.0,.7,1.6,1.2,.7,1.8,.9,1.6])]; m=(e[1:]+e[:-1])/2; g=np.random.default_rng(seed); w=np.diff(e)
+    H=ramp(hem,m)+g.uniform(-.06,.06,len(m))-np.where(w<.6*w.max(),.05,0)*(abs(m)>70); return h.weave(f,e,H,split=split or [(-70,.45),(-35,.24),(0,.18),(35,.24),(70,.45),(180,.36),(290,.45)],ridge=ridge,rings=rings,uneven=.03,seed=seed,cyclic=True,sweep=sweep,**k)
+def layer(h,f,a,b,hem,split=.4,lift=.03,kick=.12,up=.03,n=11,rings=8,seed=5,ridge=.03):
+    """A shorter connected surface over the body, also grown from the crown. kick pushes its free tips outward, up lifts them."""
+    g=np.random.default_rng(seed); e=edges(a,b,[1.8 if i%2==0 else g.uniform(.8,1.2) for i in range(n)]); m=(e[1:]+e[:-1])/2; t=np.radians(m); s=g.uniform(.6,1.2,n)
+    return h.weave(f,e,ramp(hem,m)+g.uniform(-.09,.09,n),split=split,ridge=ridge,rings=rings,kick=np.stack([np.sin(t)*kick*s,-np.cos(t)*kick*s,up*s],1),lift=lift,uneven=.03,seed=seed,thick=.06,point=1.4,g='layer')
+SHORT=[(0,.2),(60,.14),(105,.12),(125,.09),(235,.09),(255,.12),(300,.14),(360,.2)]   # free tip length round a short cut: the back hem has shallow teeth
+def tips(h,f,T,split=.3,lift=0,rings=6,ridge=.03,thick=.05,g='layer',**k):
+    """One connected surface from typed tips [(azimuth, z, out, up, sideways), ...]; shared edges sit halfway between neighbours. Closes into a ring when the tips go all the way round."""
+    T=sorted(T); q=lambda i:A([t[i] if len(t)>i else 0 for t in T]); a=q(0); m=(a[1:]+a[:-1])/2; cyc=a[-1]-a[0]>300; w=(a[0]+360+a[-1])/2
+    e=np.r_[w-360,m,w] if cyc else np.r_[a[0]-(m[0]-a[0]),m,a[-1]+(a[-1]-m[-1])]; r=np.radians((e[1:]+e[:-1])/2); o,s=q(2),q(4)
+    return h.weave(f,e,list(q(1)),split=split,ridge=ridge,rings=rings,kick=np.stack([np.sin(r)*o+np.cos(r)*s,f.fs*(np.cos(r)*o-np.sin(r)*s),q(3)],1),lift=lift,uneven=0,thick=thick,point=1.4,cyclic=bool(cyc),g=g,**k)
+def short_cut(h=None):
+    """Short men's cut: a smooth connected body, side hem arched over the ear, tips that lift off the sides only."""
+    h=h or Hair('short_cut'); f=Env.r6(hem=-.86,crown=.40,side=.13,nape=.17,face=.15,part=(-.1,.05),x=-.12,tuck=.16,box=(1.95,2.3))
+    T=[(-52,-.36),(-41,-.2),(-31,-.12),(-20,-.16),(-8,-.05),(3,-.14),(14,-.03),(25,-.17),(36,-.12),(47,-.3),(59,-.36),(71,-.46),(83,-.40),(95,-.36),(107,-.55),(120,-.66),(134,-.74),(148,-.78),(163,-.84),(179,-.80),(195,-.86),(210,-.78),(224,-.75),(238,-.66),(252,-.54),(265,-.36),(277,-.42),(290,-.46),(300,-.38)]
+    tips(h,f,[(a%360,z) for a,z in T],split=SHORT,rings=10,ridge=.024,mix=1,drift=7,thick=(.05,[(-.8,.08),(-.4,.15),(0,.17),(.6,.12)]),g='body')
+    tips(h,f,[(62,.02,.10),(74,-.2,.12),(86,.05,.16),(98,-.16,.13),(110,-.02,.12),(123,-.24,.08)],split=.42,rings=7); tips(h,f,[(237,-.24,.08),(250,-.02,.12),(262,-.16,.13),(274,.05,.16),(286,-.2,.12),(298,.02,.10)],split=.42,rings=7)
+    tips(h,f,[(138,-.36,.04),(152,-.44,.05),(168,-.34,.04),(184,-.46,.05),(200,-.36,.04),(216,-.43,.05)],split=.34,rings=7,ridge=.02)
+    tips(h,f,[(30,.42,.14,.02),(55,.46,.17,.05),(82,.4,.15,.02),(110,.46,.12,.04)],split=.34,rings=5); tips(h,f,[(250,.44,.12,.03),(278,.4,.16,.03),(305,.46,.15,.04)],split=.34,rings=5); return h
+def wavy_bob(h=None):
+    """Wavy bob with a center part: the waves bend the whole surface together, so neighbours stay joined; the tips turn sideways."""
+    h=h or Hair('wavy_bob'); f=Env.r6(hem=-.95,crown=.40,side=.18,nape=.18,face=.14,part=(-.35,.15),tuck=.1,box=(2.5,2.0)); f.dip=(.05,.09)
+    a=[(7,.2),(18,.12),(30,-.22,.0,0,.05),(42,-.62,.0,0,-.06),(54,-.56,.03,0,.07),(67,-.68,.04,0,-.07),(80,-.6,.05,0,.08),(94,-.72,.06,0,-.07),(108,-.66,.05,0,.08),(122,-.8,.06,0,-.07),(137,-.76,.05,0,.08),(152,-.88,.05,0,-.07),(167,-.8,.05,0,.07),(182,-.92,.05)]
+    tips(h,f,a+[(360-t[0],)+t[1:4]+((-t[4],) if len(t)>4 else ()) for t in a[:-1]],split=[(0,.1),(40,.24),(180,.26),(320,.24),(360,.1)],rings=15,ridge=.034,thick=(.06,.13),wave=(6,2.2,.018,.22),g='body')
+    curl=lambda q: h.lock(q,w=.13,h=.045,shape='hook',n=10,mirror=True,g='curl'); curl([(.50,-.62,.25),(.56,-.68,-.02),(.47,-.71,-.26),(.56,-.71,-.48),(.45,-.70,-.66),(.52,-.64,-.80)]); curl([(.75,-.05,.05),(.84,-.02,-.2),(.77,.02,-.42),(.85,.04,-.6),(.78,.02,-.74)]); return h
+def center_part(h=None):
+    """Long center part: locks leave the part line at right angles, curtains frame the face, thin bangs hang from the hairline. Everything typed as read in a view."""
+    h=h or Hair('center_part')
+    f=Env.read([1.0,.88,.74,.57,.4,.2,.02,-.15,-.32,-.48,-.64,-.82],right=[.27,.45,.575,.665,.72,.755,.765,.76,.735,.69,.62,.5],left=[-.27,-.45,-.575,-.665,-.72,-.755,-.765,-.76,-.735,-.69,-.62,-.5],
+        face=[-.42,-.55,-.65,-.72,-.76,-.775,-.775,-.76,-.75,-.74,-.73,-.72],nape=[.3,.5,.625,.71,.76,.785,.79,.785,.765,.73,.68,.6],top=1.07,part=(-.32,.2),comb=True,box=(2.7,2.7,2.15,2.15),dip=(.05,.07))
+    sd=[(-.38,-.62,.2,.7),(-.2,-.6,.24,.5),(-.02,-.66,.22,0),(.16,-.64,.22,-.4),(.34,-.7,.2,-.5)]
+    h.ribs(f,{'right':sd,'left':[(y+.015,z+.025*(-1)**i,n,b) for i,(y,z,n,b) in enumerate(sd)],'nape':[(-.36,-.76),(-.22,-.8),(-.075,-.83),(.07,-.81),(.22,-.82),(.37,-.75)]},notch=.17,lean={'nape':.6},tier={'nape':.15},wrap=False,inner=.64)
+    r=(-.015,.66); c=(-.015,.78); d=(-.015,.93); e=(-.015,1.06)   # roots climb the part line, so no hole opens at the crown
+    h.bangs(f,[([r,(.12,.63),(.29,.45),(.39,.2),(.42,-.04),(.36,-.27)],[c,(.2,.72),(.4,.5),(.52,.2),(.53,-.1),(.36,-.27)]),([c,(.2,.72),(.4,.5),(.52,.2),(.54,-.15),(.46,-.5)],[d,(.24,.84),(.5,.58),(.63,.2),(.63,-.2),(.46,-.5)]),([d,(.24,.84),(.5,.58),(.63,.2),(.65,-.2),(.58,-.62)],[e,(.34,.97),(.63,.66),(.76,.2),(.75,-.2),(.58,-.62)])],mirror=0,ridge=.04,n=10)
+    h.bang_row(f,(0,.70),[(-.27,-.04),(-.15,-.13),(-.04,-.02),(.07,-.17),(.18,-.07),(.29,-.02)],notch=.2,swing=.03)
+    h.drape(f,'face',[(.02,1.03),(.3,.93),(.56,.62),(.7,.2),(.74,-.12)],w=.06,lift=[(0,0),(1,.05)],n=7); h.drape(f,'face',[(-.02,1.03),(-.34,.9),(-.6,.55),(-.72,.12),(-.76,-.25)],w=.06,lift=[(0,0),(1,.05)],n=7); return h
+def swept(h=None):
+    """Short hair with bangs swept across the brow from a side root."""
+    h=h or Hair('swept'); f=Env.read([1.0,.88,.74,.57,.4,.2,.02,-.15,-.32,-.48,-.64,-.8],right=[.33,.5,.61,.69,.74,.765,.775,.77,.745,.7,.63,.52],left=[-.33,-.5,-.61,-.69,-.74,-.765,-.775,-.77,-.745,-.7,-.63,-.52],
+        face=[-.36,-.54,-.65,-.72,-.765,-.785,-.785,-.77,-.76,-.75,-.74,-.73],nape=[.34,.53,.655,.735,.775,.8,.8,.79,.77,.73,.68,.6],top=1.07,x=.2,part=(-.24,.02),box=(2.5,2.5,2.1,2.1))   # x: the part itself sits to the side, so bangs and back grow from one line
+    sd=[(-.4,-.5,.22,.7),(-.24,-.56,.22,.5),(-.07,-.46,.22,0),(.1,-.6,.25,-.5),(.26,-.63,.2,-.5),(.4,-.69,.2,-.5)]
+    h.ribs(f,{'right':sd,'left':[(y+.02,z-.025*(-1)**i,n,b) for i,(y,z,n,b) in enumerate(sd)],'nape':[(-.42,-.69),(-.28,-.74),(-.13,-.76),(.02,-.8),(.16,-.75),(.3,-.77),(.43,-.7)]},notch=.17,lean={'nape':.6},tier={'nape':.16},wrap=False,inner=.63)
+    R0,R1,R2=(.22,.82),(.21,.94),(.2,1.065)
+    h.bangs(f,[([R1,(.4,.78),(.56,.5),(.64,.15),(.63,-.15),(.56,-.45)],[R2,(.48,.86),(.68,.5),(.75,.15),(.73,-.2),(.56,-.45)]),([R0,(.34,.68),(.46,.42),(.52,.15),(.52,-.05),(.44,-.26)],[R1,(.4,.78),(.56,.5),(.64,.15),(.62,-.1),(.44,-.26)]),
+        ([R1,(.05,.8),(-.2,.52),(-.42,.2),(-.56,-.08),(-.62,-.38)],[R2,(-.05,.93),(-.42,.66),(-.64,.25),(-.72,-.1),(-.62,-.38)]),([R1,(.02,.84),(-.28,.6),(-.5,.28),(-.6,.0),(-.58,-.2)],[R2,(-.05,.93),(-.42,.66),(-.62,.3),(-.66,.02),(-.58,-.2)])],ridge=.04,n=10)
+    h.fall(f,[-94,-76,-54,-28,2,30],hem=[(-94,-.55),(-78,-.44),(-64,-.3),(-50,-.12)],sweep=[0,-7,-17,-32,-52,-74],split=.8,ridge=.04,rings=9,lift=[(0,0),(.3,-.035),(1,-.02)])   # curtain on the long side: starts at the part, runs out over the temple
+    h.bangs(f,[([R2,(.44,.9),(.64,.6),(.72,.2),(.73,-.1),(.70,-.38)],[R2,(.46,.95),(.68,.62),(.755,.25),(.775,0),(.70,-.38)])],ridge=.04,n=10)
+    B=[[R0,(.34,.68),(.46,.42),(.5,.12)],[R0,(.3,.62),(.35,.35),(.34,.1)],[R0,(.24,.6),(.2,.33),(.17,.09)],[R0,(.16,.62),(.04,.35),(-.03,.12)],[R0,(.1,.68),(-.1,.42),(-.23,.17)],[R0,(.06,.74),(-.2,.5),(-.4,.2)],[R1,(.04,.82),(-.27,.58),(-.55,.2)]]
+    T=[((.42,-.03),(.33,-.17)),((.27,-.02),(.16,-.15)),((.06,-.02),(-.05,-.17)),((-.12,.0),(-.22,-.14)),((-.3,.04),(-.4,-.12)),((-.47,.06),(-.55,-.1))]
+    h.bangs(f,[(B[i]+[(m[0]+.03,m[1]),t],B[i+1]+[(m[0]-.05,m[1]),t]) for i,(m,t) in enumerate(T)],ridge=.04,step=.012)
+    for p in((.86,.1,-.05),(-.87,.05,-.18),(-.79,-.05,-.44)): h.flick(f,p,w=.14,n=6)
+    return h
+def temple(h,z=-.75,w=.24,y=-.52,x=.7,in_=.12,mirror=True):
+    """Long lock framing the cheek."""
+    return h.lock([(.08,-.2,1.03),(.44,-.42,.84),(x,y,.42),(x+.01,y-.03,-.05),(x-.03,y-.04,z*.62),(x-in_,y-.05,z)],w=w,h=.07,shape='blade',n=10,mirror=mirror,up=[(0,-.3,1),(1,-.5,.2),(1,-.6,0),(1,-.6,0)])
+def bob(h=None):
+    h=h or Hair('bob'); f=Env.r6(hem=-.86,flare=.1,tuck=.12)
+    body(h,f,[(-70,-.74),(-56,-.62),(-42,-.14),(0,-.02),(42,-.14),(56,-.62),(70,-.74),(180,-.70),(290,-.74)],split=[(-70,.6),(-50,.4),(-35,.2),(0,.16),(35,.2),(50,.4),(70,.5),(180,.24),(290,.5)]); return h
+def ribbed_bob(h=None):
+    """Short hair and bobs made of touching ridged locks: every tip is typed. The most accurate way to copy a reference; see "Copy it tip by tip" in hair04.md."""
+    h=h or Hair('ribbed_bob')
+    f=Env.read([1.0,.87,.72,.55,.38,.2,.05,-.1,-.27,-.42,-.57,-.75],            # one height column for all four outlines
+        right=[.3,.49,.61,.69,.74,.765,.77,.77,.755,.71,.64,.52],left=[-.3,-.49,-.61,-.69,-.74,-.765,-.77,-.77,-.755,-.71,-.64,-.52],
+        face=[-.36,-.54,-.64,-.71,-.75,-.77,-.77,-.75,-.71,-.66,-.61,-.56],nape=[.34,.53,.66,.73,.77,.79,.79,.785,.765,.73,.68,.6],top=1.06,part=(-.2,.05),box=2.15)
+    side=[(-.44,-.5,.2,.5),(-.3,-.56,.22,.6),(-.14,-.45,.2,0),(.03,-.6,.24,-.6),(.19,-.63,.2,-.6),(.36,-.68,.2,-.5)]   # (y, z, notch, body side)
+    h.ribs(f,{'face':[(-.5,-.3),(-.38,-.12),(-.24,-.02),(-.1,-.07),(.05,.03),(.19,-.05),(.32,-.02),(.46,-.24)],'right':side,'left':[(y+.02,z-.03*(i%2),n,b) for i,(y,z,n,b) in enumerate(side)],
+        'nape':[(-.45,-.66),(-.31,-.71),(-.17,-.7),(-.02,-.76),(.12,-.71),(.27,-.73),(.42,-.67)]},notch={'face':.18,'nape':.17},lean={'nape':.6,'face':0},tier={'nape':.16},inner=.63)
+    for q,w in(([(0,1.04),(.1,.75),(.12,.35),(.02,.05),(-.12,-.13)],.24),([(0,1.04),(-.12,.75),(-.24,.35),(-.34,.05),(-.42,-.2)],.2),([(0,1.04),(.2,.75),(.33,.35),(.36,.05),(.3,-.14)],.2)): h.drape(f,'face',q,w=w,lift=[(0,-.03),(.3,-.01),(1,.01)])
+    for v in('right','left'): h.drape(f,v,[(-.04,1.03),(-.1,.6),(-.16,.2),(-.12,-.1),(-.02,-.3)],w=.17,lift=.0)
+    for p in((.86,.12,-.02),(-.88,.05,-.16),(.8,-.1,-.4),(-.79,-.05,-.42)): h.flick(f,p,w=.14,n=6)
+    return h
+def shaggy(h=None):
+    """Layered, messy hair: a plain rib base, then rows of short wide tufts, each rooted under the row above. Bangs typed as one jagged line."""
+    h=h or Hair('shaggy'); g=np.random.default_rng(7)
+    f=Env.read([1.0,.9,.76,.6,.42,.2,0,-.2,-.38,-.55,-.75],right=[.27,.44,.57,.665,.72,.75,.755,.74,.7,.64,.54],left=[-.27,-.44,-.57,-.665,-.72,-.75,-.755,-.74,-.7,-.64,-.54],
+        face=[-.36,-.52,-.64,-.72,-.765,-.785,-.785,-.77,-.76,-.75,-.74],nape=[.3,.48,.62,.71,.765,.79,.795,.785,.75,.69,.6],top=1.06,part=(-.08,.08),box=2.1)
+    sd=[(-.42,-.42),(-.24,-.5),(-.05,-.46),(.14,-.56),(.34,-.62)]; h.ribs(f,{'right':sd,'left':[(y+.02,z+.03) for y,z in sd],'nape':[(-.42,-.72),(-.26,-.76),(-.09,-.8),(.09,-.78),(.26,-.8),(.42,-.72)]},notch=.17,wrap=False,rings=8,ridge=.02,lean=0,inner=.62)
+    h.zigzag(f,(.03,.98),[(-.6,.02),(-.5,-.3),(-.42,.02),(-.33,-.16),(-.25,.08),(-.14,-.2),(-.06,.05),(.02,-.12),(.1,.1),(.17,-.24),(.27,.04),(.36,-.14),(.44,.0),(.51,-.32),(.6,.02)],ridge=.03,n=7,swing=-.02)
+    for z,m,out,w,ri in((.52,9,.15,.3,.34),(.27,12,.15,.28,.36),(.03,13,.15,.27,.36),(-.2,13,.14,.25,.34),(-.42,11,.12,.23,.32),(-.6,7,.1,.2,.28)):   # row height, count, stand-off, width, root height
+        a0=62 if z>-.3 else 82 if z>-.5 else 118; st=(360-2*a0)/m
+        for i in range(m):
+            a=a0+st*(i+.5+g.uniform(-.22,.22)); zz=z+g.uniform(-.06,.06); p=f(A([a]),f.s_at(a,zz),A([out*g.uniform(.7,1.25)]))[0]; p[2]=zz; h.tuft(f,p,w=w*g.uniform(.85,1.15),rise=ri,twist=g.uniform(-8,8))
+    for q,w in(([(.02,.1,1.02),(.1,.06,1.1),(.22,.0,1.2),(.36,-.04,1.21)],.12),([(-.02,.1,1.02),(-.1,.12,1.09),(-.2,.16,1.14),(-.33,.2,1.1)],.11),([(.05,-.1,1.03),(.22,-.3,1.02),(.36,-.46,.93),(.46,-.6,.8)],.13)): h.lock(q,w=w,h=.04,shape='leaf',n=4)
+    return h
+def curtain_bob(h=None):
+    """Smooth bob with a side part: wide curtains climb over the crown to the part, one long lock crosses the brow. Shows points read from above, a tapering inside wall and leaning hem locks."""
+    h=h or Hair('curtain_bob')
+    f=Env.read([1.0,.9,.76,.6,.42,.2,0,-.2,-.4,-.58,-.74],right=[.33,.48,.61,.69,.735,.76,.765,.755,.72,.65,.5],left=[-.33,-.48,-.61,-.69,-.735,-.76,-.765,-.755,-.72,-.65,-.5],
+        face=[-.4,-.53,-.64,-.72,-.765,-.785,-.78,-.75,-.71,-.66,-.62],nape=[.34,.48,.62,.71,.765,.795,.80,.78,.73,.64,.48],top=1.06,x=.16,part=(-.25,.05),box=(2.5,2.5,2.0,2.0))
+    sd=[(-.36,-.64,None,.6),(-.14,-.6,None,.8),(.1,-.62,None,-.6),(.32,-.67,None,-.6)]; h.ribs(f,{'right':sd,'left':sd,'nape':[(-.42,-.7),(-.22,-.74),(0,-.76),(.22,-.74),(.42,-.7)]},notch=.17,wrap=False,edge=6,inner=[(0,.70),(-.3,.68),(-.55,.62),(-.75,.6)],ridge=.03,lean=0,blunt=.5)
+    T=lambda *q:[('top',)+tuple(p) for p in q]   # points read from above: roots stacked along the part, so the curtains cover the crown
+    A=[(.13,.74),(.2,.45),(.33,.2),(.43,-.05),(.45,-.3),(.36,-.58)]; B=T((.13,-.27))+[(.3,.72),(.46,.42),(.56,.1),(.57,-.25),(.36,-.58)]; B2=T((.13,-.27))+[(.3,.72),(.46,.42),(.56,.1),(.6,-.3),(.42,-.68)]; C=T((.13,.0),(.38,-.04))+[(.64,.55),(.74,.15),(.73,-.3),(.42,-.68)]
+    a=[(.18,.74),(.13,.5),(-.08,.26),(-.3,.04),(-.45,-.24),(-.42,-.5)]; b=T((.18,-.27))+[(-.08,.76),(-.4,.46),(-.55,.12),(-.58,-.2),(-.42,-.5)]; b2=T((.18,-.27))+[(-.08,.76),(-.4,.46),(-.55,.12),(-.62,-.28),(-.48,-.66)]; c=T((.18,.0),(-.12,-.02),(-.38,-.04))+[(-.72,.3),(-.755,-.1),(-.48,-.66)]
+    h.bangs(f,[(A,B),(B2,C)],ridge=.035,n=10,step=.01,snap=False); h.bangs(f,[(b,a),(c,b2)],ridge=.035,n=10,step=.01,snap=False)
+    h.bangs(f,[([(.15,.74),(.1,.48),(-.04,.22),(-.16,.03),(-.27,-.14)],[(.17,.74),(.22,.44),(.12,.17),(-.06,-.03),(-.27,-.14)]),([(.16,.72),(.15,.45),(.12,.2),(.03,-.05)],[(.18,.72),(.25,.42),(.2,.15),(.03,-.05)])],ridge=.04,lift=.015,n=8,snap=False)
+    return h
+def loose(h,f,L):   # thin accents: root sunk into the surface
+    for a0,a1,z0,z1,w in L:
+        z=np.linspace(z0,z1,5); az=np.linspace(a0,a1,5); p=[f(np.array([a]),f.s_at([a],q),o)[0] for a,q,o in zip(az,z,(-.03,.012,.02,.025,.04))]; h.lock([tuple(q) for q in p],w=w,h=.018,shape='leaf',n=7,g='thin strand')
+def long_straight(h=None):
+    h=h or Hair('long_straight'); z=[1.0,.86,.62,.3,0,-.3,-.6,-.9,-1.2,-1.5,-1.8,-2.1,-2.4]; r=[.32,.5,.66,.75,.775,.77,.76,.79,.86,.94,.97,.90,.72]
+    f=Env.read(z,r,[-x for x in r],[-.42,-.58,-.70,-.75,-.76,-.74,-.70,-.66,-.6,-.55,-.5,-.45,-.4],[.36,.52,.66,.74,.75,.74,.73,.75,.80,.86,.88,.82,.66],top=1.08,part=(-.2,.05),box=2.15)
+    e=np.r_[edges(-70,70,[2.2,1,1.6,.8,1.8,1.2,1.7,.8,1.6,1,2.2])[:-1],edges(70,290,[1.6,.8,1.9,1.3,.7,2,1.5,.8,2.1,1.4,2.1,.7,1.7,1.2,.7,1.9,.9,1.6])]
+    H=[-.95,-.62,-.12,-.05,.02,.0,.03,-.04,-.10,-.60,-.98]+[-1.62,-1.80,-1.86,-2.05,-1.9,-2.2,-2.12,-2.0,-2.3,-2.34,-2.24,-2.02,-2.16,-2.08,-1.86,-1.98,-1.8,-1.6]
+    h.weave(f,e,H,split=[(-70,1.0),(-60,.55),(-45,.3),(0,.17),(45,.3),(60,.55),(70,1.0),(90,.5),(180,.42),(270,.5),(290,1.0)],ridge=.021,rings=17,uneven=.05,cyclic=True)
+    loose(h,f,[(118,122,-1.1,-2.12,.06),(136,133,-1.35,-2.3,.05),(158,163,-1.45,-2.42,.055),(203,197,-1.4,-2.44,.05),(226,231,-1.2,-2.26,.06),(246,243,-1.3,-2.16,.05),(262,266,-1.0,-1.98,.05),(98,95,-1.1,-1.92,.05)]); return h
+def layered_long(h=None):
+    h=h or Hair('layered_long'); f=Env.r6(hem=-2.0,flare=.22,crown=.46)
+    body(h,f,[(-70,-1.0),(-50,-.55),(-36,-.12),(0,.02),(36,-.12),(50,-.55),(70,-1.0),(95,-1.5),(180,-1.88),(265,-1.5),(290,-1.0)],split=[(-70,.6),(-35,.24),(0,.18),(35,.24),(70,.6),(180,.5),(290,.6)],rings=14)
+    layer(h,f,72,288,[(72,-.8),(180,-1.15),(288,-.8)],split=.5,lift=.03,kick=.10,n=11,rings=10); layer(h,f,64,296,[(64,-.25),(180,-.45),(296,-.25)],split=.45,lift=.055,kick=.12,n=9,rings=7,seed=8); return h
+def twintails(h=None):
+    h=h or Hair('twintails'); f=Env.r6(hem=-.62,crown=.4,tuck=.12)
+    body(h,f,[(-70,-.72),(-60,-.55),(-44,-.16),(0,-.02),(44,-.16),(60,-.55),(70,-.72),(85,-.45),(110,-.45),(180,-.55),(250,-.45),(275,-.45),(290,-.72)],rings=9,split=[(-70,.4),(0,.18),(70,.4),(180,.2),(290,.4)])
+    # each row is one cut across the tail: outer edge, inner edge in the face view, then back edge, front edge in the side view. The first rows go up and over the tie.
+    h.sleeve([((.60,.92),(.62,.68),(.34,.80),(.12,.80)),((.76,1.08),(.72,.76),(.38,.93),(.10,.92)),((1.00,1.05),(.80,.70),(.43,.90),(.09,.86)),((1.17,.84),(.84,.46),(.48,.68),(.11,.64)),((1.27,.42),(.84,.2),(.54,.32),(.15,.32)),((1.32,.0),(.83,-.1),(.60,-.05),(.19,-.05)),((1.38,-.5),(.83,-.55),(.65,-.52),(.23,-.52)),((1.40,-.95),(.84,-.98),(.68,-.96),(.29,-.96)),((1.32,-1.35),(.80,-1.36),(.66,-1.35),(.34,-1.35))],
+        tips=[(1.02,.52,-1.90),(.78,.48,-2.05),(.56,.42,-2.0)],locks=7,ridge=.06,n=13,lean=[(3,0),(6,.14)],mirror=True)
+    h.lock([(.80,.22,.7),(.86,.2,.1),(.82,.26,-.5),(.70,.3,-1.0),(.56,.28,-1.25)],w=.13,h=.05,shape='leaf',n=6,mirror=True)
+    for sg in(1,-1): h.tube([(.56*sg,.22,.76),(.64*sg,.23,.82),(.70*sg,.24,.87)],[(0,.13),(.5,.16),(1,.13)],sides=8,n=3,g='tie')
+    return h
+def ponytail(h=None):
+    h=h or Hair('ponytail'); f=Env.r6(hem=-.6,crown=.38,tuck=.18)
+    body(h,f,[(-70,-.72),(-60,-.55),(-44,-.16),(0,-.02),(44,-.16),(60,-.55),(70,-.72),(85,-.45),(110,-.42),(180,-.52),(250,-.42),(275,-.45),(290,-.72)],rings=9,split=[(-70,.4),(0,.18),(70,.4),(180,.2),(290,.4)])
+    # leaves the tie backward (side edges one above the other), then turns down. Two lobes over one another read better than one fat tail.
+    h.sleeve([((.10,.80),(-.10,.80),(.60,.93),(.66,.66)),((.20,.92),(-.20,.92),(.82,1.07),(.86,.72)),((.29,.88),(-.29,.88),(1.08,1.02),(.98,.66)),((.33,.62),(-.33,.62),(1.27,.74),(1.05,.52)),((.34,.2),(-.34,.2),(1.36,.24),(1.07,.18)),((.34,-.3),(-.31,-.3),(1.39,-.3),(1.05,-.3)),((.31,-.75),(-.26,-.75),(1.35,-.75),(1.0,-.75)),((.23,-1.1),(-.17,-1.1),(1.25,-1.1),(.95,-1.1))],tips=[(.12,1.02,-1.52),(-.05,1.06,-1.60)],locks=6,ridge=.07,n=12)
+    h.sleeve([((.07,.72),(-.07,.72),(.62,.78),(.66,.62)),((.18,.74),(-.20,.74),(.86,.84),(.84,.62)),((.20,.45),(-.30,.45),(1.03,.52),(.88,.42)),((.14,0),(-.38,0),(1.08,0),(.86,0)),((.10,-.5),(-.40,-.5),(1.06,-.5),(.82,-.5)),((.02,-.9),(-.38,-.9),(1.0,-.9),(.78,-.9))],tips=[(-.26,.80,-1.38)],locks=5,ridge=.07,n=10)
+    for sg in(1,-1): h.lock([(.12*sg,.86,.8),(.34*sg,1.0,.5),(.42*sg,1.1,-.05),(.36*sg,1.06,-.65)],w=.13,h=.05,shape='leaf',n=6)
+    h.tube([(0,.58,.70),(0,.70,.80),(0,.80,.84)],[(0,.15),(.5,.18),(1,.15)],sides=8,n=3,g='tie'); return h
+def braids(h=None):
+    h=h or Hair('braids'); f=Env.r6(hem=-.62,crown=.42)
+    body(h,f,[(-70,-.72),(-60,-.55),(-44,-.16),(0,-.02),(44,-.16),(60,-.55),(70,-.72),(85,-.5),(140,-.60),(180,-.42),(220,-.60),(275,-.5),(290,-.72)],rings=8,split=[(-70,.4),(0,.18),(70,.4),(180,.2),(290,.4)])
+    for sg in(1,-1):
+        h.lock([(.72*sg,.2,-.05),(.75*sg,.35,-.35),(.76*sg,.45,-.68)],w=.36,h=.12,shape='blade',n=5); h.lock([(.4*sg,.7,-.1),(.56*sg,.62,-.4),(.74*sg,.48,-.7)],w=.34,h=.12,shape='blade',n=5)
+        h.plait([((e*sg,z),(i*sg,z),(.27+y,z),(.57+y,z)) for i,e,y,z in((.56,.92,0,-.5),(.66,1.04,.03,-.8),(.74,1.12,.04,-1.15),(.82,1.12,.03,-1.5),(.88,1.08,0,-1.82))],beads=10,shift=.3); h.tube([(.98*sg,.42,-1.78),(.98*sg,.42,-1.86)],.085,sides=8,n=1,g='tie')
+        for d in(-.07,0,.07): h.lock([(.98*sg,.42,-1.84),((.98+d)*sg,.44,-2.0),((.98+d*.6)*sg,.42,-2.2)],w=.11,shape='leaf',n=4)
+    return h
+def messy_short(h=None):
+    h=h or Hair('messy_short'); f=Env.r6(hem=-.80,crown=.50,side=.13,part=(-.02,.06),x=.1,box=2)
+    body(h,f,[(-70,-.42),(-40,-.16),(0,-.04),(40,-.18),(70,-.42),(180,-.72),(290,-.42)],rings=9,sweep=[(-70,-4),(-20,-12),(30,-6),(70,0),(290,-4)])
+    layer(h,f,58,302,[(58,-.12),(180,-.34),(302,-.12)],split=.38,lift=.03,kick=.13,up=.04,n=13,rings=7); layer(h,f,40,320,[(40,.16),(180,.06),(320,.16)],split=.36,lift=.055,kick=.17,up=.10,n=11,rings=5,seed=9); layer(h,f,24,336,[(24,.52),(180,.42),(336,.52)],split=.34,lift=.07,kick=.10,up=.05,n=9,rings=5,seed=12); return h
+def big_spikes(h=None):
+    h=h or Hair('big_spikes',center=(0,.05,0)); f=Env.r6(hem=-.66,crown=.28,side=.15,nape=.15,face=.1,box=3); h.fall(f,np.linspace(56,304,12),hem=[(56,.0),(95,-.3),(125,-.6),(235,-.6),(265,-.3),(304,.0)],split=.8,ridge=.05,rings=6,vary=.6); h.fall(f,[34,50,68],hem=[(34,.3),(68,-.05)],split=.8,ridge=.05,rings=6,vary=.4); h.fall(f,[-68,-50,-34],hem=[(-68,-.05),(-34,.3)],split=.8,ridge=.05,rings=6,vary=.4); h.fall(f,[-40,-20,0,20,40],s1=.48,split=.7,ridge=.05,rings=5,vary=.4)
+    S=dict(shape=[(0,.8),(.25,.95),(.5,1),(.75,.66),(1,0)],n=7,tuck=.8)
+    for root,mid,tip,w in [((0,-.2,.5),(0,.2,1.15),(-.1,.75,1.85),1.0),((.25,-.35,.5),(.42,-.02,1.05),(.55,.4,1.55),.62),((-.28,-.35,.5),(-.45,-.02,1.0),(-.62,.35,1.48),.62),((0,-.5,.45),(.08,-.42,.95),(.12,-.05,1.4),.5),((.45,0,.35),(.86,.28,.55),(1.2,.62,.95),.66),((-.45,0,.35),(-.86,.28,.55),(-1.2,.62,.9),.66),((.42,.2,0),(.88,.42,.02),(1.3,.78,.22),.58),((-.42,.2,0),(-.88,.42,.02),(-1.3,.78,.18),.58),((0,.3,.3),(.02,.82,.5),(0,1.4,.72),1.05),((.3,.35,-.0),(.52,.84,.06),(.68,1.28,.24),.74),((-.3,.35,-.0),(-.52,.84,.06),(-.68,1.28,.2),.74),((0,.4,-.2),(0,.84,-.22),(0,1.24,-.2),.85),((.35,.25,-.35),(.72,.56,-.42),(1.0,.85,-.5),.48),((-.35,.25,-.35),(-.72,.56,-.42),(-1.0,.85,-.52),.48),((.2,.4,-.5),(.3,.72,-.68),(.4,.95,-.82),.4),((-.2,.4,-.5),(-.3,.72,-.68),(-.4,.95,-.84),.4)]: h.lock([root,mid,tip],w=w,h=w*.3,**S)
+    for p,w in(([(.05,-.5,.6),(.24,-.74,.6),(.36,-.84,.25),(.34,-.8,-.12)],.34),([(-.02,-.5,.6),(-.2,-.74,.62),(-.34,-.84,.35),(-.4,-.78,.05)],.32),([(.4,-.45,.5),(.64,-.56,.4),(.7,-.56,.0),(.66,-.52,-.35)],.3),([(-.4,-.45,.5),(-.64,-.56,.4),(-.7,-.56,.0),(-.66,-.52,-.35)],.3)): h.lock(p,w=w,h=.1,n=7,shape='blade')
+    return h
+def side_part(h=None):
+    h=h or Hair('side_part'); f=Env.r6(hem=-1.02,crown=.40,x=-.32,part=(-.35,.1))
+    body(h,f,[(-70,-.55),(-48,-.34),(-30,.04),(0,-.06),(30,-.24),(50,-.5),(70,-.72),(180,-.94),(290,-.62)],split=[(-70,.45),(-30,.24),(30,.32),(70,.5),(180,.4),(290,.45)],sweep=[(-70,-3),(-40,-8),(-25,4),(0,16),(35,14),(60,4),(75,0),(290,-2)]); return h
+def windswept(h=None):
+    h=h or Hair('windswept'); f=Env.r6(hem=-.92,crown=.52,side=.15,nape=.14,face=.16,x=-.28,part=(-.08,.06),tuck=.10,box=2.0)
+    # bottom surface: fringe, sides and nape in one piece
+    e=np.r_[edges(-66,66,[1.7,.8,1.6,1.1,1.8,.9,1.7,1.2,.8,1.8,1.0])[:-1],edges(66,294,[1.5,.7,1.8,1.2,1.6,.7,1.9,1.1,1.7,.7,1.8,1.2,.7,1.7,1.3,1.6,.8])]
+    H=[-.52,-.30,.02,.08,.10,.0,-.08,-.16,-.22,-.40,-.44]+[-.50,-.60,-.56,-.70,-.66,-.82,-.76,-.88,-.80,-.90,-.78,-.74,-.82,-.66,-.62,-.52,-.58]
+    h.weave(f,e,H,split=[(-66,.36),(-30,.27),(30,.27),(60,.36),(90,.34),(180,.3),(294,.38)],ridge=.026,rings=10,uneven=.05,cyclic=True,sweep=[(-66,2),(-40,8),(0,24),(35,20),(62,8),(90,0),(294,2)],sweep_p=1.5,thick=.05)
+    # layers of spikes: each is one connected surface that comes out from under the one above
+    g=Env.r6(hem=-.92,crown=.53,side=.17,nape=.16,face=.17,x=-.28,part=(-.08,.06),tuck=.06,box=2.0)
+    def lay(a,b,pat,z1,sp,K,seed,rg,lift,ridge=.045):
+        E=edges(a,b,pat); m=(E[1:]+E[:-1])/2; w=np.diff(E); r=np.random.default_rng(seed); k=[];H=[]
+        for az,wi in zip(m,w):
+            t=np.interp(az,[40,95,150,215,265,320],[.7,1,.9,.5,.2,.1]); s=(.55+.45*wi/w.max())*r.uniform(.85,1.15); k.append((K[0]*t*s,K[1]*max(0,1-abs(az-175)/150)*s,K[2]*(.25+.75*t)*s)); H.append(z1+r.uniform(-.09,.09)+(.10 if wi<.6*w.max() else 0))
+        h.weave(g,E,H,split=sp,ridge=ridge,rings=rg,kick=k,lift=lift,uneven=.03,seed=seed,point=1.35,tips=3,thick=.07,sweep=[(a,-4),(150,-14),(215,-20),(b,-6)],g='spike layer')
+    lay(60,306,[1.7,.8,1.6,1.0,1.8,.8,1.7,1.0,1.8,.8,1.6,1.0,1.6],-.42,.42,(.30,.20,.10),2,8,.022)
+    lay(54,312,[1.8,.9,1.9,1.0,1.8,.9,1.9,1.2,1.7,.9,1.7],.02,.44,(.46,.24,.26),5,7,.045)
+    lay(50,268,[1.9,1.0,2.0,1.1,1.9,1.2,1.7],.36,.40,(.34,.18,.30),8,6,.06,.045)
+    return h
+def anime_spikes(h=None):
+    """Swept-up anime spikes: many slim curved spikes in mixed sizes and three outlines; a short step row joins the fringe to the tall crest."""
+    h=h or Hair('anime_spikes'); f=Env.r6(hem=-.66,crown=.34,side=.07,nape=.08,face=.09,part=(.0,.0),box=(2.2,2.1),tuck=.08); rg=np.random.default_rng(5)
+    def on(az,z): return f([az%360],f.s_at([az%360],z))[0]
+    def flow(az,up,out=.8,back=.55): r=np.radians(az); return np.array([np.sin(r)*out,-np.cos(r)*out+back,up])
+    sg=lambda a: 1 if a%360<180 else -1
+    # neck: small, curving in and out
+    for i,a in enumerate((112,131,150,170,190,210,229,248)): h.swept_spike(f,on(a,-.36+.05*(i%2)),flow(a,-1.6,.35,.12),(.27,.21)[i%2],(.30,.22)[i%2],bend=(.35,-.35)[i%2],curl=.25,shape=(BLADE,CLAW)[i%2],g='small')
+    # lower back and sides: medium singles, two shapes
+    for i,a in enumerate((96,116,136,157,180,203,224,244,264)): h.swept_spike(f,on(a,-.10+.05*(i%2)),flow(a,-1.15,.55,.22),(.44,.34)[i%2],(.36,.28)[i%2],bend=(.3,-.2)[i%2]*sg(a),curl=.18,shape=(BLADE,LEAF)[i%2],hug=.34,g='medium')
+    for i,a in enumerate((104,128,152,180,208,232,256)): h.swept_spike(f,on(a,.18+.04*(i%2)),flow(a,-.80 if 110<a<250 else -.38,.66,.28),(.48,.38)[i%2],(.40,.34)[i%2],bend=(.30,-.15)[i%2]*sg(a),curl=.10,shape=(BLADE,LEAF)[i%2],hug=.50,g='medium')
+    # upper back and sides: clumps
+    for i,a in enumerate((92,122,152,182,212,240,268)): h.spike_clump(f,on(a,.50+.05*(i%2)),flow(a,-.42 if 110<a<250 else -.02,.78,.36),(.42,.38)[i%2],(.44,.38)[i%2],bend=.25*sg(a),curl=.12,hug=.58,kids=() if 110<a<250 else ((-.58,.60,.72,-.2),),g='upper')
+    for i,a in enumerate((110,138,166,196,224,250)): h.swept_spike(f,on(a,.78-.03*(i%2)),flow(a,-.02,.75,.40),(.42,.34)[i%2],(.42,.34)[i%2],bend=(.3,-.25)[i%2]*sg(a),curl=.12,shape=(BLADE,LEAF)[i%2],hug=.50,n=6,g='upper')
+    # crown: clumps in rows from the hairline back, sizes mixed
+    top=lambda x,y:(x,y,1.1)
+    for x,y,up,w,L,b in((0,.42,.40,.40,.40,.2),(-.30,.34,.45,.36,.38,-.3),(.30,.34,.45,.38,.40,.3),(-.46,.06,.50,.38,.42,-.35),(.46,.06,.50,.38,.42,.35),(-.14,.08,.85,.38,.44,-.25),(.18,.10,.80,.36,.40,.3)): h.spike_clump(f,top(x,y),(x*1.5,.62,up),w,L,bend=b,curl=.24,hug=.44,kids=((-.58 if x>0 else .58,.62,.72,-.2 if x>0 else .2),),g='crown')
+    for q,az in((1,64),(-1,-64)):
+        for z,w,L,up,b in((.70,.32,.42,.52,.35),(.56,.26,.34,.30,-.2),(.42,.28,.36,.02,.35)): h.swept_spike(f,on(az+q*(.70-z)*50,z),(q*.95,.62,up),w,L,bend=b*q,curl=.22,hug=.42,shape=(BLADE,CLAW)[b<0],g='temple')
+    # front crest: the tall row
+    for x,y,up,w,L,b,c,S in((-.48,-.16,.62,.27,.40,-.45,.35,BLADE),(-.35,-.22,.85,.22,.34,.30,.20,CLAW),(-.24,-.18,1.05,.30,.50,-.30,.40,BLADE),(-.11,-.14,1.10,.20,.36,.35,.25,LEAF),(.01,-.18,1.25,.30,.56,.30,.45,BLADE),(.14,-.14,1.05,.21,.38,-.30,.25,CLAW),(.26,-.18,1.10,.28,.48,.40,.40,BLADE),(.38,-.22,.80,.22,.35,-.25,.20,LEAF),(.49,-.15,.66,.27,.42,.45,.35,BLADE)): h.swept_spike(f,top(x,y),(x*1.35+.10,.50,up),w,L,bend=b,curl=c,shape=S,hug=.34,g='crest')
+    # step row between fringe and crest: same fan and lean as the crest, about 60% as long, standing a little further forward, roots at uneven heights over the fringe's roots
+    for a,z,w,L,b,c,S in((-52,.74,.25,.36,-.35,.22,BLADE),(-37,.82,.21,.30,.30,.12,LEAF),(-23,.78,.27,.38,-.30,.24,BLADE),(-8,.85,.21,.30,.30,.12,CLAW),(6,.79,.28,.40,.30,.26,BLADE),(20,.84,.21,.30,-.25,.12,LEAF),(34,.78,.27,.38,.35,.24,BLADE),(50,.76,.24,.34,.35,.20,CLAW)):
+        x=np.sin(np.radians(a)); h.swept_spike(f,on(a,z),(x*1.25+.10,.34,.82-.30*abs(x)),w,L,bend=b,curl=c,shape=S,hug=.27,off=.03,n=6 if S is BLADE else 5,g='step')
+    # fringe: mixed strands on two layers, S-curves sweeping to +x
+    for a,w,L,x,b,S in((-64,.24,.40,-.10,-.35,BLADE),(-50,.18,.30,.10,.35,CLAW),(-37,.28,.46,.10,.45,BLADE),(-24,.17,.32,.30,-.30,LEAF),(-11,.29,.50,.22,.50,BLADE),(3,.18,.34,.36,-.25,CLAW),(15,.27,.44,.28,.50,BLADE),(28,.17,.30,.38,-.25,LEAF),(40,.26,.42,.28,.45,BLADE),(53,.18,.32,.10,-.35,CLAW),(65,.24,.42,.14,.35,BLADE)): h.swept_spike(f,on(a,.42),(x,-.05,-1),w,L,hug=.50,deep=.30,bend=-b,curl=-.12 if S is not BLADE else -.04,shape=S,off=.03 if S is BLADE else .012,n=6 if S is BLADE else 5,g='fringe')
+    for a,z,L,w in((78,.02,.40,.20),(88,-.04,.30,.17),(282,.02,.40,.20),(272,-.04,.30,.17)): h.swept_spike(f,on(a,z),(0,.05,-1),w,L,hug=.36,deep=.28,off=.02,bend=.3*sg(a),g='sideburn')
+    return h
+def split_fringe(h=None):
+    """Short spiky mop with an off-centre split fringe: tight nape layer, smooth top from the whorl, spikes scattered by the golden angle, fringe typed in the face view."""
+    h=h or Hair('split_fringe'); on=lambda f,az,z: f([az%360],f.s_at([az%360],z))[0]; n=Env.r6(hem=-.62,crown=.12,side=.07,nape=.08,face=.08,part=(0,.15),box=(2.3,2.3))
+    f=Env.read([.77,.66,.52,.35,.15,-.05,-.25],[.32,.51,.65,.74,.75,.71,.66],[-.24,-.45,-.62,-.74,-.76,-.71,-.66],[-.30,-.50,-.66,-.74,-.75,-.72,-.68],[.42,.55,.67,.74,.75,.71,.66],.85,x=.05,part=(.08,.14),box=(2.15,2.15))
+    # 1 nape: one tight connected surface, toothed hem
+    T=[(100,-.10),(112,-.30),(123,-.40),(134,-.34),(147,-.47),(162,-.41),(176,-.53),(190,-.44),(203,-.50),(215,-.42),(226,-.34),(237,-.40),(248,-.30),(260,-.10)]
+    tips(h,n,T,split=.10,rings=[0,.35,.55,.68,.78,.86,.93,1],s0=('z',.22),ridge=.018,thick=.05,mix=.8,g='nape')
+    # 2 top: one connected surface from the whorl; hem high at the split, V at the back
+    T=[(0,.36),(12,.37),(23,.30),(34,.15),(46,.10),(58,.02),(71,-.03),(85,.02),(98,-.02),(111,.02),(124,-.04),(137,.03),(150,-.08),(164,-.03),(180,-.15),(196,-.03),(210,-.08),(223,.03),(236,-.02),(249,.02),(262,-.02),(275,.02),(289,-.03),(302,.06),(314,.16),(326,.24),(337,.28),(348,.32)]
+    tips(h,f,T,split=.14,rings=[0,.18,.36,.54,.68,.79,.88,1],ridge=.02,thick=.06,mix=1,drift=4,g='top')
+    # 3 spikes scattered by the golden angle, so heights and azimuths never line up in rings; big on top, small at the hem; all tips curl up, most bend the same way
+    k=0
+    for i in range(53):
+        a=(30+137.5*i)%360; z=.80-.80*((i+.5)/53)**.80; aa=a if a<180 else a-360
+        if (-66<aa<50 and z<.60) or (abs(aa)<62 and z>=.52) or z<.02+.10*(np.cos(np.radians(a))>.1): continue
+        up=np.interp(z,[0,.2,.45,.65,.80],[-1.35,-1.0,-.42,.30,1.15]); w=np.interp(z,[0,.8],[.24,.33])*(1.08,.80,.95)[k%3]; L=np.interp(z,[0,.45,.8],[.24,.30,.30])*(1.1,.85,1.)[k%3]
+        h.swept_spike(f,on(f,a,z),(np.sin(np.radians(a)),-np.cos(np.radians(a))+.12,up),w,L,bend=(.38,.25,-.2)[k%3],curl=(.26,.14,.22)[k%3],shape=(BLADE,LEAF,CLAW)[k%3],hug=.44 if z<.6 else .30,off=.015,n=5,deep=.30,g='spikes'); k+=1
+    for x,y,d,w,L,b in((-.30,-.16,(-.75,-.30,.85),.27,.30,.35),(-.10,-.04,(-.75,.02,.62),.26,.25,.35),(.17,-.02,(-.50,.12,.80),.24,.21,.35),(.38,-.14,(.85,-.25,.75),.25,.28,-.3)): h.swept_spike(f,(x,y,.9),d,w,L,bend=b,curl=.25,shape=BLADE,hug=.22,off=.02,n=5,deep=.32,g='front crown')
+    # 4 fringe typed in the face view: everything leaves the split at x .30
+    for p,w in(([(.18,.84),(.02,.72),(-.36,.48),(-.62,.24),(-.75,-.02)],.24),([(.20,.84),(.04,.68),(-.28,.42),(-.50,.20),(-.60,.03)],.25),([(.22,.84),(.08,.66),(-.14,.42),(-.29,.22),(-.38,.05)],.25),([(.24,.84),(.13,.66),(-.02,.42),(-.11,.24),(-.18,.09)],.23),([(.26,.84),(.20,.66),(.11,.42),(.05,.26),(.01,.12)],.22),([(.27,.84),(.25,.70),(.21,.50),(.18,.38),(.14,.27)],.16),
+               ([(.28,.84),(.38,.70),(.50,.42),(.56,.15),(.57,-.14)],.24),([(.28,.84),(.44,.70),(.60,.42),(.67,.15),(.69,-.06)],.24)): h.drape(f,'face',p,w=w,lift=[(0,-.01),(.4,.03),(1,.035)],n=5,shape=[(0,.5),(.3,.95),(.55,1),(.8,.6),(1,0)],g='fringe')
+    return h
+# ---- hairs read off a turnaround sheet: front sheet + back sheet, every important edge typed as points ----
+def mir(d): return {**d,**{-k:[(q[0],-q[1])+tuple(q[2:]) for q in v] for k,v in d.items()}}
+def mirback(d): return {**d,**{360-k:[(q[0],360-q[1]) if len(q)==2 else (q[0],-q[1],q[2]) for q in v] for k,v in d.items()}}
+def halves(h,f,e,hz,sp,SW,bl=None,k=None,ln=None,pt=None,mid=None,**kw):
+    """right half typed from the middle outward: strand i lies between e[i] and e[i+1]; e[0]=0 puts an edge on the middle, else mid=(hem, blunt) is the strand across it"""
+    n=len(hz); bl=bl or [0]*n; k=k or [(0,0,0)]*n; ln=ln or [None]*n; pt=pt or [1.5]*n; neg=lambda q: None if q is None else -q; z=e[0]==0
+    E=[-x for x in e[::-1]]+(e[1:] if z else e); m=[] if z else [mid]
+    s=dict(zip(e,sp)); S=[(-a,s[a]) for a in e[::-1]]+[(a,s[a]) for a in (e[1:] if z else e)]
+    h.weave(f,E,hz[::-1]+[q[0] for q in m]+hz,split=S,blunt=bl[::-1]+[q[1] for q in m]+bl,kick=[(-a,b,c) for a,b,c in k[::-1]]+[(0,0,0)]*len(m)+k,lean=[neg(q) for q in ln[::-1]]+[None]*len(m)+ln,point=pt[::-1]+[1.5]*len(m)+pt,sweep=mir(SW),uneven=0,mix=.6,hold=True,lift=.012,**kw)
+RG=[0,.08,.15,.21,.27,.33,.4,.47,.54,.61,.68,.75,.83,.91,1]
+EB=[98,107,115,121,131,143,150,161,175,187,195,206,217,223,235,243,253,262]
+def hairline(h,xs,fs,nb,z,top,hem,a=36):
+    f=Env.read(z,[x-.05 for x in xs],[.05-x for x in xs],[y+.07 for y in fs],nb,top-.05,part=(-.1,.25),box=(2,2,2,2)); e=[-a,-a*.72,-a*.45,-a*.15,a*.15,a*.45,a*.72,a]
+    h.weave(f,e,[hem+.02,hem+.01,hem-.01,hem-.025,hem-.01,hem+.01,hem+.02],split=.04,blunt=.85,ridge=.012,rings=[0,.35,.6,.8,1],uneven=0,s0=('z',.84),thick=.03,g='hairline'); h.hairline=.56   # tells check() that the forehead is open up to here
+def blunt_fringe_long(h=None):
+    """Long straight hair, bangs cut straight, long side locks. Copied from a drawn turnaround sheet: edges are points (z, x, y) read off it."""
+    h=h or Hair('blunt_fringe_long'); Z=[1.0,.9,.8,.7,.6,.5,.3,.1,-.1,-.3,-.5,-.7,-.9,-1.1,-1.35,-1.8]; top=1.055
+    xb=[.27,.445,.54,.61,.66,.69,.73,.75,.765,.785,.815,.855,.90,.92,.90,.79]; nb=[.37,.52,.60,.665,.705,.73,.75,.76,.77,.785,.815,.865,.93,.995,1.045,1.12]
+    fc=[-.21,-.44,-.555,-.625,-.68,-.70,-.60,-.45,-.36,-.33,-.28,-.12,.17,.30,.33,.4]
+    f2=Env.read(Z,xb,[-x for x in xb],fc,nb,top,part=(0,.1),box=(2.3,2.3,2.25,2.25))
+    h.weave(f2,EB,-1.84,split=[(98,.5),(120,.32),(180,.22),(240,.32),(262,.5)],ridge=.016,rings=16,uneven=.09,mix=.8,drift=0,hold=True,sweep=mirback({98:[(.95,98),(.6,91),(.3,.73,.04),(0,.75,.05),(-.21,.78,.03),(-.43,.82,.06),(-.64,.85,.12),(-.82,.89,.2),(-.99,.92,.33),(-1.17,.93,.42),(-1.36,.92,.47),(-1.7,.8,.55)],150:[(0,150)]}),thick=.05,g='back')
+    z1=[1.0,.9,.8,.7,.6,.5,.4,.27,.1,-.2,-.4,-.6,-.8,-1.0,-1.25]; x1=[.27,.45,.55,.62,.67,.70,.71,.71,.70,.69,.67,.64,.59,.52,.42]
+    f1=Env.read(z1,x1,[-x for x in x1],[-.21,-.44,-.555,-.625,-.68,-.715,-.73,-.69,-.55,-.47,-.45,-.44,-.44,-.46,-.51],[.37,.52,.60,.665,.705,.73,.75,.76,.77,.72,.62,.50,.35,.18,0],top,part=(0,.1),box=([(.5,2.25),(.25,2.0)],[(.5,2.25),(.25,2.0)],2.25,2.25))
+    e=[11,29,39,47,54,68,81,102]
+    SW={11:[(0,11)],47:[(.8,47),(.3,.40,-.50)],54:[(.8,54),(.3,.475,-.38),(.15,.487,-.32),(-.55,.47,-.30),(-.9,.41,-.33),(-1.2,.335,-.41)],68:[(.8,68),(.1,.62,-.22),(-.55,.55,-.24),(-1.2,.36,-.38)],81:[(.8,81),(0,.68,-.10),(-.7,.60,-.19)],102:[(.8,102),(.3,.715,.01),(-.2,.70,-.05),(-.43,.68,-.10),(-.73,.62,-.16),(-1.0,.56,-.23)]}
+    halves(h,f1,e,[.285,.275,.26,.21,-1.05,-1.22,-.98],[.26,.24,.16,.12,.02,.30,.40,.05],SW,bl=[.85,.8,.6,.3,0,0,0],ln=[None,None,None,None,-.6,-.6,.1],mid=(.285,.88),ridge=.014,rings=RG,thick=.05,g='front')
+    return h
+def parted_bob(h=None):
+    """Chin-length bob, centre part: V tuft, two forelocks, side curtains, hem that tucks to the neck. From a turnaround sheet."""
+    h=h or Hair('parted_bob'); top=1.035
+    Z=[.95,.9,.8,.7,.6,.5,.4,.3,.2,.1,0,-.1,-.2,-.3,-.4,-.5,-.6,-.75]; xb=[.345,.445,.565,.65,.73,.77,.80,.825,.845,.87,.90,.92,.925,.90,.85,.77,.67,.42]; nb=[.43,.52,.63,.71,.755,.785,.805,.825,.845,.87,.90,.92,.912,.857,.75,.62,.49,.34]
+    f2=Env.read(Z,xb,[-x for x in xb],[-.21,-.375,-.57,-.64,-.63,-.60,-.59,-.58,-.58,-.55,-.52,-.52,-.50,-.47,-.44,-.40,-.35,-.25],nb,top,part=(-.1,.25),box=(2.15,2.15,2.15,2.15),dip=(.03,.08))
+    z1=[.95,.9,.8,.7,.6,.5,.4,.3,.2,.1,-.1,-.3,-.5,-.75]; x1=[.345,.445,.56,.64,.705,.73,.742,.745,.75,.755,.755,.735,.67,.52]; F1=[-.19,-.355,-.565,-.655,-.655,-.63,-.61,-.59,-.57,-.56,-.557,-.56,-.52,-.50]; n1=nb[:10]+[.94,.90,.72,.40]
+    f1=Env.read(z1,x1,[-x for x in x1],F1,n1,top,part=(-.1,.25),box=(2,2,2,2),dip=(.03,.08))
+    h.weave(f2,EB,[(98,-.42),(115,-.49),(130,-.57),(150,-.585),(180,-.67),(210,-.585),(230,-.57),(245,-.49),(262,-.42)],split=[(98,.14),(120,.13),(180,.10),(240,.13),(262,.14)],ridge=.018,rings=[0,.1,.2,.3,.4,.5,.58,.65,.70,.75,.80,.86,.93,1],uneven=.05,mix=.8,drift=0,hold=True,sweep=mirback({98:[(.95,98),(.65,91),(.4,.79,.02),(.2,.84,.02),(0,.9,.06),(-.2,.93,.12),(-.5,.8,.10)],131:[(0,131)]}),thick=(.05,.12),g='back')
+    e=[0,15,50,57,72,86,103]
+    SW={0:[(0,0)],15:[(.9,15),(.72,.21,-.63),(.58,.325,-.555),(.345,.395,-.49),(.1,.40,-.47)],50:[(.9,50),(.59,.458,-.44),(.345,.475,-.42),(.19,.50,-.385),(0,.52,-.36),(-.17,.515,-.36),(-.32,.505,-.39)],57:[(.9,58),(.2,.57,-.26),(-.2,.53,-.31),(-.41,.49,-.30),(-.7,.39,-.31)],72:[(.9,72),(.2,.70,-.10),(-.2,.68,-.11),(-.6,.53,-.13)],86:[(.9,86),(0,.75,.0),(-.5,.62,-.05)],103:[(.9,103),(.25,.745,.08),(-.2,.75,.06),(-.5,.67,.06)]}
+    halves(h,f1,e,[.52,.07,-.32,-.69,-.60,-.54],[.02,.21,.25,.27,.30,.2,.1],SW,k=[(0,.05,0),(.01,-.10,0)]+[(0,0,0)]*4,ln=[-.95,-.55,-.9,-1,0,None],pt=[.75,1.6]+[1.5]*4,ridge=.016,rings=RG,thick=.05,g='front')
+    hairline(h,x1,F1,n1,z1,top,.56); return h
+def low_ponytail(h=None):
+    """Centre part with loose side curtains, back combed into a low tail. From a turnaround sheet."""
+    h=h or Hair('low_ponytail'); top=1.045
+    Z=[.95,.9,.8,.7,.6,.5,.4,.3,.1,0,-.1,-.2,-.3,-.4,-.5]; xb=[.345,.43,.53,.60,.645,.68,.70,.72,.735,.725,.69,.62,.51,.36,.16]; nb=[.43,.54,.65,.72,.76,.785,.80,.795,.77,.765,.77,.77,.75,.73,.70]
+    f2=Env.read(Z,xb,[-x for x in xb],[-.18,-.35,-.60,-.66,-.66,-.64,-.61,-.565,-.36,-.30,-.28,-.22,-.08,.22,.45],nb,top,part=(-.1,.25),box=(2.2,2.2,2.2,2.2),dip=(.02,.08))
+    h.weave(f2,[96]+EB[1:-1]+[264],[(96,-.28),(110,-.34),(125,-.42),(150,-.47),(180,-.49),(210,-.47),(235,-.42),(250,-.34),(264,-.28)],split=.02,blunt=.75,ridge=.014,rings=10,uneven=0,mix=.8,drift=0,hold=True,sweep=mirback({96:[(.95,96),(.6,90),(.25,.735,.08),(.05,.74,.12),(-.1,.68,.16)],131:[(0,131)]}),thick=(.05,.10),g='back')
+    z1=[.95,.9,.8,.7,.6,.5,.4,.3,.1,-.1,-.3,-.5,-.8]; x1=[.345,.43,.53,.60,.645,.68,.70,.715,.735,.735,.72,.67,.56]; F1=[-.20,-.37,-.62,-.68,-.68,-.67,-.65,-.63,-.58,-.55,-.47,-.42,-.46]; n1=[.44,.55,.66,.73,.77,.795,.81,.815,.80,.79,.65,.45,.2]
+    f1=Env.read(z1,x1,[-x for x in x1],F1,n1,top,part=(-.1,.25),box=(2,2,2,2),dip=(.02,.08))
+    e=[0,15,37,52,67,84,103]
+    SW={0:[(0,0)],15:[(.9,15),(.715,.20,-.67),(.577,.27,-.636),(.3,.325,-.59),(.06,.29,-.56)],37:[(.9,37),(.485,.37,-.55),(.29,.445,-.50),(.08,.465,-.42),(-.13,.46,-.405),(-.34,.40,-.389)],52:[(.9,52),(.3,.56,-.38),(-.1,.50,-.352),(-.32,.465,-.30),(-.55,.455,-.255),(-.78,.42,-.25)],67:[(.9,67),(.2,.69,-.15),(-.1,.66,-.17),(-.36,.59,-.15),(-.7,.49,-.20)],84:[(.9,84),(-.1,.735,-.06),(-.45,.61,-.13)],103:[(.9,103),(.2,.74,.03),(-.1,.735,-.03),(-.35,.70,-.10)]}
+    halves(h,f1,e,[.54,.06,-.34,-.79,-.57,-.35],[.02,.18,.48,.25,.35,.26,.1],SW,k=[(0,.05,0),(-.01,-.12,0)]+[(0,0,0)]*4,ln=[-.95,-.75,-.9,-.75,.1,-.4],pt=[.75,1.3]+[1.5]*4,ridge=.016,rings=RG,thick=.05,g='front')
+    hairline(h,x1,F1,n1,z1,top,.57)
+    h.tube([(0,.64,-.34),(0,.69,-.43),(0,.73,-.52)],[(0,.13),(.5,.145),(1,.13)],sides=10,n=3,g='tie')
+    h.sleeve([((-.11,-.50),(.11,-.50),(.66,-.54),(.825,-.44)),((-.17,-.62),(.17,-.62),(.68,-.68),(1.02,-.58)),((-.23,-.80),(.23,-.80),(.745,-.87),(1.115,-.76)),((-.26,-1.0),(.26,-1.0),(.86,-1.06),(1.125,-.96)),((-.24,-1.2),(.24,-1.2),(.93,-1.24),(1.08,-1.18))],tips=[(-.17,1.0,-1.50),(.02,1.02,-1.62),(.17,1.0,-1.48)],locks=6,ridge=.05,n=10)
+    return h
+ALL=dict(blunt_fringe_long=blunt_fringe_long,parted_bob=parted_bob,low_ponytail=low_ponytail,split_fringe=split_fringe,anime_spikes=anime_spikes,short_cut=short_cut,wavy_bob=wavy_bob,windswept=windswept,bob=bob,ribbed_bob=ribbed_bob,center_part=center_part,swept=swept,curtain_bob=curtain_bob,shaggy=shaggy,long_straight=long_straight,layered_long=layered_long,twintails=twintails,ponytail=ponytail,braids=braids,messy_short=messy_short,big_spikes=big_spikes,side_part=side_part)
+from sheet_recipes import SHEET, layered_flick_bob, short_cut_sidelocks, wavy_lob, wavy_bob_soft   # copied from turnaround sheets, kept as pixel readings
+ALL.update(SHEET)

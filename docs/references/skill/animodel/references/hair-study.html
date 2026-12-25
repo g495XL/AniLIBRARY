@@ -1,0 +1,1190 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>hair study · Ani Library</title><link rel="stylesheet" href="../../../reader.css"><main><nav><a href="../../../../index.html">Ani Library</a> / <a href="../../../index.html">References</a> · <a href="../../../hair.html">Hair tools and studies</a></nav><h1 id="hair-study-24-december-2026">Hair study, 24 December 2026</h1>
+<p>Evidence behind <a href="hair04.html">the hair guide</a>. Not needed to build a hair. Keep closed for blind tests on the same file.</p>
+<p><strong>Source.</strong> <code>extremehairstudy.blend</code>: one joined mesh holding 940 hairs on a 30-column wall. IDs are row then column, so 0403 is row 04, column 03, counted from the top left in front view.</p>
+<p><strong>Scope.</strong> All 940 were measured for budget and lock size. 90 were rebuilt with repeated attempts in eleven batches and 23 more once. <strong>827 have not been rebuilt.</strong> One of those, 2712, is 2701 mirrored. Work goes style by style: bobs, bangs, layered, swept fronts, long, tails, braids and buns, spikes, short men&#39;s cuts, wavy and curly. Still untouched as batches: slicked back, afros and locs, one-whorl swept hair.</p>
+<p><strong>Passed so far: 16 of 90.</strong> Ribbed bobs 3 of 8, bangs 2 of 8, swept fronts 3 of 8, long 3 of 8, braids and buns 3 of 8, tails 1 of 8, spikes 1 of 8, layered 0 of 8, short cuts 0 of 8, wavy and curly 0 of 8, batch 1 0 of 10.</p>
+<h2 id="how-it-was-scored">How it was scored</h2>
+<p>Rules were written before the first attempt. While building, only smooth-shaded pictures with a ruled grid were used: no wireframe, counts, materials or coordinates. Every attempt was saved and hashed before scoring. Attempt 1 had no feedback. Later attempts saw scores, outline differences and distance maps, never the topology. No optimizer, projection or shrinkwrap.</p>
+<table>
+<thead>
+<tr>
+<th>Score</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Outline</td>
+<td>Average silhouette overlap from front, side, top and two quarter views</td>
+</tr>
+<tr>
+<td>Surface</td>
+<td>Visible surface agreeing within 2% of the hair&#39;s diagonal, both directions</td>
+</tr>
+<tr>
+<td>Strict</td>
+<td>All surface including hidden parts, within 1%. The older library score</td>
+</tr>
+</tbody></table>
+<p>Pass meant outline and surface both at 94 or above.</p>
+<h2 id="batch-1-mixed-styles-none-of-the-13-passed">Batch 1, mixed styles: none of the 13 passed</h2>
+<table>
+<thead>
+<tr>
+<th>Hair</th>
+<th>Type</th>
+<th>First try</th>
+<th>Best</th>
+<th align="right">Attempts</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>0403</td>
+<td>long straight</td>
+<td>85.7 / 94.8 / 70.0</td>
+<td><strong>93.6 / 98.3 / 91.7</strong></td>
+<td align="right">14</td>
+</tr>
+<tr>
+<td>1809</td>
+<td>twintails</td>
+<td>80.7 / 95.4 / 74.2</td>
+<td>92.0 / 99.0 / 87.4</td>
+<td align="right">9</td>
+</tr>
+<tr>
+<td>0816</td>
+<td>side part</td>
+<td>90.3 / 80.3 / 48.4</td>
+<td>92.1 / 88.4 / 54.6</td>
+<td align="right">2</td>
+</tr>
+<tr>
+<td>1909</td>
+<td>bob</td>
+<td>81.4 / 72.6 / 37.4</td>
+<td>91.8 / 90.2 / 59.2</td>
+<td align="right">8</td>
+</tr>
+<tr>
+<td>2617</td>
+<td>big spikes</td>
+<td>88.3 / 78.4 / 49.6</td>
+<td>90.6 / 81.8 / 51.8</td>
+<td align="right">2</td>
+</tr>
+<tr>
+<td>3118</td>
+<td>messy short</td>
+<td>86.3 / 84.9 / 54.7</td>
+<td>88.9 / 92.8 / 71.5</td>
+<td align="right">3</td>
+</tr>
+<tr>
+<td>0502</td>
+<td>needle spikes</td>
+<td>83.5 / 84.6 / 62.6</td>
+<td>88.7 / 94.6 / 75.0</td>
+<td align="right">5</td>
+</tr>
+<tr>
+<td>0602</td>
+<td>braids</td>
+<td>84.1 / 93.6 / 74.0</td>
+<td>88.4 / 93.2 / 71.5</td>
+<td align="right">3</td>
+</tr>
+<tr>
+<td>0309</td>
+<td>layered leaves</td>
+<td>81.9 / 63.6 / 30.7</td>
+<td>87.1 / 80.5 / 57.0</td>
+<td align="right">2</td>
+</tr>
+<tr>
+<td>1010</td>
+<td>layered long</td>
+<td>79.1 / 82.3 / 51.6</td>
+<td>86.9 / 91.2 / 69.0</td>
+<td align="right">3</td>
+</tr>
+<tr>
+<td>Average</td>
+<td></td>
+<td>84.1 / 83.1 / 55.3</td>
+<td>90.0 / 91.0 / 68.9</td>
+<td align="right"></td>
+</tr>
+</tbody></table>
+<p>Outline / surface / strict. One look, one build, no correction, on hairs drawn at random after the study: 0009 86.5 / 79.7 / 61.6, 1718 81.0 / 81.6 / 52.2, 2221 76.9 / 71.3 / 51.6. Three other draws were skipped: a fur mane, one with broken normals and one modeled sideways.</p>
+<p><strong>Read this as:</strong> the big shape lands on the first try. Thin tips and hem notches decide the last points. Layered leaf hair and side-swept bangs are the weakest. Expect about 70 to 82 on surface from a single look at an unfamiliar hair.</p>
+<p><strong>What the scores miss.</strong> Side by side, the rebuilt fringes are straight zigzags where the originals have overlapping bangs that swing to one side, and several backs look corrugated. The scores barely notice. <code>fringe</code> was added after scoring to fix this, together with late splits, closed locks and the temple check, so the numbers above describe the earlier kit. Batch 1 has not been rescored with the current kit.</p>
+<p><strong>Non-Roblox test.</strong> One anime drawing from the third video was built from proportions alone: center part, slanted fringe, inner and outer curtains, long inferred back. 2,250 triangles, closed, skull covered. No original model exists to score it against.</p>
+<h2 id="batch-2-ribbed-bobs-with-bangs-3-of-8-passed">Batch 2, ribbed bobs with bangs: 3 of 8 passed</h2>
+<p>Same rules. Outline / surface / strict.</p>
+<table>
+<thead>
+<tr>
+<th>Hair</th>
+<th>First try</th>
+<th>Finished tool</th>
+<th>Passed</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>0422</td>
+<td>89.2 / 82.7 / 56.2</td>
+<td><strong>94.7 / 97.2 / 85.0</strong></td>
+<td>yes</td>
+</tr>
+<tr>
+<td>0926</td>
+<td>89.3 / 91.6 / 66.9</td>
+<td><strong>94.5 / 97.9 / 69.9</strong></td>
+<td>yes</td>
+</tr>
+<tr>
+<td>0610</td>
+<td>91.0 / 85.6 / 53.0</td>
+<td><strong>94.3 / 94.3 / 57.7</strong></td>
+<td>yes</td>
+</tr>
+<tr>
+<td>0911</td>
+<td>90.8 / 85.4 / 55.4</td>
+<td>94.5 / 93.1 / 64.8</td>
+<td>surface short by .9</td>
+</tr>
+<tr>
+<td>0817</td>
+<td>85.0 / 80.5 / 55.8</td>
+<td>93.6 / 94.1 / 73.7</td>
+<td>outline short by .4</td>
+</tr>
+<tr>
+<td>0007</td>
+<td>87.0 / 77.3 / 58.6</td>
+<td>93.3 / 93.5 / 73.8</td>
+<td>no</td>
+</tr>
+<tr>
+<td>0423</td>
+<td>89.3 / 84.7 / 70.1</td>
+<td>93.2 / 95.4 / 81.4</td>
+<td>outline short by .8</td>
+</tr>
+<tr>
+<td>0927</td>
+<td>85.3 / 84.6 / 66.6</td>
+<td>90.1 / 93.8 / 76.2</td>
+<td>no</td>
+</tr>
+<tr>
+<td>Average</td>
+<td>88.4 / 84.0 / 60.3</td>
+<td>93.5 / 94.9 / 72.8</td>
+<td></td>
+</tr>
+</tbody></table>
+<p>12 to 19 attempts each. &quot;Finished tool&quot; is the last set of readings run once more after the kit was final. That last run came after the topology was opened, and the ring spacing was changed because of it. The three that passed had already passed before that.</p>
+<p><strong>One look on two bobs never seen before, one build, no correction:</strong> 0910 <strong>93.3 / 96.6 / 76.5</strong>, 0006 90.4 / 91.0 / 72.2. Batch 1&#39;s one-look average was 81.5 / 77.5 / 55.1, on other styles. So a first build of this style now lands about where batch 1 ended after up to 14 tries. It says nothing yet about styles that have not been trained.</p>
+<p><strong>What moved the score.</strong></p>
+<table>
+<thead>
+<tr>
+<th>Change</th>
+<th>Effect</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Straight inside wall just outside the head</td>
+<td>surface 92.3 to 94.5 on average. Strict rose 4 to 8 on five hairs and fell 1 to 2 on two</td>
+</tr>
+<tr>
+<td>All four outlines read at the same heights</td>
+<td>outline +1.4 on average between attempts 3 and 4, together with rereading the widths</td>
+</tr>
+<tr>
+<td>Body side per point instead of centered points</td>
+<td>outline +.2 to +.7 on four of five hairs, none on the fifth</td>
+</tr>
+<tr>
+<td>Shorter part line</td>
+<td>outline 93.8 to 94.2 on 0926</td>
+</tr>
+<tr>
+<td>Squarer plan toward the face</td>
+<td>outline 92.4 to 92.8 on 0423</td>
+</tr>
+<tr>
+<td>Not typing corner points twice</td>
+<td>outline 92.8 to 93.1 on 0423</td>
+</tr>
+</tbody></table>
+<p><strong>What is still off.</strong> Points in the last .2 studs of the hem, thin flyaways, and raked side locks with see-through gaps (0927). 0610 was sculpted as one smooth surface with folds, which straight ribs only approximate. It passes on numbers and still looks wrong from the side: flat flaps at the cheek and a hard step in the side hair. Its strict score shows it. Bangs are the visible weak spot on most of the eight: the originals have thinner, more curved overlapping pieces.</p>
+<p><strong>How these eight are built.</strong> Topology was opened after the attempts were frozen. Two are made of separate locks (29 and 23 lock pieces). The rest are mainly one to three large welded skins plus loose strands. A lock is three columns, valley, ridge, valley, and neighbors share the valley. About 10 to 12 even rings run from crown to hem and a point closes in one or two. The inside is a separate low-detail wall. 2,752 to 3,991 triangles.</p>
+<p><strong>Correction to the test head.</strong> The kit&#39;s blank head was squarish from above. The head on the fixed R6 rig is round, radius .60, with rims rounded by .30. The head and the skull check now match it, and all ten recipes were tested again.</p>
+<h2 id="batch-9-spikes-1-of-8-passed">Batch 9, spikes: 1 of 8 passed</h2>
+<table>
+<thead>
+<tr>
+<th>Hair</th>
+<th>Type</th>
+<th>First: outline / surface</th>
+<th>Best blind: outline / surface</th>
+<th>Passed</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>2004</td>
+<td>big spikes, swept up</td>
+<td>82.7 / 84.2</td>
+<td><strong>94.5 / 95.3</strong></td>
+<td>yes</td>
+</tr>
+<tr>
+<td>1722</td>
+<td>pointed head, small needles</td>
+<td>90.2 / 80.2</td>
+<td>92.5 / 89.9</td>
+<td>no</td>
+</tr>
+<tr>
+<td>2100</td>
+<td>pine-cone rows</td>
+<td>83.4 / 77.7</td>
+<td>88.4 / 89.7</td>
+<td>no</td>
+</tr>
+<tr>
+<td>1721</td>
+<td>pointed feather head</td>
+<td>90.7 / 83.7</td>
+<td>93.0 / 86.6</td>
+<td>no</td>
+</tr>
+<tr>
+<td>1725</td>
+<td>fur head with two curled strands</td>
+<td>83.7 / 79.3</td>
+<td>88.5 / 86.5</td>
+<td>no</td>
+</tr>
+<tr>
+<td>2005</td>
+<td>many mixed spikes</td>
+<td>83.9 / 75.2</td>
+<td>89.3 / 86.4</td>
+<td>no</td>
+</tr>
+<tr>
+<td>2003</td>
+<td>big petals</td>
+<td>82.0 / 73.3</td>
+<td>90.3 / 85.3</td>
+<td>no</td>
+</tr>
+<tr>
+<td>1619</td>
+<td>spikes over a headband</td>
+<td>86.3 / 78.3</td>
+<td>89.9 / 83.1</td>
+<td>no</td>
+</tr>
+<tr>
+<td>Average</td>
+<td></td>
+<td>85.4 / 79.0</td>
+<td>90.8 / 87.9</td>
+<td></td>
+</tr>
+</tbody></table>
+<p>8 attempts for 2004, 5 for the others, fewer than in other batches.</p>
+<p><strong>One look on two unseen hairs:</strong> 1601 84.8 / 85.7, 0917 80.4 / 63.6. 0917 is swept from one whorl and was built as arcs that bulged away from the head, the worst surface of any test in the study.</p>
+<p><strong>Why five of them could not pass.</strong> 2003, 1725, 1721, 1722 and 1619 close the face opening with a flat plate that would sit inside a head. It is a filler, which this guide does not build, so their surface score is capped in the 80s by choice.</p>
+<p><strong>What moved the scores.</strong> Pairing tips by height and checking them in the quarter views, pulling spike middles toward the head, and a thinner inside wall. 2004 gained its last point from two pairs of locks curling under the nape.</p>
+<p><strong>What the scores hide.</strong> Side by side the originals look better, 2004 included. Their spikes are round, touch at the base and flow into one another. The rebuilt ones are flatter, stand apart, and showed square root ends. <code>thorn</code> now narrows toward the root, which removes the square ends without changing the scores (2004 then scores 94.4 / 96.6). Fuller, touching bases are still to be learned.</p>
+<p><strong>Still weak.</strong> Rows of small tips: each one is a separate guess, as with tufts in batch 4.</p>
+<h2 id="batch-8-braids-and-buns-3-of-8-passed">Batch 8, braids and buns: 3 of 8 passed</h2>
+<table>
+<thead>
+<tr>
+<th>Hair</th>
+<th>Type</th>
+<th>First: outline / surface</th>
+<th>Best blind: outline / surface</th>
+<th>Passed</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>2116</td>
+<td>back braid, paired lobes</td>
+<td>90.2 / 91.7</td>
+<td><strong>95.0 / 94.3</strong></td>
+<td>yes</td>
+</tr>
+<tr>
+<td>2115</td>
+<td>thin back braid</td>
+<td>88.9 / 97.3</td>
+<td><strong>94.1 / 98.1</strong></td>
+<td>yes</td>
+</tr>
+<tr>
+<td>0813</td>
+<td>cap with back braid</td>
+<td>86.2 / 88.4</td>
+<td><strong>94.01 / 94.02</strong></td>
+<td>yes</td>
+</tr>
+<tr>
+<td>2117</td>
+<td>thin back braid, open sides</td>
+<td>85.6 / 86.8</td>
+<td>93.3 / 92.5</td>
+<td>no</td>
+</tr>
+<tr>
+<td>0907</td>
+<td>braided band, flat bun, roses</td>
+<td>81.5 / 88.0</td>
+<td>91.1 / 94.04</td>
+<td>no</td>
+</tr>
+<tr>
+<td>2118</td>
+<td>side braid, center part</td>
+<td>88.0 / 87.6</td>
+<td>91.0 / 96.0</td>
+<td>no</td>
+</tr>
+<tr>
+<td>2124</td>
+<td>low side bun with strap tail</td>
+<td>85.8 / 89.2</td>
+<td>90.2 / 92.3</td>
+<td>no</td>
+</tr>
+<tr>
+<td>2125</td>
+<td>low bun with tail, long front</td>
+<td>86.4 / 90.1</td>
+<td>90.1 / 92.8</td>
+<td>no</td>
+</tr>
+<tr>
+<td>Average</td>
+<td></td>
+<td>86.6 / 89.9</td>
+<td>92.4 / 94.2</td>
+<td></td>
+</tr>
+</tbody></table>
+<p>7 to 15 attempts. 0813 took 15 and passes by a hundredth, so read it as a borderline case. 2116 first crossed 94 at 4,310 triangles; that did not count, and the pass is the slimmer version at 3,808.</p>
+<p><strong>One look on two unseen hairs:</strong> 2127 88.3 / 88.9, 1515 86.0 / 85.4. The build of 1515 was also over budget at 5,344 triangles.</p>
+<p><strong>What moved the scores.</strong> The <code>plait</code> tool (lobes that reach the typed edges), <code>shift</code> to line bumps up, corner roundness for the quarter views, and turning flat ear hooks to face sideways. Several details had been mirrored that exist on one side only.</p>
+<p><strong>What the scores hide.</strong> Bang shape averages 75 at best. The long-haired ones (2118, 2124, 2125) lose their points on thin front strands, not on the braid or bun.</p>
+<h2 id="batch-7-twintails-and-ponytails-1-of-8-passed">Batch 7, twintails and ponytails: 1 of 8 passed</h2>
+<table>
+<thead>
+<tr>
+<th>Hair</th>
+<th>Type</th>
+<th>First: outline / surface</th>
+<th>Best blind: outline / surface</th>
+<th>Passed</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>0721</td>
+<td>buns with tube twintails</td>
+<td>89.7 / 93.5</td>
+<td><strong>94.03 / 95.1</strong></td>
+<td>yes</td>
+</tr>
+<tr>
+<td>1302</td>
+<td>wavy flat twintails, clips</td>
+<td>88.6 / 92.6</td>
+<td>93.1 / 94.5</td>
+<td>no, short by .9</td>
+</tr>
+<tr>
+<td>0406</td>
+<td>ponytail ending in curls</td>
+<td>87.1 / 88.1</td>
+<td>92.8 / 94.2</td>
+<td>no</td>
+</tr>
+<tr>
+<td>0829</td>
+<td>ponytail, two lobes, bow</td>
+<td>88.7 / 97.8</td>
+<td>92.5 / 99.2</td>
+<td>no</td>
+</tr>
+<tr>
+<td>1304</td>
+<td>straight twintails, ribbons</td>
+<td>87.1 / 89.3</td>
+<td>92.4 / 93.5</td>
+<td>no</td>
+</tr>
+<tr>
+<td>1301</td>
+<td>long twintails, headset</td>
+<td>87.0 / 95.4</td>
+<td>90.8 / 97.3</td>
+<td>no</td>
+</tr>
+<tr>
+<td>1224</td>
+<td>one side tail</td>
+<td>81.1 / 86.1</td>
+<td>89.0 / 92.9</td>
+<td>no</td>
+</tr>
+<tr>
+<td>0113</td>
+<td>high ponytail, blown sideways</td>
+<td>77.6 / 75.9</td>
+<td>88.9 / 90.4</td>
+<td>no</td>
+</tr>
+<tr>
+<td>Average</td>
+<td></td>
+<td>85.9 / 89.8</td>
+<td>91.7 / 94.6</td>
+<td></td>
+</tr>
+</tbody></table>
+<p>8 attempts each, 9 for 0721 and 1302. Clips, bows and headsets were rebuilt as plain blocks because they are part of the outline.</p>
+<p><strong>One look on two unseen hairs:</strong> 0723 84.3 / 92.7, 0323 83.7 / 79.9. Tails carry over worse than any style since batch 1. On 0323 both ears of the bow stood at the wrong angle, which costs the quarter views most.</p>
+<p><strong>What the scores hide.</strong> The bangs. Bang shape went from 47 to 52 on average, the lowest of any batch, because the tries went into the tails. Side by side the fringes are stringy, 1224 has locks hanging across the open face, 0113 has stray surfaces inside the face opening, and 0406 ends in a flat step above its curls. 0721 passes with a bang shape of 54.</p>
+<p><strong>What moved the scores.</strong> The <code>sleeve</code> tool itself, <code>lean</code> for flat tails, and locks between crown and hairline. <strong>What limits them.</strong> Thin shapes: the same .02 studs of error costs far more outline on a tail than on a bob.</p>
+<h2 id="batch-6-long-loose-hair-3-of-8-passed">Batch 6, long loose hair: 3 of 8 passed</h2>
+<table>
+<thead>
+<tr>
+<th>Hair</th>
+<th>First: outline / surface</th>
+<th>Best blind: outline / surface</th>
+<th align="right">Attempts</th>
+<th>Passed</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>0704</td>
+<td>90.5 / 91.2</td>
+<td><strong>94.2 / 97.9</strong></td>
+<td align="right">10</td>
+<td>yes</td>
+</tr>
+<tr>
+<td>0601</td>
+<td>90.1 / 95.2</td>
+<td><strong>94.2 / 97.1</strong></td>
+<td align="right">11</td>
+<td>yes</td>
+</tr>
+<tr>
+<td>0701</td>
+<td>88.5 / 96.6</td>
+<td><strong>94.1 / 97.5</strong></td>
+<td align="right">9</td>
+<td>yes</td>
+</tr>
+<tr>
+<td>0600</td>
+<td>86.6 / 91.8</td>
+<td>93.1 / 100.0</td>
+<td align="right">10</td>
+<td>no, short by .9</td>
+</tr>
+<tr>
+<td>0700</td>
+<td>85.4 / 93.0</td>
+<td>92.0 / 97.2</td>
+<td align="right">9</td>
+<td>no</td>
+</tr>
+<tr>
+<td>0709</td>
+<td>85.5 / 93.3</td>
+<td>90.5 / 96.8</td>
+<td align="right">8</td>
+<td>no</td>
+</tr>
+<tr>
+<td>0407</td>
+<td>68.7 / 87.3</td>
+<td>89.0 / 97.3</td>
+<td align="right">8</td>
+<td>no</td>
+</tr>
+<tr>
+<td>0604</td>
+<td>81.4 / 68.3</td>
+<td>88.7 / 88.9</td>
+<td align="right">8</td>
+<td>no</td>
+</tr>
+<tr>
+<td>Average</td>
+<td>84.6 / 89.6</td>
+<td>92.0 / 96.6</td>
+<td align="right"></td>
+<td></td>
+</tr>
+</tbody></table>
+<p>The plan was about 8 attempts. The three passes needed 9 to 11.</p>
+<p><strong>One look on two unseen hairs:</strong> 0227 92.0 / 88.1, 0402 90.2 / 94.5. The best first looks at a new pair since the ribbed bobs.</p>
+<p><strong>What moved the scores.</strong> Two forms per hair, a plan that changes with height, and typing each lock in the view that faces it. 0600 shows the limit: every visible point agrees within 2% and the outline still stops at 93 on single strands and hem gaps. 0407 lost 16 points at first to a kit fault: the center part used the widest point of the whole hair, which on flared hair is at the hem. The kit now uses the skull.</p>
+<p><strong>Seen side by side.</strong> Shapes and flow of the long backs are close. 0709 shows a small hole at the crown, 0407 misses most of its curls, and smooth originals such as 0700 come out ribbed inside. Bang shape 67 to 73.</p>
+<p><strong>How they are built.</strong> Three of the ten are one or two welded pieces of 1,118, 1,544 and 2,712 triangles with slits cut in the hem. The rest are 3,363 to 3,997 triangles in 7 to 67 pieces.</p>
+<h2 id="batch-5-bobs-with-swept-or-curtain-fronts-3-of-8-passed">Batch 5, bobs with swept or curtain fronts: 3 of 8 passed</h2>
+<table>
+<thead>
+<tr>
+<th>Hair</th>
+<th>First: outline / surface</th>
+<th>Best blind: outline / surface</th>
+<th>Bang shape, first to best</th>
+<th>Passed</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>3127</td>
+<td>93.1 / 90.6</td>
+<td><strong>94.8 / 97.4</strong></td>
+<td>66 to 77</td>
+<td>yes</td>
+</tr>
+<tr>
+<td>3029</td>
+<td>93.4 / 88.9</td>
+<td><strong>94.4 / 95.1</strong></td>
+<td>90 to 89</td>
+<td>yes</td>
+</tr>
+<tr>
+<td>2628</td>
+<td>89.1 / 80.7</td>
+<td><strong>94.1 / 96.8</strong></td>
+<td>77 to 73</td>
+<td>yes</td>
+</tr>
+<tr>
+<td>2515</td>
+<td>91.8 / 89.6</td>
+<td>93.2 / 95.7</td>
+<td>69 to 75</td>
+<td>no, short by .8</td>
+</tr>
+<tr>
+<td>3026</td>
+<td>92.5 / 89.9</td>
+<td>92.9 / 93.4</td>
+<td>84 to 88</td>
+<td>no</td>
+</tr>
+<tr>
+<td>2107</td>
+<td>88.2 / 87.2</td>
+<td>90.1 / 96.3</td>
+<td>53 to 72</td>
+<td>no</td>
+</tr>
+<tr>
+<td>2701</td>
+<td>89.9 / 82.9</td>
+<td>91.5 / 87.0</td>
+<td>77 to 89</td>
+<td>no</td>
+</tr>
+<tr>
+<td>2408</td>
+<td>88.8 / 86.0</td>
+<td>89.1 / 90.4</td>
+<td>67 to 75</td>
+<td>no</td>
+</tr>
+<tr>
+<td>Average</td>
+<td>90.8 / 87.0</td>
+<td>92.5 / 94.0</td>
+<td>73 to 80</td>
+<td></td>
+</tr>
+</tbody></table>
+<p>4 to 8 attempts each, all before the topology was opened. 2712 was swapped for 3029 before the first attempt because it is 2701 mirrored.</p>
+<p><strong>One look on two unseen hairs:</strong> 3125 93.4 / 84.4, 2123 87.6 / 91.3.</p>
+<p><strong>What moved the scores.</strong> Reading crown locks from above, a tapered inside wall, a rounder back, and pulling the side ribs out from behind the curtains. 2701 also carries a hairband and a sheet behind the face, which were not copied.</p>
+<p><strong>Checked and not adopted.</strong> Lowering <code>edge</code> for every hair changed nothing on average over 24 hairs. It only matters when curtains frame the face.</p>
+<h2 id="batch-4-layered-and-shaggy-0-of-8-passed">Batch 4, layered and shaggy: 0 of 8 passed</h2>
+<table>
+<thead>
+<tr>
+<th>Hair</th>
+<th>First: outline / surface</th>
+<th>Best blind: outline / surface</th>
+<th>Bang shape, first to best</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>2028</td>
+<td>92.6 / 96.0</td>
+<td>93.97 / 97.4</td>
+<td>87 to 86</td>
+</tr>
+<tr>
+<td>2214</td>
+<td>92.3 / 86.8</td>
+<td>93.8 / 90.7</td>
+<td>82 to 81</td>
+</tr>
+<tr>
+<td>1920</td>
+<td>89.8 / 83.4</td>
+<td>91.6 / 90.2</td>
+<td>88 to 88</td>
+</tr>
+<tr>
+<td>2112</td>
+<td>89.3 / 90.1</td>
+<td>90.5 / 90.5</td>
+<td>88 to 86</td>
+</tr>
+<tr>
+<td>2527</td>
+<td>89.8 / 84.8</td>
+<td>90.4 / 87.6</td>
+<td>76 to 76</td>
+</tr>
+<tr>
+<td>2114</td>
+<td>86.0 / 80.5</td>
+<td>89.1 / 84.4</td>
+<td>92 to 87</td>
+</tr>
+<tr>
+<td>2411</td>
+<td>86.6 / 85.3</td>
+<td>88.4 / 88.0</td>
+<td>86 to 85</td>
+</tr>
+<tr>
+<td>1819</td>
+<td>87.4 / 79.4</td>
+<td>88.2 / 81.1</td>
+<td>87 to 86</td>
+</tr>
+<tr>
+<td>Average</td>
+<td>89.2 / 85.8</td>
+<td>90.7 / 88.7</td>
+<td>86 to 84</td>
+</tr>
+</tbody></table>
+<p>4 to 7 attempts each. 2028 missed by .03 and is counted as a miss.</p>
+<p><strong>One look on two unseen hairs:</strong> 1704 88.1 / 88.3, 2400 86.0 / 84.4.</p>
+<p><strong>What worked.</strong> Typing the bangs as one jagged line gave a bang shape of 86 on the first try, against 73 in batch 3.</p>
+<p><strong>What did not.</strong> Tufts. Every free tip is a separate guess in depth, and an outline made of 40 tips is wrong in 40 places. Four tuft shapes were compared on five hairs and none changed the score by more than half a point, so placement is the limit, not shape. Five of these originals are one welded skin with the tips pulled out of it, which separate tufts only imitate.</p>
+<p><strong>First tries by batch, outline:</strong> 84.1, 88.4, 90.4, 89.2, 90.8, 84.6, 85.9, 86.6, 85.4. The last four are long hair, tails, braids and spikes. Styles differ, so do not read this as a trend.</p>
+<h2 id="batch-3-chosen-for-their-bangs-2-of-8-passed">Batch 3, chosen for their bangs: 2 of 8 passed</h2>
+<p>Same rules, plus three bang scores fixed before the first attempt, because batch 2 passes still had weak bangs. <strong>Bang shape</strong> is the overlap of the front hair in the face view. <strong>Bang surface</strong> is agreement within 1%. <strong>Flow</strong> is the share of bang area whose surface faces the same way within 25 degrees.</p>
+<table>
+<thead>
+<tr>
+<th>Hair</th>
+<th>Bangs</th>
+<th>First: outline / surface</th>
+<th>Final: outline / surface</th>
+<th>Bang shape, first to final</th>
+<th>Passed</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>1823</td>
+<td>center part, thin curved bangs</td>
+<td>90.3 / 92.9</td>
+<td><strong>94.4 / 97.4</strong></td>
+<td>81 to 84</td>
+<td>yes</td>
+</tr>
+<tr>
+<td>1822</td>
+<td>smooth bowl, cut notches</td>
+<td>94.0 / 93.2</td>
+<td><strong>94.2 / 97.4</strong></td>
+<td>86 to 86</td>
+<td>yes</td>
+</tr>
+<tr>
+<td>1320</td>
+<td>big side sweep</td>
+<td>89.6 / 82.3</td>
+<td>93.2 / 93.5</td>
+<td>53 to 87</td>
+<td>no, short by .8</td>
+</tr>
+<tr>
+<td>2007</td>
+<td>side sweep over a flat inside</td>
+<td>90.9 / 82.4</td>
+<td>93.5 / 88.5</td>
+<td>82 to 83</td>
+<td>no</td>
+</tr>
+<tr>
+<td>1220</td>
+<td>curtains</td>
+<td>90.9 / 87.1</td>
+<td>93.3 / 88.1</td>
+<td>76 to 68</td>
+<td>no</td>
+</tr>
+<tr>
+<td>1826</td>
+<td>bowl with thin points</td>
+<td>90.3 / 91.6</td>
+<td>92.2 / 93.8</td>
+<td>84 to 84</td>
+<td>no</td>
+</tr>
+<tr>
+<td>1929</td>
+<td>side sweep, cut hem</td>
+<td>89.6 / 92.5</td>
+<td>89.6 / 96.8</td>
+<td>54 to 85</td>
+<td>no</td>
+</tr>
+<tr>
+<td>1727</td>
+<td>arched, layered, shaggy</td>
+<td>88.2 / 84.5</td>
+<td>88.7 / 85.9</td>
+<td>68 to 69</td>
+<td>no</td>
+</tr>
+<tr>
+<td>Average</td>
+<td></td>
+<td>90.4 / 88.3</td>
+<td>92.4 / 92.7</td>
+<td>73 to 81</td>
+<td></td>
+</tr>
+</tbody></table>
+<p>6 to 12 attempts each. The two passes were reached before the topology was opened. The final run came after, with a face outline fix found on the test hairs; it moved 1320, 1929 and 1727.</p>
+<p><strong>One look on two unseen hairs:</strong> 1910 91.8 / 92.4, 2027 91.4 / 83.4. On 2027 the front was squarer than it was set. With only that plan and the face outline corrected it scores 93.3 / 94.0, and 1910 scores 92.4 / 94.9. Those two figures are corrections, not first looks.</p>
+<p><strong>What is still weak.</strong></p>
+<ul>
+<li><strong>Flow is the real gap: 56 on average, and it barely moved.</strong> The shapes land in the right place but their facets face other ways. The originals use more, thinner, rounder locks in the bangs.</li>
+<li>1727 is one welded shaggy skin of overlapping layers. Vertical ribs are the wrong construction for it. Layered shaggy hair needs its own batch.</li>
+<li>1220 and 2007 have a flat inside surface close behind the face. It is a filler sheet, which this guide does not build, so their surface score stays low by choice.</li>
+<li>1929 has a hem of cut, slightly bent ends that <code>tipw</code> only approximates.</li>
+</ul>
+<p><strong>How these eight are built.</strong> 2,342 to 3,999 triangles. The middle of the front holds about 35% of all triangles over the 18 hairs of batches 2 and 3 and the back about 28%. Bangs are 8 to 12 rings long with small triangles, while the inside behind them is a few large ones.</p>
+<p><strong>New check.</strong> <code>check()</code> now renders the hair on the head and looks for skull from above, both sides, a quarter view and behind. It found a crown hole in a new recipe that the older ray test missed.</p>
+<h2 id="what-the-finished-hairs-are-made-of">What the finished hairs are made of</h2>
+<table>
+<thead>
+<tr>
+<th>940 hairs</th>
+<th align="right">10%</th>
+<th align="right">25%</th>
+<th align="right">Median</th>
+<th align="right">75%</th>
+<th align="right">90%</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Triangles</td>
+<td align="right">1,930</td>
+<td align="right">2,808</td>
+<td align="right">3,712</td>
+<td align="right">3,968</td>
+<td align="right">3,996</td>
+</tr>
+<tr>
+<td>Welded vertices</td>
+<td align="right">1,000</td>
+<td align="right">1,454</td>
+<td align="right">1,881</td>
+<td align="right">2,074</td>
+<td align="right">2,260</td>
+</tr>
+<tr>
+<td>Raw vertices</td>
+<td align="right">2,847</td>
+<td align="right">4,436</td>
+<td align="right">7,088</td>
+<td align="right">9,094</td>
+<td align="right">10,819</td>
+</tr>
+<tr>
+<td>Separate pieces</td>
+<td align="right">1</td>
+<td align="right">2</td>
+<td align="right">8</td>
+<td align="right">21</td>
+<td align="right">46</td>
+</tr>
+<tr>
+<td>Width / depth / height</td>
+<td align="right">1.6 / 1.6 / 1.6</td>
+<td align="right">1.7 / 1.7 / 1.8</td>
+<td align="right">2.0 / 1.9 / 2.2</td>
+<td align="right">2.3 / 2.2 / 3.1</td>
+<td align="right">2.7 / 2.5 / 3.4</td>
+</tr>
+</tbody></table>
+<table>
+<thead>
+<tr>
+<th>8,904 separate locks</th>
+<th align="right">10%</th>
+<th align="right">25%</th>
+<th align="right">Median</th>
+<th align="right">75%</th>
+<th align="right">90%</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Vertices</td>
+<td align="right">11</td>
+<td align="right">17</td>
+<td align="right">25</td>
+<td align="right">37</td>
+<td align="right">55</td>
+</tr>
+<tr>
+<td>Triangles</td>
+<td align="right">14</td>
+<td align="right">24</td>
+<td align="right">42</td>
+<td align="right">63</td>
+<td align="right">95</td>
+</tr>
+<tr>
+<td>Length</td>
+<td align="right">.45</td>
+<td align="right">.63</td>
+<td align="right">.89</td>
+<td align="right">1.19</td>
+<td align="right">1.53</td>
+</tr>
+<tr>
+<td>Width</td>
+<td align="right">.10</td>
+<td align="right">.17</td>
+<td align="right">.25</td>
+<td align="right">.33</td>
+<td align="right">.41</td>
+</tr>
+<tr>
+<td>Thickness</td>
+<td align="right">.03</td>
+<td align="right">.07</td>
+<td align="right">.13</td>
+<td align="right">.20</td>
+<td align="right">.28</td>
+</tr>
+</tbody></table>
+<p>Only 2% of edges are open in the median hair. Back hair is usually a welded run of locks with even rings. Bangs are separate locks laid over it. Fat spikes use a handful of large facets.</p>
+<h2 id="batches-10-and-11-short-cuts-wavy-and-curly">Batches 10 and 11: short cuts, wavy and curly</h2>
+<p>First batches built with the connected method. None of the 16 passed. Scores are outline / surface.</p>
+<table>
+<thead>
+<tr>
+<th>Hair</th>
+<th>First</th>
+<th>Best</th>
+<th align="right">Tries</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>3015 smooth short cut</td>
+<td>89.7 / 85.2</td>
+<td>93.5 / 91.6</td>
+<td align="right">8</td>
+</tr>
+<tr>
+<td>2322 swept back</td>
+<td>88.1 / 74.2</td>
+<td>92.8 / 93.1</td>
+<td align="right">8</td>
+</tr>
+<tr>
+<td>1827 layered short</td>
+<td>83.2 / 74.4</td>
+<td>88.3 / 85.3</td>
+<td align="right">8</td>
+</tr>
+<tr>
+<td>1917 tufted short</td>
+<td>86.6 / 78.6</td>
+<td>89.5 / 86.1</td>
+<td align="right">8</td>
+</tr>
+<tr>
+<td>3018 wide tufts</td>
+<td>82.7 / 77.5</td>
+<td>86.0 / 83.3</td>
+<td align="right">5</td>
+</tr>
+<tr>
+<td>2412 side swept</td>
+<td>85.8 / 77.2</td>
+<td>87.6 / 81.9</td>
+<td align="right">5</td>
+</tr>
+<tr>
+<td>3111 undercut</td>
+<td>84.0 / 78.9</td>
+<td>86.9 / 79.3</td>
+<td align="right">5</td>
+</tr>
+<tr>
+<td>2417 slicked back</td>
+<td>82.4 / 75.6</td>
+<td>84.9 / 79.8</td>
+<td align="right">5</td>
+</tr>
+<tr>
+<td>2928 wavy side part</td>
+<td>91.7 / 86.4</td>
+<td>93.9 / 91.3</td>
+<td align="right">5</td>
+</tr>
+<tr>
+<td>2415 long wave</td>
+<td>79.9 / 82.7</td>
+<td>85.0 / 93.8</td>
+<td align="right">4</td>
+</tr>
+<tr>
+<td>0310 long flicked</td>
+<td>80.3 / 89.7</td>
+<td>83.8 / 92.4</td>
+<td align="right">4</td>
+</tr>
+<tr>
+<td>2202 wavy bob</td>
+<td>90.5 / 71.3</td>
+<td>93.1 / 82.1</td>
+<td align="right">4</td>
+</tr>
+<tr>
+<td>2929 wavy side part</td>
+<td>90.9 / 77.8</td>
+<td>92.6 / 82.0</td>
+<td align="right">4</td>
+</tr>
+<tr>
+<td>2203 wavy bob</td>
+<td>88.1 / 77.1</td>
+<td>90.1 / 82.5</td>
+<td align="right">3</td>
+</tr>
+<tr>
+<td>1508 ornamented curls</td>
+<td>75.4 / 73.5</td>
+<td>82.5 / 81.7</td>
+<td align="right">3</td>
+</tr>
+<tr>
+<td>2627 fat curls</td>
+<td>73.6 / 65.8</td>
+<td>80.0 / 70.7</td>
+<td align="right">3</td>
+</tr>
+</tbody></table>
+<p>One look: 2409 86.4 / 77.9, 2508 87.4 / 80.1, 2205 84.7 / 72.7, 1107 81.6 / 82.3. The rebuilds of 1827, 1917, 3111, 1508 and 2409 run 4,052 to 4,760 triangles, over the limit, so they would not count even with higher scores.</p>
+<p>Opened afterwards: 6 of the 16 originals are a single welded piece, and in 4 more one piece holds about 85% or more of the triangles. Tufts grow out of the body&#39;s own faces. Only the wide-tuft (3018, 3111), long (0310, 2415) and slicked-back (2417) hairs are mostly separate pieces. Several close the face opening with a plate, which is never copied and caps the surface score.</p>
+<h2 id="reference-sheets-24-dec-2026">Reference sheets, 24 Dec 2026</h2>
+<p>Three hairs copied by hand from drawn turnaround sheets. Overlap of visible hair, front / side / back, head in place. Rule set before the first try: every view 92 or more. Neck, shoulders, ears, brows, areas outside the frame and hair behind the square R6 jaw are not counted.</p>
+<table>
+<thead>
+<tr>
+<th>Sheet</th>
+<th>First try</th>
+<th>Last</th>
+<th>Triangles</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Long straight, blunt fringe</td>
+<td>93.3 / 88.3 / 94.4</td>
+<td>94.4 / 93.2 / 96.3</td>
+<td>3,554</td>
+</tr>
+<tr>
+<td>Center-part bob</td>
+<td>82.3 / 84.6 / 94.4</td>
+<td>92.5 / 92.1 / 94.0</td>
+<td>3,150</td>
+</tr>
+<tr>
+<td>Low ponytail</td>
+<td>71.1 / 87.9 / 94.9</td>
+<td>92.9 / 92.1 / 95.3</td>
+<td>3,686</td>
+</tr>
+</tbody></table>
+<p>The first tries were scored as if the side drawings were true profiles. Measured on two pairs of twin lock tips they are turned 14, 15 and 18 degrees, so the last side scores use those angles and are not directly comparable with the first ones. The ignored areas changed too: eyebrows and the piece of tail beside the neck in the front view were taken out, and far-side locks that had wrongly been ignored were put back.</p>
+<h2 id="reference-sheets-second-set-24-dec-2026">Reference sheets, second set, 24 Dec 2026</h2>
+<p>Four ordinary styles from drawn sheets with five views each, copied by hand in sheet pixels (<code>scripts/sheet_recipes.py</code>). Rule set before the first try: front, side and back 92 or more. The two 3/4 views were kept out of all work and scored once when the hairs were finished.</p>
+<table>
+<thead>
+<tr>
+<th>Sheet</th>
+<th>First try front / side / back</th>
+<th>Finished</th>
+<th>3/4 front, 3/4 back at first sight</th>
+<th>Triangles</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Rose layered bob</td>
+<td>method worked out here, no clean first try</td>
+<td>93.9 / 92.3 / 93.8</td>
+<td>85.9, 86.0</td>
+<td>3,822</td>
+</tr>
+<tr>
+<td>Dark short cut, long side locks</td>
+<td>91.0 / 83.0 / 90.7</td>
+<td>93.2 / 92.1 / 93.2</td>
+<td>80.0, 83.7</td>
+<td>3,760</td>
+</tr>
+<tr>
+<td>Red wavy lob</td>
+<td>91.9 / 92.1 / 92.6</td>
+<td>93.4 / 94.0 / 93.5</td>
+<td>84.7, 84.8</td>
+<td>3,984</td>
+</tr>
+<tr>
+<td>Brown wavy bob</td>
+<td>93.7 / 93.0 / 94.1</td>
+<td>93.6 / 93.6 / 94.8</td>
+<td>84.5, 85.0</td>
+<td>3,738</td>
+</tr>
+</tbody></table>
+<p><strong>The 3/4 views missed at the same place in all four:</strong> the far front corner. Front and side fitted, and the corner between them was cut off. The outer fringe lock and the loose locks on the outline of the front view had been typed beside the ear. Read as pairs in front and 3/4 front view they hang in front of the temple, y -.35 to -.5.</p>
+<p><strong>Second pass with all five views in use</strong> (so these are corrected values, not a test):</p>
+<table>
+<thead>
+<tr>
+<th>Sheet</th>
+<th>Front / side / back</th>
+<th>3/4 front</th>
+<th>3/4 back</th>
+<th>Triangles</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Rose layered bob</td>
+<td>93.7 / 92.2 / 93.5</td>
+<td>88.7</td>
+<td>89.3</td>
+<td>3,952</td>
+</tr>
+<tr>
+<td>Dark short cut</td>
+<td>92.4 / 92.1 / 92.4</td>
+<td>85.1</td>
+<td>87.6</td>
+<td>3,976</td>
+</tr>
+<tr>
+<td>Red wavy lob</td>
+<td>93.6 / 92.2 / 93.3</td>
+<td>88.9</td>
+<td>87.3</td>
+<td>3,978</td>
+</tr>
+<tr>
+<td>Brown wavy bob</td>
+<td>93.4 / 92.9 / 94.1</td>
+<td>89.8</td>
+<td>88.0</td>
+<td>3,796</td>
+</tr>
+</tbody></table>
+<p>The viewer of the 3/4 back view was moved from 249 degrees (ear and chin) to 229 (three hair points asked for 229, 228 and 210). With the old value the first scores of that view were 84.8, 85.0, 83.7 and 86.0, with the new one 84.8, 84.8, 85.1 and 88.2.</p>
+<p><strong>Checked on sheets that had no part in this:</strong> in the three sheets of the first set the far side of the 3/4 front view is drawn .03 to .15 studs further out than those models, at every height measured. The near side fits within .05 except beside the ponytail (.11). Those three recipes have not been changed.</p>
+<p><strong>Third pass: one sheet round the whole head.</strong> The table above was reached with separate layers, and close up those hairs were not good: thick stubs for curls, a dark groove between fringe and back, slivers at the crown. Three were rebuilt from the same readings plus the lines inside the hair.</p>
+<table>
+<thead>
+<tr>
+<th>Sheet</th>
+<th>Front / side / back</th>
+<th>3/4 front</th>
+<th>3/4 back</th>
+<th>Triangles</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Rose layered bob</td>
+<td>93.9 / 92.4 / 93.6</td>
+<td>88.3</td>
+<td>88.7</td>
+<td>3,434</td>
+</tr>
+<tr>
+<td>Red wavy lob</td>
+<td>94.1 / 92.0 / 93.8</td>
+<td>88.5</td>
+<td>87.0</td>
+<td>3,984</td>
+</tr>
+<tr>
+<td>Brown wavy bob</td>
+<td>94.4 / 93.1 / 94.5</td>
+<td>89.1</td>
+<td>86.8</td>
+<td>3,752</td>
+</tr>
+<tr>
+<td>Dark short cut</td>
+<td>not rebuilt: 92.4 / 92.2 / 92.4</td>
+<td>85.1</td>
+<td>87.6</td>
+<td>3,972</td>
+</tr>
+</tbody></table>
+<p>The scores hardly moved, the hair did. So the percent cannot tell a good hair from a bad one with the same outline. The brown bob, second in line, had all three views above 92 on its first run (94.0 / 92.8 / 94.8). All three had been read before, so this is no test on a fresh sheet. The short cut was read again but not rebuilt: its drawing has one light surface with four flicks on it, the model still has three layers there.</p>
+<p><strong>Drawings disagree with themselves.</strong> The turn of the side drawing came out as 33 to 41 degrees from fringe notches and 10 to 15 from side-lock tips, 23 was used. Crown flicks sit up to 15 pixels higher in one view than in another. Curls appear on the outline of every view. That is why the quarter views stop near 85 to 90.</p>
+<h2 id="videos-studied-in-full">Videos studied in full</h2>
+<p>Frames across each video, plus captions where YouTube had them. Audio was not heard.</p>
+<table>
+<thead>
+<tr>
+<th>Video</th>
+<th>Taken from it</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><a href="https://youtu.be/P9RpgVY8sN8">FrenkyRBLX, step by step</a></td>
+<td>3-vertex profile on a path, back to front, mirror around an empty, resolution 12 to 6, merge at center, dissolve loops on flat areas. 8,166 triangles at one point, 3,833 finished</td>
+</tr>
+<tr>
+<td><a href="https://youtu.be/7OTce0LaXFg">angielz, do&#39;s and don&#39;ts</a></td>
+<td>Never decimate, resolution 3 to 6, space above the head top, bangs end near eye height, gap in front of the face, keep the back simple</td>
+</tr>
+<tr>
+<td><a href="https://youtu.be/3t3UMfRk9bo">Shine, UGC tutorial</a></td>
+<td>Resolution 5, split the reference into depth layers, start at the front, curve the fall, dissolve every second loop, test in game</td>
+</tr>
+<tr>
+<td><a href="https://youtube.com/shorts/ilwEYHpZHpc">FrenkyRBLX, short</a></td>
+<td>Order of build, merging neighbors, face orientation. No captions, picture only</td>
+</tr>
+</tbody></table>
+<p><a href="../../../../index.html#study-packages">Search optional project downloads</a>. Some historical files require a separate local project.</p></main></html>

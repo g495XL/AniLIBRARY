@@ -43,7 +43,7 @@ for pr,k in sorted(hits)[:max(1,o.limit)]:
  if k in rebuilt:
   quads,paths,before,after,note,entry,filename,gap0,gap1=rebuilt[k]
   print('Pass 04 reference retopology',quads,'quads',('| %d paths'%paths if paths else ''))
-  print(base.parent/'Study/Pass04'/filename)
+  print('Study/Pass04/'+filename)
   if piece:print('Worst-view missing pixels %.2f%% -> %.2f%%'%(gap0,gap1))
   if before:print('Component warnings',before,'->',after)
   if note:print(note)

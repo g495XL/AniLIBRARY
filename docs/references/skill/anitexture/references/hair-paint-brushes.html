@@ -1,0 +1,149 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>hair paint brushes · Ani Library</title><link rel="stylesheet" href="../../../reader.css"><main><nav><a href="../../../../index.html">Ani Library</a> / <a href="../../../index.html">References</a> · <a href="../../../hair.html">Hair tools and studies</a></nav><h1 id="hair-brushes-short-list">Hair brushes, short list</h1>
+<p>For <a href="hair-paint.html">hair painting</a>. <code>h</code> is the hair handed to <code>paint(h)</code>. Import with <code>from hair_styles import *</code> (it also brings the helpers <code>mix, rgb, hexa, smooth, ref_colors, ref_line</code>). Longer notes are in the docstrings of <code>scripts/hair_paint/hairpaint.py</code>.</p>
+<p><strong>Common arguments.</strong> A color is <code>&#39;#RRGGBB&#39;</code>, or a plain number = brightness factor (<code>.75</code> darker, <code>1.2</code> lighter). Sizes are studs of an R6 head (the hair is about 1.8 wide). <code>where=</code> limits a brush to a mask, masks are multiplied together. <code>seed=</code> rolls the dice again, <code>h.seed = 3</code> for the whole recipe. <code>jag</code> breaks an edge up strand by strand, <code>soft</code> blurs it.</p>
+<p><strong>Places.</strong> <code>along=&#39;strand&#39;</code>: 0 root to 1 tip of each lock. <code>along=&#39;height&#39;</code>: 0 top to 1 bottom of the hair. Any position may change round the head: <code>{0: face, 90: right, 180: nape, -90: left}</code>. Points are typed in a view as <code>(studs from the middle, height)</code> with <code>&#39;face&#39;</code>, <code>&#39;right&#39;</code>, <code>&#39;nape&#39;</code>, <code>&#39;left&#39;</code>, or on the hair itself with <code>&#39;ring&#39;</code> as <code>(degrees, height)</code>.</p>
+<h2 id="ready-styles-styleh">Ready styles (<code>style(h, ...)</code>)</h2>
+<table>
+<thead>
+<tr>
+<th>Style</th>
+<th>Main settings</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>anime(h, base, shadow, light, line, deep)</code></td>
+<td><code>reach</code> .3 length of the shadow points, <code>hem</code> .86 height of the dark points at the tips or None, <code>lines</code> 50, <code>width</code> .014, <code>back</code> .68 height of the V or None, <code>glint</code>, <code>crown</code> True/False, <code>along</code> .3 = tips a little darker</td>
+</tr>
+<tr>
+<td><code>gloss(h, dark, light, root, tip)</code></td>
+<td><code>first</code> .14, <code>main</code> .68 = places of the lights, <code>lines</code> 1, <code>width</code> .012</td>
+</tr>
+<tr>
+<td><code>sheen(h, top, bottom, shine, ring)</code></td>
+<td>ring height or <code>{degrees: height}</code>, <code>size</code> .034, <code>lines</code> 1.6, <code>lining</code></td>
+</tr>
+<tr>
+<td><code>flat(h, color, lining)</code>, <code>fade(h, top, bottom)</code></td>
+<td>plain bases</td>
+</tr>
+<tr>
+<td><code>cel_shadow(h, .70)</code></td>
+<td><code>spikes</code> (gap, length) or None, <code>start</code> heights, <code>side</code>, <code>drop</code> .12, <code>inside</code></td>
+</tr>
+<tr>
+<td><code>flat_planes(h, .6)</code></td>
+<td><code>light</code> direction, <code>at</code> higher = more shadow</td>
+</tr>
+<tr>
+<td><code>relief(h, darkest, .5)</code></td>
+<td>depth .3 to 1, <code>painted=False</code> for hair of many small locks, <code>tint</code> for white hair</td>
+</tr>
+<tr>
+<td><code>dye(h, color, start, end)</code></td>
+<td><code>along</code>, <code>middle</code>, <code>streaky</code>, <code>drop</code>, <code>inside</code></td>
+</tr>
+<tr>
+<td><code>split(h, color or function)</code></td>
+<td><code>front</code>, <code>back</code> degrees of the border</td>
+</tr>
+<tr>
+<td><code>streaks(h, light, dark)</code></td>
+<td><code>gap</code> .17, <code>width</code> .03, <code>chance</code>, <code>fade=(from, to)</code> height</td>
+</tr>
+<tr>
+<td><code>ink(h, color, width, lines)</code></td>
+<td><code>outline</code> = width of a line round every lock</td>
+</tr>
+<tr>
+<td><code>glints(h, color, at)</code></td>
+<td>lens strokes: a cluster at each of <code>corners</code> (-135, -50, 50, 135), thin ones between. <code>corners=None</code> = thick ones every <code>every</code> degrees. <code>length</code> .27, <code>width</code> .062, <code>skip</code></td>
+</tr>
+<tr>
+<td><code>shine_marks</code>, <code>shine_band</code>, <code>chevron</code>, <code>whorl</code></td>
+<td>N strokes, white band, V on the back, marks at the crown</td>
+</tr>
+</tbody></table>
+<h2 id="single-brushes-hbrush">Single brushes (<code>h.brush(...)</code>)</h2>
+<table>
+<thead>
+<tr>
+<th>Brush</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>fill(color)</code>, <code>gradient([(0, c), (1, c)], along)</code></td>
+<td>base. <code>shift={0: -.02, 180: .09}</code> moves the stops round the head</td>
+</tr>
+<tr>
+<td><code>strands(dark, light, width, amount)</code></td>
+<td>rows of hair lines. <code>clump</code> joins them to tresses, <code>crisp</code> 1 = drawn, <code>thin</code> &gt; 0 = thin lights between broad darks</td>
+</tr>
+<tr>
+<td><code>gloss(color, at, size, along, strength)</code></td>
+<td>one shine band broken into strands</td>
+</tr>
+<tr>
+<td><code>ring(color, at, shape=...)</code></td>
+<td>drawn highlight: zigzag, fang, oval, tick, bars. <code>marks=[(degrees, teeth)]</code> places each by hand</td>
+</tr>
+<tr>
+<td><code>zig(color, [(degrees, height, strokes)])</code></td>
+<td>manga shine, 2 strokes = N</td>
+</tr>
+<tr>
+<td><code>shade(color, along, start, spikes=(.3, .3))</code></td>
+<td>hard shadow edge. <code>follow=False</code> keeps the teeth upright</td>
+</tr>
+<tr>
+<td><code>under(color, reach)</code></td>
+<td>shadow of a lock on the one below, <code>soft</code> 0 to 1</td>
+</tr>
+<tr>
+<td><code>cast(color, light)</code>, <code>planes(color, light, flat=True)</code>, <code>half(color)</code></td>
+<td>thrown shadow, faces turned from the light, one side of each lock</td>
+</tr>
+<tr>
+<td><code>edges(color, width, start, side)</code></td>
+<td>line or shade along lock edges, <code>&#39;all&#39;</code>, <code>&#39;shade&#39;</code>, <code>&#39;lit&#39;</code></td>
+</tr>
+<tr>
+<td><code>relief(dark, light, deep)</code>, <code>tufts(width, length, every)</code></td>
+<td>closed-in places dark, painted tufts on big smooth shells</td>
+</tr>
+<tr>
+<td><code>ink(color, n, width, length, start)</code>, <code>wedges</code>, <code>hairs</code></td>
+<td>tapered lines from the gaps (<code>notch</code>), <code>any</code> place or the <code>root</code>; broad ones; many fine ones</td>
+</tr>
+<tr>
+<td><code>lines(color, [(deg, height, length)])</code>, <code>dabs(...)</code>, <code>stroke(color, view, points, width)</code></td>
+<td>single marks typed by hand</td>
+</tr>
+<tr>
+<td><code>lining(color or factor)</code></td>
+<td>the inside of the hair</td>
+</tr>
+<tr>
+<td><code>vary(.08)</code>, <code>level(&#39;#average&#39;)</code></td>
+<td>locks differ a little; bring the average color to a value, last step</td>
+</tr>
+<tr>
+<td><code>merged(.7, lambda: (...))</code></td>
+<td>several shadow brushes as one flat tone with smooth outlines. <code>tidy=0</code> keeps every crumb</td>
+</tr>
+<tr>
+<td><code>tidy(mask, .02)</code></td>
+<td>a rough mask becomes clean drawn shapes, crumbs smaller than that many studs go</td>
+</tr>
+<tr>
+<td><code>lay(color or factor, mask)</code></td>
+<td>puts anything on: the general brush</td>
+</tr>
+</tbody></table>
+<p><strong>Masks for <code>lay</code> and <code>where</code>:</strong> <code>locks(view, points)</code> whole locks, <code>sector(a, b)</code> degrees, <code>zone(along, start, end=)</code>, <code>across(view, line)</code> from a drawn line to the tips, <code>facet(view, points)</code> flat faces, <code>box(view, x0, z0, x1, z1)</code>, <code>outside()</code>, <code>f(&#39;u&#39;)</code> and other maps (u strand, h height, ao openness, edge, inside, ridge, az degrees).</p>
+<p><strong>Looking and measuring:</strong> <code>look(view, head=True)</code> with a blank head (<code>h.dummy = (points, triangles)</code> puts your own head there), <code>sheet(path, ref, squint=True, ruler=True, head=True)</code> with height lines and degrees, <code>read([(deg, height)])</code> own colors, <code>report()</code> tips and largest locks, <code>ref_colors(picture, points)</code>, <code>ref_line(picture, line)</code>.</p>
+<p><strong>Files:</strong> <code>save(folder, name, blend=&#39;linear&#39;)</code>, <code>strip(512)</code> + <code>stacked()</code> for a shared swatch, <code>at_size(512)</code> for a fast draft, <code>h = h.fine()</code> before painting for clean lines: painted twice as fine, saved at the normal size (the runner and the panel do it by themselves).</p>
+<h2 id="hair-settings"><code>HAIR</code> settings</h2>
+<p><code>face</code> &#39;-y&#39; &#39;+y&#39; &#39;+x&#39; &#39;-x&#39;. <code>crown=(x, y)</code> or <code>(x, y, height)</code>. <code>part=[(x, y), ...]</code> seen from above, front to back (front is negative y). <code>roots=[(x, y, z)]</code> more places hair grows from, for a bun or a tie. <code>arrows=[(view, [(x, height), ...], radius)]</code> strand direction by hand. <code>flip=[(view, x, z)]</code> a lock whose root and tip were swapped. <code>size</code> 512, 1024, 2048. <code>scale=1</code> stops the automatic scaling of meshes that are not in studs. <code>head=(x, y)</code> only if the head middle is found wrong (hats, huge ponytails).</p>
+<p>If a point hits the main shell of the hair, <code>locks</code> skips it and says so. Type the point on the lock again or use <code>main=True</code>.</p>
+</main></html>

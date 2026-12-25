@@ -1,0 +1,834 @@
+"""hairkit: build Roblox hair out of ridged locks, with no curve library and no sculpting.
+Needs only numpy. Runs inside Blender (to_blender) or in plain Python (preview, save_obj).
+Units: R6 studs. Z up, +X = screen right in Blender front view, head centre = origin, head = 1.2 wide and tall, round from above, FACE LOOKS TO -Y.
+Coordinates are absolute: what you read off a ruled view is what you type.
+    h = Hair('bob'); f = Env.r6(hem=-.7)
+    h.fall(f, range(80,281,20), hem=[(80,-.7),(180,-.6),(280,-.7)], under=.03)
+    h.check(); h.preview('bob.png'); h.to_blender(at='Female_Head')
+Parts: ribs (a whole hair from its typed points, best for copying), bangs / panel (locks typed as two edges in a view), bang_row (bangs from their tips alone), zigzag (bangs from the jagged line you see), tuft / tufts (short overlapping locks for layered hair), drape (a lock lying on the form), fall (many locks edge to edge), strip (one lock from its two borders), lock (free path), flick (lock that leaves the form),
+fringe (bangs from their tips), tail (ponytail), braid, spike, tube, ball. See references/hair04.md for which to use when."""
+import numpy as np
+A=lambda x:np.asarray(x,float)
+def unit(v): v=A(v); return v/np.maximum(np.linalg.norm(v,axis=-1,keepdims=True),1e-9)
+def hermite(pts,t,closed=False,u=None):
+    """Smooth curve THROUGH the points (chord-length Catmull-Rom). pts (n,d), t in 0..1 by arc length of the chord."""
+    p=A(pts); n=len(p)
+    if u is None: d=np.linalg.norm(np.diff(p[:,:3] if p.shape[1]>=3 else p,axis=0),axis=1); u=np.r_[0,np.cumsum(np.maximum(d,1e-6))]; u=u/u[-1]
+    if n==2: return p[0]+(p[1]-p[0])*A(t)[:,None]
+    m=np.empty_like(p); 
+    s=(p[1:]-p[:-1])/np.diff(u)[:,None]
+    m[1:-1]=(s[:-1]*np.diff(u)[1:,None]+s[1:]*np.diff(u)[:-1,None])/(u[2:]-u[:-2])[:,None]
+    m[0]=1.5*s[0]-.5*m[1]; m[-1]=1.5*s[-1]-.5*m[-2]
+    t=np.clip(A(t),0,1); i=np.clip(np.searchsorted(u,t,'right')-1,0,n-2); h=(u[i+1]-u[i])[:,None]; x=((t-u[i])[:,None])/h
+    return (2*x**3-3*x**2+1)*p[i]+(x**3-2*x**2+x)*h*m[i]+(-2*x**3+3*x**2)*p[i+1]+(x**3-x**2)*h*m[i+1]
+def flip(edge,mid=0):
+    """the same edge on the other side of x=mid; points that name a view keep doing so"""
+    o={'right':'left','left':'right'}; return [((o[p[0]],)+tuple(p[1:]) if p[0] in o else (p[0],2*mid-p[1])+tuple(p[2:])) if isinstance(p[0],str) else (2*mid-p[0],p[1]) for p in edge]
+def ramp(spec,t):
+    """[(t,value),...] or number -> smooth values"""
+    if np.isscalar(spec): return np.full(len(t),float(spec))
+    s=A(spec); return np.interp(t,s[:,0],s[:,1])
+WIDTH={'leaf':[(0,0),(.12,.62),(.35,1),(.6,.92),(.85,.45),(1,0)],     # both ends pointed
+       'blade':[(0,.75),(.25,1),(.6,.92),(.85,.45),(1,0)],            # wide root, pointed tip
+       'fang':[(0,1),(.3,.88),(.6,.6),(.85,.26),(1,0)],               # cone-like spike
+       'strap':[(0,.9),(.2,1),(.8,1),(.93,.6),(1,0)],                 # stays wide, short point
+       'hook':[(0,.35),(.3,.85),(.55,1),(.8,.62),(1,0)]}              # bang that swells then points
+def _tidy(V,F):
+    """Clean a finished sheet: two faces lying back to back on the same corners cancel out (they come up where all edges meet at the crown), a face whose first triangle would be flat starts at another corner, unused corners are dropped."""
+    ring=lambda q:tuple(q[q.index(min(q)):]+q[:q.index(min(q))]); seen={}; gone=set()
+    for i,q in enumerate(F):
+        q=list(q); b=ring(q[::-1])
+        if seen.get(b): gone|={i,seen[b].pop()}
+        else: seen.setdefault(ring(q),[]).append(i)
+    ar=lambda q:min(np.linalg.norm(np.cross(V[q[k]]-V[q[0]],V[q[k+1]]-V[q[0]])) for k in range(1,len(q)-1)); o=[]
+    for i,q in enumerate(F):
+        if i in gone: continue
+        q=list(q); o.append(q if len(q)<4 or ar(q)>1e-6 else max([q[k:]+q[:k] for k in range(len(q))],key=ar))
+    u=sorted({x for q in o for x in q}); m={a:i for i,a in enumerate(u)}; return V[u],[[m[x] for x in q] for q in o]
+BLADE,CLAW,LEAF=[(0,.5),(.25,.95),(.45,1),(.7,.74),(.88,.38),(1,0)],[(0,.62),(.2,1),(.45,.86),(.7,.56),(.88,.27),(1,0)],[(0,.38),(.3,.82),(.55,1),(.78,.66),(1,0)]   # spike outlines: wide blade, narrow claw, slim leaf
+class Hair:
+    def __init__(s,name='hair',center=(0,0,0)): s.name=name; s.center=A(center); s.parts=[]; s.groups=[]; s.rings={}
+    def _add(s,v,f,g): s.parts.append((A(v),f)); s.groups.append(g)
+    # ---- one lock -------------------------------------------------------------
+    def lock(s,pts,w=.2,h=None,shape='blade',up=None,roll=0,n=8,back=True,g='lock',mirror=False,skew=0,tuck=.35):
+        """pts root->tip. w full width. h ridge height (default .3w). up: direction the ridge faces (default away from center).
+        roll degrees (number or ramp). back=False leaves the scalp side open."""
+        pts=A(pts); h=.3*w if h is None else h; t=np.linspace(0,1,n+1); 
+        c=hermite(pts,t); T=unit(np.gradient(c,axis=0)); ww=ramp(WIDTH.get(shape,shape) if isinstance(shape,str) else shape,t)
+        if up is None: U=c-s.center
+        else: U=A(up) if np.ndim(up)==2 and len(up)==len(t) else (hermite(up,t) if np.ndim(up)==2 else np.tile(A(up),(len(t),1)))
+        U=unit(U-(U*T).sum(1,keepdims=True)*T); S=np.cross(T,U); r=np.radians(ramp(roll,t))[:,None]
+        U2=U*np.cos(r)+S*np.sin(r); S2=S*np.cos(r)-U*np.sin(r)
+        W=(ww*w/2)[:,None]; H=(ww*h)[:,None]; k=skew
+        rings=[c-S2*W, c+U2*H+S2*W*k, c+S2*W]+([c-U2*H*tuck] if back else [])
+        s._rings(np.stack(rings,1),back,g)
+        if mirror: q=np.stack(rings,1).copy(); q[...,0]*=-1; s._rings(q[:,::-1] if not back else q[:,[2,1,0,3]],back,g+'_m')
+        return s
+    def _rings(s,R,closed,g):
+        k,m,_=R.shape; v=[];idx=np.zeros((k,m),int)
+        for i in range(k):
+            if np.ptp(R[i],axis=0).max()<1e-4: idx[i]=len(v); v.append(R[i,0])
+            else:
+                for j in range(m): idx[i,j]=len(v); v.append(R[i,j])
+        f=[]
+        for i in range(k-1):
+            for j in range(m if closed else m-1):
+                a,b,c,d=idx[i,j],idx[i,(j+1)%m],idx[i+1,(j+1)%m],idx[i+1,j]; q=[a,d,c,b]; q=[x for n_,x in enumerate(q) if x!=q[n_-1]]
+                if len(q)>2: f.append(q)
+        if closed:
+            for i,rev in((0,False),(k-1,True)):       # close a blunt root or hem so nothing is open
+                if len(set(idx[i]))>2: f.append(list(idx[i]) if rev else list(idx[i][::-1]))
+            V=A(v); vol=sum(np.dot(V[q[0]],np.cross(V[q[j]],V[q[j+1]])) for q in f for j in range(1,len(q)-1))
+            if vol<0: f=[q[::-1] for q in f]
+        s._add(v,f,g); s.rings[id(f)]=R
+    # ---- locks laid edge to edge over a silhouette ------------------------------
+    def fall(s,env,edges,s0=0,s1=1,split=.86,ridge=.03,rings=8,tip=0,lift=0,step=0,back=.05,g='fall',tipw=0,hem=None,blunt=.55,under=0,sweep=0,sweep_p=1.6,vary=0,seed=1,taper=0,crown=1,inner=None,tail=3):
+        """edges: azimuths (deg) of lock borders. Neighbours share borders until `split`, then each closes to its own point.
+        s0,s1,split,ridge,tip,lift,step may be one value or one per lock. tip = sideways swing of the point in degrees.
+        lift: outward offset, number or ramp over the lock's own length. step raises one edge over the next.
+        hem: [(azimuth, z)...] heights where locks end; replaces s1. tipw 0 = point, 1 = straight cut. vary 0..1 = natural unevenness (use .4-.7 for new designs, 0 for copying), seed picks another variation.
+        crown: above 1 packs rings toward the root so the crown turns smoothly (1.25 on ribs).
+        inner: needs back as a ramp list; see ribs. tail: rings spent on closing the tip, 3 or 2.
+        sweep: degrees each border drifts between root and tip (one value, or one per border) - for side hair raked back."""
+        E=A(edges).copy(); N=len(E)-1; rg=np.random.default_rng(seed*97+N); jz=np.zeros(N); jt=np.zeros(N); js=np.zeros(N)
+        if vary:   # uneven widths, lengths and swings, so the hem does not read as a comb
+            gap=np.diff(E); E[1:-1]+=rg.uniform(-.32,.32,N-1)*vary*np.minimum(gap[1:],gap[:-1]); jz=vary*.09*np.array([(1 if i%2 else -1)*rg.uniform(.4,1.2) for i in range(N)]); jt=vary*rg.uniform(-.55,.55,N)*np.diff(E); js=vary*rg.uniform(-.12,.06,N)
+        per=lambda x:(list(x) if isinstance(x,(list,np.ndarray)) and len(x)==N and not isinstance(x[0],tuple) else [x]*N)
+        s0,s1,sp,rd,tp,lf,st,tw=map(per,(s0,s1,split,ridge,tip,lift,step,tipw))
+        for i in range(N):
+            s_c=min(max(sp[i],.02),.98); sc=min(max(s_c+js[i],.02),.98); q=A([.45,.8,1]) if tail==3 else A([.62,1]); t=np.r_[s_c*np.linspace(0,1,max(2,rings+1-len(q)))**crown,s_c+(1-s_c)*q]  # rings are packed where the lock closes
+            x=np.clip((t-sc)/(1-sc),0,1); mid=(E[i]+E[i+1])/2; k=(1-x)**blunt*(1-tw[i])+tw[i]; k=np.where(t>=1,tw[i],k); k=k*np.minimum(1,t/taper+1e-9) if taper else k; half=(E[i+1]-E[i])/2*k
+            SW=[sweep]*(N+1) if np.isscalar(sweep) else list(sweep); sl_,sr_=SW[i]*t**sweep_p,SW[i+1]*t**sweep_p; m=mid+(sl_+sr_)/2+(tp[i]+jt[i])*x**1.5; half=half+(sr_-sl_)/2*k; ss=s0[i]+(s1[i]-s0[i])*t+(min(s1[i]-jz[i]*.5,1)-s1[i])*x; L=ramp(lf[i],t)
+            wid=np.linalg.norm(env(m+half,ss)-env(m-half,ss),axis=1); full=max(wid.max(),1e-6); rr=rd[i]*np.minimum(1,wid/full*1.3)
+            sl=sm=sr=ss
+            if hem is not None:
+                hz=lambda az:env.s_at(az,np.interp(az,A(hem)[:,0],A(hem)[:,1])); dj=float(env.s_at(E[i:i+2].mean(),np.interp(E[i:i+2].mean(),A(hem)[:,0],A(hem)[:,1])+jz[i])[0]-hz(E[i:i+2].mean())[0]); sl,sm,sr=[s0[i]+(hz(q)-s0[i])*t+dj*x for q in(m-half,m,m+half)]
+            R=np.stack([env(m-half,sl,L),env(m,sm,L+rr+st[i]*.5),env(m+half,sr,L+st[i]*np.minimum(1,wid/full*1.3))],1)
+            if isinstance(back,(list,tuple)):   # smooth inside wall: two rails, depth may change along the lock
+                kw_=np.minimum(1,wid/full*2.2); bk=ramp(back,t)*kw_; rl=[env(m+half,sr,L-bk),env(m-half,sl,L-bk)]
+                if inner:   # wall stands straight, `inner` studs from the head's axis
+                    ir,ic=(inner,A([0.,0.])) if np.isscalar(inner) or isinstance(inner,list) else (inner[0],A(inner[1:3])); IT=ir if isinstance(ir,list) else None   # a list = (z, radius) read at several heights
+                    for q in rl: ir=np.interp(q[:,2],[a_ for a_,_ in sorted(IT)],[b_ for _,b_ in sorted(IT)]) if IT else ir; w_=q[:,:2]-ic; q[:,:2]=ic+w_*(1-(1-np.minimum(1,ir/np.maximum(np.linalg.norm(w_,axis=1),1e-6)))*kw_)[:,None]
+                R=np.concatenate([R]+[q[:,None] for q in rl],1)
+            elif back: R=np.concatenate([R,env(m,sm,L-back*np.minimum(1,wid/full*1.3))[:,None]],1)
+            s._rings(R,bool(back),g)
+        if under:   # second row: half a lock over, tucked in, so gaps between points show hair and not air
+            M=(E[1:]+E[:-1])/2; f=.6 if not isinstance(under,tuple) else under[1]; dep=under if not isinstance(under,tuple) else under[0]; up_=under[2] if isinstance(under,tuple) and len(under)>2 else .03
+            e1=[(a+b)/2-.015 for a,b in zip(s1[:-1],s1[1:])] if hem is None else env.s_at((M[1:]+M[:-1])/2,np.interp((M[1:]+M[:-1])/2,A(hem)[:,0],A(hem)[:,1]+up_))
+            s.fall(env,M,s0=[a+f*(b-a) for a,b in zip(s0[:-1],e1)],s1=e1,split=.82,ridge=ridge if np.isscalar(ridge) else .02,rings=max(3,rings//2),lift=-dep,back=back,taper=.35,hem=None if hem is None else [(a,z+up_) for a,z in hem],g=g+'_under',blunt=blunt)
+        return s
+    def fan(s,center,rim,g='fan'):
+        c=A(center); r=A(rim); s._rings(np.stack([np.tile(c,(len(r),1)),r]),False,g); return s
+    def strip(s,env,view,A_,B_,n=9,ridge=.03,lift=0,skew=0,back=.05,g='strip',mirror=False,round=False,snap=True):
+        """One lock from its two borders as READ IN A VIEW, root to tip. view 'right'/'left': points are (y,z); 'face'/'nape': (x,z).
+        End both borders on the same point for a pointed tip. The kit finds where each point sits on the head form."""
+        if any(isinstance(q[0],str) for q in list(A_)+list(B_)):   # points read in more than one view, e.g. ('top',x,y) at the crown and then (x,z)
+            t=np.linspace(0,1,n+1); X,Y=[hermite(env.place(view,e),t) for e in(A_,B_)]; w=np.linalg.norm(X-Y,axis=1); k=np.minimum(1,w/max(w.max(),1e-6)*1.6); L=ramp(lift,t); W=[0,.25,.5,.75,1] if round else [0,.5,1]; H=[0,.75,1,.75,0] if round else [0,1,0]
+            R=[env(*env.nearest(X*(1-u)+Y*u),L+ridge*k*c) for u,c in zip(W,H)]+([env(*env.nearest((X+Y)/2),L-back*k)] if back else []); m_=len(W); R=np.stack(R,1)
+            if w[-1]<2e-2: R[-1]=R[-1].mean(0)
+            if w[0]<2e-2: R[0]=R[0].mean(0)
+            s._rings(R,bool(back),g)
+            if mirror: Q=R[:,list(range(m_-1,-1,-1))+([m_] if back else [])].copy(); Q[...,0]*=-1; s._rings(Q,bool(back),g+'_m')
+            return s
+        t=np.linspace(0,1,n+1); a=hermite(A_,t); b=hermite(B_,t); b[-1]=B_[-1]; a[-1]=A_[-1]
+        (aa,sa),(ab,sb)=env.locate(view,a),env.locate(view,b)
+        tp=max(env.F[0,1],env.N[0,1],env.R[0,1])   # a root typed near the top snaps to the part line. snap=False: only one typed at the very top does, so roots stacked up a part leave no hole
+        if snap:
+            if min(a[0,1],b[0,1])>tp-.12: sa[0]=sb[0]=0; aa[0],ab[0]=aa[1],ab[1]
+        else:
+            if a[0,1]>tp-.05: sa[0]=0; aa[0]=aa[1]
+            if b[0,1]>tp-.05: sb[0]=0; ab[0]=ab[1]
+        w=np.linalg.norm(a-b,axis=1); k=np.minimum(1,w/max(w.max(),1e-6)*1.6); L=ramp(lift,t)
+        am=(aa+ab)/2; sm=(sa+sb)/2; mr=am+skew*(ab-aa)/2; R=[env(aa,sa,L),env(mr,sm,L+ridge*k),env(ab,sb,L)]
+        if round: R[1:1]=[env((aa+mr)/2,(sa+sm)/2,L+ridge*k*.75)]; R[3:3]=[env((ab+mr)/2,(sb+sm)/2,L+ridge*k*.75)]   # soft round lock: two more columns
+        m_=len(R)
+        if back: R.append(env(am,sm,L-back*k))
+        R=np.stack(R,1); 
+        if np.linalg.norm(R[-1,0]-R[-1,m_-1])<1e-3: R[-1]=R[-1,0]
+        c_=m_//2; rv=list(range(m_-1,-1,-1))+([m_] if back else []); flip=np.dot(np.cross(R[n//2,m_-1]-R[n//2,0],R[n//2+1,c_]-R[n//2,c_]),R[n//2,c_]-s.center)>0; R=R[:,rv] if flip else R
+        s._rings(R,bool(back),g)
+        if mirror: Q=R[:,rv].copy(); Q[...,0]*=-1; s._rings(Q,bool(back),g+'_m')
+        return s
+    def ribs(s,env,tips,notch=.2,ridge=.05,rings=10,merge=5,back=((0,.04),(.6,.01),(1,.01)),inner=.63,lift=None,s0=0,wrap=True,blunt=.7,g='rib',split=None,reach=None,lean=.6,tier=0,crown=1.25,tipw=0,edge=3):
+        """Ribbed hair from the tips you can see. tips: {'face':[(x,z)..],'right':[(y,z)..],'nape':[(x,z)..],'left':[(y,z)..]}.
+        One lock per tip, borders halfway between neighbours. notch: how far up (studs) the gap between two tips runs; one value or {view: value}.
+        A tip may carry its own notch as a third number and its body side as a fourth: +1 = the lock's body lies toward the larger coordinate and the other edge drops straight, -1 = the reverse, 0 = centred. Write None to skip one. The form is the OUTLINE you read: ridges stay inside it.
+        inner: distance of the smooth inside wall from the head's axis (the round R6 head is .60). It drops straight to the hem. Typical .61-.70. (radius, x, y) moves its centre. The radius may be a list [(z, radius), ...] when the wall tapers toward the hem.
+        back: extra depth of that wall along the lock, rarely needed. wrap=False leaves the gap between first and last tip open (for bangs made with `bangs`); edge = degrees the outer two locks reach past their tips into it; use -6 to -14 when curtains typed with `bangs` frame the face, or the opening comes out too narrow.
+        reach: widest half-lock in degrees; wider gaps stay open for strips or raked locks. reach and tier may be {view: value}.
+        lean: body side for tips that do not say: + = body toward the face, - = toward the neck, 0 = centred; one value or {view: value}. Read it off the picture: the straight edge is on the other side.
+        tipw: 0 = pointed, 1 = straight cut hem. blunt: .5 round tip, .7 normal, 1.4 thin needle; may be {view: value}.
+        tier: two-row hem. The outer row ends this much higher and an inner row reaches the tips you typed."""
+        L=[]
+        for v,q in tips.items():
+            if not q: continue
+            nt=notch.get(v,.2) if isinstance(notch,dict) else notch
+            az,sz=env.locate(v,[(a[0],a[1]) for a in q]); ax,_=env.locate(v,[(a[0]+.02,a[1]) for a in q]); ln=lean.get(v,.6) if isinstance(lean,dict) else lean
+            c0={'face':0,'right':90,'nape':180,'left':270}[v]
+            for a,a2,b in zip(az,ax,q):
+                w=(c0+float(np.clip((a-c0+180)%360-180,-58,58)))%360   # a tip read past the outline stays on its own side of the head
+                sg=1 if ((a2-a+180)%360-180)>0 else -1; be=b[3]*sg if len(b)>3 and b[3] is not None else (0 if abs(w-180)<4 or not 50<w<310 else -ln if w<180 else ln)
+                L.append((w,b[1],b[2] if len(b)>2 and b[2] is not None else nt,float(np.clip(be,-.95,.95)),tier.get(v,0) if isinstance(tier,dict) else tier,reach.get(v) if isinstance(reach,dict) else reach,v,abs((w-{'face':0,'right':90,'nape':180,'left':270}[v]+180)%360-180)))
+        L.sort(key=lambda q:q[0]); T=[L[0]]
+        for a in L[1:]:   # a tip near a corner shows in two views: keep the reading from the view that faces it
+            b=T[-1]; d_=a[0]-b[0]
+            if a[6]!=b[6] and d_<7 and abs(a[1]-b[1])<.16:
+                if a[7]<b[7]: T[-1]=a
+            elif d_>=merge: T.append(a)
+        if len(T)>2 and T[0][0]+360-T[-1][0]<merge: T.pop()
+        n=len(T); a=A([t[0] for t in T]); gaps=np.diff(np.r_[a,a[0]+360]); c=int(np.argmax(gaps)) if not wrap else n-1; T=T[c+1:]+T[:c+1]; a=np.unwrap(np.radians([t[0] for t in T])); a=np.degrees(a); z=A([t[1] for t in T]); nt=A([t[2] for t in T])
+        lift=[(0,0),(.22,-ridge),(.86,-ridge),(1,0)] if lift is None else lift; mid=(a[1:]+a[:-1])/2; E=np.r_[(a[-1]-360+a[0])/2 if wrap else a[0]-(mid[0]-a[0]),mid,(a[-1]+a[0]+360)/2 if wrap else a[-1]+(a[-1]-mid[-1])]
+        hem0=list(zip(np.r_[a[-1]-360,a,a[0]+360],np.r_[z[-1],z,z[0]])); st=env.s_at(a,z); sp=[float(np.clip((env.s_at(q,w+k)[0]-s0)/max(u-s0,1e-3),.1,.97)) for q,w,k,u in zip(a,z,nt,st)] if split is None else split
+        be=[t[3] for t in T]   # each border sits nearer the tip whose body lies on the other side; one shared border per pair, so no slit can open
+        for i in range(n if wrap else n-1):
+            k=(i+1)%n; u,w=1+be[i],1-be[k]; g_=(a[k]+(360 if k==0 else 0))-a[i]; b_=a[i]+g_*u/(u+w); E[i+1]=b_
+            if k==0: E[0]=b_-360
+        if not wrap and n>2: E[0]=a[0]-min((a[1]-a[0])*(1-be[0])/2,edge); E[n]=a[-1]+min((a[-1]-a[-2])*(1+be[-1])/2,edge)   # the locks beside the face opening end there
+        s.open=None if wrap else (float(E[0]),float(E[n]-360))   # azimuths where the opening begins, used by zigzag to close the temples
+        for i in range(n):
+            lo,hi=E[i],E[i+1]; q=a[i]%360
+            tr,rc=T[i][4:6]
+            lo-=.7; hi+=.7   # neighbours overlap a hair's breadth, so no skull shows along the shared border
+            if rc: lo,hi=max(lo,a[i]-rc),min(hi,a[i]+rc)
+            hem=[(b,max(c,float(z[i]))) for b,c in hem0]   # a lock never hangs below its own tip, even beside a longer neighbour
+            kw=dict(ridge=ridge,back=back,blunt=blunt.get(T[i][6],.7) if isinstance(blunt,dict) else blunt,g=g,inner=inner,tail=2,tipw=tipw); si=sp[i] if isinstance(sp,list) else sp; tp=a[i]-(lo+hi)/2; tm=(hi-lo)/2*(1-tipw); tp=float(np.clip(tp,-tm,tm))   # a flat end stays inside its own lock
+            if tr and 50<q<310:
+                up=[(b,c+tr) for b,c in hem]; so=float(np.clip(env.s_at(a[i],z[i]+tr+nt[i])[0]/max(env.s_at(a[i],z[i]+tr)[0],1e-3),.1,.97)); s.fall(env,[lo,hi],s0=s0,hem=up,split=so,rings=rings,tip=tp,lift=lift,crown=crown,**kw)
+                sj=.5*float(st[i]); s.fall(env,[lo,hi],s0=sj,hem=hem,split=float(np.clip((env.s_at(a[i],z[i]+nt[i])[0]-sj)/max(st[i]-sj,1e-3),.3,.95)),rings=5,tip=tp,lift=[(0,-ridge-.05),(.8,-ridge-.02),(1,0)],taper=.2,**{**kw,'g':g+'_in'})
+            else: s.fall(env,[lo,hi],s0=s0,hem=hem,split=si,rings=rings,tip=tp,lift=lift,crown=crown,**kw)
+        return s
+    def drape(s,env,view,pts,w=.22,h=None,lift=.03,shape=((0,.35),(.3,.85),(.6,1),(.84,.62),(1,0)),n=8,back=True,g='drape'):
+        """One lock lying on the form, its centre line typed as seen in a view: [(x,z) or (y,z)...] root to tip. Best tool for swept bangs."""
+        P=A(pts); az,sz=env.locate(view,P[:,:2]); top=max(env.F[0,1],env.N[0,1],env.R[0,1]); sz=np.where(P[:,1]>top-.06,.0,sz)
+        if sz[0]==0: az[0]=az[1]
+        t=np.linspace(0,1,n+1); q=hermite(np.c_[P[:,0],np.degrees(np.unwrap(np.radians(az)))*.01,sz],t); a,b=q[:,1]*100,np.clip(q[:,2],0,1); L=ramp(lift,t) if not np.isscalar(lift) else ramp([(0,-.03),(.25,lift),(1,lift)],t); p=env(a,b,L); s.lock(p,w=w,h=.2*w if h is None else h,shape=shape,up=env(a,b,L+.05)-p,n=n,g=g,tuck=.3,back=back); return s
+    def fringe(s,env,tips,w=.34,swing=14,part=0,depth=.028,ridge=.2,n=8,base=.5,g='fringe'):
+        """Overlapping bangs that curve to a point. tips: [(x,z)] or [(x,z,width)] or [(x,z,width,swing)] as read in the face view, any order.
+        swing: degrees the lock bows before its tip turns back; + turns the tip away from the part, - toward it. Alternate locks sit `depth` higher."""
+        T=sorted(tips,key=lambda q:q[0]); fx=env.fs*-1
+        s.fall(env,np.linspace(-72,72,7),s1=base*float(env.s_at(0,0)[0])+.08,split=.8,ridge=.02,rings=5,g=g+'_root')
+        for sg in(1,-1):   # sideburns close the temple between bangs and side hair
+            z=min([q[1] for q in T if q[0]*sg>0] or [-.2])-.04; s.fall(env,sorted([sg*44,sg*68,sg*92]),hem=[(-92,z-.1),(-50,z+.1),(50,z+.1),(92,z-.1)],split=.72,ridge=.03,rings=7,vary=.3,seed=5+sg,lift=-.01,g=g+'_side')
+        for i,q in enumerate(T):
+            x,z=q[0],q[1]; ww=q[2] if len(q)>2 else w; sw=q[3] if len(q)>3 else swing; (a,),(sz,)=env.locate('face',[(x,z)]); sg=1 if x>=part else -1; t=np.linspace(0,1,n+1)
+            az=a-sg*sw*(1-t**2.6)*(.35+.65*np.minimum(1,t*2)); L=depth*(i%2)+.012+.02*np.sin(np.pi*np.clip((t-.3)/.7,0,1)); p=env(az,sz*np.linspace(.02,1,n+1),L); nrm=env(az,sz*np.linspace(.02,1,n+1),L+.05)-p
+            s.lock(p,w=ww,h=ww*ridge,shape=((0,.4),(.3,.85),(.6,1),(.8,.72),(1,0)),up=nrm,n=n,g=g,tuck=.25)
+        return s
+    def bangs(s,env,locks,view='face',ridge=.035,lift=0,n=9,step=.0,g='bangs',mirror=None,back=.05,round=False,snap=True):
+        """Bangs read as shapes: one entry per lock, (left edge, right edge), each a list of (x,z) from the root to the SAME tip as seen in the view.
+        Neighbours share an edge down to the notch between them, then each runs to its own tip. Type 4 to 7 points per edge.
+        A point may name another view: ('top',x,y) is read from above. Start the outer locks that way, ('top',..),('top',..),(x,z)..., so they climb over the crown to the part and leave no hole.
+        The form is the outline you read, so ridges stay inside it. step: raises every second lock. lift: number, ramp, or one per lock. mirror=x copies the set to the other side of that x.
+        snap=False: use when several roots are stacked up the part line, so each stays where you typed it.
+        round=True gives soft round locks instead of one sharp ridge (half again as many triangles)."""
+        X_=lambda p:p[1] if isinstance(p[0],str) else p[0]; sh=lambda p,d:(p[0],p[1]+d)+tuple(p[2:]) if isinstance(p[0],str) else (p[0]+d,p[1]); fl=lambda e,m:[sh(p,2*(m-X_(p))) for p in e]
+        for i,q in enumerate(locks):
+            a,b=q[0],q[1]; o=q[2] if len(q)>2 else {}
+            e_=.009*np.sign(np.mean([X_(p) for p in b])-np.mean([X_(p) for p in a])); a=[sh(p,-e_) for p in a[:-1]]+[a[-1]]; b=[sh(p,e_) for p in b[:-1]]+[b[-1]]   # neighbours overlap a little
+            L=o.get('lift',lift[i] if isinstance(lift,list) and len(lift)==len(locks) and not isinstance(lift[0],tuple) else lift); L=[(t,v+step*(i%2)) for t,v in L] if isinstance(L,(list,tuple)) else L+step*(i%2); rd_=o.get('ridge',ridge); L=[(t,v-rd_) for t,v in L] if isinstance(L,(list,tuple)) else L-rd_; kw=dict(n=o.get('n',n),ridge=rd_,lift=L,back=back,g=g,round=o.get('round',round),snap=o.get('snap',snap))
+            s.strip(env,view,a,b,**kw)
+            if mirror is not None: s.strip(env,view,fl(b,mirror),fl(a,mirror),**kw)
+        return s
+    def both(s,env,locks,mid=0,view='face',**k):
+        """bangs() for one side, copied to the other side of the line x=mid. Type the +x side only."""
+        k.setdefault('snap',False); s.bangs(env,locks,view=view,**k); return s.bangs(env,[(flip(b,mid),flip(a,mid)) for a,b in [q[:2] for q in locks]],view=view,**k)
+    def sides(s,env,locks,mid=0,**k):
+        """Side locks of long hair: (front edge, back edge) as (y,z) points read in the side view. Roots are put on the part line x=mid by themselves; both sides are made."""
+        k.setdefault('snap',False)
+        for v,q in(('right',-.012),('left',.012)): s.panel(env,[([('top',mid+q,a[0][0])]+list(a),[('top',mid+q,b[0][0])]+list(b)) for a,b in locks],view=v,**k)
+        return s
+    def bang_row(s,env,root,tips,notch=.2,swing=.05,ends=None,ridge=.035,n=8,step=.012,g='bangs'):
+        """Quick bangs: every lock grows from one root point (x,z) on the hairline, spreads sideways, then falls to its own tip. Only the tips are typed.
+        tips: [(x,z)] or [(x,z,notch)] or [(x,z,notch,swing)]. notch: how far the gap runs up. swing: studs the lock bows before its tip turns back; the sign is taken from the side of the root, negative reverses it.
+        ends: x of the outer edges of the first and last lock. For an exact copy type the edges yourself with bangs()."""
+        T=sorted([(q[0],q[1],q[2] if len(q)>2 and q[2] is not None else notch,q[3] if len(q)>3 else swing) for q in tips]); rx,rz=root; m=len(T)
+        gx=[(T[i][0]+T[i+1][0])/2 for i in range(m-1)]; gz=[max(T[i][1]+T[i][2],T[i+1][1]+T[i+1][2]) for i in range(m-1)]
+        w0=T[1][0]-T[0][0] if m>1 else .2; w1=T[-1][0]-T[-2][0] if m>1 else .2; e=ends or (T[0][0]-w0*.5,T[-1][0]+w1*.5); gx=[e[0]]+gx+[e[1]]; gz=[T[0][1]+T[0][2]]+gz+[T[-1][1]+T[-1][2]]
+        def edge(x,z): return [(rx+(x-rx)*np.sin(t*np.pi/2)**.8,rz+(z-rz)*(1-np.cos(t*np.pi/2))) for t in(0,.3,.55,.8,1)]
+        L=[]
+        for i,(x,z,nt,sw) in enumerate(T):
+            sg=1 if x>=rx else -1; a,b=edge(gx[i],gz[i]),edge(gx[i+1],gz[i+1]); f=lambda q:(q[0]*.45+x*.55+sg*sw,q[1]*.45+z*.55); L.append((a+[f(a[-1]),(x,z)],b+[f(b[-1]),(x,z)]))
+        return s.bangs(env,L,ridge=ridge,n=n,step=step,g=g)
+    def zigzag(s,env,root,contour,view='face',swing=0,ridge=.035,n=8,step=.01,g='bangs',close=True,**k):
+        """Bangs read as one jagged line, left to right: [notch, tip, notch, tip, ..., notch], each (x,z) as seen in the view. root: the point they grow from, or one root per tip.
+        The first and last notch are the outer edges. close: after ribs(wrap=False), adds temple locks from the crown between the side hair and the bangs, so no gap opens there. swing: studs each tip hooks sideways (+ = toward larger x)."""
+        c=[tuple(q) for q in contour]; assert len(c)%2==1,'start and end with a notch'; m=len(c)//2; rs=list(root) if np.ndim(root)==2 else [root]*m; L=[]
+        def edge(r,q): return [(r[0]+(q[0]-r[0])*np.sin(t*np.pi/2)**.8,r[1]+(q[1]-r[1])*(1-np.cos(t*np.pi/2))) for t in(0,.3,.55,.8,1)]
+        for i in range(m):
+            a,t,b=c[2*i],c[2*i+1],c[2*i+2]; f=lambda q:[(q[0]*.45+t[0]*.55-swing,q[1]*.45+t[1]*.55)] if q[1]-t[1]>.06 else []; L.append((edge(rs[i],a)+f(a)+[t],edge(rs[i],b)+f(b)+[t]))
+        op=getattr(s,'open',None)
+        if close and op and view=='face':
+            az,_=env.locate('face',[c[0],c[-1]]); az=(az+180)%360-180; top=max(env.F[0,1],env.N[0,1],env.R[0,1]); low=np.mean([r[1] for r in rs])<top-.05
+            for a_,(x,z) in zip(az,(c[0],c[-1])):
+                sg=1 if a_>0 else -1; er=op[0] if sg>0 else op[1]; i_=0 if low else a_-sg*12; o_=er+sg*5; m_=max(1,int(np.ceil(abs(o_-i_)/24))); e_=np.linspace(i_,o_,m_+1); f_=np.abs(e_)<abs(a_)-6
+                s.fall(env,np.sort(e_),hem=[(-180,z-.16),(180,z-.16)],split=.8,ridge=ridge*.8,rings=7,lift=[(0,0),(.25,-ridge-.01),(1,-ridge-.02)],sweep=list((np.where(f_,sg*(abs(a_)-6-np.abs(e_)),0))[np.argsort(e_)]),g='temple')
+        return s.bangs(env,L,view=view,ridge=ridge,n=n,step=step,g=g,**k)
+    def tuft(s,env,tip,w=.24,rise=.34,h=None,twist=0,hug=.5,n=3,lift=-.015,shape=((0,1.15),(.35,1.05),(.72,.66),(1,0)),g='tuft',mirror=False):
+        """Short lock of a layered or shaggy hair: root tucked under the row above, tip free. tip: (x,y,z) in studs, typically .1 to .2 off the form.
+        rise: how far above the tip it is rooted. twist: degrees the root sits aside of the tip. mirror=True adds the copy at -x."""
+        tip=A(tip); c=env(A([0,180.]),A([.5,.5])).mean(0); a1=float(np.degrees(np.arctan2(tip[0]-c[0],(tip[1]-c[1])*env.fs))); a0=a1+twist; top=max(env.F[0,1],env.N[0,1],env.R[0,1]); zr=min(tip[2]+rise,top-.02)
+        S0=float(env.s_at(a0,zr)[0]); S1=float(env.s_at(a0+(a1-a0)*hug,max(zr-(zr-tip[2])*hug,tip[2]+.02))[0]); p=np.vstack([env(A([a0,a0+(a1-a0)*hug]),A([S0,S1]),A([-.03-(.24*w if h is None else h)*.8,lift])),tip]); u=[env(A([a0]),A([S0]),A([.05]))[0]-env(A([a0]),A([S0]))[0],env(A([a1]),A([S1]),A([.05]))[0]-env(A([a1]),A([S1]))[0]]
+        kw=dict(w=w,h=.24*w if h is None else h,shape=shape,n=n,g=g,tuck=.25); s.lock(p,up=np.vstack([u[0],u[1],u[1]]),**kw)
+        if mirror: q=p*[-1,1,1]; s.lock(q,up=np.vstack([u[0],u[1],u[1]])*[-1,1,1],**kw)
+        return s
+    def tufts(s,env,view,tips,out=.1,w=.24,rise=.34,mirror=False,**k):
+        """Rows of tufts typed from a picture: tips [(x,z)] in face/nape or [(y,z)] in right/left, optional third number = its own width. out: how far the tips stand off the form."""
+        g_={'right':np.arange(4,177,2.),'left':np.arange(184,357,2.),'face':np.arange(-86,87,2.),'nape':np.arange(94,267,2.)}[view]; ax=1 if view in('right','left') else 0; G=env(np.repeat(g_[:,None],65,1),np.repeat(env.t[None],len(g_),0),out)
+        for q in tips:
+            D=(G[:,:,ax]-q[0])**2+(G[:,:,2]-q[1])**2; i=np.unravel_index(int(np.argmin(D)),D.shape); p=G[i].copy(); p[ax]=q[0]; p[2]=q[1]; s.tuft(env,p,w=q[2] if len(q)>2 else w,rise=rise,mirror=mirror,**k)
+        return s
+    panel=bangs   # same tool for side or nape locks: view='right', 'left' or 'nape'
+    def flick(s,env,tip,s0=.12,w=.22,h=None,drop=.14,lift=-.03,az=None,shape=((0,.45),(.3,.95),(.55,1),(.8,.5),(1,0)),n=7,g='flick',mirror=False,back=True):
+        """Loose lock: starts near the crown, rides the form, then leaves it for a free tip. Only the tip has to be read from the picture.
+        drop: how far above the tip it leaves the form. az: root azimuth if the lock swirls."""
+        tip=A(tip); hz=tip[2]+drop; c=env(A([0,180.]),A([.5,.5])).mean(0); a1=np.degrees(np.arctan2(tip[0]-c[0],(tip[1]-c[1])*env.fs)); a0=a1 if az is None else a1+((az-a1+180)%360-180)
+        s1=max(float(env.s_at(a1,hz)[0]),s0+.12); q=np.linspace(0,1,4); p=env(a0+(a1-a0)*q,s0+(s1-s0)*q,A([-.02,lift,lift,lift])); s.lock(np.vstack([p,tip]),w=w,h=.05 if h is None else h,shape=shape,n=n,g=g,mirror=mirror,back=back); return s
+    def mirror(s,start=0):
+        for (v,f),g in list(zip(s.parts,s.groups))[start:]:
+            q=v.copy(); q[:,0]*=-1; s._add(q,[x[::-1] for x in f],g+'_m')
+        return s
+    def tail(s,pts,w,d=None,locks=5,up=(0,-1,0),split=.88,ridge=.1,n=10,shape=None,wide=None,deep=None,ends=None,g='tail',mirror=False,spread=.5,turn=0):
+        """Ponytail/twintail: locks wrapped edge to edge around a path. w width, d depth (across `up`). ends: relative length per lock."""
+        d=w*.6 if d is None else d; t=np.linspace(0,1,n+1); shape=shape or [(0,.35),(.12,.8),(.4,1),(.75,.9),(1,.45)]; th=np.linspace(0,2*np.pi,locks+1)+np.radians(turn); en=ends or [1-.06*((i*2)%3) for i in range(locks)]
+        for i in range(locks):
+            x=np.clip((t-split)/(1-split),0,1); q=t*(1+(en[i]-1)*x); c=hermite(pts,q); T=unit(np.gradient(hermite(pts,np.clip(np.stack([q-.02,q+.02]),0,1).ravel()).reshape(2,-1,3),axis=0)[0]); U=np.tile(A(up),(len(t),1)); U=unit(U-(U*T).sum(1,keepdims=True)*T); S=np.cross(T,U); r=ramp(shape,q); rw=r if wide is None else ramp(wide,q)/w; rd=r if deep is None else ramp(deep,q)/d
+            x=np.clip((t-split)/(1-split),0,1); k=np.where(t>=1,0,(1-x)**.7); m=(th[i]+th[i+1])/2; h=(th[i+1]-th[i])/2*k; sq=1-(1-spread)*x
+            P=lambda a,o:c+((np.cos(a)*rw*sq*(1+o))*w/2)[:,None]*S+((np.sin(a)*rd*sq*(1+o))*d/2)[:,None]*U
+            R=np.stack([P(m-h,0),P(np.full_like(h,m),ridge*k),P(m+h,0),P(np.full_like(h,m),-.45*k)],1); s._rings(R,True,g)
+            if mirror: Q=R.copy(); Q[...,0]*=-1; s._rings(Q,True,g+'_m')
+        return s
+    def sleeve(s,rows,tips=(),locks=6,ridge=.05,n=16,split=None,turn=0,power=2,lean=0,blunt=False,mirror=False,g='sleeve'):
+        """A tail read off two views. Each row is (front edge 1, front edge 2, side edge 1, side edge 2): two (x,z) points and two (y,z) points across the tail at one place along it.
+        tips: (x,y,z) ends, shared out from edge 1 to edge 2. split: row where the locks start to part (default: after the last row). lean: y of edge 1 minus y of edge 2, a number or [(row,value),...], for a flat tail that stands diagonally. blunt=True leaves the end cut."""
+        R=[]; m=len(rows); le=ramp(lean,np.arange(m))
+        for (a,b,c,d),e in zip(rows,le):
+            a,b,c,d=map(A,(a,b,c,d)); D=(d-c)/2; w=np.linalg.norm(D); y=np.clip(-e/2,-.95*w,.95*w); D=D*np.sqrt(1-(y/max(w,1e-6))**2)
+            R.append((A(((a[0]+b[0])/2,(c[0]+d[0])/2,(c[1]+d[1])/2)),A(((b[0]-a[0])/2,y,(b[1]-a[1])/2)),A((0,D[0],D[1]))))
+        th=np.linspace(0,2*np.pi,locks+1)+np.radians(turn); q=lambda v:np.sign(v)*abs(v)**(2/power); T=[A(p) for p in tips]; S=R[-1][1]; T.sort(key=lambda p:float(p@S)) 
+        P=lambda j,a,o=0:R[j][0]+(R[j][1]*q(np.cos(a))+R[j][2]*q(np.sin(a)))*(1+o)
+        for i in range(locks):
+            c,h=(th[i]+th[i+1])/2,(th[i+1]-th[i])/2+.035; tip=None if blunt else (T[min(int((np.cos(c)+1)/2*len(T)),len(T)-1)] if T else P(m-1,c)*2-P(m-2,c)); L=[[],[],[],[]]
+            for j in range(m):
+                k=1 if blunt or split is None or j<=split else ((m-j)/(m-split))**.7
+                for l,v in zip(L,(P(j,c-h*k),P(j,c,ridge*k),P(j,c+h*k),P(j,c,-.4*k))): l.append(v)
+            if not blunt: [l.append(tip) for l in L]
+            cl=A([r[0] for r in R]+([] if blunt else [tip])); u=np.r_[0,np.cumsum(np.maximum(np.linalg.norm(np.diff(cl,axis=0),axis=1),1e-6))]; K=np.stack([hermite(l,np.linspace(0,1,n+1),u=u/u[-1]) for l in L],1); s._rings(K,True,g)
+            if mirror: K=K.copy(); K[...,0]*=-1; s._rings(K,True,g+'_m')
+        return s
+    def plait(s,rows,beads=10,pairs=False,start=1,lean=0,sides=6,n=5,over=1.0,shift=0,g='plait',mirror=False):
+        """A braid read off two views. rows: the same cuts as sleeve, outermost edges of the braid. beads: lobes counted on BOTH sides together. pairs=True puts left and right lobe at one height (hearts), else they alternate. start: side of the first lobe (1 = edge 2). shift: slides all lobes down by that share of one lobe, to line the bumps up with the picture.
+        Each lobe starts tucked near the centre, swells to the edge you typed and ends across the centre line under the next one."""
+        R=[]; m=len(rows); le=ramp(lean,np.arange(m))
+        for (a,b,c,d),e in zip(rows,le):
+            a,b,c,d=map(A,(a,b,c,d)); D=(d-c)/2; w=np.linalg.norm(D); y=np.clip(-e/2,-.95*w,.95*w); D=D*np.sqrt(1-(y/max(w,1e-6))**2)
+            R.append(np.r_[(a[0]+b[0])/2,(c[0]+d[0])/2,(c[1]+d[1])/2,(b[0]-a[0])/2,y,(b[1]-a[1])/2,0,D[0],D[1]])
+        R=A(R); u=np.r_[0,np.cumsum(np.maximum(np.linalg.norm(np.diff(R[:,:3],axis=0),axis=1),1e-6))]; u=u/u[-1]; at=lambda q:hermite(R,np.clip(q,0,1),u=u)
+        k=beads//2 if pairs else beads; d=1/k; th=np.linspace(0,2*np.pi,sides,endpoint=False)
+        for i in range(-3-int(np.ceil(abs(shift))),k+3):
+            for sd in((1,-1) if pairs else ((start if i%2==0 else -start),)):
+                r=(1.95 if pairs else 3.1)*d; q0=(i+shift)*d-.12*r; a,b=max(0,q0),min(1,q0+r)      # a lobe cut off by either end of the braid stays blunt there
+                if b-a<.3*r: continue
+                q=np.linspace(a,b,n+1); f=(q-q0)/r; X=at(q); C,S,U=X[:,:3],X[:,3:6],X[:,6:9]
+                fat=np.interp(f,[0,.1,.25,.45,.72,1],[.5,.82,.97,1,.8,.12])[:,None]; off=np.interp(f,[0,.25,.45,.72,1],[.36,.46,.46,.34,-.12])[:,None]*sd
+                ring=np.stack([C+S*(off+.57*fat*np.cos(t))+U*over*fat*np.sin(t)*(1-.4*max(0,np.cos(t)*sd)) for t in th],1)
+                if a==q0: ring[0]=ring[0].mean(0)
+                if b<1: ring[-1]=ring[-1].mean(0)
+                s._rings(ring,True,g)
+                if mirror: ring=ring.copy(); ring[...,0]*=-1; s._rings(ring,True,g+'_m')
+        return s
+    def thorn(s,tip,mid,root,w,base=None,deep=None,mirror=False,up=None,n=6,full=.62,g='thorn'):
+        """One big spike as a petal, typed as three 3D points: tip and mid read off the face view (x,z) AND the side view (y) at the same height; root is where it leaves the head.
+        w: width at mid. base: width at the root (default w). deep: thickness at mid seen edge-on (default .55w). full: share of w left halfway from mid to tip (.5 straight sides, .7 bulging petal, .35 needle). up: the way its broad side faces (default away from the head)."""
+        P=A([root,mid,tip]); d=np.linalg.norm(np.diff(P,axis=0),axis=1); m=float(d[0]/d.sum()); base=w if base is None else base; deep=.55*w if deep is None else deep; W=max(w,base)
+        s.lock(P,w=W,h=deep/2*W/w,shape=[(0,.4*base/W),(.3*m,.85*base/W),(.55*m,(.55*base+.45*max(w,base))/W),(m,w/W),((1+m)/2,full*w/W),(1,0)],up=up,n=n+1,tuck=1,mirror=mirror,g=g); return s
+    def weave(s,env,edges,hem,split=.22,ridge=.02,rings=14,tips=3,thick=.05,s0=0,sweep=0,sweep_p=1.6,kick=None,lift=0,uneven=.12,seed=1,point=1.5,cyclic=False,wave=None,mix=0,drift=0,blunt=0,lean=None,hold=False,g='weave'):
+        """wave: (degrees, waves from crown to tip[, depth in studs, start 0..1]) bends the whole surface into waves; neighbours stay joined because they bend together.
+        blunt: share of the width a strand keeps at its end (0 pointed, .8 cut straight), number, ramp by azimuth or one per strand.
+        point: how the free end narrows, number or one per strand: 1.5 stays full and closes late, 1 straight sides, .7 thin early (a centre tuft that ends in a V).
+        lean: where the tip sits between the strand's two edges, one per strand: 0 middle, -1 on the edge with the smaller azimuth, +1 on the other (default a small random shift). Lean a side lock toward the face to keep the edge of the opening straight.
+        hold: True keeps the two outer edges of an open sheet on their azimuth down to the last split; False lets them taper from the crown. Use True wherever a front sheet meets a back sheet, or a slit opens between them.
+        mix: 0..1 how much ridge height varies from strand to strand (some lie flat and merge with a neighbour), drift: degrees the strands wander sideways on the way down. Both kill the look of even pleats.
+        rings: a number, or the ring positions 0..1 from root to lowest hem; put them close together near the hem when the free tips are short, or the cut jumps up to the ring above and the teeth come out too long.
+        ONE connected surface: neighbouring strands share the same edge vertices from the root down to their own split, then run to separate tips. Use this for backs, sides and fringes; loose locks are only for accents.
+        edges: azimuths of the shared edges, uneven spacing on purpose (wide panels with thin strands between). hem: z of the tip, number, [(az,z),...] or one per strand.
+        split: length of the free tip in studs, number, [(az,length),...] or one per shared edge. uneven: random change of length and split. s0: start height on the form (0 crown; a number of studs z as ('z',.6) for a second layer that emerges from under the first).
+        sweep: degrees each edge drifts from root to tip, number, ramp by azimuth, or the edges as read off the reference: {edge azimuth: [(z, azimuth it has there), ...], ...}; or [(z, x, y), ...] as points; edges in between follow their neighbours, list one with no drift on each side to hold the rest still. thick: wall depth toward the head, number, [(z, depth), ...] or a pair (fringe, nape) of those: fringes are thin (.05), the back is thick (.15 to .22); let the inside rest on the head (about form radius minus .62) and thin it at the hem. kick: (dx,dy,dz) or one per strand, moves the free tip off the form (spikes, flicks)."""
+        rg=np.random.default_rng(seed); E=A(edges); n=len(E)-1; mid=(E[1:]+E[:-1])/2
+        def per(q,az): return A(q) if np.ndim(q)==1 and len(q)==len(az) and np.ndim(q[0])==0 else ramp(q,az)
+        sw=lambda az,u: az+per(sweep,az%360 if cyclic else az)*np.clip(u,0,1)**sweep_p if np.ndim(sweep) or sweep else az
+        if isinstance(sweep,dict):
+            ek=sorted(sweep); et=[sorted((float(q[0]),((float(q[1]) if len(q)==2 else env.az_of(*q))-k+180)%360-180) for q in sweep[k]) for k in ek]
+            def sw(az,u):
+                u=np.atleast_1d(np.asarray(u,float)); q=np.broadcast_to(np.asarray(az,float),u.shape).copy(); z=env(q,u)[:,2]; D=np.stack([np.mean([np.interp(z+d,[a for a,_ in t],[b for _,b in t]) for d in(-.09,-.045,0,.045,.09)],0) for t in et],1); return q+A([np.interp(q[i],ek,D[i]) for i in range(len(q))])
+        rm=1+mix*np.where(rg.random(n)<.35,-.95,rg.uniform(-.5,.7,n)); ph=rg.uniform(0,6.28,3)
+        if drift: sw1=sw; sw=lambda az,u: sw1(az,u)+drift*np.clip(u,0,1)**1.3*(np.sin(np.radians(2*az)+ph[0])*.5+np.sin(np.radians(5*az)+ph[1]+2.2*np.clip(u,0,1))*.35+np.sin(np.radians(9*az)+ph[2])*.25)
+        wv=(tuple(wave)+(0,.25)[len(wave)-2:]) if wave else None; wg=lambda u: np.clip((np.clip(u,0,1)-wv[3])/.25,0,1)*np.sin(2*np.pi*wv[1]*(np.clip(u,0,1)-wv[3]))
+        if wave: sw0=sw; sw=lambda az,u: sw0(az,u)+wv[0]*wg(u)
+        H=per(hem,mid)+rg.uniform(-1,1,n)*uneven; Z0=env(np.full(65,180.),env.t)[:,2]; L=per(split,E)*(1+rg.uniform(-.5,.7,n+1)*min(1,uneven*6))
+        top=np.zeros(n) if s0==0 else env.s_at(mid,s0[1]); lo=float(top.mean()); rf=np.linspace(0,1,rings+1) if np.isscalar(rings) else A(rings); rings=len(rf)-1; S=lo+(1-lo)*rf; T=env.s_at(mid,H); T=np.maximum(T,lo+.05)
+        nb=lambda j:[c for c in((j-1)%n if cyclic else j-1,j%n if cyclic else j) if 0<=c<n]
+        K=[]
+        for j in range(n+1):
+            c=nb(j); z=max(H[q] for q in c)+L[j]; q=float(env.s_at([E[j]],z)[0]); lim=min(T[k] for k in c)-.02; K.append(int(np.clip(np.searchsorted(S,min(q,lim))-1,1 if lo==0 else 0,rings)))
+        if cyclic: K[-1]=K[0]
+        KT=list(K)   # where each edge starts to leave its neighbour
+        if not cyclic:
+            K[0]=K[-1]=0; KT=KT if hold else list(K)
+        BL=per(blunt,mid); PT=per(point,mid)
+        V=[];F=[];key={}
+        def vid(p):
+            k=tuple(np.round(p,4)+0.); 
+            if k not in key: key[k]=len(V); V.append(p)
+            return key[k]
+        for c in range(n):
+            a,b=K[c],K[c+1]; m=max(KT[c],KT[c+1]); ss=np.r_[S[:m+1],np.linspace(S[m],T[c],tips+2)[1:]] if T[c]>S[m]+1e-6 else S[:m+1]; N=len(ss)-1; jt=rg.uniform(-.25,.25); at=mid[c]+(jt if lean is None or lean[c] is None else lean[c]*.5)*(E[c+1]-E[c]); kv=np.zeros(3) if kick is None else (A(kick)[c] if np.ndim(kick)==2 else A(kick)); wd=E[c+1]-E[c]; R=[]
+            fr=lambda k:np.clip((ss-S[k])/max(T[c]-S[k],1e-6),0,1)
+            ql,qr=fr(KT[c]),fr(KT[c+1]); u=(ss-lo)/(1-lo); bl=float(BL[c]); l=E[c]+(at-E[c])*ql**PT[c]*(1-bl); r=E[c+1]+(at-E[c+1])*qr**PT[c]*(1-bl); q=np.minimum(ql,qr); M=mid[c]+(at-mid[c])*q; f=1-q**2*(1-bl); grow=np.clip(u/.22,0,1); rise=lift*(1 if lo else grow)-(.035*np.clip(1-u/.18,0,1) if lo else 0); K3=(q**1.35)[:,None]*kv; rd=ridge*min(1.6,wd/11)*rm[c]
+            dp=wv[2]*np.clip((ss-wv[3])/.25,0,1)*np.cos(2*np.pi*wv[1]*(ss-wv[3])) if wave else 0; P=lambda az,off: env(sw(az,ss),ss,off+dp)+K3
+            def TH(az):   # measured at the shared edge, so both neighbours get the same inner vertex
+                Zc=env(np.full(len(ss),az),ss)[:,2]; wall=lambda t: t if np.isscalar(t) else ramp(t,Zc)
+                if not isinstance(thick,tuple): return wall(thick)
+                wf=np.clip(.5+.8*np.cos(np.radians(az)),0,1); return wall(thick[0])*wf+wall(thick[1])*(1-wf)
+            o=np.stack([P(l,rise),P(M,rise+rd*grow*f+.004*grow),P(r,rise),P(r,rise-TH(E[c+1])*f*np.maximum(grow,.3)),P(l,rise-TH(E[c])*f*np.maximum(grow,.3))],1); o[-1]=o[-1].mean(0) if bl==0 else o[-1]
+            I=[[vid(x) for x in w] for w in o]
+            def face(*q):
+                q=[x for i,x in enumerate(q) if x!=q[i-1]]
+                while len(q)>2 and len(set(q))<len(q):   # a spur a-b-a has no area: fold it away
+                    k=next((k for k in range(len(q)) if q[k-2]==q[k]),None)
+                    if k is None: break
+                    q=[x for m,x in enumerate(q) if m not in(k%len(q),(k-1)%len(q))]
+                if len(q)>2 and len(set(q))==len(q): F.append(q)
+            for i in range(N):
+                x,y=I[i],I[i+1]; face(x[0],y[0],y[1],x[1]); face(x[1],y[1],y[2],x[2]); face(x[3],y[3],y[4],x[4])
+                if i>=b: face(x[2],y[2],y[3],x[3])
+                if i>=a: face(x[4],y[4],y[0],x[0])
+            x=I[0]; face(x[0],x[1],x[2],x[3],x[4])
+            if bl: x=I[-1]; face(x[4],x[3],x[2],x[1],x[0])
+        V=A(V); vol=sum(np.dot(V[q[0]],np.cross(V[q[j]],V[q[j+1]])) for q in F for j in range(1,len(q)-1)); F=[q[::-1] for q in F] if vol<0 else F
+        s._add(*_tidy(V,F),g); return s
+    def contour(s,env,pts,rings=7,tip=4,ridge=.03,thick=.05,s0=0,roots=None,lift=0,mix=.4,seed=1,full=1.6,rows=None,deep=None,g='contour'):
+        """ONE connected surface whose lower edge is typed as you see it: edge, tip, edge, tip, ... edge, always from picture LEFT to picture RIGHT. Best tool for copying a drawing.
+        edge: the notch between two locks, one point (azimuth, s, dx, dy, dz) from Sheet.p / Env.find / Env.on, or a list of points from the top down that ends at the notch, when the strand line curves.
+        tip: where the lock ends, one point, or a list (middle points of the free part, then the end) for S-curves, or a dict: at=point(s), l=[points] and r=[points] when you type the left or right edge of the free part yourself (between notch and tip, top down), full=how long it stays wide (number or (left,right); 1 straight sides, 1.6 blade, 3 fat), ridge=, tier=studs it lifts off its neighbours, blunt=0..1, deep=thickness of the free part, n=rows of this tip alone (6 to 9 for a curl).
+        Neighbours share the edge from the crown to the notch, every notch and tip lands exactly on its point. rings: rows from crown to notch, tip: rows of the free part. rows: a number = that many rows, placed where the surface bends (6 to 8 for an outer layer, rounder than a hand-typed list), or a list of positions 0..1. s0: 0 crown, ('z', height) for a layer that starts lower on the form, or 'top': every edge starts at its own first typed point (for locks hanging inside the form).
+        lift: studs off the form, a number or [(0 root .. 1 notch, value), ...]: start below another layer (-.04) and end above it (.03) and the lock grows out of the surface without a visible root.
+        roots: azimuth of every edge at the crown (default straight up from the notch). ridge: height of the fold along the middle of a strand, a number or [(0 root .. 1 notch, value), ...]: low at the crown and full at the tips keeps the top calm.
+        deep: thickness of the free tips (default thick). Use .02 for bangs and locks beside the face: their inner wall is seen from the front and makes them 3 to 4 pixels wider than you typed."""
+        rg=np.random.default_rng(seed); L=lambda q:[A(x) for x in q] if isinstance(q,list) else [A(q)]; E=[L(q) for q in pts[0::2]]; T=[dict(q) if isinstance(q,dict) else dict(at=q) for q in pts[1::2]]; n=len(T); ref=E[0][0][0]
+        def near(q,ref): q=q.copy(); q[0]+=360*np.round((ref-q[0])/360); return q
+        for j in range(n+1):
+            for i in range(len(E[j])): E[j][i]=near(E[j][i],ref); ref=E[j][i][0]
+        rr=A(rows) if np.ndim(rows) else np.linspace(0,1,(rows or rings)+1)**.92; m=len(rr)-1; X=env.xyz; rm=1+mix*rg.uniform(-.8,.8,n)
+        def path(K,t):
+            K=A(K); P=X(K); u=np.r_[0,np.cumsum(np.maximum(np.linalg.norm(np.diff(P,axis=0),axis=1),1e-6))]; u=u/u[-1]; return hermite(K,t,u=u),u
+        SH=[]; EP=[]
+        for j in range(n+1):
+            az=E[j][0][0] if roots is None or roots[j] is None else roots[j]; s_=env.s_at(az,s0[1])[0] if isinstance(s0,tuple) else s0; K=E[j] if s0=='top' else [A([az,s_,0,0,0])]+E[j]; EP.append(K); SH.append(path(K,rr)[0])
+        if isinstance(rows,int):   # put the rows where the surface bends, so a few of them make a round head
+            t_=np.linspace(0,1,121); D_=[]
+            for c_ in EP: w_=np.diff(X(path(c_,t_)[0]),axis=0); l_=np.linalg.norm(w_,axis=1)+1e-9; u_=w_/l_[:,None]; g_=np.arccos(np.clip((u_[1:]*u_[:-1]).sum(1),-1,1)); g_=np.r_[g_[:1],(g_[1:]+g_[:-1])/2,g_[-1:]]; g_=np.convolve(np.pad(g_,6,'edge'),np.ones(13)/13,'valid'); d_=np.sqrt(g_*l_); D_.append(d_/max(d_.sum(),1e-9))
+            av=np.mean(D_,0); pl=lambda d:np.interp(np.linspace(0,1,m+1),np.r_[0,np.cumsum(d+.35/120)]/(d+.35/120).sum(),t_); rr=pl(av); SH=[path(c_,pl((av+d_)/2))[0] for c_,d_ in zip(EP,D_)]
+        lf=ramp(lift,rr); le=lf[-1]; P3=lambda q,o:env(q[:,0],np.clip(q[:,1],0,1),o)+q[:,2:5]; grow=np.clip(rr/.22,0,1) if np.isscalar(s0) and s0==0 else np.ones(m+1); OUT=[P3(q,lf) for q in SH]
+        def TH(q):
+            z=env(q[:,0],np.clip(q[:,1],0,1))[:,2]; w=lambda t:np.full(len(z),float(t)) if np.isscalar(t) else ramp(sorted(t),z)
+            if not isinstance(thick,tuple): return w(thick)
+            f=np.clip(.5+.8*np.cos(np.radians(q[:,0])),0,1); return w(thick[0])*f+w(thick[1])*(1-f)
+        IN=[P3(q,lf-TH(q)*np.maximum(grow,.3)) for q in SH]; V=[];F=[];key={}
+        def vid(p):
+            k=tuple(np.round(p,4)+0.)
+            if k not in key: key[k]=len(V); V.append(p)
+            return key[k]
+        def face(*q):
+            q=[x for i,x in enumerate(q) if x!=q[i-1]]
+            while len(q)>2 and len(set(q))<len(q):
+                k=next((k for k in range(len(q)) if q[k-2]==q[k]),None)
+                if k is None: break
+                q=[x for i,x in enumerate(q) if i not in(k%len(q),(k-1)%len(q))]
+            if len(q)>2 and len(set(q))==len(q): F.append(q)
+        for c in range(n):
+            a,b=SH[c],SH[c+1]; mid=(a+b)/2; wd=np.linalg.norm(OUT[c]-OUT[c+1],axis=1); t=T[c]; rd=ramp(t.get('ridge',ridge),rr)*rm[c]*np.minimum(1.5,wd/.22)*grow; M=P3(mid,lf+rd)
+            R=[(OUT[c][i],M[i],OUT[c+1][i],IN[c+1][i],IN[c][i]) for i in range(m+1)]
+            Q=[near(x,mid[-1,0]) for x in L(t['at'])]; tp=int(t.get('n',tip)); q_=np.linspace(0,1,tp+1)[1:]**.9; K=[mid[-2],mid[-1]]+Q; C5,u=path(K,np.zeros(1)); C5,_=path(K,u[1]+(1-u[1])*q_); fl,fr=(t.get('full',full),)*2 if np.isscalar(t.get('full',full)) else t['full']; bl=t.get('blunt',0)
+            f1,f2=1-(1-bl)*q_**fl,1-(1-bl)*q_**fr; Lq,Rq=C5+(a[-1]-mid[-1])*f1[:,None],C5+(b[-1]-mid[-1])*f2[:,None]
+            n0=unit(P3(mid[-1:],.05)[0]-P3(mid[-1:],0)[0]); C3,L3,R3=[P3(x,le*(1-q_)) for x in(C5,Lq,Rq)]; sg=np.zeros(tp)   # the lift fades out, the tip lands on its point
+            for ky,e in(('l',a),('r',b)):   # an edge typed by hand: interpolated in space, so it runs exactly through the typed points
+                if ky in t:
+                    D=X(A([e[-2],e[-1]]+[near(x,mid[-1,0]) for x in L(t[ky])]+[Q[-1]])); u=np.r_[0,np.cumsum(np.maximum(np.linalg.norm(np.diff(D,axis=0),axis=1),1e-6))]; u=u/u[-1]; w3=hermite(D,u[1]+(1-u[1])*q_,u=u)+n0*(le*(1-q_))[:,None]
+                    if ky=='l': L3=w3
+                    else: R3=w3
+            if 'l' in t or 'r' in t: C3=(L3+R3)/2; sg=((R3-L3)**2).sum(1)/6.5   # the middle keeps the roundness of the head
+            line=np.vstack([P3(mid[-2:],lf[-2:]),C3]); tg=unit(np.gradient(line,axis=0))[2:]; W=R3-L3; W[-1]=W[-2] if np.linalg.norm(W[-1])<1e-4 and tp>1 else W[-1]; N=unit(np.cross(tg,W)); pv=n0
+            for k in range(tp): N[k]=N[k] if N[k]@pv>0 else -N[k]; pv=N[k]
+            N=unit(N*np.minimum(1,q_*2.5)[:,None]+n0*(1-np.minimum(1,q_*2.5))[:,None]); up=N*(t.get('tier',0)*np.sin(np.minimum(q_*2,1)*np.pi/2))[:,None]; th=TH(mid[-1:])[0]; dp=t.get('deep',th if deep is None else deep); tk=(th+(dp-th)*np.minimum(1,q_*2.5))*(1-q_**2.2*(1-bl)); rf=rd[-1]*(1-q_**2*(1-bl))
+            for k in range(tp):
+                l,c_,r_=L3[k]+up[k],C3[k]+up[k],R3[k]+up[k]; R.append((l,c_+N[k]*(rf[k]+sg[k]),r_,r_-N[k]*tk[k],l-N[k]*tk[k]) if k<tp-1 or bl else (C3[k]+up[k],)*5)
+            I=[[vid(A(x)) for x in w] for w in R]
+            for i in range(len(I)-1):
+                x,y=I[i],I[i+1]; face(x[0],y[0],y[1],x[1]); face(x[1],y[1],y[2],x[2]); face(x[3],y[3],y[4],x[4])
+                if i>=m or c==n-1: face(x[2],y[2],y[3],x[3])
+                if i>=m or c==0: face(x[4],y[4],y[0],x[0])
+            face(*I[0]); 
+            if bl: face(*I[-1][::-1])
+        V=A(V); vol=sum(np.dot(V[q[0]],np.cross(V[q[j]],V[q[j+1]])) for q in F for j in range(1,len(q)-1)); F=[q[::-1] for q in F] if vol<0 else F
+        s._add(*_tidy(V,F),g); return s
+    def peel(s,env,pts,w=.2,deep=.45,shape='blade',n=7,sink=.05,out=.015,flat=None,roll=0,tuck=.5,g='peel'):
+        """A single lock that grows out of the surface and leaves it: flicks, face-framing locks, long side locks. pts: points (azimuth, s, dx, dy, dz) root -> tip, from Sheet.p, Sheet.p2, Env.find, Env.on or Env.at; the first one is sunk `sink` under the surface so no root shows.
+        w: full width, deep: ridge height as a share of w. flat: direction the broad side looks at, one vector or one per point; default away from the head. For a flick drawn broad in the face view and pointing sideways use flat=(0,-1,0)."""
+        K=[A(q) for q in pts]
+        for i in range(1,len(K)): K[i]=K[i].copy(); K[i][0]+=360*np.round((K[i-1][0]-K[i][0])/360)
+        K=A(K); o=np.full(len(K),float(out)); o[0]=-sink; o[1]=min(out,0) if len(K)>3 else out; o=np.where(np.linalg.norm(K[:,2:5],axis=1)>.03,0,o); o[0]=-sink; P=env(K[:,0],np.clip(K[:,1],0,1),o)+K[:,2:5]; nr=unit(env(K[:,0],np.clip(K[:,1],0,1),.05)-env(K[:,0],np.clip(K[:,1],0,1))); U=nr if flat is None else (np.tile(A(flat),(len(K),1)) if np.ndim(flat)==1 else A(flat))
+        return s.lock([tuple(p) for p in P],w=w,h=w*deep,shape=shape,n=n,up=[tuple(x) for x in U],roll=roll,tuck=tuck,g=g)
+    def lay(s,env,left,tip,right,l=(),r=(),n=7,rows=3,ridge=.016,thick=.03,deep=.02,sink=.045,mid=0,up=.006,full=1.5,g='lock'):
+        """One lock lying on the hair, broad where it grows out of the surface and narrow at its end: curls and flicks that make the outline of a view, waves on the back. Use this and not a peel of even width, which looks like a noodle from the other side.
+        left, right: its two edges in the view that faces it, picture left and picture right, from the root down to where it leaves the surface. l, r: the same two edges further down, tip: its end. Points from Sheet.p / p2 / line, Env.on or Env.at. Take the depth of l, r and tip from the view in which the lock is the outline.
+        The root starts `sink` under the hair so it does not show. mid, up: height over the form halfway and at the end of left and right. n: rows of the free part."""
+        t=dict(at=tip,n=n,full=full); t.update({k:list(v) for k,v in(('l',l),('r',r)) if len(v)})
+        return s.contour(env,[list(left),t,list(right)],rows=[i/rows for i in range(rows+1)],s0='top',lift=[(0,-sink),(.5,-.008+mid),(1,up)],ridge=ridge,thick=thick,deep=deep,mix=0,g=g)
+    def scales(s,env,hem,n=13,rows=7,aim=None,ridge=.09,thick=.12,jitter=.16,seed=1,spread=1.0,rings=2,top=.12,vary=.18,levels=None,cols=None,g='scales'):
+        """Spiky hair as ONE welded piece: a staggered lattice on the form, every cell drawn out into a spike. Neighbours share their base edges, so there are no gaps and nothing to count as a strip.
+        hem: [(azimuth, z), ...]. n spikes around, rows from crown to hem. aim(az, u) -> (dx, dy, dz, length) or (dx, dy, dz, length, bend): world direction and length of the spike at azimuth az, u 0 crown .. 1 hem; bend lifts the middle of the curve.
+        levels: heights of the rows 0..1 (first big, last small) for large, medium and small spikes; cols: relative widths of the columns."""
+        rg=np.random.default_rng(seed); st=360/n; R=rows; U=np.r_[0,top+(1-top)*(np.arange(R)/(R-1))**.92]; U=np.r_[0,levels] if levels is not None else U; R=len(U)-1; U=np.r_[U,1.]; cw=np.r_[0,np.cumsum(cols if cols is not None else np.ones(n))]; n=len(cw)-1; cw=cw*360/cw[-1]; st=360/n; pos=lambda x: (x//n)*360+np.interp(x%n,np.arange(n+1),cw); V=[];F=[]; nd={}
+        sh=lambda az: env.s_at([az%360],float(ramp(hem,[az%360 if az%360<=max(q[0] for q in hem) else az%360-360])[0]))[0]
+        def node(i,j):
+            j%=n; k=(0,0) if i==0 else (i,j)
+            if k not in nd:
+                az=pos(j+.5*(i%2))+(0 if i in(0,) else rg.uniform(-1,1)*jitter*st); u=U[i]+(0 if i in(0,R,R+1) else rg.uniform(-1,1)*jitter*(U[i+1]-U[i])*.8); nd[k]=(len(V),az,u*sh(az)); V.append(env([az],[u*sh(az)])[0])
+            return nd[k][0]
+        add=lambda p:(V.append(A(p)),len(V)-1)[1]
+        for i in range(R):
+            for j in range(n):
+                a=node(i,j); b0,b1=(j-1,j) if i%2==0 else (j,j+1); l,r,b=node(i+1,b0),node(i+1,b1),node(i+2,j); L_,R_=V[l],V[r]; az=pos(j+.5*(i%2))%360; u=U[min(i+1,R)]
+                c0=(L_+R_)/2; w=R_-L_; W=np.linalg.norm(w); e=w/W; nr=unit(env([az],[u*sh(az)],.05)[0]-env([az],[u*sh(az)])[0]); q=aim(az if az<=180 else az-360,u); d=unit(q[:3]); ln=q[3]*rg.uniform(1-vary,1+vary); bd=q[4] if len(q)>4 else .15; T=c0+d*ln; C1=c0+d*ln*.45+nr*bd*ln; hh=ridge*min(1.4,W/.3)*min(1,(ln/.4)**2)
+                e=unit(e-d*np.dot(e,d)); m=add(c0+nr*hh); prev=(l,m,r,b); F+=[(a,l,m),(a,m,r)]
+                for k in range(1,rings+1):
+                    t=k/(rings+1); c=(1-t)**2*c0+2*t*(1-t)*C1+t*t*T; tg=unit((1-t)*(C1-c0)+t*(T-C1)); up=unit(np.cross(tg,e)); up=up if np.dot(up,nr)+.3*up[2]>0 else -up; ww=W/2*spread*(1-t**1.5)*(1-.12*t); h2=hh*(1-t)**.7
+                    cur=(add(c-e*ww),add(c+up*h2*1.15),add(c+e*ww),add(c-up*h2*.55)); F+=[(prev[0],cur[0],cur[1],prev[1]),(prev[1],cur[1],cur[2],prev[2]),(prev[2],cur[2],cur[3],prev[3]),(prev[3],cur[3],cur[0],prev[0])]; prev=cur
+                t=add(T); F+=[(prev[0],t,prev[1]),(prev[1],t,prev[2]),(prev[2],t,prev[3]),(prev[3],t,prev[0])]
+        rim=sorted([(nd[k][1]%360,nd[k][0],nd[k][2]) for k in nd if k[0] in(R,R+1)]); m=len(rim); old=[x[1] for x in rim]
+        for f in(1.,.72,.42):   # inside wall toward the head
+            new=[add(env([z],[q*f],-thick)[0]) for z,_,q in rim]; F+=[(old[i],old[(i+1)%m],new[(i+1)%m],new[i]) for i in range(m)]; old=new
+        t=add(env([0.],[0.])[0]-A([0,0,thick])); F+=[(old[i],old[(i+1)%m],t) for i in range(m)]
+        V=A(V); ed={}; T3=[(q[0],q[x],q[x+1]) for q in F for x in range(1,len(q)-1)]; vol=sum(np.dot(V[q[0]],np.cross(V[q[1]],V[q[2]])) for q in T3); F=[q[::-1] for q in F] if vol<0 else F
+        s._add(*_tidy(V,F),g); return s
+    def swept_spike(h,f,B,d,w,L,hug=.30,deep=.42,n=6,off=.03,bend=0,curl=0,shape=BLADE,g='spike'):
+        """curved spike: rides the head from its root, then arcs. bend = sideways arc, curl = tip turns away from (+) or toward (-) the head, both as a share of L"""
+        d=unit(d); a,s=f.nearest([B]); B=f(a,s)[0]; N=lambda a,s: unit(f(a,s,.05)[0]-f(a,s)[0]); nn=N(a,s); t=unit(d-nn*np.dot(d,nn)); a0,s0=f.nearest([B-t*hug]); R=f(a0,s0,-.05)[0]; n0=N(a0,s0)
+        M=(R+B)/2; am,sm=f.nearest([M]); M=f(am,sm,off*.8)[0]; P1=B+nn*off*1.6; u2=nn-d*np.dot(nn,d); u2=unit(u2) if np.linalg.norm(u2)>.2 else unit(np.cross(np.cross(d,nn),d)); sd=np.cross(d,u2)
+        P2=P1+unit(t*.45+d*.55)*L*.46-sd*bend*L*.10+u2*max(-curl,0)*L*.18; T=P1+unit(t*.45+d*.55)*L*.46+d*L*.52+sd*bend*L*.36+u2*curl*L*.40
+        return h.lock([tuple(p) for p in(R,M,P1,P2,T)],w=w,h=w*deep,shape=shape,n=n,up=[tuple(q) for q in(n0,unit(n0+nn),nn,unit(nn+u2),unit(u2-d*curl*.8))],tuck=.55,g=g)
+    def spike_clump(h,f,B,d,w,L,bend=.3,curl=.2,kids=((-.62,.62,.74,-.2),(.60,.54,.60,.35)),g='clump',**k):
+        """a big spike broken into one main and two smaller ones that share its root but end apart: kids = (side offset in widths, width share, length share, extra bend)"""
+        d=unit(d); a,s=f.nearest([B]); nn=unit(f(a,s,.05)[0]-f(a,s)[0]); sd=unit(np.cross(d,nn)); h.swept_spike(f,B,d,w,L,bend=bend,curl=curl,g=g,**k)
+        for o,ww,ll,b in kids: h.swept_spike(f,np.asarray(B)+sd*o*w-d*.05,d+sd*o*.42,w*ww,L*ll,bend=bend+b,curl=curl*.7,shape=CLAW if ww>.58 else LEAF,g=g,off=.015,n=4,**k)
+    def spike(s,tip,root,r=.2,sides=6,n=5,shape=((0,1),(.12,.86),(.35,.5),(.65,.22),(1,0)),bend=(0,0,0),g='spike',mirror=False,flat=1):
+        """Cone-like tuft with a concave flank, standing on the head form."""
+        tip,root=A(tip),A(root); mid=(tip+root)/2+A(bend); q=[root,mid,tip]; t=np.linspace(0,1,n+1)**1.15; c=hermite(q,t); T=unit(np.gradient(c,axis=0)); U=np.tile(A([0,0,1.]),(len(t),1)); U=np.where(np.abs((U*T).sum(1,keepdims=True))>.9,A([0,1.,0]),U); U=unit(U-(U*T).sum(1,keepdims=True)*T); S=np.cross(T,U); a=np.arange(sides)*2*np.pi/sides+np.pi/sides; rr=ramp(shape,t)*r
+        R=c[:,None]+rr[:,None,None]*(np.cos(a)[None,:,None]*S[:,None]+flat*np.sin(a)[None,:,None]*U[:,None]); s._rings(R[:,::-1],True,g)
+        if mirror: Q=R.copy(); Q[...,0]*=-1; s._rings(Q,True,g+'_m')
+        return s
+    # ---- solids for ties, buns, bows ------------------------------------------
+    def tube(s,pts,r,sides=6,n=8,g='tube',cap=True):
+        t=np.linspace(0,1,n+1); c=hermite(pts,t); T=unit(np.gradient(c,axis=0)); rr=ramp(r,t)
+        U=np.tile(A([0,0,1.]),(len(t),1)); U=np.where(np.abs((U*T).sum(1,keepdims=True))>.95,A([1.,0,0]),U); U=unit(U-(U*T).sum(1,keepdims=True)*T); S=np.cross(T,U)
+        a=np.arange(sides)*2*np.pi/sides; R=c[:,None]+rr[:,None,None]*(np.cos(a)[None,:,None]*S[:,None]+np.sin(a)[None,:,None]*U[:,None])
+        s._rings(R[:,::-1],True,g); return s
+    def ball(s,c,r,seg=8,rng=5,g='ball'):
+        r=A(r)*np.ones(3); th=np.linspace(0,np.pi,rng+1); a=-np.arange(seg)*2*np.pi/seg
+        R=np.stack([np.stack([np.sin(q)*np.cos(a),np.sin(q)*np.sin(a),np.full(seg,np.cos(q))],1) for q in th])*r+A(c); s._rings(R,True,g); return s
+    def head(s,c=(0,0,0),size=(1.2,1.2,1.2),r=.3,g='head'):
+        """Blank R6 head for checking fit: ROUND from above (radius .6), rims rounded by .3. Measured on the fixed R6 rig. Remove group 'head' before export."""
+        c=A(c); H=A(size)/2; a=np.radians(np.arange(0,360,15)); q=np.radians([90,60,30,0]); P=[(1,0)]+[((H[2]-r+r*np.sin(w))/H[2],(H[0]-r+r*np.cos(w))/H[0]) for w in q]; P+=[(-z,f) for z,f in P[::-1]]
+        R=[np.stack([c[0]+H[0]*f*np.cos(a),c[1]+H[1]*f*np.sin(a),np.full(len(a),c[2]+H[2]*z)],1) for z,f in P]
+        s._rings(np.stack(R)[:,::-1],True,g); return s
+    def braid(s,pts,w=.2,beads=8,taper=.7,g='braid',mirror=False,up=None,n=4):
+        """Alternating leaf lobes down a path; each lobe crosses the centre line and tucks under the next."""
+        t=np.linspace(0,1,beads+2); c=hermite(pts,t); T=unit(np.gradient(c,axis=0))
+        for i in range(beads):
+            k=1-(1-taper)*i/max(beads-1,1); U=unit(A(up)) if up is not None else unit(c[i]-s.center); S=unit(np.cross(T[i],U)); sg=1 if i%2 else -1; W=w*k
+            for sd in (sg,-sg):
+                a=c[i]+S*sd*W*.52-T[i]*W*.1; m=c[i]+S*sd*W*.34+T[i]*W*.45; b=c[i+1]-S*sd*W*.12+T[i]*W*.5
+                s.lock([a,m,b],w=W*.62,h=W*.42,shape='leaf',up=U,n=n,g=g,mirror=mirror)
+        return s
+    # ---- output ----------------------------------------------------------------
+    def mesh(s):
+        V=[];F=[];o=0
+        for v,f in s.parts: V.append(v); F+=[[x+o for x in q] for q in f]; o+=len(v)
+        return np.vstack(V),F
+    def tris(s):
+        V,F=s.mesh(); return V.astype(np.float32),np.array([[q[0],q[i],q[i+1]] for q in F for i in range(1,len(q)-1)],np.int32)
+    def stats(s):
+        v,t=s.tris(); return dict(verts=len(v),tris=len(t),locks=len(s.parts),size=np.ptp(v,axis=0).round(2).tolist())
+class Env:
+    """The big silhouette. Give outlines read from views, each from the crown down to the hem:
+    face/nape: [(y,z)...], left/right: [(x,z)...] (left = -x). box: 2 = oval plan, 3+ = squarer, 1.6 = pinched.
+    box may be (face half, nape half) or per quarter (face +x, face -x, nape +x, nape -x). Any of these may be a list [(z, value), ...] when the plan changes with height, e.g. round skull but long front locks hanging in a flat row: [(.5,2.3),(-.1,5)]. Draw all four outlines down to the lowest hem, then cut hems with fall(hem=).
+    PART LINE: give face[0] and nape[0] different y values and the locks start along that line instead of one whorl point."""
+    def __init__(s,crown,face,nape,right,left=None,box=2.3,dirs=None):
+        s.dip=None; s.comb=False; s.crown=A(crown); left=[(-x,z) for x,z in right] if left is None else left
+        box=(box,)*4 if np.isscalar(box) or isinstance(box,list) else tuple(box) if len(box)==4 else (box[0],box[0],box[1],box[1])
+        P4=[A(q) for q in(face,nape,right,left)]; same=len({len(q) for q in P4})==1 and all(np.allclose(q[1:,1],P4[0][1:,1]) for q in P4)
+        u=None
+        if same: u=np.mean([np.r_[0,np.cumsum(np.maximum(np.linalg.norm(np.diff(q,axis=0),axis=1),1e-3))] for q in P4],0); u=u/u[-1]   # same heights in all four outlines -> level slices
+        t=np.linspace(0,1,65); s.t=t; q=lambda P:hermite(np.vstack([P]),t,u=u)
+        s.F,s.N,s.R,s.L=[q(P) for P in(face,nape,right,left)]
+        bz=(s.F[:,1]+s.N[:,1])/2; s.box=[np.full(65,float(b)) if np.isscalar(b) else np.interp(bz,[q_[0] for q_ in sorted(b)],[q_[1] for q_ in sorted(b)]) for b in box]
+        s.fs=1 if A(face)[-1][0]>=A(nape)[-1][0] else -1   # face may point to +y or -y
+        s.cx=(s.R[:,0]+s.L[:,0])/2; s.cy=(s.F[:,0]+s.N[:,0])/2
+    def locate(s,view,pts):
+        """(horizontal, z) read in a view -> (azimuth, s) on the form"""
+        g={'right':np.arange(2,179,1.),'left':np.arange(182,359,1.),'face':np.arange(-88,89,1.),'nape':np.arange(92,269,1.)}[view]; ax=1 if view in('right','left') else 0; o=[]
+        keep,s.dip=s.dip,None; G=s(np.repeat(g[:,None],65,1),np.repeat(s.t[None],len(g),0)); s.dip=keep
+        for h,z in A(pts):
+            j=np.array([np.argmax(q<=z) if (q<=z).any() else 64 for q in G[:,:,2]]); j=np.clip(j,1,64); r=np.arange(len(g)); z0,z1=G[r,j-1,2],G[r,j,2]; f=np.clip((z0-z)/np.maximum(z0-z1,1e-6),0,1); x=G[r,j-1,ax]*(1-f)+G[r,j,ax]*f
+            i=int(np.argmin(np.abs(x-h))); o.append((g[i],s.t[j[i]-1]+f[i]*(s.t[1]-s.t[0])))
+        o=A(o); return o[:,0],o[:,1]
+    def place(s,view,pts):
+        """points read in any view -> 3D points on the form. (h,z) uses `view`; ('top',x,y), ('right',y,z), ('nape',x,z)... name their own view."""
+        o=[]
+        for q in pts:
+            v,q=(q[0],q[1:]) if isinstance(q[0],str) else (view,q)
+            if v=='top':
+                a=np.arange(0,360,2.); G=s(np.repeat(a[:,None],65,1),np.repeat(s.t[None],len(a),0)); D=(G[...,0]-q[0])**2+(G[...,1]-q[1])**2+.002*(G[...,2].max()-G[...,2]); i=np.unravel_index(int(np.argmin(D)),D.shape); o.append([q[0],q[1],G[i][2]])
+            else: o.append(s(*s.locate(v,[q]))[0])
+        return A(o)
+    def nearest(s,P):
+        """3D points -> (azimuth, s) of the closest place on the form"""
+        a=np.arange(0,360,2.); G=s(np.repeat(a[:,None],65,1),np.repeat(s.t[None],len(a),0)); oa=[];os_=[]
+        for p in A(P):
+            i,j=np.unravel_index(int(np.argmin(((G-p)**2).sum(-1))),G.shape[:2]); ga,gs=np.meshgrid(a[i]+np.linspace(-2,2,17),np.clip(s.t[j]+np.linspace(-1,1,17)*(s.t[1]-s.t[0]),0,1),indexing='ij'); g=s(ga,gs); q=np.unravel_index(int(np.argmin(((g-p)**2).sum(-1))),ga.shape); oa.append(ga[q]); os_.append(gs[q])
+        return A(oa),A(os_)
+    def find(s,phi,h,z,back=False):
+        """One point read in a view -> (azimuth, s, dx, dy, dz) on the form. phi: where the viewer stands (0 face, 90 the +x side, 180 back, 67 = side drawing turned 23 degrees), h: studs to the PICTURE right, z: height.
+        A point outside the outline keeps what is left over in dx, dy, dz, so tips and flicks can leave the form exactly where they were drawn. back=True takes the far side."""
+        r=A([np.cos(np.radians(phi)),np.sin(np.radians(phi)),0]); keep,s.dip=s.dip,None; ce=phi+(180 if back else 0); a=ce+np.arange(-104,105,2.)
+        for step in(2.,.1):
+            G=s(np.repeat(a[:,None],65,1),np.repeat(s.t[None],len(a),0)); Z=G[:,:,2]; j=np.where((Z<=z).any(1),(Z<=z).argmax(1),64); i0=np.maximum(j-1,0); n=np.arange(len(a)); z0,z1=Z[n,i0],Z[n,j]; f=np.where(j>0,np.clip((z0-z)/np.maximum(z0-z1,1e-6),0,1),0); P=G[n,i0]*(1-f)[:,None]+G[n,j]*f[:,None]; S=s.t[i0]*(1-f)+s.t[j]*f; q=P@r-h
+            x=np.flatnonzero(q[:-1]*q[1:]<=0); i=int(x[np.argmin(np.abs(a[x]-ce))]) if len(x) else int(np.argmin(np.abs(q)))
+            if len(x) and abs(q[i+1])<abs(q[i]): i+=1
+            if step==2.: a=a[i]+np.arange(-2,2.01,.1)
+        s.dip=keep; d=r*(h-P[i]@r)+A([0,0,z-P[i,2]]); d[np.abs(d)<2e-3]=0; return A([a[i],S[i],*d])
+    def at(s,x,y,z):
+        """a point in space -> (azimuth, s, dx, dy, dz)"""
+        a,q=s.nearest([(x,y,z)]); return A([a[0],q[0],*(A([x,y,z])-s(a,q)[0])])
+    def on(s,az,z,out=0):
+        """a point on the form from its azimuth and height, out studs off the surface"""
+        q=s.s_at(az,z); return A([az,q[0],*((s(A([az]),q,out)-s(A([az]),q))[0] if out else (0,0,0))])
+    def xyz(s,q):
+        """(azimuth, s, dx, dy, dz) rows -> points in space"""
+        q=np.atleast_2d(A(q)); return s(q[:,0],np.clip(q[:,1],0,1))+q[:,2:5]
+    def az_of(s,z,x,y):
+        """azimuth (-180..180) on the form at height z that points at (x, y); the form is not centred on the head, so never use the plain angle"""
+        a=np.arange(-179,180,1.); P=s(a,s.s_at(a,z)); d=(P[:,0]-x)**2+(P[:,1]-y)**2; i=int(np.argmin(d)); b=np.arange(a[i]-1,a[i]+1.01,.1); P=s(b,s.s_at(b,z)); return float(b[np.argmin((P[:,0]-x)**2+(P[:,1]-y)**2)])
+    @staticmethod
+    def face_through(x,y,half,nape):
+        """face y of an oval slice (box 2) with this half width and nape y that runs through the point (x, y): read x in the face view, y in the side view"""
+        return round(nape-2*(nape-y)/(1+(1-min(abs(x/half),.999)**2)**.5),3)
+    def s_at(s,az,z):
+        """how far down the silhouette (0..1) height z sits, per azimuth"""
+        az=np.atleast_1d(A(az)); z=np.broadcast_to(z,az.shape); o=[]; keep,s.dip=s.dip,None
+        for a,q in zip(az,z):
+            Z=s(np.full(65,a),s.t)[:,2]; i=np.flatnonzero(Z<=q); o.append(1. if len(i)==0 else s.t[i[0]] if i[0]==0 else s.t[i[0]-1]+(s.t[i[0]]-s.t[i[0]-1])*(Z[i[0]-1]-q)/max(Z[i[0]-1]-Z[i[0]],1e-6))
+        s.dip=keep; return A(o)
+    @classmethod
+    def r6(c,hem=-.7,crown=.44,side=.16,nape=.15,face=.12,flare=0,part=(-.1,.1),x=0,tuck=0,box=2.4):
+        """Standard form round a 1.2 head at the origin, face to -Y. Clearances are the medians of 57 real hairs that carried a head.
+        hem: lowest z of the whole hair (draw to the LOWEST hem, cut shorter parts with hem=). flare: extra width at the hem.
+        part: y where the part line starts at the front and ends at the whorl. x: side part. tuck: pull the hem in (bob)."""
+        t=.6+crown; X=.6+side; N=.6+nape; F=.6+face; L=.62-hem; q=lambda W,z0,h0:[(h0,z0),(h0+(W-h0)*.36,t-.1*crown),(h0+(W-h0)*.64,t-.37*crown),(h0+(W-h0)*.85,t-.85*crown),(W*.97,.3),(W,.02),(W+flare*.35,.1+(hem-.1)*.5),(W+flare,.1+(hem-.1)*.82),(W+flare*.75-tuck,hem)]
+        f=[(-a,z) for a,z in q(F,t,-part[0])]; n=q(N,t,part[1]); r=q(X,t,x); l=[(-a,z) for a,z in q(X,t,-x)]
+        return c((x,part[1],t),f,n,r,l,box=box)
+    @classmethod
+    def read(c,zs,right,left,face,nape,top,x=0,part=(0,0),box=2.3,ztop=None,dip=None,comb=False):
+        """Form from a table: heights zs (high to low) and the outline read at each: right/left = x, face/nape = y.
+        top: crown height. x: where the part sits. part: (y at the face end, y at the whorl). Use None where hair is absent to reuse the last value.
+        comb: True for a long center part. Seen from above, locks then leave the part line at right angles, each at its own place, instead of radiating from one point. part gives both ends of that line.
+        dip: (depth, half width) of the valley along a center part, when the crown is two humps in the face view."""
+        def col(q,h0):
+            o=[(h0,top)]; l=None
+            for z,v in zip(zs,q): l=v if v is not None else l; o.append((l,z))
+            return o
+        e=c((x,part[1],top),col(face,part[0]),col(nape,part[1]),col(right,x),col(left,x),box=box); e.dip=dip; e.comb=comb; W_=np.abs(e.R[:,0]-e.cx)+np.abs(e.L[:,0]-e.cx); e.jw=int(np.argmax(W_))
+        if np.ptp(e.N[:,1])>2.2:   # long hair may flare wider than the skull: the part line belongs to the skull, so stop at the first place that stops widening
+            q_=np.flatnonzero((np.diff(W_)<.008)&(np.arange(64)>7)); e.jw=int(min(e.jw,q_[0])) if len(q_) else e.jw
+        return e
+    def __call__(s,az,ss,off=0):
+        """az degrees: 0 = face, 90 = +x, 180 = nape, 270/-90 = -x"""
+        az=np.radians(np.broadcast_to(A(az),np.shape(ss)).astype(float)); ss=A(ss)
+        def P(az,ss):
+            c,d=np.cos(az),np.sin(az); I=lambda a:np.interp(ss,s.t,a)
+            Y,X=np.where(c[...,None]>=0,np.stack([I(s.F[:,0]),I(s.F[:,1])],-1),np.stack([I(s.N[:,0]),I(s.N[:,1])],-1)),np.where(d[...,None]>=0,np.stack([I(s.R[:,0]),I(s.R[:,1])],-1),np.stack([I(s.L[:,0]),I(s.L[:,1])],-1))
+            e=np.where(c>=0,np.where(d>=0,I(s.box[0]),I(s.box[1])),np.where(d>=0,I(s.box[2]),I(s.box[3]))); k=(np.abs(c)**e+np.abs(d)**e)**(-1/e); cx,cy=I(s.cx),I(s.cy); a=np.abs(c)*k; b=np.abs(d)*k
+            if s.comb:   # center part: locks beside the part line run straight out, the rest fan from its two ends
+                j=s.jw; Yw=np.where(c>=0,s.F[j,0],s.N[j,0]); yw=s.cy[j]+(Yw-s.cy[j])*a; fr=(yw-s.cy[j])*np.sign(s.F[j,0]-s.N[j,0])>=0; en=np.where(fr,s.F[0,0],s.N[0,0]); out=np.abs(yw-s.cy[j])>np.abs(en-s.cy[j])
+                out&=np.sign(yw-en)==np.sign(Yw-en); E_=np.where(fr,I(s.F[:,0]),I(s.N[:,0])); r_=np.clip((yw-en)/np.where(np.abs(Yw-en)<1e-6,1e-6,Yw-en),0,1); ba=lambda y:np.maximum(1-np.clip(np.abs(y-cy)/np.maximum(np.abs(E_-cy),1e-6),0,1)**e,0)**(1/e)
+                w=np.clip(ss/s.t[j],0,1)**2; yo=np.where(out,en+(E_-en)*r_,yw); xo=np.where(out,(1-w)*ba(en)*np.maximum(1-r_**e,0)**(1/e)+w*b,ba(yw)); up=ss<=s.t[j]; ye=cy+(Y[...,0]-cy)*a
+                return np.stack([cx+(X[...,0]-cx)*np.where(up,xo,b),np.where(up,yo,ye),(Y[...,1]*c**2+X[...,1]*d**2)],-1)
+            return np.stack([cx+(X[...,0]-cx)*b,cy+(Y[...,0]-cy)*a,(Y[...,1]*c**2+X[...,1]*d**2)],-1)
+        p=P(az,ss); off=np.broadcast_to(A(off),np.shape(ss))
+        if np.any(off):
+            e=1e-2; du=P(az+e,ss)-P(az-e,ss); s2=np.clip(ss,e,1-e); dv=P(az,s2+e)-P(az,s2-e); nrm=np.cross(du,dv); 
+            c=np.stack([np.interp(ss,s.t,s.cx),np.interp(ss,s.t,s.cy),np.full(np.shape(ss),(s.F[0,1]+s.F[-1,1])/2)],-1); nrm=unit(nrm); sg=np.sign((nrm*(p-c)).sum(-1,keepdims=True)); sg[sg==0]=1
+            nrm=np.where(np.linalg.norm(du,axis=-1,keepdims=True)<1e-4,A([0,0,1.]),nrm*sg); p=p+nrm*off[...,None]
+        if s.dip:   # valley along the part line: (depth, half width[, x, z where it fades out])
+            d=tuple(s.dip)+(None,)*(4-len(s.dip)); x0=float(s.cx[0]) if d[2] is None else d[2]; top=max(s.F[0,1],s.N[0,1],s.R[0,1]); lo=top-.45 if d[3] is None else d[3]; p=p.copy(); p[...,2]-=d[0]*np.exp(-((p[...,0]-x0)/d[1])**2)*np.clip((p[...,2]-lo)/(top-lo),0,1)
+        return p
+
+# ------------------------------------------------------------------ checking, preview, export
+def _views(n):
+    a,e={'face':(0,0),'nape':(180,0),'right':(90,0),'left':(-90,0),'top':(0,89.9),'under':(0,-55),'q':(35,12),'q2':(-35,12),'rq':(145,12),'rq2':(-145,12)}[n] if isinstance(n,str) else n
+    a,e=np.radians([a,e]); d=A([np.sin(a)*np.cos(e),-np.cos(a)*np.cos(e),np.sin(e)]); r=A([np.cos(a),np.sin(a),0]); return np.stack([r,np.cross(d,r),d])
+def _raster(v,t,view,px,span,ctr):
+    R=_views(view); p=(v-ctr)@R.T; k=px/span; q=np.c_[p[:,0]*k+px/2,px/2-p[:,1]*k,p[:,2]]; Z=np.full((px,px),-1e9); I=np.full((px,px),-1)
+    for i,(a,b,c) in enumerate(q[t]):
+        x0,x1=int(max(0,np.ceil(min(a[0],b[0],c[0])-.5))),int(min(px-1,max(a[0],b[0],c[0])-.5)); y0,y1=int(max(0,np.ceil(min(a[1],b[1],c[1])-.5))),int(min(px-1,max(a[1],b[1],c[1])-.5)); D=(b[0]-a[0])*(c[1]-a[1])-(c[0]-a[0])*(b[1]-a[1])
+        if x1<x0 or y1<y0 or abs(D)<1e-9: continue
+        X,Y=np.meshgrid(np.arange(x0,x1+1)+.5,np.arange(y0,y1+1)+.5); w1=((X-a[0])*(c[1]-a[1])-(c[0]-a[0])*(Y-a[1]))/D; w2=((b[0]-a[0])*(Y-a[1])-(X-a[0])*(b[1]-a[1]))/D; w0=1-w1-w2; z=w0*a[2]+w1*b[2]+w2*c[2]
+        S=(slice(y0,y1+1),slice(x0,x1+1)); m=(w0>=-1e-6)&(w1>=-1e-6)&(w2>=-1e-6)&(z>Z[S]); Z[S]=np.where(m,z,Z[S]); I[S]=np.where(m,i,I[S])
+    return Z,I,R
+def _png(path,im):
+    import zlib,struct; h,w=im.shape[:2]; c=lambda t,d: struct.pack('>I',len(d))+t+d+struct.pack('>I',zlib.crc32(t+d)&0xffffffff)
+    open(path,'wb').write(b'\x89PNG\r\n\x1a\n'+c(b'IHDR',struct.pack('>IIBBBBB',w,h,8,2,0,0,0))+c(b'IDAT',zlib.compress(b''.join(b'\0'+r.tobytes() for r in im.astype(np.uint8)),6))+c(b'IEND',b''))
+def _hair(h): 
+    keep=[(p,g) for p,g in zip(h.parts,h.groups) if g!='head']; k=Hair(h.name,h.center); k.parts=[p for p,_ in keep]; k.groups=[g for _,g in keep]; k.rings=h.rings; return k
+def outline(h,view='face',zs=None,px=420):
+    """[(z,left,right)] of the finished hair in a view, to hold against numbers read off the reference picture."""
+    v,t=_hair(h).tris(); c=(v.min(0)+v.max(0))/2; sp=np.ptp(v,axis=0).max()*1.04; Z,_,R=_raster(v,t,view,px,sp,c); o=[]; ax=0 if view in('face','nape') else 1; sg=R[0][ax]; ys=np.flatnonzero((Z>-1e8).any(1)); zz=np.linspace(c[2]+(px/2-ys[0]-2)*sp/px,c[2]+(px/2-ys[-1]+2)*sp/px,10) if zs is None else zs
+    for z in zz:
+        y=int(px/2-(z-c[2])*px/sp); m=np.flatnonzero(Z[min(max(y,0),px-1)]>-1e8)
+        if len(m): e=sorted((c[ax]+sg*((m[j]+.5-px/2)*sp/px)) for j in(0,-1)); o.append((round(float(z),2),round(float(e[0]),2),round(float(e[1]),2)))
+    return o
+def compare(h,view,read,tol=.04):
+    """read: [(z,left,right)] taken from the reference picture in studs. Prints where to move the form. Works for any drawing or photo."""
+    got={z:(a,b) for z,a,b in outline(h,view,[r[0] for r in read])}; bad=0
+    for z,a,b in read:
+        if round(z,2) not in got: print(f'  z {z:+.2f}: nothing there yet'); bad+=1; continue
+        l,r=got[round(z,2)]; n=[]
+        if abs(l-a)>tol: n.append(f'left edge {l:+.2f} -> {a:+.2f}')
+        if abs(r-b)>tol: n.append(f'right edge {r:+.2f} -> {b:+.2f}')
+        if n: bad+=1; print(f'  z {z:+.2f}: '+', '.join(n))
+    print(f'{view}: {len(read)-bad}/{len(read)} heights within {tol}'); return bad
+def _check(h,limit=4000,hairline=None):
+    """Prints OK/FIX lines. Run before calling a hair finished. hairline: z where the forehead starts, raise it when the reference shows a high bare forehead (centre part: about .55)."""
+    hairline=hairline or getattr(h,'hairline',.44); k=_hair(h); v,t=k.tris(); u,inv=np.unique(np.round(v,3),axis=0,return_inverse=True); inv=inv.ravel(); ok=True
+    def say(good,msg,fix=''):
+        nonlocal ok; ok&=good; print(('OK   ' if good else 'FIX  ')+msg+('' if good else '  -> '+fix))
+    n=len(t); say(n<=limit,f'{n} triangles, {len(u)} welded vertices, {len(k.parts)} locks (limit {limit}; real hairs: median 3712 tris / 1881 verts)','lower rings on the flat back first, then remove hidden back locks; never decimate')
+    if n<900 and len(k.parts)<18: print('NOTE very light: real hairs under 1000 tris are 3% of the library. Add bangs layers or a second hem row if it reads flat.')
+    op=0
+    for p,f in k.parts:
+        c={}
+        for q in f:
+            for a,b in zip(q,q[1:]+q[:1]): c[(min(a,b),max(a,b))]=c.get((min(a,b),max(a,b)),0)+1
+        op+=any(x==1 for x in c.values())
+    say(op==0,f'{op} open locks','Roblox hides backfaces: use back=.05 (fall/strip) or back=True (lock)')
+    # does the skull show through? rays from the head surface outwards
+    hr=lambda z:.6 if abs(z)<=.3 else .3+np.sqrt(max(.09-(abs(z)-.3)**2,0))   # radius of the round R6 head at height z
+    ht=lambda x,y:.6 if np.hypot(x,y)<=.3 else .3+np.sqrt(max(.09-(np.hypot(x,y)-.3)**2,0)); on=lambda q,z:np.sqrt(max(hr(z)**2-q*q,0))
+    g=[]
+    for x in np.linspace(-.5,.5,6):
+        for y in np.linspace(-.35,.5,5): g.append(('top',(x,y,ht(x,y)),(x*.6,y*.6,1)))
+        for z in np.linspace(-.1,.5,5): g.append(('back',(x,on(x,z),z),(x*.9,1,.15)))
+    for y in np.linspace(-.1,.5,5):
+        for z in np.linspace(0,.5,4): g+= [('right side',(on(y,z),y,z),(1,y*.9,.15)),('left side',(-on(y,z),y,z),(-1,y*.9,.15))]
+    for y in(-.4,-.25):
+        for z in(.3,.4,.5): g+=[('right temple',(on(y,z),y,z),(1,y*.9,.1)),('left temple',(-on(y,z),y,z),(-1,y*.9,.1))]
+    a,b,c=v[t[:,0]].astype(float),v[t[:,1]].astype(float),v[t[:,2]].astype(float); e1,e2=b-a,c-a; miss={}
+    for nme,o,d in g:
+        d=unit(A(d)); o=A(o); P=np.cross(d,e2); D=(e1*P).sum(1); D=np.where(np.abs(D)<1e-12,1e-12,D); T=o-a; U=(T*P).sum(1)/D; Q=np.cross(T,e1); W=(Q@d)/D; L=(e2*Q).sum(1)/D
+        if not ((U>=-1e-6)&(W>=-1e-6)&(U+W<=1+1e-6)&(L>-.02)).any(): miss[nme]=miss.get(nme,0)+1
+    ms=sum(miss.values()); say(ms<=5,f'skull covered on top, back and sides ({ms} hairline rays of {len(g)})' if ms<=5 else f'skull shows: {miss} rays of {len(g)}','widen or re-aim the locks there; do not add a cap')
+    # same question asked by looking: head pixels above the hairline, seen from outside. Catches slits that thin rays miss.
+    q=_hair(h); nh=len(q.tris()[1]); q.head(); V,F=q.tris(); V=V.astype(float); hv=[]
+    for w in('top','q','right','left','nape'):
+        Z,I,Rm=_raster(V,F,w,220,3.0,A([0,0,.3])); m=I>=nh; ctr=V[F[I[m]]].mean(1) if m.any() else np.zeros((0,3)); k_=int(((ctr[:,2]>np.where(ctr[:,1]<-.1,hairline,.44))|((ctr[:,1]>-.1)&(ctr[:,2]>.12))).sum())
+        if k_>=5: hv.append((k_,f'{w} ({k_} px)'))
+    big=[b for a,b in hv if a>=12]; hv=[b for a,b in hv]   # 1 px = .014 stud
+    if hv and not big: print('NOTE hair-thin slit in view: '+', '.join(hv)+'. Look at it; nudge one lock if it shows at game size'); hv=[]
+    say(not hv,'no open gap: skull hidden from top, sides and back' if not hv else 'skull visible through a gap in view: '+', '.join(hv),'let the outer bangs and the side locks overlap there and start the roots higher on the part line; do not add a cap')
+    top=v[:,2].max(); body=np.percentile(v[:,2],97); say(.12<=body-.6,f'crown {body-.6:.2f} above the head (typical .37-.68)','raise the crown: a hair sitting on the flat head top looks pasted on')
+    m=(np.abs(v[:,0])<.3)&(v[:,1]<-.55); 
+    if m.any(): lo=v[m][:,2].min(); print(f'INFO centre bangs end at z {lo:+.2f} (0 = head centre, eyes about 0; typical -.14 to +.10)')
+    print('RESULT '+('ready' if ok else 'not finished')); return ok
+def _corner(v,t,ang=38):
+    """normals per triangle corner, soft where faces meet under ang degrees: how Roblox and Shade Auto Smooth show the hair"""
+    fn=np.cross(v[t[:,1]]-v[t[:,0]],v[t[:,2]]-v[t[:,0]]); u=fn/np.maximum(np.linalg.norm(fn,axis=1,keepdims=True),1e-12); k=np.unique(np.round(v,4),axis=0,return_inverse=True)[1].ravel()[t].ravel(); o=np.argsort(k,kind='stable'); st=np.flatnonzero(np.r_[True,k[o][1:]!=k[o][:-1],True]); n=np.zeros((len(k),3)); c=np.cos(np.radians(ang))
+    for a,b in zip(st[:-1],st[1:]): f=o[a:b]//3; n[o[a:b]]=((u[f]@u[f].T)>c)@fn[f]
+    return (n/np.maximum(np.linalg.norm(n,axis=1,keepdims=True),1e-12)).reshape(-1,3,3)
+def _preview(h,path,views=('face','q','right','nape','top'),px=300,head=True,smooth=False,at=None,span=None):
+    """PNG strip of neutral shaded views. head=True shows a blank R6 head for fit. views: names or (azimuth, elevation) of the viewer.
+    smooth=True: soft shading as in the game, this is the picture to judge folds and steps with. Close-up: at=(x,y,z) the middle of the picture, span= its width in studs, px=700."""
+    k=_hair(h); nh=len(k.tris()[1])
+    if head: k.head()
+    v,t=k.tris(); v=v.astype(float); c=(v.min(0)+v.max(0))/2; sp=np.ptp(v,axis=0).max()*1.06; fn=unit(np.cross(v[t[:,1]]-v[t[:,0]],v[t[:,2]]-v[t[:,0]])); o=[]; cn=_corner(v,t) if smooth else None; c=c if at is None else A(at); sp=sp if span is None else span
+    for q in views:
+        Z,I,R=_raster(v,t,q,px,sp,c); n=fn[I]
+        if smooth:
+            P=(v-c)@R.T*px/sp; a,b,d=[P[t[I][...,i]] for i in range(3)]; x,y=np.meshgrid(np.arange(px)+.5-px/2,px/2-np.arange(px)-.5); D=(b[...,0]-a[...,0])*(d[...,1]-a[...,1])-(d[...,0]-a[...,0])*(b[...,1]-a[...,1]); D=np.where(np.abs(D)<1e-9,1e-9,D)
+            w1=((x-a[...,0])*(d[...,1]-a[...,1])-(d[...,0]-a[...,0])*(y-a[...,1]))/D; w2=((b[...,0]-a[...,0])*(y-a[...,1])-(x-a[...,0])*(b[...,1]-a[...,1]))/D; w=np.stack([1-w1-w2,w1,w2],-1).clip(0,1); n=unit((cn[I]*w[...,None]).sum(-2)+1e-9)
+        n=n@R.T; n=np.where(n[...,2:]<0,-n,n); g=70+165*np.clip(n@unit(A([-.45,.55,.7])),0,1); m=I>=0; zz=np.where(m,Z,Z[m].min()-1 if m.any() else 0); e=np.maximum(np.abs(np.diff(zz,axis=0,prepend=zz[:1])),np.abs(np.diff(zz,axis=1,prepend=zz[:,:1])))>.06
+        g=np.where(e&m,g*.45,g); im=np.repeat(np.where(m,g,38)[...,None],3,2); hd=m&(I>=nh); im[hd]=im[hd]*A([1,.86,.72]); o.append(im)
+    _png(path,np.hstack(o)); return path
+def _obj(h,path):
+    v,f=_hair(h).mesh(); open(path,'w').write('o '+h.name+'\n'+''.join(f'v {a:.5f} {c:.5f} {-b:.5f}\n' for a,b,c in v)+''.join('f '+' '.join(str(i+1) for i in q)+'\n' for q in f)); return path
+def _to_blender(h,at=None,collection=None,curves=False,angle=50,resolution=4):
+    """curves=False: one joined mesh, ready for UV/texture. curves=True: one editable Bezier per lock (move points, Alt+S width, Ctrl+T tilt).
+    at: name of the head object (or an (x,y,z) centre). The hair is moved there and scaled to that head's width."""
+    import bpy,math
+    from mathutils import Matrix
+    P=Matrix()
+    if isinstance(at,str):
+        hd=bpy.data.objects[at]; q=np.array([hd.matrix_world@v.co for v in hd.data.vertices]); lo,hi=q.min(0),q.max(0); P=Matrix.Translation(((lo+hi)/2).tolist())@Matrix.Scale(float(hi[0]-lo[0])/1.2,4)
+    elif at is not None: P=Matrix.Translation(at)
+    col=bpy.data.collections.get(collection or h.name) or bpy.data.collections.new(collection or h.name)
+    if col.name not in [c.name for c in bpy.context.scene.collection.children_recursive]: bpy.context.scene.collection.children.link(col)
+    k=_hair(h)
+    if not curves:
+        v,f=k.mesh(); me=bpy.data.meshes.new(h.name); me.from_pydata(v.tolist(),[],f); me.validate(); me.update(); o=bpy.data.objects.new(h.name,me); col.objects.link(o)
+        for p in me.polygons: p.use_smooth=True
+        if hasattr(me,'set_sharp_from_angle'): me.set_sharp_from_angle(angle=math.radians(angle))
+        elif hasattr(me,'use_auto_smooth'): me.use_auto_smooth=True; me.auto_smooth_angle=math.radians(angle)
+        o.matrix_world=P; return o
+    out=[]
+    for (v,f),g,sp in zip(k.parts,k.groups,_spines(k)):
+        if sp is None: continue
+        o=curve_lock(*sp,name=g,collection=col,resolution=resolution); o.matrix_world=P; out.append(o)
+    return out
+def _spines(k):
+    """centre path, width, ridge height and facing of every 3/4-sided lock, recovered from its rings"""
+    o=[]
+    for (v,f),g in zip(k.parts,k.groups):
+        R=k.rings.get(id(f)) if hasattr(k,'rings') else None
+        o.append(None if R is None or R.shape[1] not in(3,4,5,6) else (lambda a,m,b:((a+b)/2,np.linalg.norm(b-a,axis=1),np.linalg.norm(m-(a+b)/2,axis=1),m-(a+b)/2))(*((R[:,0],R[:,2],R[:,4]) if R.shape[1]==6 else (R[:,0],R[:,1],R[:,2]))))
+    return o
+def hair_profile(ratio=.3,name=None):
+    """The triangle every lock is bevelled with: a 3-vertex circle squashed to `ratio`. Made from scratch, no library file."""
+    import bpy; name=name or f'HairProfile_{int(round(ratio*100)):02d}'; c=bpy.data.objects.get(name)
+    if c: return c
+    d=bpy.data.curves.new(name,'CURVE'); d.dimensions='2D'; s=d.splines.new('POLY'); s.points.add(2)
+    for p,(x,y) in zip(s.points,((-.5,0),(0,ratio),(.5,0))): p.co=(x,y,0,1)
+    s.use_cyclic_u=True; o=bpy.data.objects.new(name,d); bpy.context.scene.collection.objects.link(o); o.hide_viewport=o.hide_render=True; return o
+def curve_lock(path,width,height=None,facing=None,name='lock',collection=None,resolution=4,points=6):
+    """One native, editable hair curve. path (n,3) root->tip, width per point, facing = direction the ridge should look.
+    Tilt is solved by measuring the evaluated mesh, so the ridge really faces outward."""
+    import bpy; P=A(path); W=np.broadcast_to(A(width),(len(P),)).astype(float); H=.3*W if height is None else np.broadcast_to(A(height),(len(P),)); U=A(facing) if facing is not None else P-A([0,0,0]); U=np.broadcast_to(U,P.shape)
+    d=np.r_[0,np.cumsum(np.linalg.norm(np.diff(P,axis=0),axis=1))]; d/=d[-1]; q=np.linspace(0,1,points); I=lambda a:np.stack([np.interp(q,d,a[:,j]) for j in range(a.shape[1])],1); C=hermite(P,q); w=np.interp(q,d,W); j=int(np.argmax(W)); rat=float(np.clip(round((H[j]/max(W[j],1e-6))*20)/20,.05,.8)); up=I(unit(U+1e-9))
+    cu=bpy.data.curves.new(name,'CURVE'); cu.dimensions='3D'; cu.twist_mode='Z_UP'; cu.resolution_u=resolution; cu.bevel_mode='OBJECT'; cu.bevel_object=hair_profile(rat); s=cu.splines.new('BEZIER'); s.bezier_points.add(points-1)
+    for p,c,r in zip(s.bezier_points,C,w): p.co=c; p.handle_left_type=p.handle_right_type='AUTO'; p.radius=max(float(r),1e-4)
+    o=bpy.data.objects.new(name,cu); (collection or bpy.context.scene.collection).objects.link(o)
+    T=unit(np.gradient(C,axis=0)); up=unit(up-(up*T).sum(1,keepdims=True)*T)
+    for _ in range(3):
+        bpy.context.view_layer.update(); e=o.evaluated_get(bpy.context.evaluated_depsgraph_get()); me=e.to_mesh(); M=A([v.co for v in me.vertices]); e.to_mesh_clear(); M=M.reshape(-1,3,3); idx=np.minimum(np.arange(points)*resolution,len(M)-1); worst=0
+        for p,i,t_,u_ in zip(s.bezier_points,idx,T,up):
+            r=M[i,1]-(M[i,0]+M[i,2])/2; 
+            if np.linalg.norm(r)<1e-6: i2=max(i-1,0) if i else 1; r=M[i2,1]-(M[i2,0]+M[i2,2])/2
+            r=unit(r-(r@t_)*t_); a=np.arctan2(np.cross(r,u_)@t_,r@u_); worst=max(worst,abs(a)); p.tilt+=float(a)*o.get('_sgn',1)
+        if _==0: o['_e0']=float(worst)
+        elif worst>o['_e0']*1.2 and '_sgn' not in o:
+            o['_sgn']=-1
+            for p in s.bezier_points: p.tilt=0
+        if worst<.03: break
+    for k_ in('_e0','_sgn'):
+        if k_ in o: del o[k_]
+    return o
+Hair.check,Hair.preview,Hair.save_obj,Hair.to_blender,Hair.outline,Hair.compare=_check,_preview,_obj,_to_blender,outline,compare

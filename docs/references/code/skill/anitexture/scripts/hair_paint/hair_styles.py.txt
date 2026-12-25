@@ -1,0 +1,123 @@
+"""hair_styles.py - ready recipes on top of hairpaint.py. Pick the style that matches the reference, type its colors, look, correct.
+
+Every function is a short list of brush calls: when a hair needs more, copy the body and change it.
+All shadows and lines are brightness factors, so they sit on top of any base color or dye.
+The numbers were learned by repainting 30 finished game hairs from pictures only.
+"""
+import numpy as np
+from hairpaint import rgb, mix, hexa, smooth
+
+def lum(c): c = rgb(c); return float(c @ np.array([.3, .59, .11]))
+def line_factors(base, k=1.):
+    'how strong hair lines are on this color: black hair needs far more contrast than blonde or white'
+    L = lum(base); d = np.interp(L, [.05, .2, .4, .6, .8, 1], [.64, .72, .82, .87, .90, .95]); u = np.interp(L, [.05, .2, .4, .6, .8, 1], [1.6, 1.38, 1.18, 1.14, 1.10, 1.03]); return 1 - (1 - d) * k, 1 + (u - 1) * k
+
+# ---------------------------------------------------------------- base colors
+def gloss(h, dark, light, root=None, tip=None, first=.14, main=.68, lines=1., width=.012, align=0., where=1.):
+    """soft shiny hair: ONE gradient along every strand. dark root, a first light near the crown, dark middle, the main light at two thirds, dark tip.
+    dark = color between the lights, light = color of the main light. works on black, blue, brown, copper, orange"""
+    root = root or mix(dark, '#000000', .25); tip = tip or mix(dark, '#000000', .1); f, m = first, main
+    s = [(0, root), (f * .45, mix(root, dark, .6)), (f * .85, mix(dark, light, .85)), (f * 1.2, mix(dark, light, .88)), (f * 1.65, mix(dark, light, .42)), (f * 2.2, dark), (m - .22, mix(dark, root, .25)), (m - .13, mix(dark, light, .12)), (m - .06, mix(dark, light, .5)), (m, light), (m + .05, light), (m + .11, mix(dark, light, .6)), (m + .18, mix(dark, light, .15)), (m + .26, tip), (1.01, tip)]
+    h.gradient(s, 'strand', jag=.012, width=.03, align=align, where=where); a, b = line_factors(mix(dark, light, .4), lines); return h.strands(a, b, width, 1., clump=.18, crisp=.55, where=where)
+def sheen(h, top, bottom, shine, ring=.17, lines=1.6, width=.016, lining=None, size=.034):
+    """strand hair with one thin shine ring round the head (Ghibli / Toon shader look). ring = height 0 top .. 1 bottom, a number or {degrees: height},
+    read it at face, sides and nape: it usually runs lower at the front"""
+    h.gradient([(0, mix(top, bottom, .05)), (.06, top), (.2, mix(top, bottom, .12)), (.35, mix(top, bottom, .38)), (.6, mix(top, bottom, .75)), (.88, bottom), (1, mix(bottom, '#000000', .1))], 'height')
+    a, b = line_factors(mix(top, bottom, .5), lines); h.strands(a, b, width, 1., clump=.3, crisp=.7, thin=.1); h.gloss(shine, ring, size, 'height', .78, .48, jag=.012); return h.lining(lining or mix(bottom, '#000000', .3))
+def flat(h, color, lining=None): h.fill(color); return h.lining(lining or mix(color, '#000000', .35))
+def fade(h, top, bottom, along='height'): 'plain soft gradient'; return h.gradient([(0, top), (.3, mix(top, bottom, .22)), (.65, mix(top, bottom, .7)), (1, bottom)], along)
+def dye(h, color, start=.45, end=.68, along='height', middle=None, streaky=.0, drop=0., inside=True):
+    """dyed ends over whatever is there. along='height': the line sits at one height on all locks. along='strand': every lock starts at the same share of its length.
+    middle = in-between color (default: a more saturated mix, never gray). streaky = .05 for a brushed edge. drop = how much lower the line is at the nape than at the sides. inside=False leaves the lining alone"""
+    x = h.coord(along) - h.around({0: -drop * .6, 90: 0, 180: drop, -90: 0}) + (streaky * h.grain(.014, 3) if streaky else 0); c = rgb(color); base = h.C.copy(); m = smooth(x, start, end)[:, None]; mid = rgb(middle) if middle else None
+    if mid is None: q = (base + c) / 2; g = q.mean(1, keepdims=True); mid = np.clip(g + (q - g) * 1.25, 0, 1)
+    out = np.where(m < .5, base * (1 - 2 * m) + mid * 2 * m, mid * (2 - 2 * m) + c * (2 * m - 1)); return h.lay(out.astype(np.float32), 1. if inside else h.outside(), 'dye')
+
+def split(h, right, front=0, back=180, jag=8):
+    """two-color hair: everything on the viewer's right becomes the other color. front, back = degrees where the border meets the face and the nape. use color or a function that paints:
+    split(h, lambda: gloss(h, ...))"""
+    A = h.f('az') + jag * h.grain(.05, 17); m = smooth((A - front) % 360, 0, 2.) * smooth((A - front) % 360, (back - front) % 360 + 2., (back - front) % 360)
+    if not callable(right): return h.lay(right, m * h.outside(), 'split')
+    keep = h.C.copy(); right(); C = h.C; h.C = keep; return h.lay(C, m, 'split')
+
+def whorl(h, shadow, line=None, size=1.):
+    'the small drawing at the crown: short thick marks and thin arcs that leave the whorl, right for hair with one crown on top'
+    c = h.crown3 - np.r_[h.axis[:2], 0]; M = [(h.top(c[0] + r * size * np.sin(np.radians(a)), c[1] - r * size * np.cos(np.radians(a))) + (l * size, w * size), t) for a, r, l, w, t in ((-80, .15, .28, .034, 0), (75, .17, .32, .034, 0), (-38, .28, .45, .014, 1), (34, .30, .50, .014, 1), (168, .20, .30, .030, 0), (-150, .28, .40, .014, 1))]
+    h.lines(shadow, [m for m, t in M if not t]); return h.lines(shadow if line is None else line, [m for m, t in M if t])
+def anime(h, base, shadow=None, light=None, line=None, deep=None, reach=.30, hem=.86, lines=50, width=.014, back=.68, glint=True, crown=True, along=0.):
+    """the look of current anime character sheets, from four typed colors: flat base, one shadow tone in pointed shapes under every layer of locks and as a V on the back of the head,
+    lens-shaped highlights along the strands, thin tapered lines from the gaps between the tips. colors you leave out are derived from the base.
+    reach = length of the shadow points in studs, hem = height where dark points rise from between the tips (None = none), back = height of the V (None = no V), crown = marks at the whorl, along = how far a second, softer darkening runs up from the tips (0 to .5)"""
+    base = hexa(rgb(base)); shadow = shadow or hexa(np.clip(rgb(base) * [.74, .66, .72], 0, 1)); deep = deep or hexa(mix(shadow, '#000000', .16)); light = light or hexa(mix(base, '#FFFFFF', .42)); line = line or hexa(mix(shadow, '#000000', .62)); h.fill(base)
+    if along: h.gradient([(1 - along, base), (1, mix(base, shadow, .55))], 'strand')
+    def parts():
+        h.under(0., reach, jag=.5, width=.11); h.wedges(0., 80, .10, (.25, .6)); h.edges(0., .045, .4, 'shade', light=(-.25, -.3, .9))
+        if hem: h.shade(0., 'height', hem, spikes=(.24, .45), where=h.outside())
+        if back: chevron(h, 0., (180, back))
+    h.merged(shadow, parts); h.lining(deep)
+    if glint: glints(h, light)
+    if crown: whorl(h, shadow, line)
+    h.edges(line, width * .7, 0.); return h.ink(line, lines, width, (.4, 1.), where=h.outside()) if lines else h
+
+# ---------------------------------------------------------------- shading, works on any base
+def cel_shadow(h, k=.70, light=(-.1, -.3, .95), side=True, drop=.12, spikes=(.3, .3), start={0: .6, 90: .5, 180: .6, -90: .5}, inside=True):
+    """crisp anime shadow in ONE tone. k = brightness of the shadow (.6 to .75, or a color). it is made of a pointed edge round the lower half (spikes=(gap, length) in studs, start = height or {degrees: height}, spikes=None = no edge),
+    the shaded side of every lock (side), the shadow a lock throws on the one below (drop = its length in studs, 0 = none) and the lining (inside)"""
+    def parts():
+        if spikes: h.shade(0., 'height', start, spikes=spikes, soft=.005)
+        if side: h.edges(0., .045, 0., 'shade', light=light)
+        if drop: h.under(0., drop, jag=.4)
+        if inside: h.lining(0.)
+    return h.merged(k, parts)
+def flat_planes(h, k=.6, light=(0, -.32, .95), at=.28): 'big spikes: whole faces in light or shadow, like cut paper'; h.planes(k, light, at, .01, jag=0, flat=True); return h.under(k, .12)
+def ink(h, color='#1A1210', width=.011, lines=40, outline=0., soft=0.):
+    'thin drawn lines from between the tips upwards. outline = width of a line round every lock (.010 is thin, most cel hair has none)'
+    if outline: h.edges(color, outline, 0., soft=soft)
+    return h.ink(color, lines, width, (.3, .9)) if lines else h
+def relief(h, deep=None, depth=.7, tint=None, painted=True, size=None, sides=None, seed=4):
+    """painted volume: every lock with a dark root, a lit and a shaded side, creases between locks. depth .3 = soft and smooth, .7 = sculpted, 1 = heavy. deep = color of the deepest shadow.
+    big smooth shells get painted tufts (size = width of one tuft in studs, default .3 for soft to .16 for sculpted), small locks only their own shading"""
+    deep = deep or mix(h.C.mean(0), '#000000', .72); size = size or float(np.interp(depth, [.3, .7], [.30, .17])); sides = sides or 1 - .23 * depth
+    if painted: h.tufts(size, (size * 3.4, size * 5.4), size * 2.6, dark=tint or 1 - .30 * depth, light=1 + .1 * depth, half=1 - .2 * depth, root=.5, seed=seed, crease=.52 * depth, halo=.03 + .03 * (1 - depth))
+    h.half(sides, jag=.12, soft=.07); h.relief(deep, None, .6 * depth); return h.under(deep, .17, soft=.9, alpha=.9 * depth)
+def streaks(h, light, dark=.76, gap=.17, width=.030, chance=1., length=(.45, .8), seed=5, fade=None):
+    'a drawn light streak with its dark line beside it, on every lock. fade=(from, to) height where they die out'
+    w = 1. if fade is None else 1 - .85 * smooth(h.f('h'), *fade); a = dict(gap=gap, length=length, every=length[1] * .95, chance=chance, seed=seed, where=w); h.streaks(dark, width=width * .85, offset=width, alpha=.9, **a); return h.streaks(light, width=width, **a)
+def _round(at, D):
+    'height at each degree: at = number or {degrees: height}'
+    if not isinstance(at, dict): return np.full(len(D), float(at))
+    k = sorted((float((a + 180) % 360 - 180), v) for a, v in at.items()); return np.interp((np.asarray(D) + 180) % 360 - 180, [k[-1][0] - 360] + [a for a, _ in k] + [k[0][0] + 360], [k[-1][1]] + [v for _, v in k] + [k[0][1]])
+def chevron(h, color, at=(180, .68), half=20, height=.26, thick=.13):
+    """the V-shaped shadow anime artists put on the back of the head: at = (degrees, height) of its lower point, half = degrees to each arm end, height = how far the arms reach up, thick = thickness in the middle (both as share of the hair height)"""
+    x = np.abs((h.f('az') - at[0] + 180) % 360 - 180) / half; y = at[1] - h.f('h'); lo = height * np.clip(x, 0, 1) ** .85; up = lo + thick * np.clip(1 - x, 0, 1) ** .8; e = .006
+    return h.lay(color, smooth(y, lo - e, lo + e) * smooth(y, up + e, up - e) * smooth(x, 1.02, .98) * h.outside() * np.clip(h.f('ao') * 3, 0, 1), 'chevron')
+def glints(h, color, at={0: .29, 50: .23, 90: .27, 135: .23, 180: .27, -135: .23, -90: .27, -50: .23}, corners=(-135, -50, 50, 135), every=24, length=.27, width=.062, seed=4, skip=()):
+    """highlights of modern anime drawings, lens-shaped strokes lying along the strands: a ragged cluster of three thick ones at every corner of the head, a few thin short ones between the corners.
+    at = height or {degrees: height}, corners = degrees of the clusters, None = thick strokes every `every` degrees all round. length and width of the thickest stroke in studs, skip = [(from, to), ...] degrees without any"""
+    r = h.rng(seed); M = []; y = lambda d: float(_round(at, [d])[0]); u = r.uniform
+    def add(d, dy, l, w):
+        d = (d + 180) % 360 - 180
+        if not any(a <= d <= b for a, b in skip): M.append((d, y(d) + dy, length * l, width * w))
+    if corners:
+        for c in corners:
+            c += u(-3, 3); f = 1 if u(0, 1) < .5 else -1
+            for d, dy, l, w in ((-4.6, .035, .62, .72), (0, 0, 1.08, 1.05), (4.4, .025, .78, .8), (9.5, .05, .42, .4), (-11, .05, .36, .34), (-15.5, .045, .28, .3)): add(c + f * d + u(-.8, .8), dy + u(-.008, .008), l * u(.9, 1.12), w * u(.88, 1.1))
+        k = sorted(c % 360 for c in corners)
+        for a, b in zip(k, k[1:] + [k[0] + 360]):
+            n = int(round((b - a - 40) / 9)); m = (a + b) / 2
+            for i in range(max(n, 0)):
+                if u(0, 1) < .8: add(m + (i - (n - 1) / 2) * 9 + u(-2.5, 2.5), u(-.02, .035), u(.32, .6), u(.22, .34))
+    else:
+        for d in np.arange(-180, 180, every) + u(-.3, .3, len(np.arange(-180, 180, every))) * every:
+            add(d, u(-.03, .03), u(.75, 1.25), u(.7, 1.2)); w = 1 if r.random() < .5 else -1; e = d
+            for _ in range(int(r.integers(1, 4))): e += w * u(4., 7.); add(e, u(-.01, .05), u(.25, .6), u(.25, .5))
+    return h.dabs(color, M)
+def shine_marks(h, color, at=.25, every=15, height=.19, seed=4, skip=()):
+    """manga highlights: pointed strokes, single or joined to an N, in a loose ring. at = height or {degrees: height}. skip = [(from, to), ...] degrees without marks (over the face opening)"""
+    r = h.rng(seed); D = np.arange(-180, 180, every) + r.uniform(-.22, .22, len(np.arange(-180, 180, every))) * every; f = at if not isinstance(at, dict) else None; k = sorted((float((a + 180) % 360 - 180), v) for a, v in at.items()) if f is None else None
+    H = np.full(len(D), f) if f is not None else np.interp(D, [k[-1][0] - 360] + [a for a, _ in k] + [k[0][0] + 360], [k[-1][1]] + [v for _, v in k] + [k[0][1]]); ok = [not any(a <= d <= b for a, b in skip) for d in D]; return h.zig(color, [(d, y + r.uniform(-.012, .012), int(r.choice([1, 2, 2, 2]))) for d, y, g in zip(D, H, ok) if g], height=height, tooth=.055, width=.034, seed=seed, thin=.5)
+def shine_band(h, color, top=.22, bottom=.44, tooth=.1, gaps=()):
+    'flat white band with zigzag edges. top, bottom = heights, gaps = degrees where the band breaks'
+    H = h.f('h'); s = h.hi[2] - h.lo[2]; m = smooth(H + .035 * h.teeth(tooth, 5), h.around(top) - .004, h.around(top) + .004) * smooth(H + .045 * h.teeth(tooth * 1.2, 9), h.around(bottom) + .004, h.around(bottom) - .004); A = h.f('az')
+    for g in gaps: m = m * smooth(np.abs((A - g + 180) % 360 - 180), 2.6, 3.4)
+    return h.lay(color, m * h.outside(), 'shine band')

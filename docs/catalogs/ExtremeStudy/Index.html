@@ -1,0 +1,38 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>AniModel · Hair studies</title>
+<style>
+*{box-sizing:border-box}body{background:#10151f;color:#edf3fd;font:14px system-ui;margin:0 auto;max-width:1540px;padding:24px}
+h1{font-size:32px;letter-spacing:-1px;margin:4px 0 10px}header{display:flex;align-items:center;flex-wrap:wrap;gap:10px;position:sticky;top:0;background:#10151ff5;padding:18px 0;z-index:1}
+a{color:#a2e5d1;text-decoration:none}p{color:#bcc9d6;line-height:1.5;max-width:920px;margin:6px 0}
+input,select,button{padding:10px;border:1px solid #394458;border-radius:6px;background:#202b3c;color:white;font:inherit}button:enabled{cursor:pointer}button:disabled{color:#637188}input{flex:1;min-width:230px}
+main{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(460px,100%),1fr));gap:18px}article{background:#1c2636;border:1px solid #344154;border-radius:12px;padding:15px;min-width:0}
+article>div{max-width:440px;margin:auto}h3{font-weight:600;line-height:1.28;overflow-wrap:anywhere;margin:4px 0}
+section{border-radius:6px;background-color:#161c28;background-size:400% 1000%;aspect-ratio:2;position:relative}
+section:before,section:after{position:absolute;color:#90acba;letter-spacing:1px;font-size:9px;left:5px}section:before{content:'SOURCE';top:1%}section:after{content:'STUDY';top:51%}
+aside{display:flex;justify-content:space-around;color:#99adc6;font-size:12px;padding:6px}
+b{color:#9de7cb}small{color:#adc0d7}footer{margin-top:10px;display:grid;gap:4px;grid-template-columns:repeat(3,1fr)}
+footer div{background:#131d2a;border-radius:5px;padding:8px}strong{font-size:18px;display:block}details{margin-top:10px;line-height:1.65}summary{cursor:pointer;color:#aac9ee}label{font-size:12px;color:#9de7cb;font-weight:700;letter-spacing:1.6px}
+</style>
+<label>ANIMODEL &nbsp; / &nbsp; EXTREME HAIR STUDY</label><h1>Shape, construction and fit to source</h1>
+<p>Each pair shows the supplied geometry above the guided study. Compare the same directions at the same scale. Some assets face backwards or sideways in the export. The top and underside can reveal root gaps that the front hides.</p>
+<p>Lofts follow reconstructed sections. Patches retain source structure. The scores measure guided agreement with known geometry. Character likeness from a new drawing and fit on an R6 head require separate checks.</p>
+<p><a href="../Anime500/Index.html">500 textured references ↗</a> &nbsp; · &nbsp; <a href="Study.csv">Measurements</a> &nbsp; · &nbsp; <a href="Density.csv">Reduction trials</a></p>
+<header><input placeholder="Search by item, creator, code, texture or mesh ID" id="search" type="search">
+<select id="filter"><option value="">All 940 items</option><option value="loft dominant">Mostly lofted</option><option value="mixed">Mixed</option><option value="patch">Surface study</option><option value="500">Selected 500</option></select>
+<select id="sort"><option value="Code">Grid order</option><option value="SurfaceF1">Lowest surface score</option><option value="MinIoU">Weakest outline</option><option value="Lofts">Most lofts</option><option value="Positions">Most positions</option></select>
+<button id="prev">Previous</button><span id="num"></span><button id="next">Next</button></header><main></main>
+<script src="cards.js"></script><script>
+const el=id=>document.getElementById(id),main=document.querySelector('main'),esc=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;')
+let start=0
+function show(){
+let q=el('search').value.trim().toLowerCase(),k=el('filter').value,order=el('sort').value
+let data=rows.filter(r=>(!k||(k==='500'?r.Grid500:r.Method===k))&&[r.Code,r.Item,r.Creator,r.Search,r['Marketplace ID'],r['Texture ID'],r['Mesh ID']].join(' ').toLowerCase().includes(q))
+if(order!=='Code')data.sort((a,b)=>(a[order]-b[order])*(order==='Lofts'||order==='Positions'?-1:1))
+el('num').textContent=data.length?(start+1)+'–'+Math.min(start+12,data.length)+' of '+data.length:'No results'
+el('prev').disabled=!start;el('next').disabled=start+12>=data.length
+main.innerHTML=data.slice(start,start+12).map(r=>{
+let n=Number(r.Code.slice(1))-1, url='view'+Math.floor(n/40)+'.webp'
+return '<article><div><b>'+r.Code+' &nbsp; · &nbsp; '+r.Method.toUpperCase()+'</b> &nbsp; <small>Row '+r.Row+' / '+r.Column+'</small><h3>'+esc(r.Item)+'</h3><small>'+esc(r.Creator)+'</small><aside><span>Front</span><span>Side</span><span>Rear</span><span>Top</span></aside><section style="background-image:url('+url+');background-position:'+(n%4*100/3)+'% '+(Math.floor(n%40/4)*100/9)+'%"></section><footer><div><small>Positions</small><strong>'+r.Positions+'</strong></div><div><small>Triangles</small><strong>'+r.Triangles+'</strong></div><div><small>Lofts</small><strong>'+r.Lofts+'</strong></div></footer><p>Surface F1 <b>'+r.SurfaceF1+'%</b> · Lowest outline '+r.MinIoU+'% ('+r.Check+')</p><details><summary>Geometry, paths and IDs</summary>Imported '+r.Imported+' vertices · '+r.Components+' components<br>Loft coverage '+r.LoftPctOfSourceTriangles+'% of source triangles<br>Extra surface guides '+r.AdditionalGuidePaths+'<br>Study '+r.WorkV+' vertices / '+r.WorkT+' triangles<br>Texture '+r['Texture ID']+'<br>Mesh '+r['Mesh ID']+'<br><a href="'+r.Link+'">Marketplace listing ↗</a></details></div></article>'
+}).join('')}
+for(let id of ['search','sort','filter'])el(id).oninput=()=>{start=0;show()}
+for(let id of ['prev','next'])el(id).onclick=()=>{start+=id==='next'?12:-12;show();scrollTo(0,0)}
+show()</script></html>
